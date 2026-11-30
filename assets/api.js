@@ -93,9 +93,11 @@
         if (/^(SCRIPT|STYLE|IFRAME|OBJECT|EMBED|svg|SVG|MATH|TEMPLATE|NOSCRIPT)$/.test(t)) { c.remove(); return; }
         if (!THE_OK[t]) { di(c); while (c.firstChild) c.parentNode.insertBefore(c.firstChild, c); c.remove(); return; }
         var href = t === 'A' ? (c.getAttribute('href') || '').trim() : '';
+        var maBai = t === 'SPAN' ? (c.getAttribute('data-bai') || '') : '';
         var st2 = kieuSach(c.getAttribute('style'));
         Array.prototype.slice.call(c.attributes).forEach(function (a) { c.removeAttribute(a.name); });
         if (st2) c.setAttribute('style', st2);
+        if (/^[A-Za-z0-9]{1,40}$/.test(maBai)) { c.setAttribute('data-bai', maBai); c.textContent = ''; return; }
         if (t === 'A') { if (/^https?:\/\//i.test(href)) c.setAttribute('href', href); else { while (c.firstChild) c.parentNode.insertBefore(c.firstChild, c); c.remove(); return; } }
         di(c);
       });

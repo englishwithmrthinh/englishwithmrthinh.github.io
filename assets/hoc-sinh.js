@@ -54,6 +54,7 @@
       if (phan[0] === '' || phan[0] === 'trang-chu') { datTab('trang-chu'); return await veTrangChu(); }
       if (phan[0] === 'bai-tap') { datTab('bai-tap'); return await veBaiTap(); }
       if (phan[0] === 'lop') { datTab('bai-tap'); return await veLop(decodeURIComponent(phan[1] || '')); }
+      if (phan[0] === 'trang') { datTab('bai-tap'); return await veTrang(decodeURIComponent(phan[1] || '')); }
       if (phan[0] === 'lam') { datTab('bai-tap'); return await veLamBai(decodeURIComponent(phan[1] || '')); }
       if (phan[0] === 'ket-qua') { datTab('ket-qua'); return await veKetQua(phan[1]); }
       if (phan[0] === 'ca-nhan') { datTab('ca-nhan'); return await veCaNhan(); }
@@ -196,12 +197,22 @@
   }
   async function veLop(ma) {
     var d = await taiDuLieu(true);
-    var l = ma === 'bo-tro' ? { ten: 'Bài bổ trợ', lich: 'Thầy giao riêng cho em', bai: d.bo_tro } : d.lop.filter(function (x) { return x.ma_lop === ma; })[0];
+    var l = ma === 'bo-tro' ? { ten: 'Bài bổ trợ', lich: 'Thầy giao riêng cho em', bai: d.bo_tro, trang: d.trang_rieng || [] } : d.lop.filter(function (x) { return x.ma_lop === ma; })[0];
     if (!l) { location.hash = '#/bai-tap'; return; }
     var can = l.bai.filter(function (b) { return !b.so_luot; }).sort(function (a, b) { return (a.han_nop || '9') < (b.han_nop || '9') ? -1 : 1; });
     var da = l.bai.filter(function (b) { return b.so_luot; });
     var h = '<p style="margin:16px 0 0"><a href="#/bai-tap" style="font-weight:800">← Bài tập</a></p>' +
       '<section class="tieu-de" style="padding-top:8px"><div><h1>' + esc(l.ten) + '</h1><p>' + esc(l.lich || '') + '</p></div></section>';
+    var trangs = (l.trang || []).slice(0, 6);
+    if (trangs.length) {
+      h += '<h2 style="font-size:19px;margin-bottom:10px">Trang buổi học</h2><div class="luoi-trang">' + trangs.map(function (t) {
+        var xong = !t.con_lam;
+        return '<a class="the-trang' + (xong ? ' xong' : '') + '" href="#/trang/' + encodeURIComponent(t.ma_giao) + '"><span class="vien-tron ' + (xong ? 'vt-xanh' : 'vt-den') + '">Buổi ' + esc(MT.ngayCoThu(t.ngay_buoi)) + '</span>' +
+          '<b>' + esc(t.ten_bai) + '</b><span class="tt-dong"><span><span class="nhan-nho">Bài tập</span><span class="so-to" style="font-size:22px">' + t.so_bai + ' bài</span></span>' +
+          '<span><span class="nhan-nho">' + (xong ? 'Trạng thái' : 'Còn phải làm') + '</span><span style="display:block;font-weight:800;font-size:16px;color:' + (xong ? '#1F7A55' : 'var(--cam-dam)') + '">' + (xong ? 'Đã làm hết' : t.con_lam + ' bài') + '</span></span></span>' +
+          '<span class="nut ' + (xong ? '' : 'chinh') + ' nho" style="align-self:flex-start">Mở trang →</span></a>';
+      }).join('') + '</div>';
+    }
     h += '<h2 style="font-size:19px;margin-bottom:10px">Bài cần làm</h2>' + (can.length ? '<ul class="ds-bai">' + can.map(dongBai).join('') + '</ul>' : '<p class="the" style="font-weight:800;background:var(--xanh-nen)">Không còn bài nào cần làm.</p>');
     if (da.length) h += '<h2 style="font-size:19px;margin:24px 0 10px">Đã làm</h2><ul class="ds-bai">' + da.map(dongBai).join('') + '</ul>';
     nd.innerHTML = h;
@@ -212,7 +223,7 @@
   async function veLamBai(maGiao) {
     var r = await MT.goi('hsBai', { ma_giao: maGiao }, VAI);
     var b = r.bai, luot = r.luot;
-    var quay = b.rieng ? '#/lop/bo-tro' : '#/lop/' + encodeURIComponent(b.ma_lop);
+    var quay = b.thuoc_trang ? '#/trang/' + encodeURIComponent(b.thuoc_trang) : (b.rieng ? '#/lop/bo-tro' : '#/lop/' + encodeURIComponent(b.ma_lop));
     if (b.noi_dung) return veBaiNoiDung(b, luot, quay);
     nd.innerHTML = '<div class="thanh-lam"><div style="display:flex;align-items:center;gap:12px;min-width:0">' +
       '<a class="nut nho" href="' + quay + '" aria-label="Quay lại">←</a><div style="min-width:0"><h1 style="font-size:18px">' + esc(b.ten_bai) + '</h1>' +
@@ -239,6 +250,33 @@
       }
     };
     window.addEventListener('message', ngheBai);
+  }
+
+  // ---------- Trang buổi học (lời dặn + nhiều bài) ----------
+  function theBaiTrang(b) {
+    var xong = b.so_luot > 0;
+    var tt = xong ? (b.diem_cao == null ? '<span class="vien-tron vt-xanh">Đã làm xong</span>' : '<span class="vien-tron vt-xanh">Đã làm, cao nhất ' + b.diem_cao + '%</span>')
+      : '<span class="vien-tron ' + (b.qua_han ? 'vt-do' : 'vt-vang') + '">' + (b.qua_han ? 'Quá hạn ' + esc(MT.ngayNgan(b.han_nop)) : 'Hạn ' + esc(MT.hanChu(b.han_nop))) + '</span>';
+    return '<span class="the-bai-trang' + (xong ? ' xong' : '') + '"><span class="tbt-chu"><b>' + esc(b.ten_bai) + '</b>' + tt + '</span>' +
+      '<a class="nut ' + (xong ? '' : 'chinh') + '" href="#/lam/' + encodeURIComponent(b.ma_giao) + '">' + (xong ? (b.diem_cao == null ? 'Xem lại' : 'Làm lại') : 'Vào làm →') + '</a></span>';
+  }
+  async function veTrang(ma) {
+    var r = await MT.goi('hsTrang', { ma_giao: ma }, VAI);
+    var t = r.trang, theoMa = {};
+    r.bai.forEach(function (b) { theoMa[b.ma_giao] = b; });
+    var con = r.bai.filter(function (b) { return !b.so_luot; }).length;
+    nd.innerHTML = '<p style="margin:16px 0 0"><a href="' + (t.rieng ? '#/lop/bo-tro' : '#/lop/' + encodeURIComponent(t.ma_lop)) + '" style="font-weight:800">← Quay lại</a></p>' +
+      '<section class="tieu-de" style="padding-top:8px"><div><h1 style="font-size:clamp(24px,4vw,36px)">' + esc(t.ten_bai) + '</h1><p>Buổi ' + esc(MT.ngayCoThu(t.ngay_buoi)) + ', hạn ' + esc(MT.hanChu(t.han_nop)) + '</p></div>' +
+      '<div style="text-align:right"><p class="nhan-nho">Còn phải làm</p><p class="so-to" style="font-size:24px;color:' + (con ? 'var(--cam-dam)' : '#1F7A55') + '">' + (con ? con + '/' + r.bai.length + ' bài' : 'Xong hết') + '</p></div></section>' +
+      '<article class="the noi-dung-bai trang-buoi" id="trangND">' + MT.veNoiDung(t.noi_dung) + '</article>';
+    var daDat = {};
+    nd.querySelectorAll('#trangND span[data-bai]').forEach(function (sp) {
+      var b = theoMa[sp.getAttribute('data-bai')];
+      if (!b) { sp.remove(); return; }
+      daDat[b.ma_giao] = 1; sp.outerHTML = theBaiTrang(b);
+    });
+    var conLai = r.bai.filter(function (b) { return !daDat[b.ma_giao]; });
+    if (conLai.length) $('#trangND').insertAdjacentHTML('beforeend', conLai.map(theBaiTrang).join(''));
   }
 
   function veBaiNoiDung(b, luot, quay) {

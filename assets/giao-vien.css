@@ -71,3 +71,8 @@ body{background:var(--tim);font-size:14px}
 .soan a{display:inline-block;padding:2px 10px;border-radius:999px;border:2px solid var(--vien);background:var(--vang-nen);color:var(--chu);text-decoration:none;font-weight:800}
 .soan a::after{content:" → Vào làm";color:var(--cam-dam);font-size:12px}
 @media (max-width:860px){.bang-link{width:240px}}
+.thanh-soan .nut-them-bai{background:var(--cam);color:#fff;border:2px solid var(--vien);font-weight:800;font-size:13px;padding:0 12px}
+.thanh-soan .nut-them-bai:hover{background:var(--cam-dam)}
+.soan span[data-bai]{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:14px;border:2px solid var(--vien);background:var(--vang);font-weight:800;box-shadow:2px 2px 0 var(--vien);cursor:default;user-select:none}
+.soan span[data-bai]::after{content:"có điểm";font-size:11px;padding:2px 8px;border-radius:999px;background:var(--vien);color:#fff}
+#hopBai .chip{min-height:30px;font-size:12px}
