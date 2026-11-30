@@ -143,7 +143,7 @@ function kem_(token, ds) {
 }
 
 var GHI = { // (giữ để tham khảo) các hành động có ghi dữ liệu
-  gvDatMatKhau: 1, gvGiaoTrang: 1, hsDanhDauXong: 1, nopKetQua: 1, gvGiaoBai: 1, gvBoBai: 1, gvHoanBoBai: 1, gvXoaBai: 1 };
+  gvLuuLop: 1, gvXoaLop: 1, gvLuuHs: 1, gvXoaHs: 1, gvDatMatKhau: 1, gvGiaoTrang: 1, hsDanhDauXong: 1, nopKetQua: 1, gvGiaoBai: 1, gvBoBai: 1, gvHoanBoBai: 1, gvXoaBai: 1 };
 
 var API = {
   // ---------- chung ----------
@@ -195,6 +195,93 @@ var API = {
       xong.push(laPh ? x.sdt : x.ten_dang_nhap);
     });
     return { da_doi: xong };
+  },
+
+  // ---------- lớp, học sinh, phụ huynh ----------
+  gvLopHs: function (yc) {
+    docToken_(yc.token, 'gv');
+    return {
+      lop: doc_('Lop').map(function (l) { var o = lopRa_(l); o.dang_hoc = dangHoc_(l); o.ngay_bat_dau = ngay_(l.ngay_bat_dau); o.ghi_chu = l.ghi_chu; return o; }),
+      hoc_sinh: doc_('HocSinh').map(function (h) { return { ma_hs: h.ma_hs, ho_ten: h.ho_ten, ten_goi: h.ten_goi, ngay_sinh: h.ten_dang_nhap, mat_khau: h.mat_khau, lop: ds_(h.lop), ma_ph: h.ma_ph, lan_vao_cuoi: h.lan_vao_cuoi, ghi_chu: h.ghi_chu }; }),
+      phu_huynh: doc_('PhuHuynh').map(function (p) { return { ma_ph: p.ma_ph, ho_ten: p.ho_ten, sdt: p.sdt, mat_khau: p.mat_khau, lan_vao_cuoi: p.lan_vao_cuoi }; })
+    };
+  },
+  gvLuuLop: function (yc) {
+    docToken_(yc.token, 'gv');
+    var ten = String(yc.ten_lop || '').trim();
+    if (!ten) loi_('Chưa có tên lớp');
+    var thu = ds_(String(yc.thu || '').toUpperCase()).filter(function (t) { return /^(CN|[2-7])$/.test(t); }).join(',');
+    var o = { ten_lop: ten, lich: String(yc.lich || '').trim(), thu: thu, gio: String(yc.gio || '').trim(), mau: yc.mau || '' };
+    if (yc.ma_lop) {
+      var l = doc_('Lop').filter(function (x) { return x.ma_lop === yc.ma_lop; })[0];
+      if (!l) loi_('Không thấy lớp');
+      if (yc.dang_hoc !== undefined) o.dang_hoc = yc.dang_hoc ? '' : 'khong';
+      sua_('Lop', l._dong, o);
+      return { ma_lop: l.ma_lop };
+    }
+    // Mã lớp = tên lớp viết liền, không dấu, chữ thường: học sinh gõ tên lớp này khi đăng nhập
+    var ma = ten.normalize('NFD').replace(/[̀-ͯ]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase().replace(/[^a-z0-9]+/g, '');
+    if (!ma) loi_('Tên lớp cần có chữ hoặc số');
+    if (doc_('Lop').some(function (x) { return chuan_(x.ma_lop) === ma; })) loi_('Đã có lớp tên ' + ten);
+    o.ma_lop = ma; o.ngay_bat_dau = yc.ngay_bat_dau || homNay_(); o.mau = o.mau || ['#FFC93C', '#7ED3B2', '#F6B8D1', '#FF6A2B'][doc_('Lop').length % 4];
+    them_('Lop', o);
+    return { ma_lop: ma };
+  },
+  gvXoaLop: function (yc) {
+    docToken_(yc.token, 'gv');
+    var l = doc_('Lop').filter(function (x) { return x.ma_lop === yc.ma_lop; })[0];
+    if (!l) loi_('Không thấy lớp');
+    if (hocSinhLop_(l.ma_lop).length) loi_('Lớp còn học sinh. Chuyển hoặc xoá các em trước.');
+    if (doc_('BaiGiao').some(function (g) { return g.ma_lop === l.ma_lop && g.trang_thai !== 'xoa'; })) { sua_('Lop', l._dong, { dang_hoc: 'khong' }); return { an: true }; }
+    xoa_('Lop', l._dong);
+    return { ok: true };
+  },
+  gvLuuHs: function (yc) {
+    docToken_(yc.token, 'gv');
+    var hoTen = String(yc.ho_ten || '').trim(), ngay = String(yc.ngay_sinh || '').replace(/\D/g, '');
+    var lops = (Array.isArray(yc.lop) ? yc.lop : ds_(yc.lop)).filter(String);
+    if (!hoTen) loi_('Chưa có họ tên');
+    if (!/^\d{4}$/.test(ngay)) loi_('Ngày sinh gõ 4 số ngày và tháng, ví dụ 24/02 là 2402');
+    var dd = Number(ngay.slice(0, 2)), mm = Number(ngay.slice(2));
+    if (dd < 1 || dd > 31 || mm < 1 || mm > 12) loi_('Ngày sinh ' + ngay + ' không đúng (ngày trước, tháng sau)');
+    if (!lops.length) loi_('Chưa chọn lớp');
+    lops.forEach(function (m) { if (!doc_('Lop').some(function (l) { return l.ma_lop === m; })) loi_('Không có lớp ' + m); });
+    var trung = doc_('HocSinh').filter(function (h) { return h.ma_hs !== yc.ma_hs && h.ten_dang_nhap === ngay && ds_(h.lop).some(function (m) { return lops.indexOf(m) >= 0; }); })[0];
+    if (trung) loi_('Trong lớp đã có ' + (trung.ten_goi || trung.ho_ten) + ' cùng ngày sinh ' + ngay + '. Hai em cùng lớp không được trùng ngày sinh.');
+    // Phụ huynh: theo số điện thoại; có rồi thì dùng chung (anh chị em), chưa có thì tạo, mật khẩu 6 số
+    var maPh = '', sdt = String(yc.ph_sdt || '').replace(/\D/g, '');
+    if (sdt) {
+      if (sdt.length < 9) loi_('Số điện thoại phụ huynh chưa đủ số');
+      var ph = doc_('PhuHuynh').filter(function (p) { var a = String(p.sdt).replace(/\D/g, ''); return a === sdt || '0' + a === sdt || a === '0' + sdt; })[0];
+      if (ph) { maPh = ph.ma_ph; if (String(yc.ph_ten || '').trim() && String(yc.ph_ten).trim() !== ph.ho_ten) sua_('PhuHuynh', ph._dong, { ho_ten: String(yc.ph_ten).trim() }); }
+      else {
+        maPh = maMoi_('ph-');
+        var mk = String(100000 + parseInt(nen.uuid().replace(/-/g, '').slice(0, 8), 16) % 900000);
+        them_('PhuHuynh', { ma_ph: maPh, ho_ten: String(yc.ph_ten || '').trim() || ('Phụ huynh ' + (String(yc.ten_goi || '').trim() || hoTen)), sdt: sdt.charAt(0) === '0' ? sdt : '0' + sdt, mat_khau: mk });
+      }
+    }
+    var o = { ho_ten: hoTen, ten_goi: String(yc.ten_goi || '').trim() || hoTen.split(/\s+/).slice(-2).join(' '), ten_dang_nhap: ngay, mat_khau: ngay, lop: lops.join(','), ma_ph: maPh, ghi_chu: String(yc.ghi_chu || '').trim() };
+    if (yc.ma_hs) {
+      var h = doc_('HocSinh').filter(function (x) { return x.ma_hs === yc.ma_hs; })[0];
+      if (!h) loi_('Không thấy học sinh');
+      sua_('HocSinh', h._dong, o);
+      return { ma_hs: h.ma_hs };
+    }
+    o.ma_hs = maMoi_('hs-');
+    them_('HocSinh', o);
+    return { ma_hs: o.ma_hs };
+  },
+  gvXoaHs: function (yc) {
+    docToken_(yc.token, 'gv');
+    var h = doc_('HocSinh').filter(function (x) { return x.ma_hs === yc.ma_hs; })[0];
+    if (!h) loi_('Không thấy học sinh');
+    xoa_('HocSinh', h._dong);
+    // Phụ huynh không còn con nào học thì xoá luôn
+    if (h.ma_ph && !doc_('HocSinh').some(function (x) { return x.ma_ph === h.ma_ph; })) {
+      var p = doc_('PhuHuynh').filter(function (x) { return x.ma_ph === h.ma_ph; })[0];
+      if (p) xoa_('PhuHuynh', p._dong);
+    }
+    return { ok: true };
   },
 
   // ---------- học sinh ----------

@@ -76,3 +76,6 @@ body{background:var(--tim);font-size:14px}
 .soan span[data-bai]{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:14px;border:2px solid var(--vien);background:var(--vang);font-weight:800;box-shadow:2px 2px 0 var(--vien);cursor:default;user-select:none}
 .soan span[data-bai]::after{content:"có điểm";font-size:11px;padding:2px 8px;border-radius:999px;background:var(--vien);color:#fff}
 #hopBai .chip{min-height:30px;font-size:12px}
+
+.hop-mo{overflow-y:auto;padding-top:40px}
+.hop-mo .chip input{accent-color:var(--tim)}

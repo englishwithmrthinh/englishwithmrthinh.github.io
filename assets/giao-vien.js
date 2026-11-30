@@ -26,6 +26,7 @@
       if (phan[0] === 'lop') { datTab('tong-quan'); return await veBangLop(decodeURIComponent(phan[1] || '')); }
       if (phan[0] === 'giao-bai') { datTab('giao-bai'); return await veGiaoBai(decodeURIComponent(phan[1] || '')); }
       if (phan[0] === 'kho') { datTab('kho'); return await veKho(decodeURIComponent(phan[1] || '')); }
+      if (phan[0] === 'lop-hs') { datTab('lop-hs'); return await veLopHs(decodeURIComponent(phan[1] || '')); }
       if (phan[0] === 'sap-co') { datTab(phan[1]); return veSapCo(); }
       location.hash = '#/tong-quan';
     } catch (e) { loiVe(e); }
@@ -34,7 +35,7 @@
   // Bản mới về: vẽ lại tại chỗ, trừ màn Giao bài (đang soạn thì không xoá)
   window.addEventListener('mt-moi', function () {
     var p0 = location.hash.replace(/^#\/?/, '').split('/')[0];
-    if (p0 === 'giao-bai' || p0 === 'dang-nhap' || p0 === 'sap-co' || !MT.phien(VAI)) return;
+    if (p0 === 'giao-bai' || p0 === 'dang-nhap' || p0 === 'sap-co' || p0 === 'lop-hs' || !MT.phien(VAI)) return;
     if (document.querySelector('.hop-mo, [role=dialog]')) return; // đang mở hộp thoại
     duLieu = null; dieuHuong(true);
   });
@@ -417,8 +418,142 @@
     };
   }
 
+  // ---------- Lớp, học sinh, phụ huynh ----------
+  var THU_HOC = [['2', 'T2'], ['3', 'T3'], ['4', 'T4'], ['5', 'T5'], ['6', 'T6'], ['7', 'T7'], ['CN', 'CN']];
+  async function veLopHs(ma) {
+    var d = await MT.goi('gvLopHs', {}, VAI);
+    var lops = d.lop.filter(function (l) { return l.dang_hoc; });
+    if (!ma || !lops.some(function (l) { return l.ma_lop === ma; })) ma = lops.length ? lops[0].ma_lop : '';
+    var l = lops.filter(function (x) { return x.ma_lop === ma; })[0];
+    var phTheoMa = {}; d.phu_huynh.forEach(function (p) { phTheoMa[p.ma_ph] = p; });
+    var hsLop = d.hoc_sinh.filter(function (h) { return h.lop.indexOf(ma) >= 0; }).sort(function (a, b) { return a.ten_goi.localeCompare(b.ten_goi, 'vi'); });
+    var h = '<div class="dau-gv"><h1>Lớp, học sinh, phụ huynh</h1><div style="display:flex;gap:6px;flex-wrap:wrap"><button class="nut" id="themLop">+ Thêm lớp</button>' +
+      (l ? '<button class="nut" id="danDs">Dán danh sách</button><button class="nut chinh" id="themHs">+ Thêm học sinh</button>' : '') + '</div></div>';
+    h += '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px">' + lops.map(function (x) {
+      var n = d.hoc_sinh.filter(function (hs) { return hs.lop.indexOf(x.ma_lop) >= 0; }).length;
+      return '<a class="chip" aria-pressed="' + (x.ma_lop === ma) + '" href="#/lop-hs/' + encodeURIComponent(x.ma_lop) + '">' + esc(x.ten) + ' · ' + n + ' em</a>';
+    }).join('') + '</div>';
+    if (!l) { nd.innerHTML = h + '<div class="the">Chưa có lớp nào. Bấm + Thêm lớp.</div>'; ganLopHs(d, null, ma); return; }
+    h += '<div class="the" style="display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;margin-bottom:12px">' +
+      '<div style="display:flex;gap:18px;flex-wrap:wrap"><div><p class="nhan-nho" style="margin:0">Học sinh gõ ở ô Lớp</p><p style="margin:2px 0 0;font-weight:800;font-size:18px">' + esc(l.ten) + '</p></div>' +
+      '<div><p class="nhan-nho" style="margin:0">Lịch học</p><p style="margin:2px 0 0;font-weight:800">' + esc(l.lich || (l.thu.length ? l.thu.map(function (t) { return t === 'CN' ? 'CN' : 'T' + t; }).join(', ') : 'Chưa có')) + (l.gio ? ', ' + esc(l.gio) : '') + '</p></div></div>' +
+      '<div style="display:flex;gap:6px;flex-wrap:wrap"><button class="nut nho" id="chepDn">Chép cách đăng nhập gửi Zalo</button><button class="nut nho" id="suaLop">Sửa lớp</button><button class="nut nho do" id="xoaLop">Xoá lớp</button></div></div>';
+    if (!hsLop.length) h += '<div class="the">Lớp chưa có học sinh. Bấm + Thêm học sinh hoặc Dán danh sách.</div>';
+    else {
+      h += '<div class="the" style="overflow-x:auto"><table class="bang"><thead><tr><th>Học sinh</th><th>Ngày sinh (đăng nhập)</th><th>Phụ huynh</th><th>Phụ huynh đăng nhập</th><th>Lần vào gần nhất</th><th></th></tr></thead><tbody>';
+      hsLop.forEach(function (hs) {
+        var p = phTheoMa[hs.ma_ph];
+        var lopKhac = hs.lop.filter(function (m) { return m !== ma; }).map(function (m) { var x = d.lop.filter(function (y) { return y.ma_lop === m; })[0]; return x ? x.ten : m; });
+        h += '<tr><td>' + esc(hs.ten_goi) + '<br><span class="nhan-nho" style="font-weight:700">' + esc(hs.ho_ten) + (lopKhac.length ? ' · học cả ' + esc(lopKhac.join(', ')) : '') + '</span></td>' +
+          '<td style="font-weight:800;font-size:16px">' + esc(hs.ngay_sinh) + (hs.mat_khau !== hs.ngay_sinh ? '<br><span class="nhan-nho">mật khẩu ' + esc(hs.mat_khau) + '</span>' : '') + '</td>' +
+          '<td>' + (p ? esc(p.ho_ten) + '<br><span class="nhan-nho" style="font-weight:700">' + esc(p.sdt) + '</span>' : '<span class="nhan-nho">Chưa có</span>') + '</td>' +
+          '<td>' + (p ? esc(p.sdt) + '<br>mật khẩu <b>' + esc(p.mat_khau) + '</b>' : '') + '</td>' +
+          '<td class="nhan-nho">' + (hs.lan_vao_cuoi ? esc(MT.ngayNgan(hs.lan_vao_cuoi.slice(0, 10)) + ' ' + hs.lan_vao_cuoi.slice(11, 16)) : 'Chưa vào') + '</td>' +
+          '<td style="white-space:nowrap"><button class="nut nho" data-sua="' + esc(hs.ma_hs) + '">Sửa</button> <button class="nut nho do" data-xoa="' + esc(hs.ma_hs) + '">Xoá</button></td></tr>';
+      });
+      h += '</tbody></table></div>';
+    }
+    nd.innerHTML = h;
+    ganLopHs(d, l, ma);
+  }
+  function ganLopHs(d, l, ma) {
+    $('#themLop').onclick = function () { moLop(null); };
+    if (!l) return;
+    $('#themHs').onclick = function () { moHs(d, null, ma); };
+    $('#danDs').onclick = function () { moDanDs(d, ma); };
+    $('#suaLop').onclick = function () { moLop(l); };
+    var xl = $('#xoaLop'), lan = 0;
+    xl.onclick = async function () {
+      if (!lan++) { xl.textContent = 'Bấm lần nữa để xoá'; return; }
+      try { await MT.goi('gvXoaLop', { ma_lop: l.ma_lop }, VAI); MT.thongBao('Đã xoá lớp', 'tot'); location.hash = '#/lop-hs'; duLieu = null; veLopHs(''); } catch (e) { MT.thongBao(e.message, 'xau'); xl.textContent = 'Xoá lớp'; lan = 0; }
+    };
+    $('#chepDn').onclick = function () {
+      MT.chep('Các em vào làm bài tập về nhà trên web: ' + location.origin + '/\nChọn "Học sinh", ô Lớp gõ ' + l.ten + ', ô Ngày sinh gõ 4 số ngày và tháng sinh của em (ví dụ sinh 24/02 thì gõ 2402).\nPhụ huynh chọn "Phụ huynh", đăng nhập bằng số điện thoại và mật khẩu thầy gửi riêng.');
+    };
+    nd.querySelectorAll('[data-sua]').forEach(function (b) { b.onclick = function () { moHs(d, d.hoc_sinh.filter(function (x) { return x.ma_hs === b.dataset.sua; })[0], ma); }; });
+    nd.querySelectorAll('[data-xoa]').forEach(function (b) {
+      var lan2 = 0;
+      b.onclick = async function () {
+        if (!lan2++) { b.textContent = 'Bấm lần nữa'; return; }
+        try { await MT.goi('gvXoaHs', { ma_hs: b.dataset.xoa }, VAI); MT.thongBao('Đã xoá học sinh', 'tot'); duLieu = null; veLopHs(ma); } catch (e) { MT.thongBao(e.message, 'xau'); }
+      };
+    });
+  }
+  function hopMo(tieuDe, noiDung) {
+    var hop = document.createElement('div'); hop.className = 'hop-mo';
+    hop.innerHTML = '<div class="the" role="dialog" aria-label="' + esc(tieuDe) + '"><h2 style="font-size:17px;color:var(--tim)">' + esc(tieuDe) + '</h2>' + noiDung +
+      '<div id="hopLoi" class="loi-hop an"></div><div style="display:flex;justify-content:flex-end;gap:6px"><button class="nut" data-dong>Huỷ</button><button class="nut chinh" data-luu>Lưu</button></div></div>';
+    document.body.appendChild(hop);
+    hop.addEventListener('click', function (e) { if (e.target === hop || e.target.hasAttribute('data-dong')) hop.remove(); });
+    hop.loi = function (m) { var x = $('#hopLoi', hop); x.textContent = m; x.classList.remove('an'); };
+    return hop;
+  }
+  function o(id, nhan, giaTri, them) { return '<label class="nhan-o">' + nhan + '<input class="o-nhap" id="' + id + '" value="' + esc(giaTri || '') + '" ' + (them || '') + '></label>'; }
+  function moLop(l) {
+    var hop = hopMo(l ? 'Sửa lớp' : 'Thêm lớp',
+      o('lTen', 'Tên lớp (học sinh gõ tên này khi đăng nhập)', l ? l.ten : '', 'placeholder="Ví dụ: GB8"' + (l ? ' disabled' : '')) +
+      (l ? '<p class="nhan-nho" style="margin:-4px 0 0">Tên lớp dùng để đăng nhập nên không đổi được.</p>' : '') +
+      '<div class="nhan-o">Thứ học<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px">' + THU_HOC.map(function (t) {
+        return '<label class="chip"><input type="checkbox" value="' + t[0] + '"' + (l && l.thu.indexOf(t[0]) >= 0 ? ' checked' : '') + ' style="margin-right:5px">' + t[1] + '</label>';
+      }).join('') + '</div></div>' +
+      o('lGio', 'Giờ học', l ? l.gio : '', 'placeholder="Ví dụ: 18:00"') +
+      o('lLich', 'Ghi lịch cho học sinh xem (tuỳ chọn)', l ? l.lich : '', 'placeholder="Ví dụ: Thứ Ba và Thứ Sáu, 18:00"'));
+    $('[data-luu]', hop).onclick = async function () {
+      var thu = [].map.call(hop.querySelectorAll('input[type=checkbox]:checked'), function (x) { return x.value; });
+      try {
+        var r = await MT.goi('gvLuuLop', { ma_lop: l ? l.ma_lop : '', ten_lop: l ? l.ten : $('#lTen', hop).value, thu: thu.join(','), gio: $('#lGio', hop).value, lich: $('#lLich', hop).value }, VAI);
+        hop.remove(); MT.thongBao('Đã lưu lớp', 'tot'); duLieu = null; location.hash = '#/lop-hs/' + encodeURIComponent(r.ma_lop); veLopHs(r.ma_lop);
+      } catch (e) { hop.loi(e.message); }
+    };
+  }
+  function moHs(d, hs, ma) {
+    var p = hs ? d.phu_huynh.filter(function (x) { return x.ma_ph === hs.ma_ph; })[0] : null;
+    var lops = d.lop.filter(function (x) { return x.dang_hoc; });
+    var hop = hopMo(hs ? 'Sửa học sinh' : 'Thêm học sinh',
+      o('hTen', 'Họ và tên', hs ? hs.ho_ten : '', 'placeholder="Ví dụ: Nguyễn Văn An"') +
+      o('hGoi', 'Tên gọi (hiện trên web)', hs ? hs.ten_goi : '', 'placeholder="Để trống thì lấy 2 chữ cuối của tên"') +
+      o('hNgay', 'Ngày sinh: 4 số ngày và tháng (cũng là tên đăng nhập và mật khẩu)', hs ? hs.ngay_sinh : '', 'inputmode="numeric" maxlength="5" placeholder="Ví dụ: 24/02 gõ 2402"') +
+      '<div class="nhan-o">Học lớp<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px">' + lops.map(function (x) {
+        var co = hs ? hs.lop.indexOf(x.ma_lop) >= 0 : x.ma_lop === ma;
+        return '<label class="chip"><input type="checkbox" value="' + esc(x.ma_lop) + '"' + (co ? ' checked' : '') + ' style="margin-right:5px">' + esc(x.ten) + '</label>';
+      }).join('') + '</div></div>' +
+      o('pTen', 'Tên phụ huynh', p ? p.ho_ten : '', 'placeholder="Ví dụ: Nguyễn Thị Lan"') +
+      o('pSdt', 'Số điện thoại phụ huynh (dùng để phụ huynh đăng nhập)', p ? p.sdt : '', 'inputmode="tel"') +
+      '<p class="nhan-nho" style="margin:-4px 0 0">Số điện thoại đã có (anh chị em) thì dùng chung một tài khoản phụ huynh. Số mới thì web tạo mật khẩu 6 số.</p>');
+    $('[data-luu]', hop).onclick = async function () {
+      var lopChon = [].map.call(hop.querySelectorAll('input[type=checkbox]:checked'), function (x) { return x.value; });
+      try {
+        await MT.goi('gvLuuHs', { ma_hs: hs ? hs.ma_hs : '', ho_ten: $('#hTen', hop).value, ten_goi: $('#hGoi', hop).value, ngay_sinh: $('#hNgay', hop).value, lop: lopChon, ph_ten: $('#pTen', hop).value, ph_sdt: $('#pSdt', hop).value }, VAI);
+        hop.remove(); MT.thongBao('Đã lưu', 'tot'); duLieu = null; veLopHs(ma);
+      } catch (e) { hop.loi(e.message); }
+    };
+  }
+  function moDanDs(d, ma) {
+    var l = d.lop.filter(function (x) { return x.ma_lop === ma; })[0];
+    var hop = hopMo('Dán danh sách vào lớp ' + l.ten,
+      '<p class="nhan-nho" style="margin:0">Mỗi dòng một em: Họ tên, Ngày sinh, Tên phụ huynh, Số điện thoại. Cách nhau bằng dấu phẩy, dấu | hoặc dán thẳng từ Google Sheet. Ngày sinh gõ 24/02 hoặc 24/02/2012 đều được.</p>' +
+      '<textarea class="o-nhap" id="dsDan" rows="9" style="min-height:180px;padding:10px;font-family:inherit" placeholder="Nguyễn Văn An, 24/02/2012, Nguyễn Thị Lan, 0912345678"></textarea>');
+    var luu = $('[data-luu]', hop); luu.textContent = 'Thêm các em';
+    luu.onclick = async function () {
+      var dong = $('#dsDan', hop).value.split('\n').map(function (x) { return x.trim(); }).filter(String);
+      if (!dong.length) return hop.loi('Chưa dán dòng nào');
+      luu.disabled = true; var xong = 0, loi = [];
+      for (var i = 0; i < dong.length; i++) {
+        var c = dong[i].split(/\t|\||,/).map(function (x) { return x.trim(); });
+        var ngay = (c[1] || '').match(/(\d{1,2})\D+(\d{1,2})/);
+        var ns = ngay ? ('0' + ngay[1]).slice(-2) + ('0' + ngay[2]).slice(-2) : (c[1] || '').replace(/\D/g, '').slice(0, 4);
+        luu.textContent = 'Đang thêm ' + (i + 1) + '/' + dong.length;
+        try { await MT.goi('gvLuuHs', { ho_ten: c[0], ngay_sinh: ns, lop: [ma], ph_ten: c[2] || '', ph_sdt: c[3] || '' }, VAI); xong++; }
+        catch (e) { loi.push((c[0] || 'Dòng ' + (i + 1)) + ': ' + e.message); }
+      }
+      duLieu = null;
+      if (loi.length) { hop.loi('Đã thêm ' + xong + ' em. Chưa thêm được: ' + loi.join(' / ')); luu.disabled = false; luu.textContent = 'Thêm các em'; veLopHs(ma); return; }
+      hop.remove(); MT.thongBao('Đã thêm ' + xong + ' em', 'tot'); veLopHs(ma);
+    };
+  }
+
   function veSapCo() {
-    nd.innerHTML = '<div class="dau-gv"><h1>' + esc(($('#menuGv a[aria-current]') || {}).textContent || '') + '</h1></div><div class="the"><p style="margin:0;font-weight:800">Phần này đang được làm ở đợt tiếp theo.</p><p class="nhan-nho" style="margin-top:6px">Giao diện đã chốt trên bản thiết kế. Trong lúc chờ, thầy xem dữ liệu trực tiếp trong Google Sheet.</p></div>';
+    nd.innerHTML = '<div class="dau-gv"><h1>' + esc(($('#menuGv a[aria-current]') || {}).textContent || '') + '</h1></div><div class="the"><p style="margin:0;font-weight:800">Phần này đang được làm ở đợt tiếp theo.</p><p class="nhan-nho" style="margin-top:6px">Giao diện đã chốt trên bản thiết kế. Cần gấp việc gì ở phần này thì nhắn Claude làm giúp.</p></div>';
   }
 
   dieuHuong();
