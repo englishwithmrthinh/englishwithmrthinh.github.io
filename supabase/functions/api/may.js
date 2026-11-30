@@ -158,8 +158,15 @@ var API = {
       return { token: tkGv, ten: caiDat_('ten_giao_vien') || 'Thầy Thịnh', kem: kem_(tkGv, ['gvTongQuan', 'gvDuLieu']) };
     }
     if (vai === 'hs') {
-      var hs = doc_('HocSinh').filter(function (x) { return chuan_(x.ten_dang_nhap) === ten; })[0];
-      if (!hs || !khopMa_(hs.mat_khau, mk)) loi_('Sai tên đăng nhập hoặc mật khẩu');
+      // Cách đăng nhập chính: mã lớp (ví dụ GB9) + ngày sinh 4 số (ngày tháng). Tên đăng nhập chỉ cần khác nhau trong một lớp.
+      var maLop = chuan_(yc.lop).replace(/\s+/g, '');
+      var hop = doc_('HocSinh').filter(function (x) {
+        return khopMa_(x.ten_dang_nhap, ten) && (!maLop || ds_(x.lop).map(chuan_).indexOf(maLop) >= 0);
+      });
+      if (maLop && !doc_('Lop').some(function (l) { return chuan_(l.ma_lop) === maLop; })) loi_('Không có lớp ' + String(yc.lop).trim() + '. Em xem lại tên lớp nhé (ví dụ GB9).');
+      if (hop.length > 1) loi_('Lớp có hai bạn cùng ngày sinh, em nhắn thầy Thịnh nhé');
+      var hs = hop[0];
+      if (!hs || !khopMa_(hs.mat_khau, mk)) loi_(maLop ? 'Sai ngày sinh. Em gõ 4 số ngày và tháng sinh, ví dụ 24/02 thì gõ 2402.' : 'Sai tên đăng nhập hoặc mật khẩu');
       sua_('HocSinh', hs._dong, { lan_vao_cuoi: bayGio_() });
       var tkHs = taoToken_('hs', hs.ma_hs);
       return { token: tkHs, ten: hs.ten_goi || hs.ho_ten, kem: kem_(tkHs, ['hsTrangChu', 'hsKetQua']) };
@@ -561,7 +568,7 @@ async function dayLenGithub_(maBai, html, ghiDe) {
 /**
  * Dữ liệu mẫu để thử web. Chạy taoDuLieuMau() một lần trong trình sửa Apps Script.
  * Khi dùng thật: xoá các dòng mẫu trong từng tab (hoặc chạy xoaDuLieuMau()).
- * Tài khoản mẫu: học sinh  mau.an / 1234   phụ huynh  0900000001 / 1234   giáo viên: mật khẩu trong tab CaiDat.
+ * Tài khoản mẫu: học sinh lớp mau-builder, ngày sinh 0101   phụ huynh  0900000001 / 1234   giáo viên: mật khẩu trong tab CaiDat.
  */
 function taoDuLieuMau() {
   caiDatLanDau();
@@ -573,9 +580,9 @@ function taoDuLieuMau() {
   ]);
   themNhieu_('PhuHuynh', [{ ma_ph: 'mau-ph1', ho_ten: 'Phụ huynh mẫu', sdt: '0900000001', mat_khau: '1234' }]);
   themNhieu_('HocSinh', [
-    { ma_hs: 'mau-an', ho_ten: 'Nguyễn Văn An (mẫu)', ten_goi: 'An', ten_dang_nhap: 'mau.an', mat_khau: '1234', lop: 'mau-builder,mau-ielts', ma_ph: 'mau-ph1' },
-    { ma_hs: 'mau-binh', ho_ten: 'Trần Thị Bình (mẫu)', ten_goi: 'Bình', ten_dang_nhap: 'mau.binh', mat_khau: '1234', lop: 'mau-builder', ma_ph: '' },
-    { ma_hs: 'mau-chau', ho_ten: 'Lê Minh Châu (mẫu)', ten_goi: 'Châu', ten_dang_nhap: 'mau.chau', mat_khau: '1234', lop: 'mau-builder,mau-ielts', ma_ph: '' }
+    { ma_hs: 'mau-an', ho_ten: 'Nguyễn Văn An (mẫu)', ten_goi: 'An', ten_dang_nhap: '0101', mat_khau: '0101', lop: 'mau-builder,mau-ielts', ma_ph: 'mau-ph1' },
+    { ma_hs: 'mau-binh', ho_ten: 'Trần Thị Bình (mẫu)', ten_goi: 'Bình', ten_dang_nhap: '0202', mat_khau: '0202', lop: 'mau-builder', ma_ph: '' },
+    { ma_hs: 'mau-chau', ho_ten: 'Lê Minh Châu (mẫu)', ten_goi: 'Châu', ten_dang_nhap: '0303', mat_khau: '0303', lop: 'mau-builder,mau-ielts', ma_ph: '' }
   ]);
   var web = prop_('WEB_GOC') || 'https://englishwithmrthinh.github.io';
   themNhieu_('BaiGiao', [

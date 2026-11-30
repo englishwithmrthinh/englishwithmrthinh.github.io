@@ -71,6 +71,7 @@
   });
 
   // ---------- Đăng nhập ----------
+  function lopNho() { try { return localStorage.getItem('mrthinh_lop'); } catch (e) { return ''; } }
   function veDangNhap() {
     var vai = 'hs';
     nd.innerHTML = '<div class="dn"><div class="the">' +
@@ -78,24 +79,31 @@
       '<h1 style="margin-top:14px;font-size:24px;color:var(--tim)">Đăng nhập</h1>' +
       '<div class="chon-vai" role="group" aria-label="Em là"><button type="button" data-vai="hs" aria-pressed="true">Học sinh</button><button type="button" data-vai="ph" aria-pressed="false">Phụ huynh</button></div>' +
       '<form id="fDn" style="display:flex;flex-direction:column;gap:12px">' +
-      '<label class="nhan-o"><span id="nhanTen">Tên đăng nhập</span><input class="o-nhap" id="dnTen" autocomplete="username" autocapitalize="none" required></label>' +
-      '<label class="nhan-o">Mật khẩu<input class="o-nhap" id="dnMk" type="password" autocomplete="current-password" required></label>' +
+      '<label class="nhan-o"><span id="nhanTen">Lớp</span><input class="o-nhap" id="dnTen" autocomplete="username" autocapitalize="characters" placeholder="Ví dụ: GB9" required></label>' +
+      '<label class="nhan-o"><span id="nhanMk">Ngày sinh (ngày và tháng, 4 số)</span><input class="o-nhap" id="dnMk" type="text" inputmode="numeric" maxlength="4" placeholder="Ví dụ: 24/02 gõ 2402" autocomplete="off" required></label>' +
       '<div id="dnLoi" class="loi-hop an"></div>' +
       '<button class="nut chinh" id="dnNut" style="margin-top:4px">Vào học</button>' +
       '<p class="nhan-nho" style="text-align:center">Quên mật khẩu thì nhắn thầy Thịnh nhé.</p></form></div></div>';
+    $('#dnTen').value = lopNho() || '';
     nd.querySelectorAll('.chon-vai button').forEach(function (b) {
       b.onclick = function () {
         vai = b.dataset.vai;
         nd.querySelectorAll('.chon-vai button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
-        $('#nhanTen').textContent = vai === 'ph' ? 'Số điện thoại' : 'Tên đăng nhập';
-        $('#dnTen').inputMode = vai === 'ph' ? 'tel' : 'text';
+        var ph = vai === 'ph', o = $('#dnTen'), m = $('#dnMk');
+        $('#nhanTen').textContent = ph ? 'Số điện thoại' : 'Lớp';
+        $('#nhanMk').textContent = ph ? 'Mật khẩu' : 'Ngày sinh (ngày và tháng, 4 số)';
+        o.inputMode = ph ? 'tel' : 'text'; o.placeholder = ph ? '' : 'Ví dụ: GB9'; o.value = ph ? '' : (lopNho() || '');
+        m.type = ph ? 'password' : 'text'; m.inputMode = ph ? 'text' : 'numeric'; m.maxLength = ph ? 100 : 4; m.placeholder = ph ? '' : 'Ví dụ: 24/02 gõ 2402'; m.value = '';
       };
     });
     $('#fDn').onsubmit = async function (ev) {
       ev.preventDefault();
       var nut = $('#dnNut'), loi = $('#dnLoi'); nut.disabled = true; nut.textContent = 'Đang vào...'; loi.classList.add('an');
       try {
-        var r = await MT.goi('dangNhap', { vai: vai, ten: $('#dnTen').value, mat_khau: $('#dnMk').value });
+        var r = vai === 'ph'
+          ? await MT.goi('dangNhap', { vai: vai, ten: $('#dnTen').value, mat_khau: $('#dnMk').value })
+          : await MT.goi('dangNhap', { vai: vai, lop: $('#dnTen').value, ten: $('#dnMk').value.replace(/\D/g, ''), mat_khau: $('#dnMk').value.replace(/\D/g, '') });
+        if (vai === 'hs') { try { localStorage.setItem('mrthinh_lop', $('#dnTen').value.trim()); } catch (e) {} }
         MT.luu(vai, r.token, r.ten); MT.moiKho(vai, r.kem);
         if (vai === 'ph') { location.href = '/phu-huynh/'; return; }
         duLieu = null; location.hash = '#/';
