@@ -44,7 +44,7 @@ function taoKeeptrackChay_(tenLop, hs, soBuoi, buoc) {
   var cot = ['Buổi', 'Ngày', 'Nội dung học và BTVN', 'STT', 'Học sinh', 'Điểm danh', 'Muộn (phút)', 'BTVN 1', 'BTVN 2', 'BTVN 3', 'BTVN 4',
     'Ngày nộp bù', '% BTVN', 'Tiến độ', 'KT đầu giờ (/10)', 'Ý thức trong lớp', 'Nhận xét', 'Đã báo PH', 'Buổi (tự động)'];
   var soDong = 3 + soBuoi * N;
-  nk.insertRowsAfter(nk.getMaxRows(), Math.max(0, soDong + 5 - nk.getMaxRows()));
+  if (soDong + 5 > nk.getMaxRows()) nk.insertRowsAfter(nk.getMaxRows(), soDong + 5 - nk.getMaxRows());
   if (nk.getMaxColumns() < cot.length) nk.insertColumnsAfter(nk.getMaxColumns(), cot.length - nk.getMaxColumns());
   nk.getRange('A1').setValue('KEEPTRACK LỚP ' + tenLop.toUpperCase() + '  ·  Englishwithmrthinh').setFontSize(14).setFontWeight('bold').setFontColor(TIM);
   nk.getRange('A2').setValue('Mỗi buổi là một khối ' + N + ' dòng. Ghi ngày vào ô Ngày đầu khối, chọn ở các ô có mũi tên. BTVN: ✓ Đủ · ◐ Thiếu · ✗ Chưa làm · ↻ Nộp bù (kèm ngày nộp bù). Cột % BTVN, Tiến độ, Buổi (tự động) là công thức, đừng gõ đè.').setFontColor('#6B6480').setWrap(false);
