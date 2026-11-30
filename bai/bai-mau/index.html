@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài mẫu: Plural nouns</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#FBF6EE;color:#241B3A;font-family:'Nunito',system-ui,sans-serif;font-size:16px}
+.wrap{max-width:680px;margin:0 auto;padding:18px 14px 40px}
+h1{font-family:'Unbounded',sans-serif;font-size:22px;color:#4A2A7A;margin:0 0 4px}
+.sub{margin:0 0 16px;font-weight:700;color:#4E4766}
+.q{background:#fff;border:2px solid #241B3A;border-radius:20px;padding:14px;margin-bottom:12px}
+.q p{margin:0 0 10px;font-weight:800}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.opt{display:flex;align-items:center;gap:8px;min-height:44px;padding:8px 10px;border:2px solid #E3DACB;border-radius:14px;font-weight:700;cursor:pointer}
+.opt input{width:18px;height:18px}
+.opt.dung{border-color:#1F9E6A;background:#DDF3EA}
+.opt.sai{border-color:#C0262D;background:#FCE1E1}
+input[type=text]{width:100%;min-height:44px;padding:8px 12px;border:2px solid #241B3A;border-radius:12px;font:inherit;font-weight:700}
+input[type=text].dung{border-color:#1F9E6A;background:#DDF3EA}
+input[type=text].sai{border-color:#C0262D;background:#FCE1E1}
+.goi-y{margin:6px 0 0;font-size:14px;font-weight:700;color:#1F7A55}
+button{min-height:48px;padding:0 22px;border-radius:999px;border:2px solid #241B3A;font:inherit;font-weight:800;cursor:pointer}
+.chinh{background:#FF6A2B;color:#fff;box-shadow:3px 3px 0 #241B3A}
+.phu{background:#fff;color:#241B3A}
+.kq{display:none;background:#FFC93C;border:2px solid #241B3A;border-radius:20px;padding:16px;margin-bottom:14px;text-align:center}
+.kq b{display:block;font-family:'Unbounded',sans-serif;font-size:34px}
+@media (max-width:420px){.opts{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<h1>Plural nouns</h1>
+<p class="sub">Chọn đáp án đúng. Câu cuối điền từ.</p>
+<div class="kq" id="kq"><span>Em làm đúng</span><b id="diem"></b><span id="loiKhen"></span></div>
+<form id="bai"></form>
+<div style="display:flex;gap:10px;justify-content:center">
+<button type="button" class="chinh" id="nop">Nộp bài</button>
+<button type="button" class="phu" id="lamLai" style="display:none">Làm lại</button>
+</div>
+</div>
+<script>
+var CAU = [
+  { ma: 'c1', de: 'There are three ____ on the table.', lua_chon: ['box', 'boxs', 'boxes', 'boxies'], dung: 2, kien_thuc: 'Plural: -es after x' },
+  { ma: 'c2', de: 'Many ____ live in this village.', lua_chon: ['family', 'families', 'familys', 'familyes'], dung: 1, kien_thuc: 'Plural: consonant + y → ies' },
+  { ma: 'c3', de: 'The dentist checked all my ____.', lua_chon: ['tooths', 'teeths', 'teeth', 'toothes'], dung: 2, kien_thuc: 'Irregular plurals' },
+  { ma: 'c4', de: 'We need some ____ for the trip.', lua_chon: ['informations', 'information', 'an information', 'a information'], dung: 1, kien_thuc: 'Uncountable nouns' },
+  { ma: 'c5', de: 'Two ____ were playing in the garden.', lua_chon: ['childs', 'children', 'childrens', 'child'], dung: 1, kien_thuc: 'Irregular plurals' },
+  { ma: 'c6', de: 'One knife, two ____.', dien: ['knives'], kien_thuc: 'Plural: -f/-fe → -ves' }
+];
+var CHU = ['A', 'B', 'C', 'D'];
+var form = document.getElementById('bai');
+function veBai() {
+  form.innerHTML = '';
+  CAU.forEach(function (c, i) {
+    var div = document.createElement('div'); div.className = 'q';
+    var p = document.createElement('p'); p.textContent = (i + 1) + '. ' + c.de; div.appendChild(p);
+    if (c.lua_chon) {
+      var opts = document.createElement('div'); opts.className = 'opts';
+      c.lua_chon.forEach(function (t, k) {
+        var lb = document.createElement('label'); lb.className = 'opt';
+        var r = document.createElement('input'); r.type = 'radio'; r.name = c.ma; r.value = CHU[k];
+        lb.appendChild(r); lb.appendChild(document.createTextNode(CHU[k] + '. ' + t)); opts.appendChild(lb);
+      });
+      div.appendChild(opts);
+    } else {
+      var inp = document.createElement('input'); inp.type = 'text'; inp.name = c.ma; inp.setAttribute('aria-label', 'Câu ' + (i + 1)); inp.autocomplete = 'off';
+      div.appendChild(inp);
+    }
+    form.appendChild(div);
+  });
+}
+function chuan(s) { return String(s || '').trim().toLowerCase().replace(/\s+/g, ' '); }
+document.getElementById('nop').onclick = function () {
+  var ketQua = [], dung = 0;
+  CAU.forEach(function (c, i) {
+    var o = form.querySelectorAll('.q')[i];
+    if (c.lua_chon) {
+      var chon = form.querySelector('input[name="' + c.ma + '"]:checked');
+      var tl = chon ? chon.value : '';
+      var ok = tl === CHU[c.dung];
+      o.querySelectorAll('.opt').forEach(function (lb, k) {
+        lb.querySelector('input').disabled = true;
+        if (k === c.dung) lb.classList.add('dung'); else if (CHU[k] === tl) lb.classList.add('sai');
+      });
+      if (ok) dung++;
+      ketQua.push({ ma: c.ma, de: c.de, dang: 'trac_nghiem', lua_chon: c.lua_chon.map(function (t, k) { return CHU[k] + '. ' + t; }),
+        dap_an_dung: CHU[c.dung], em_tra_loi: tl, dung: ok, kien_thuc: c.kien_thuc });
+    } else {
+      var inp = o.querySelector('input'); var tl2 = inp.value; inp.disabled = true;
+      var ok2 = c.dien.some(function (d) { return chuan(d) === chuan(tl2); });
+      inp.classList.add(ok2 ? 'dung' : 'sai');
+      if (!ok2) { var g = document.createElement('p'); g.className = 'goi-y'; g.textContent = 'Đáp án: ' + c.dien[0]; o.appendChild(g); }
+      if (ok2) dung++;
+      ketQua.push({ ma: c.ma, de: c.de, dang: 'dien_tu', lua_chon: [], dap_an_dung: c.dien[0], em_tra_loi: tl2.trim(), dung: ok2, kien_thuc: c.kien_thuc });
+    }
+  });
+  document.getElementById('diem').textContent = dung + '/' + CAU.length;
+  document.getElementById('loiKhen').textContent = dung === CAU.length ? 'Tuyệt vời!' : 'Xem lại các câu tô đỏ nhé.';
+  document.getElementById('kq').style.display = 'block';
+  document.getElementById('nop').style.display = 'none';
+  document.getElementById('lamLai').style.display = 'inline-block';
+  window.scrollTo(0, 0);
+  guiKetQua({ ten_bai: 'Bài mẫu: Plural nouns', diem: dung, diem_toi_da: CAU.length, cau: ketQua });
+};
+document.getElementById('lamLai').onclick = function () {
+  batDauLaiMrThinh();
+  veBai();
+  document.getElementById('kq').style.display = 'none';
+  document.getElementById('nop').style.display = 'inline-block';
+  document.getElementById('lamLai').style.display = 'none';
+};
+veBai();
+</script>
+<!-- ===== CHUẨN BÀI MR THINH v1: dán nguyên đoạn này ngay trước </body>, không sửa ===== -->
+<script>
+(function () {
+  var batDau = Date.now();
+  var trongWeb = window.parent && window.parent !== window;
+  function gui(goi) { if (trongWeb) { try { window.parent.postMessage(goi, '*'); } catch (e) {} } }
+  // Báo cho web biết bài này theo chuẩn, để web nhận điểm.
+  gui({ loai: 'mrthinh-san-sang', phien_ban: 1 });
+  // Bài gọi hàm này MỖI LẦN học sinh nộp bài (làm lại thì gọi lại).
+  window.guiKetQua = function (kq) {
+    kq = kq || {};
+    var cau = Array.isArray(kq.cau) ? kq.cau : [];
+    var dung = 0;
+    for (var i = 0; i < cau.length; i++) { if (cau[i] && cau[i].dung === true) dung++; }
+    var goi = {
+      loai: 'mrthinh-ket-qua',
+      phien_ban: 1,
+      ten_bai: kq.ten_bai || document.title || '',
+      diem: typeof kq.diem === 'number' ? kq.diem : dung,
+      diem_toi_da: typeof kq.diem_toi_da === 'number' ? kq.diem_toi_da : cau.length,
+      thoi_gian_giay: typeof kq.thoi_gian_giay === 'number' ? kq.thoi_gian_giay : Math.round((Date.now() - batDau) / 1000),
+      cau: cau
+    };
+    window.__ketQuaMrThinh = goi;
+    gui(goi);
+    return goi;
+  };
+  // Làm lại: bài gọi hàm này khi học sinh bấm Làm lại, để tính lại thời gian.
+  window.batDauLaiMrThinh = function () { batDau = Date.now(); };
+})();
+</script>
+<!-- ===== HẾT CHUẨN BÀI MR THINH v1 ===== -->
+</body>
+</html>
