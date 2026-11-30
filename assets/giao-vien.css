@@ -100,3 +100,14 @@ body{background:var(--tim);font-size:14px}
 .bai-nop{display:flex;flex-direction:column;gap:6px;padding:10px 12px;border-radius:14px;background:#fff}
 .luoi-anh-gv{display:flex;flex-wrap:wrap;gap:8px}
 .luoi-anh-gv img{width:180px;max-width:42vw;height:auto;max-height:240px;object-fit:contain;border-radius:10px;border:1.5px solid #CFC8DE;background:var(--kem)}
+
+.bc-so{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:8px}
+.bc-so span{display:flex;flex-direction:column;padding:8px 10px;border-radius:12px;background:var(--kem);font-size:12px;font-weight:700;color:var(--phu)}
+.bc-so b{font-family:Unbounded,sans-serif;font-size:18px;color:var(--chu)}
+.bc-o{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.bc-em textarea{padding:8px 10px;font-family:inherit;min-height:64px;line-height:1.4}
+.cs-khung{display:flex;flex-direction:column;gap:12px}
+.cs-bai{display:flex;gap:10px;align-items:flex-start;padding:8px 10px;border-radius:12px;background:var(--kem);margin-bottom:6px;cursor:pointer}
+.cs-bai input{width:18px;height:18px;margin-top:3px;accent-color:var(--tim)}
+.cs-cau{display:flex;flex-direction:column;padding:7px 10px;border-radius:12px;background:var(--kem);margin-bottom:5px;font-size:13.5px}
+@media (max-width:700px){.bc-o{grid-template-columns:1fr}}

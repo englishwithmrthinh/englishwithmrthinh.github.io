@@ -378,6 +378,10 @@
                 : '<td colspan="2" style="padding:8px;border-radius:0 12px 12px 0;font-weight:800;color:var(--do-chu)">Chưa làm</td>') + '</tr>';
           }).join('') + '</tbody></table></div>';
       } else h += '<p class="nhan-nho" style="margin-top:8px">Tháng này chưa có bài.</p>';
+      if (k.kt && k.kt.ds.length) {
+        h += '<h3 style="font-size:16px;margin:16px 0 6px">Điểm kiểm tra trên lớp' + (k.kt.tb != null ? ': trung bình ' + String(k.kt.tb).replace('.', ',') + '/10' : '') + '</h3>' +
+          k.kt.ds.map(function (x) { return '<div style="display:flex;justify-content:space-between;gap:10px;padding:7px 10px;border-radius:12px;background:var(--kem);margin-bottom:5px"><span><b>' + esc(x.ten) + '</b><br><span class="nhan-nho">' + esc(MT.ngayNgan(x.ngay)) + (x.nhan_xet ? ', ' + esc(x.nhan_xet) : '') + '</span></span><b style="font-size:17px;white-space:nowrap">' + (x.nguon === 'kiem_tra' ? esc(x.diem) + '/' + x.diem_toi_da : esc(x.diem)) + '</b></div>'; }).join('');
+      }
       h += '</section>';
     });
     nd.innerHTML = h;

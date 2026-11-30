@@ -27,6 +27,9 @@
       if (phan[0] === 'giao-bai') { datTab('giao-bai'); return await veGiaoBai(decodeURIComponent(phan[1] || '')); }
       if (phan[0] === 'kho') { datTab('kho'); return await veKho(decodeURIComponent(phan[1] || '')); }
       if (phan[0] === 'nhat-ky') { datTab('nhat-ky'); return await veNhatKy(decodeURIComponent(phan[1] || ''), decodeURIComponent(phan[2] || '')); }
+      if (phan[0] === 'kiem-tra') { datTab('kiem-tra'); return await veKiemTra(decodeURIComponent(phan[1] || ''), decodeURIComponent(phan[2] || '')); }
+      if (phan[0] === 'bao-cao') { datTab('bao-cao'); return await veBaoCao(decodeURIComponent(phan[1] || ''), decodeURIComponent(phan[2] || '')); }
+      if (phan[0] === 'cau-sai') { datTab('cau-sai'); return await veCauSai(decodeURIComponent(phan[1] || '')); }
       if (phan[0] === 'cai-dat') { datTab('cai-dat'); return await veCaiDat(); }
       if (phan[0] === 'lop-hs') { datTab('lop-hs'); return await veLopHs(decodeURIComponent(phan[1] || '')); }
       if (phan[0] === 'sap-co') { datTab(phan[1]); return veSapCo(); }
@@ -37,7 +40,7 @@
   // Bản mới về: vẽ lại tại chỗ, trừ màn Giao bài (đang soạn thì không xoá)
   window.addEventListener('mt-moi', function () {
     var p0 = location.hash.replace(/^#\/?/, '').split('/')[0];
-    if (p0 === 'giao-bai' || p0 === 'dang-nhap' || p0 === 'sap-co' || p0 === 'lop-hs' || p0 === 'nhat-ky' || p0 === 'cai-dat' || !MT.phien(VAI)) return;
+    if (p0 === 'giao-bai' || p0 === 'dang-nhap' || p0 === 'sap-co' || p0 === 'lop-hs' || p0 === 'nhat-ky' || p0 === 'cai-dat' || p0 === 'kiem-tra' || p0 === 'bao-cao' || p0 === 'cau-sai' || !MT.phien(VAI)) return;
     if (document.querySelector('.hop-mo, [role=dialog]')) return; // đang mở hộp thoại
     duLieu = null; dieuHuong(true);
   });
@@ -735,6 +738,221 @@
       try { await MT.goi('gvLuuCaiDat', { cai_dat: moi }, VAI); duLieu = null; MT.thongBao('Đã lưu cài đặt', 'tot'); } catch (e) { MT.thongBao(e.message, 'xau'); }
       nut.disabled = false;
     };
+  }
+
+  // ---------- chung: hàng chọn lớp ----------
+  function chonLop(duongDan, ma) {
+    return '<div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:12px">' + duLieu.lop.map(function (l) {
+      return '<a class="chip" aria-pressed="' + (l.ma_lop === ma) + '" href="#/' + duongDan + '/' + encodeURIComponent(l.ma_lop) + '">' + esc(l.ten) + '</a>';
+    }).join('') + '</div>';
+  }
+  function so10(v) { return v == null ? '–' : String(v).replace('.', ','); }
+
+  // ---------- Điểm kiểm tra ----------
+  async function veKiemTra(ma, maKt) {
+    await taiDuLieu();
+    if (!ma || !duLieu.lop.some(function (l) { return l.ma_lop === ma; })) ma = duLieu.lop.length ? duLieu.lop[0].ma_lop : '';
+    var h = '<div class="dau-gv"><h1>Điểm kiểm tra</h1><span id="ktLuu" class="nhan-nho"></span></div>' + chonLop('kiem-tra', ma);
+    if (!ma) { nd.innerHTML = h + '<div class="the">Chưa có lớp.</div>'; return; }
+    var ds = await MT.goi('gvKiemTra', { ma_lop: ma }, VAI);
+    if (!maKt && ds.length) maKt = ds[0].ma_kt;
+    h += '<div class="the" style="display:flex;flex-wrap:wrap;gap:8px;align-items:end;margin-bottom:12px">' +
+      '<label class="nhan-o" style="flex:2 1 220px">Bài kiểm tra mới<input class="o-nhap" id="ktTen" placeholder="Ví dụ: Test Unit 3, Mini test thì quá khứ"></label>' +
+      '<label class="nhan-o" style="flex:1 1 140px">Ngày<input class="o-nhap" type="date" id="ktNgay" value="' + MT.homNay() + '"></label>' +
+      '<label class="nhan-o" style="flex:0 1 110px">Thang điểm<input class="o-nhap" id="ktMax" value="10" inputmode="decimal"></label>' +
+      '<button class="nut chinh" id="ktThem">+ Tạo</button></div>';
+    h += '<div class="nk-ds"><div class="the" style="padding:10px;display:flex;gap:6px;overflow-x:auto">' + (ds.length ? ds.map(function (k) {
+      return '<a class="nk-buoi" aria-current="' + (k.ma_kt === maKt) + '" href="#/kiem-tra/' + encodeURIComponent(ma) + '/' + encodeURIComponent(k.ma_kt) + '"><b>' + esc(k.ten) + '</b><span>' + esc(MT.ngayNgan(k.ngay)) + ' · ' + k.so_diem + '/' + k.si_so + ' em · TB ' + so10(k.tb10) + '</span></a>';
+    }).join('') : '<p class="nhan-nho" style="margin:4px">Lớp chưa có bài kiểm tra nào. Điểm KT đầu giờ ghi trong Nhật ký cũng được tính vào kết quả tháng.</p>') + '</div></div><section id="ktChinh" style="margin-top:12px"></section>';
+    nd.innerHTML = h;
+    $('#ktThem').onclick = async function () {
+      try { var r = await MT.goi('gvLuuKiemTra', { ma_lop: ma, ten: $('#ktTen').value, ngay: $('#ktNgay').value, diem_toi_da: $('#ktMax').value }, VAI); location.hash = '#/kiem-tra/' + encodeURIComponent(ma) + '/' + encodeURIComponent(r.ma_kt); }
+      catch (e) { MT.thongBao(e.message, 'xau'); }
+    };
+    if (maKt) await veBangDiem(ma, maKt);
+  }
+  async function veBangDiem(ma, maKt) {
+    var c = $('#ktChinh'); c.innerHTML = '<p class="dang-tai">Đang tải...</p>';
+    var d = await MT.goi('gvBangDiem', { ma_kt: maKt }, VAI), k = d.kiem_tra;
+    function tt(t) { var x = $('#ktLuu'); if (x) x.textContent = t; }
+    c.innerHTML = '<div class="the" style="display:flex;flex-wrap:wrap;gap:8px;justify-content:space-between;align-items:center;margin-bottom:12px"><div><h2 style="margin:0;font-size:18px;color:var(--tim)">' + esc(k.ten) + '</h2><p class="nhan-nho" style="margin:2px 0 0">' + esc(MT.ngayCoThu(k.ngay)) + ', thang điểm ' + k.diem_toi_da + '</p></div>' +
+      '<div style="display:flex;gap:6px;flex-wrap:wrap"><button class="nut nho" id="ktChep">Chép điểm gửi Zalo</button><button class="nut nho" id="ktSua">Đổi tên, ngày, thang</button><button class="nut nho do" id="ktXoa">Xoá bài</button></div></div>' +
+      '<div class="the" style="overflow-x:auto;padding:10px"><table class="bang nk-bang" style="min-width:560px"><thead><tr><th>Học sinh</th><th>Điểm (/' + k.diem_toi_da + ')</th><th>Thang 10</th><th>Nhận xét</th></tr></thead><tbody>' +
+      d.hang.map(function (h) {
+        return '<tr data-hs="' + esc(h.ma_hs) + '"><td>' + esc(h.ten) + '</td><td><input data-c="diem" value="' + esc(String(h.diem).replace('.', ',')) + '" inputmode="decimal" style="width:70px"></td><td class="kt10" style="font-weight:800">' + so10(h.diem10) + '</td>' +
+          '<td><input data-c="nhan_xet" value="' + esc(h.nhan_xet) + '" style="width:260px"></td></tr>';
+      }).join('') + '</tbody></table><p class="nhan-nho" style="margin:8px 0 0">Gõ điểm là tự lưu. Em vắng thì để trống (không tính vào trung bình).</p></div>';
+    var cho = {}, hen = null;
+    function guiSau(tr) {
+      cho[tr.dataset.hs] = tr; tt('Đang lưu...'); clearTimeout(hen);
+      hen = setTimeout(async function () {
+        var hang = Object.keys(cho).map(function (m) { var t = cho[m]; return { ma_hs: m, diem: $('[data-c=diem]', t).value, nhan_xet: $('[data-c=nhan_xet]', t).value }; }); cho = {};
+        try { await MT.goi('gvLuuDiem', { ma_kt: maKt, hang: hang }, VAI); tt('Đã lưu ' + new Date().toTimeString().slice(0, 5)); }
+        catch (e) { tt(''); MT.thongBao(e.message, 'xau'); }
+      }, 700);
+    }
+    c.querySelectorAll('tr[data-hs]').forEach(function (tr) {
+      tr.querySelectorAll('[data-c]').forEach(function (x) { x.addEventListener('input', function () {
+        if (x.dataset.c === 'diem') { var v = Number(x.value.replace(',', '.')); $('.kt10', tr).textContent = x.value.trim() === '' || isNaN(v) ? '–' : so10(Math.round(v / k.diem_toi_da * 100) / 10); }
+        guiSau(tr);
+      }); });
+    });
+    $('#ktChep').onclick = function () {
+      var dong = [].map.call(c.querySelectorAll('tr[data-hs]'), function (tr) { var dd = $('[data-c=diem]', tr).value.trim(), nx = $('[data-c=nhan_xet]', tr).value.trim(); return dd ? $('td', tr).textContent + ': ' + dd + '/' + k.diem_toi_da + (nx ? ' (' + nx + ')' : '') : ''; }).filter(Boolean);
+      MT.chep(k.ten + ' (' + MT.ngayNgan(k.ngay) + ')\n' + dong.join('\n'));
+    };
+    $('#ktSua').onclick = function () {
+      var hop = hopMo('Sửa bài kiểm tra', o('sTen', 'Tên', k.ten) + o('sNgay', 'Ngày', k.ngay, 'type="date"') + o('sMax', 'Thang điểm', k.diem_toi_da, 'inputmode="decimal"'));
+      $('[data-luu]', hop).onclick = async function () {
+        try { await MT.goi('gvLuuKiemTra', { ma_kt: maKt, ten: $('#sTen', hop).value, ngay: $('#sNgay', hop).value, diem_toi_da: $('#sMax', hop).value }, VAI); hop.remove(); veKiemTra(ma, maKt); }
+        catch (e) { hop.loi(e.message); }
+      };
+    };
+    var xb = $('#ktXoa'), lan = 0;
+    xb.onclick = async function () {
+      if (!lan++) { xb.textContent = 'Bấm lần nữa để xoá'; return; }
+      try { await MT.goi('gvXoaKiemTra', { ma_kt: maKt }, VAI); location.hash = '#/kiem-tra/' + encodeURIComponent(ma); } catch (e) { MT.thongBao(e.message, 'xau'); }
+    };
+  }
+
+  // ---------- Báo cáo tháng ----------
+  function thangTruoc(t) { var y = Number(t.slice(0, 4)), m = Number(t.slice(5, 7)); return m === 1 ? (y - 1) + '-12' : y + '-' + String(m - 1).padStart(2, '0'); }
+  function thangSau(t) { var y = Number(t.slice(0, 4)), m = Number(t.slice(5, 7)); return m === 12 ? (y + 1) + '-01' : y + '-' + String(m + 1).padStart(2, '0'); }
+  function goiY(x) { // gợi ý điểm sáng / cần cố từ số liệu, thầy sửa lại
+    var k = x.ket_qua || {}, sang = [], co = [], cc = k.chuyen_can || {}, kt = k.kt || {};
+    if (cc.tong) { if (cc.co_mat === cc.tong && !cc.muon) sang.push('Đi học đầy đủ, đúng giờ (' + cc.co_mat + '/' + cc.tong + ' buổi).'); else if (cc.nghi || cc.muon) co.push('Đi học: ' + cc.co_mat + '/' + cc.tong + ' buổi' + (cc.muon ? ', đi muộn ' + cc.muon + ' lần' : '') + '.'); }
+    var btvn = x.btvn_nk != null ? x.btvn_nk : null;
+    if (k.so_bai) { if (!k.chua_lam) sang.push('Làm đủ ' + k.so_bai + '/' + k.so_bai + ' bài trên web.'); else co.push('Còn ' + k.chua_lam + ' bài trên web chưa làm.'); }
+    if (btvn != null) { if (btvn >= 90) sang.push('Hoàn thành bài tập về nhà ' + btvn + '%.'); else co.push('Bài tập về nhà mới đạt ' + btvn + '%.'); }
+    if (k.tb != null && k.tb_lop != null) { if (k.tb >= k.tb_lop) sang.push('Điểm bài trên web ' + k.tb + '%, cao hơn trung bình lớp.'); else co.push('Điểm bài trên web ' + k.tb + '%, thấp hơn trung bình lớp (' + k.tb_lop + '%).'); }
+    if (kt.tb != null) { if (kt.tb_lop == null || kt.tb >= kt.tb_lop) sang.push('Điểm kiểm tra trung bình ' + so10(kt.tb) + '/10.'); else co.push('Điểm kiểm tra trung bình ' + so10(kt.tb) + '/10, cần ôn kỹ hơn.'); }
+    return { diem_sang: sang.join('\n'), can_co: co.join('\n') };
+  }
+  async function veBaoCao(ma, thang) {
+    await taiDuLieu();
+    if (!ma || !duLieu.lop.some(function (l) { return l.ma_lop === ma; })) ma = duLieu.lop.length ? duLieu.lop[0].ma_lop : '';
+    var hn = MT.homNay(); thang = /^\d{4}-\d{2}$/.test(thang) ? thang : (Number(hn.slice(8)) <= 7 ? thangTruoc(hn.slice(0, 7)) : hn.slice(0, 7));
+    var h = '<div class="dau-gv"><h1>Báo cáo tháng</h1><div style="display:flex;align-items:center;gap:8px"><a class="nut nho" href="#/bao-cao/' + encodeURIComponent(ma) + '/' + thangTruoc(thang) + '">←</a><b>Tháng ' + Number(thang.slice(5)) + '/' + thang.slice(0, 4) + '</b><a class="nut nho" href="#/bao-cao/' + encodeURIComponent(ma) + '/' + thangSau(thang) + '">→</a></div></div>' + chonLop('bao-cao', ma).replace(/href="#\/bao-cao\/([^"]+)"/g, 'href="#/bao-cao/$1/' + thang + '"');
+    if (!ma) { nd.innerHTML = h + '<div class="the">Chưa có lớp.</div>'; return; }
+    var d = await MT.goi('gvBaoCao', { ma_lop: ma, thang: thang }, VAI);
+    if (!d.hang.length) { nd.innerHTML = h + '<div class="the">Lớp chưa có học sinh.</div>'; return; }
+    var daGui = d.hang.filter(function (x) { return x.trang_thai === 'da_gui'; }).length;
+    h += '<div class="the" style="display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:12px"><p style="margin:0;font-weight:800">' + daGui + '/' + d.hang.length + ' báo cáo đã gửi phụ huynh</p>' +
+      '<div style="display:flex;gap:6px;flex-wrap:wrap"><button class="nut nho" id="bcGoiY">Điền gợi ý cho em còn trống</button><button class="nut nho chinh" id="bcGuiHet">Gửi tất cả cho phụ huynh</button></div></div>' +
+      '<p class="nhan-nho" style="margin:-4px 0 10px">Gõ là tự lưu (bản nháp, phụ huynh chưa thấy). Bấm Gửi thì phụ huynh xem được ở mục Báo cáo, có nút tải PDF.</p>';
+    h += d.hang.map(function (x) {
+      var k = x.ket_qua || {}, cc = k.chuyen_can || {}, kt = k.kt || {};
+      return '<section class="the bc-em" data-hs="' + esc(x.ma_hs) + '" style="margin-bottom:12px;display:flex;flex-direction:column;gap:8px">' +
+        '<div style="display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;align-items:center"><h2 style="margin:0;font-size:17px">' + esc(x.ten) + ' <span class="nhan-nho" style="display:inline;font-weight:700">' + esc(x.ho_ten) + '</span></h2>' +
+        (x.trang_thai === 'da_gui' ? '<span class="vien-tron vt-xanh">Đã gửi ' + esc(MT.ngayNgan(x.ngay_gui.slice(0, 10))) + '</span>' : '<span class="vien-tron vt-xam">Bản nháp</span>') + '</div>' +
+        '<div class="bc-so"><span><b>' + (cc.tong ? cc.co_mat + '/' + cc.tong : '–') + '</b>buổi đi học</span><span><b>' + (x.btvn_nk != null ? x.btvn_nk + '%' : (k.so_bai ? k.da_lam + '/' + k.so_bai : '–')) + '</b>bài về nhà</span><span><b>' + so10(kt.tb) + '</b>điểm KT (lớp ' + so10(kt.tb_lop) + ')</span><span><b>' + (k.tb == null ? '–' : k.tb + '%') + '</b>bài trên web</span></div>' +
+        (x.nhan_xet_buoi.length ? '<details><summary class="nhan-nho" style="cursor:pointer">Nhận xét các buổi (' + x.nhan_xet_buoi.length + ')</summary>' + x.nhan_xet_buoi.map(function (n) { return '<p style="margin:4px 0;font-size:13px"><b>' + esc(MT.ngayNgan(n.ngay)) + ':</b> ' + esc(n.nhan_xet) + '</p>'; }).join('') + '</details>' : '') +
+        '<div class="bc-o"><label class="nhan-o">Điểm sáng<textarea class="o-nhap" data-c="diem_sang" rows="3">' + esc(x.diem_sang) + '</textarea></label>' +
+        '<label class="nhan-o">Cần cố thêm<textarea class="o-nhap" data-c="can_co" rows="3">' + esc(x.can_co) + '</textarea></label></div>' +
+        '<label class="nhan-o">Lời nhắn của thầy<textarea class="o-nhap" data-c="loi_nhan" rows="2">' + esc(x.loi_nhan) + '</textarea></label>' +
+        '<div style="display:flex;gap:6px;flex-wrap:wrap">' + (x.trang_thai === 'da_gui' ? '<button class="nut nho" data-thu="' + esc(x.ma_hs) + '">Thu hồi</button>' : '<button class="nut nho chinh" data-gui="' + esc(x.ma_hs) + '">Gửi phụ huynh</button>') + '<button class="nut nho" data-goiy="' + esc(x.ma_hs) + '">Điền gợi ý</button></div></section>';
+    }).join('');
+    nd.innerHTML = h;
+    var cho = {}, hen = null;
+    function giaTri(sec) { var o2 = { ma_hs: sec.dataset.hs }; sec.querySelectorAll('[data-c]').forEach(function (t) { o2[t.dataset.c] = t.value; }); return o2; }
+    function luuSau(sec) {
+      cho[sec.dataset.hs] = sec; clearTimeout(hen);
+      hen = setTimeout(async function () { var hang = Object.keys(cho).map(function (m) { return giaTri(cho[m]); }); cho = {}; try { await MT.goi('gvLuuBaoCao', { ma_lop: ma, thang: thang, hang: hang }, VAI); } catch (e) { MT.thongBao('Chưa lưu được: ' + e.message, 'xau'); } }, 800);
+    }
+    nd.querySelectorAll('.bc-em').forEach(function (sec) { sec.querySelectorAll('[data-c]').forEach(function (t) { t.addEventListener('input', function () { luuSau(sec); }); }); });
+    function dienGoiY(sec, epBuoc) {
+      var x = d.hang.filter(function (y) { return y.ma_hs === sec.dataset.hs; })[0], g = goiY(x);
+      ['diem_sang', 'can_co'].forEach(function (c2) { var t = $('[data-c=' + c2 + ']', sec); if (epBuoc || !t.value.trim()) t.value = g[c2]; });
+      luuSau(sec);
+    }
+    nd.querySelectorAll('[data-goiy]').forEach(function (b) { b.onclick = function () { dienGoiY(b.closest('.bc-em'), true); }; });
+    $('#bcGoiY').onclick = function () { nd.querySelectorAll('.bc-em').forEach(function (sec) { dienGoiY(sec, false); }); MT.thongBao('Đã điền gợi ý, thầy sửa lại cho đúng ý nhé', 'tot'); };
+    async function gui(maHs, co) {
+      clearTimeout(hen); var sec = nd.querySelector('.bc-em[data-hs="' + maHs + '"]'), o2 = giaTri(sec); o2.gui = co; cho = {};
+      try { await MT.goi('gvLuuBaoCao', { ma_lop: ma, thang: thang, hang: [o2] }, VAI); MT.thongBao(co ? 'Đã gửi phụ huynh' : 'Đã thu hồi', 'tot'); veBaoCao(ma, thang); } catch (e) { MT.thongBao(e.message, 'xau'); }
+    }
+    nd.querySelectorAll('[data-gui]').forEach(function (b) { b.onclick = function () { gui(b.dataset.gui, true); }; });
+    nd.querySelectorAll('[data-thu]').forEach(function (b) { b.onclick = function () { gui(b.dataset.thu, false); }; });
+    var gh = $('#bcGuiHet'), lan = 0;
+    gh.onclick = async function () {
+      if (!lan++) { gh.textContent = 'Bấm lần nữa để gửi ' + d.hang.length + ' báo cáo'; return; }
+      clearTimeout(hen); cho = {};
+      var hang = [].map.call(nd.querySelectorAll('.bc-em'), function (sec) { var o2 = giaTri(sec); o2.gui = true; return o2; });
+      try { await MT.goi('gvLuuBaoCao', { ma_lop: ma, thang: thang, hang: hang }, VAI); MT.thongBao('Đã gửi tất cả', 'tot'); veBaoCao(ma, thang); } catch (e) { MT.thongBao(e.message, 'xau'); }
+    };
+  }
+
+  // ---------- Câu hay sai ----------
+  var csDaChon = {};
+  async function veCauSai(ma) {
+    await taiDuLieu();
+    if (!ma || !duLieu.lop.some(function (l) { return l.ma_lop === ma; })) ma = duLieu.lop.length ? duLieu.lop[0].ma_lop : '';
+    var h = '<div class="dau-gv"><h1>Câu hay sai</h1></div>' + chonLop('cau-sai', ma);
+    if (!ma) { nd.innerHTML = h + '<div class="the">Chưa có lớp.</div>'; return; }
+    var chon = csDaChon[ma] || [];
+    var d = await MT.goi('gvCauSai', { ma_lop: ma, ma_giao: chon }, VAI);
+    if (!d.bai.length) { nd.innerHTML = h + '<div class="the">Lớp chưa có bài tự chấm trên web (file theo Chuẩn bài). Câu hay sai chỉ lấy được từ những bài đó.</div>'; return; }
+    var nguong = Number((csDaChon['_nguong'] || 60));
+    h += '<div class="cs-khung"><section class="the"><h2 style="font-size:16px;margin:0 0 8px">1. Tích các bài muốn chữa</h2>' + d.bai.map(function (b) {
+      return '<label class="cs-bai"><input type="checkbox" value="' + esc(b.ma_giao) + '"' + (chon.indexOf(b.ma_giao) >= 0 ? ' checked' : '') + '><span><b>' + esc(b.ten_bai) + '</b><br><span class="nhan-nho">Buổi ' + esc(MT.ngayNgan(b.ngay_buoi)) + ' · ' + b.so_em + ' em làm · lớp đúng ' + (b.pt_dung == null ? '–' : b.pt_dung + '%') + '</span></span></label>';
+    }).join('') + '</section>';
+    var lay = d.cau.filter(function (c) { return c.pt_dung < nguong; });
+    h += '<section class="the"><h2 style="font-size:16px;margin:0 0 8px">2. Lấy câu lớp làm đúng dưới</h2><div style="display:flex;gap:6px;flex-wrap:wrap">' + [50, 60, 70, 80].map(function (n) { return '<button class="chip" data-nguong="' + n + '" aria-pressed="' + (n === nguong) + '">' + n + '%</button>'; }).join('') + '</div>' +
+      '<p style="margin:10px 0 6px;font-weight:800">' + (chon.length ? lay.length + ' câu được lấy (trên ' + d.cau.length + ' câu, tính lượt làm đầu)' : 'Tích ít nhất một bài ở bước 1.') + '</p>' +
+      lay.slice(0, 40).map(function (c, i) { return '<div class="cs-cau"><b>' + (i + 1) + '. ' + esc(c.de) + '</b><span class="nhan-nho">Đúng ' + c.pt_dung + '% · đáp án ' + esc(c.dap_an_dung) + (c.hay_nham[0] ? ' · hay chọn nhầm ' + esc(c.hay_nham[0].tra_loi) + ' (' + c.hay_nham[0].pt + '%)' : '') + ' · sai: ' + esc(c.em_sai.join(', ')) + '</span></div>'; }).join('') +
+      '</section>';
+    h += '<section class="the"><h2 style="font-size:16px;margin:0 0 8px">3. Chép lời nhờ AI soạn đề chữa</h2><div style="display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px"><label class="chip"><input type="radio" name="csKieu" value="moi" checked style="margin-right:5px">Mỗi câu sai thành 2 câu mới</label><label class="chip"><input type="radio" name="csKieu" value="giu" style="margin-right:5px">Giữ nguyên câu cũ</label></div>' +
+      '<button class="nut chinh" id="csChep"' + (lay.length ? '' : ' disabled') + '>Chép lời nhờ AI</button><p class="nhan-nho" style="margin:6px 0 0">Dán vào Claude, Gemini hay ChatGPT. AI trả về một khối JSON, thầy dán vào bước 4.</p></section>' +
+      '<section class="the"><h2 style="font-size:16px;margin:0 0 8px">4. Dán kết quả AI trả về</h2><textarea class="o-nhap" id="csJson" rows="6" style="min-height:120px;padding:10px;font-family:monospace;font-size:12px" placeholder="{&quot;tieu_de&quot;: ...}"></textarea>' +
+      '<div style="display:flex;gap:6px;margin-top:8px"><button class="nut chinh" id="csIn">Xem và in đề</button></div><div id="csLoi" class="loi-hop an" style="margin-top:8px"></div></section></div>';
+    nd.innerHTML = h;
+    nd.querySelectorAll('.cs-bai input').forEach(function (x) { x.onchange = function () { csDaChon[ma] = [].map.call(nd.querySelectorAll('.cs-bai input:checked'), function (y) { return y.value; }); veCauSai(ma); }; });
+    nd.querySelectorAll('[data-nguong]').forEach(function (b) { b.onclick = function () { csDaChon['_nguong'] = Number(b.dataset.nguong); veCauSai(ma); }; });
+    $('#csChep').onclick = function () {
+      var giu = (nd.querySelector('input[name=csKieu]:checked') || {}).value === 'giu', tenLop2 = tenLop(ma);
+      var duLieuCau = lay.map(function (c, i) {
+        return '[Câu ' + (i + 1) + '] Bài: ' + c.ten_bai + '. Lớp làm đúng: ' + c.pt_dung + '%. Dạng: ' + (c.dang || 'khác') + (c.kien_thuc ? '. Kiến thức: ' + c.kien_thuc : '') + '\nĐề: ' + c.de +
+          (c.lua_chon && c.lua_chon.length ? '\nLựa chọn: ' + c.lua_chon.join(' | ') : '') + '\nĐáp án đúng: ' + c.dap_an_dung + (c.hay_nham.length ? '. Học sinh hay chọn nhầm: ' + c.hay_nham.slice(0, 2).map(function (x) { return x.tra_loi + ' (' + x.pt + '%)'; }).join(', ') : '');
+      }).join('\n\n');
+      MT.chep('Bạn là trợ lý soạn đề tiếng Anh cho thầy Thịnh (Englishwithmrthinh). Dưới đây là các câu lớp ' + tenLop2 + ' hay làm sai (lấy từ lượt làm đầu tiên của học sinh).\n\nNHIỆM VỤ\n' +
+        (giu ? '1. Giữ nguyên các câu bên dưới, chỉ thêm lựa chọn nếu thiếu.\n' : '1. Với mỗi câu bên dưới, viết 2 câu mới cùng điểm kiến thức, cùng dạng bài, độ khó tương đương. Không chép lại câu cũ. Câu trắc nghiệm có 4 lựa chọn A, B, C, D, trong đó có đáp án học sinh hay chọn nhầm.\n') +
+        '2. Gom câu theo điểm kiến thức thành các phần (Part 1, Part 2...).\n3. Mỗi câu có giải thích ngắn bằng tiếng Việt: vì sao đúng, vì sao lựa chọn hay nhầm lại sai, một mẹo nhớ.\n4. Viết 3 đến 5 dòng "Lỗi lớp hay gặp" để thầy chữa trên lớp.\n\nDỮ LIỆU\n' + duLieuCau +
+        '\n\nĐỊNH DẠNG TRẢ VỀ\nChỉ trả về đúng một khối JSON theo mẫu, không viết thêm gì:\n{"tieu_de":"...","lop":"' + tenLop2 + '","phan":[{"ten":"Part 1. ...","huong_dan":"Choose the best answer.","cau":[{"so":1,"de":"...","lua_chon":["A. ...","B. ...","C. ...","D. ..."],"dap_an":"B","giai_thich":"...","kien_thuc":"..."}]}],"loi_hay_gap":["..."]}\nCâu không phải trắc nghiệm thì "lua_chon" là [] và "dap_an" là đáp án đầy đủ.');
+    };
+    $('#csIn').onclick = function () {
+      var loi = $('#csLoi'); loi.classList.add('an');
+      var t = $('#csJson').value.trim().replace(/^```(?:json)?\s*/i, '').replace(/```\s*$/, '');
+      var j; try { j = JSON.parse(t.slice(t.indexOf('{'), t.lastIndexOf('}') + 1)); } catch (e) { loi.textContent = 'Không đọc được JSON. Thầy chép đủ cả khối, từ dấu { đầu đến dấu } cuối.'; loi.classList.remove('an'); return; }
+      if (!j || !Array.isArray(j.phan) || !j.phan.length) { loi.textContent = 'JSON thiếu phần "phan".'; loi.classList.remove('an'); return; }
+      var thieu = []; j.phan.forEach(function (p) { (p.cau || []).forEach(function (c) { if (!c.de || !c.dap_an) thieu.push(c.so); }); });
+      if (thieu.length) { loi.textContent = 'Câu ' + thieu.join(', ') + ' thiếu đề hoặc đáp án. Thầy nhờ AI bổ sung rồi dán lại.'; loi.classList.remove('an'); return; }
+      inDeChua(j);
+    };
+  }
+  function inDeChua(j) {
+    var e2 = MT.esc, so = 0, cauAll = [];
+    var de = j.phan.map(function (p) {
+      return '<h3>' + e2(p.ten || '') + '</h3>' + (p.huong_dan ? '<p class="hd">' + e2(p.huong_dan) + '</p>' : '') + (p.cau || []).map(function (c) {
+        so++; cauAll.push({ so: so, c: c });
+        return '<div class="cau"><p><b>' + so + '.</b> ' + e2(c.de) + '</p>' + (c.lua_chon && c.lua_chon.length ? '<div class="lc">' + c.lua_chon.map(function (x) { return '<span>' + e2(x) + '</span>'; }).join('') + '</div>' : '<p class="dong">..........................................................................................</p>') + '</div>';
+      }).join('');
+    }).join('');
+    var dapAn = '<table class="nhanh"><tr>' + cauAll.map(function (x, i) { return (i && i % 10 === 0 ? '</tr><tr>' : '') + '<td><b>' + x.so + '</b> ' + e2(x.c.dap_an) + '</td>'; }).join('') + '</tr></table>' +
+      cauAll.map(function (x) { return '<div class="gt"><p><b>' + x.so + '. ' + e2(x.c.dap_an) + '</b>' + (x.c.kien_thuc ? ' <i>(' + e2(x.c.kien_thuc) + ')</i>' : '') + '</p><p>' + e2(x.c.giai_thich || '') + '</p></div>'; }).join('') +
+      ((j.loi_hay_gap || []).length ? '<div class="loi"><b>Lỗi lớp hay gặp</b><ul>' + j.loi_hay_gap.map(function (x) { return '<li>' + e2(x) + '</li>'; }).join('') + '</ul></div>' : '');
+    var w = window.open('', '_blank');
+    if (!w) { MT.thongBao('Trình duyệt chặn cửa sổ mới, thầy cho phép cửa sổ bật lên nhé', 'xau'); return; }
+    w.document.write('<!doctype html><html lang="vi"><head><meta charset="utf-8"><title>' + e2(j.tieu_de || 'Đề chữa') + '</title><link rel="stylesheet" href="' + location.origin + '/assets/phong.css"><style>' +
+      '@page{size:A4;margin:16mm 15mm}body{font-family:Nunito,sans-serif;color:#241B3A;font-size:12.5pt;line-height:1.45;margin:0}h1,h2,h3{font-family:Unbounded,sans-serif}' +
+      '.trang{page-break-after:always}.trang:last-child{page-break-after:auto}.dau{display:flex;justify-content:space-between;align-items:flex-end;border-bottom:2.5px solid #241B3A;padding-bottom:8px;margin-bottom:10px}' +
+      '.dau b{font-family:Unbounded,sans-serif;color:#4A2A7A;font-size:14pt}.dau b i{color:#FF6A2B;font-style:normal}h1{font-size:17pt;margin:6px 0 2px;color:#4A2A7A}.thong-tin{display:flex;gap:28px;margin:6px 0 14px;font-weight:700}' +
+      'h3{font-size:12pt;margin:16px 0 4px;color:#4A2A7A}.hd{margin:0 0 6px;font-style:italic}.cau{margin:0 0 9px;break-inside:avoid}.cau p{margin:0}.lc{display:grid;grid-template-columns:repeat(4,1fr);gap:4px 10px;margin:3px 0 0 18px}.dong{color:#999}' +
+      '.nhanh{border-collapse:collapse;width:100%;margin:8px 0 14px}.nhanh td{border:1px solid #CFC8DE;padding:4px 6px;font-size:11pt}.gt{margin:0 0 8px;break-inside:avoid}.gt p{margin:0}.loi{border:2px solid #241B3A;border-radius:12px;padding:8px 14px;margin-top:12px;background:#FFF6D8}' +
+      '.chi{color:#B42318;font-weight:800}.nut-in{position:fixed;top:12px;right:12px;padding:10px 18px;border-radius:999px;border:2px solid #241B3A;background:#FF6A2B;color:#fff;font-weight:800;cursor:pointer}@media print{.nut-in{display:none}}</style></head><body>' +
+      '<button class="nut-in" onclick="print()">In / Lưu PDF</button>' +
+      '<section class="trang"><div class="dau"><b>Mr Thinh<i>.</i></b><span>Lớp ' + e2(j.lop || '') + '</span></div><h1>' + e2(j.tieu_de || 'Đề chữa') + '</h1><div class="thong-tin"><span>Họ tên: ............................................</span><span>Ngày: ..............</span><span>Điểm: ........</span></div>' + de + '</section>' +
+      '<section class="trang"><div class="dau"><b>Mr Thinh<i>.</i></b><span class="chi">Đáp án, chỉ dành cho thầy</span></div><h1>Đáp án: ' + e2(j.tieu_de || '') + '</h1>' + dapAn + '</section></body></html>');
+    w.document.close();
   }
 
   function veSapCo() {
