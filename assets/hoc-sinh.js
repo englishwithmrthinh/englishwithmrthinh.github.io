@@ -240,8 +240,7 @@
     var r = await MT.goi('hsBai', { ma_giao: maGiao }, VAI);
     var b = r.bai, luot = r.luot;
     var quay = b.thuoc_trang ? '#/trang/' + encodeURIComponent(b.thuoc_trang) : (b.rieng ? '#/lop/bo-tro' : '#/lop/' + encodeURIComponent(b.ma_lop));
-    if (b.noi_dung) return veBaiNoiDung(b, luot, quay);
-    if (b.cach_cham === 'danh_dau') return veBaiLinkNgoai(b, luot, quay, r.anh);
+    if (b.noi_dung || b.cach_cham === 'danh_dau') return veBaiLinkNgoai(b, luot, quay, r.anh);
     nd.innerHTML = '<div class="thanh-lam"><div style="display:flex;align-items:center;gap:12px;min-width:0">' +
       '<a class="nut nho" href="' + quay + '" aria-label="Quay lại">←</a><div style="min-width:0"><h1 style="font-size:18px">' + esc(b.ten_bai) + '</h1>' +
       '<p class="nhan-nho">Hạn ' + esc(MT.hanChu(b.han_nop)) + (luot.length ? ', đã làm ' + luot.length + ' lần, cao nhất ' + Math.max.apply(null, luot.map(function (x) { return x.phan_tram; })) + '%' : '') + '</p></div></div>' +
@@ -321,9 +320,10 @@
     nd.innerHTML = '<p style="margin:16px 0 0"><a href="' + quay + '" style="font-weight:800">← Quay lại</a></p>' +
       '<section class="tieu-de" style="padding-top:8px"><div><h1 style="font-size:clamp(24px,4vw,34px)">' + esc(b.ten_bai) + '</h1><p>Buổi ' + esc(MT.ngayCoThu(b.ngay_buoi)) + ', hạn ' + esc(MT.hanChu(b.han_nop)) + '</p></div></section>' +
       (b.loi_dan ? '<p class="the" style="padding:10px 14px;margin:0 0 12px;background:var(--vang-nen);border-color:#E3C879;font-weight:700">Thầy dặn: ' + esc(b.loi_dan) + '</p>' : '') +
+      (b.noi_dung ? '<article class="the noi-dung-bai" style="max-width:820px;margin-bottom:12px">' + MT.veNoiDung(b.noi_dung) + '</article>' : '') +
       '<div class="the" style="max-width:640px;display:flex;flex-direction:column;gap:12px">' +
-      '<p style="margin:0;font-weight:800">Bước 1. Mở bài và làm</p><a class="nut chinh" href="' + esc(b.link) + '" target="_blank" rel="noopener" style="align-self:flex-start">Mở bài →</a>' +
-      '<p style="margin:6px 0 0;font-weight:800">Bước 2. Chụp màn hình kết quả (hoặc bài làm) rồi gửi lên</p>' +
+      (b.link ? '<p style="margin:0;font-weight:800">Bước 1. Mở bài và làm</p><a class="nut chinh" href="' + esc(b.link) + '" target="_blank" rel="noopener" style="align-self:flex-start">Mở bài →</a>' : '<p style="margin:0;font-weight:800">Bước 1. Làm bài theo lời thầy ở trên</p>') +
+      '<p style="margin:6px 0 0;font-weight:800">Bước 2. Chụp ảnh bài làm (vở, bài chép) hoặc màn hình kết quả rồi gửi lên' + (b.link ? '' : ' (nếu thầy yêu cầu)') + '</p>' +
       '<label class="nut" style="align-self:flex-start;cursor:pointer">📷 Chọn ảnh (tối đa 4)<input type="file" id="chonAnh" accept="image/*" multiple hidden></label>' +
       '<div id="xemAnh" class="luoi-anh">' + (anhCu || []).map(function (u) { return '<a href="' + esc(u) + '" target="_blank" rel="noopener"><img src="' + esc(u) + '" alt="Ảnh đã nộp"></a>'; }).join('') + '</div>' +
       (anhCu && anhCu.length ? '<p class="nhan-nho" style="margin:-4px 0 0">Ảnh em đã nộp. Chọn ảnh mới thì ảnh cũ được thay.</p>' : '') +
@@ -342,28 +342,12 @@
     };
     var nut = $('#nutXong');
     nut.onclick = async function () {
-      if (!anhMoi.length && !(anhCu && anhCu.length) && !$('#ghiChuBai').value.trim()) { MT.thongBao('Em chụp màn hình kết quả rồi chọn ảnh trước khi nộp nhé', 'xau'); return; }
+      if (b.link && !anhMoi.length && !(anhCu && anhCu.length) && !$('#ghiChuBai').value.trim()) { MT.thongBao('Em chụp màn hình kết quả rồi chọn ảnh trước khi nộp nhé', 'xau'); return; }
       nut.disabled = true; nut.textContent = anhMoi.length ? 'Đang gửi ảnh...' : 'Đang nộp...';
       try {
         var yc = { ma_giao: b.ma_giao, ghi_chu: $('#ghiChuBai').value }; if (anhMoi.length) yc.anh = anhMoi;
         await MT.goi('hsDanhDauXong', yc, VAI); duLieu = null; MT.thongBao('Giỏi lắm! Đã nộp bài cho thầy', 'tot'); veLamBai(b.ma_giao);
       } catch (e) { nut.disabled = false; nut.textContent = xong ? 'Nộp lại' : 'Nộp bài'; MT.thongBao(e.message, 'xau'); }
-    };
-  }
-
-  function veBaiNoiDung(b, luot, quay) {
-    var xong = luot.length > 0;
-    nd.innerHTML = '<p style="margin:16px 0 0"><a href="' + quay + '" style="font-weight:800">← Quay lại</a></p>' +
-      '<section class="tieu-de" style="padding-top:8px"><div><h1 style="font-size:clamp(24px,4vw,34px)">' + esc(b.ten_bai) + '</h1><p>Buổi ' + esc(MT.ngayCoThu(b.ngay_buoi)) + ', hạn ' + esc(MT.hanChu(b.han_nop)) + '</p></div></section>' +
-      (b.loi_dan ? '<p class="the" style="padding:10px 14px;margin:0 0 12px;background:var(--vang-nen);border-color:#E3C879;font-weight:700">Thầy dặn: ' + esc(b.loi_dan) + '</p>' : '') +
-      '<article class="the noi-dung-bai" style="max-width:820px">' + MT.veNoiDung(b.noi_dung) + '</article>' +
-      '<div style="max-width:820px;margin-top:14px;display:flex;flex-wrap:wrap;align-items:center;gap:10px">' +
-      (b.cach_cham === 'danh_dau' ? (xong ? '<span class="vien-tron vt-xanh" style="font-size:14px;padding:8px 14px">Em đã làm xong bài này</span>' : '<button class="nut chinh" id="nutXong">Em đã làm xong</button><span class="nhan-nho">Làm hết các phần ở trên rồi bấm nhé.</span>') : '') + '</div>';
-    var nut = $('#nutXong');
-    if (nut) nut.onclick = async function () {
-      nut.disabled = true; nut.textContent = 'Đang lưu...';
-      try { await MT.goi('hsDanhDauXong', { ma_giao: b.ma_giao }, VAI); duLieu = null; MT.thongBao('Giỏi lắm! Đã báo thầy là em làm xong', 'tot'); nut.outerHTML = '<span class="vien-tron vt-xanh" style="font-size:14px;padding:8px 14px">Em đã làm xong bài này</span>'; }
-      catch (e) { nut.disabled = false; nut.textContent = 'Em đã làm xong'; MT.thongBao(e.message, 'xau'); }
     };
   }
 
