@@ -79,3 +79,18 @@ body{background:var(--tim);font-size:14px}
 
 .hop-mo{overflow-y:auto;padding-top:40px}
 .hop-mo .chip input{accent-color:var(--tim)}
+
+.nk-khung{display:flex;flex-direction:column;gap:12px}
+.nk-ds .the{flex-direction:row!important;overflow-x:auto;align-items:stretch}
+.nk-ds .the>div:first-child{flex:none}
+.nk-buoi{flex:none;min-width:138px}
+#nkThem{white-space:nowrap}
+.nk-buoi{display:flex;flex-direction:column;padding:8px 10px;border-radius:12px;background:var(--kem);color:var(--chu);text-decoration:none;font-size:13.5px}
+.nk-buoi span{font-size:12px;color:var(--phu);font-weight:700}
+.nk-buoi[aria-current=true]{background:var(--tim);color:#fff}.nk-buoi[aria-current=true] span{color:#E6E1F2}
+.nk-bang{min-width:900px}
+.nk-bang td{padding:5px 6px;vertical-align:middle}
+.nk-bang select,.nk-bang input:not([type=checkbox]),.nk-bang textarea{font:inherit;font-size:13px;border:1.5px solid #CFC8DE;border-radius:9px;padding:5px 6px;background:#fff;color:var(--chu)}
+.nk-bang textarea{resize:vertical;min-height:32px;line-height:1.35}
+.nk-bang input[type=checkbox]{width:18px;height:18px;accent-color:var(--tim)}
+.cd-luoi{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}

@@ -9,7 +9,7 @@
   // Máy chủ Google mất khoảng 2 đến 3 giây mỗi lần gọi, nên trang hiện bản đã lưu trước,
   // khi bản mới về mà khác thì báo sự kiện 'mt-moi' để trang vẽ lại.
   var KHO = 'mrthinh_kho_';
-  var GHI = { gvLuuLop: 1, gvXoaLop: 1, gvLuuHs: 1, gvXoaHs: 1, nopKetQua: 1, hsDanhDauXong: 1, gvGiaoBai: 1, gvGiaoTrang: 1, gvBoBai: 1, gvHoanBoBai: 1, gvXoaBai: 1, gvDatMatKhau: 1, dangNhap: 1 };
+  var GHI = { gvLuuBuoi: 1, gvXoaBuoi: 1, gvLuuNhatKy: 1, gvLuuCaiDat: 1, gvLuuLop: 1, gvXoaLop: 1, gvLuuHs: 1, gvXoaHs: 1, nopKetQua: 1, hsDanhDauXong: 1, gvGiaoBai: 1, gvGiaoTrang: 1, gvBoBai: 1, gvHoanBoBai: 1, gvXoaBai: 1, gvDatMatKhau: 1, dangNhap: 1 };
   var KHONG_LUU = { hsBai: 1, gvKiemTrung: 1 };
   var BO_NHO = {}, DANG_GOI = {};
   function kho(vai) {
