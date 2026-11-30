@@ -1,0 +1,122 @@
+<!doctype html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Thử bài trước khi giao</title>
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700&family=Nunito:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#FBF6EE;color:#241B3A;font-family:'Nunito',system-ui,sans-serif;font-size:14px}
+header{background:#4A2A7A;color:#fff;padding:16px 20px}
+h1{margin:0;font-family:'Unbounded',sans-serif;font-size:20px}
+header p{margin:4px 0 0;font-weight:700;color:#E4DEFF}
+main{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;padding:16px 20px;max-width:1400px;margin:0 auto}
+@media (max-width:900px){main{grid-template-columns:1fr}}
+.card{background:#fff;border:2px solid #241B3A;border-radius:22px;padding:14px 16px}
+.drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;min-height:110px;border:2px dashed #4A2A7A;border-radius:18px;background:#F7F2FF;text-align:center;font-weight:800;cursor:pointer;padding:12px}
+.drop.on{background:#E9DFF7}
+.drop input{position:absolute;width:1px;height:1px;opacity:0}
+iframe{width:100%;height:640px;border:2px solid #241B3A;border-radius:18px;background:#fff;margin-top:12px}
+h2{margin:0 0 8px;font-family:'Unbounded',sans-serif;font-size:15px;color:#4A2A7A}
+ul.ck{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
+ul.ck li{display:flex;gap:8px;align-items:flex-start;padding:7px 10px;border-radius:12px;font-weight:700}
+.ok{background:#DDF3EA;color:#123B2C}.loi{background:#FCE1E1;color:#8A1C1C}.cho{background:#F3ECDF;color:#4E4766}
+.ok::before{content:'✓';font-weight:800}.loi::before{content:'✗';font-weight:800}.cho::before{content:'…';font-weight:800}
+table{width:100%;border-collapse:collapse;margin-top:8px;font-size:13px}
+th,td{text-align:left;padding:6px 7px;border-bottom:1px solid #EDE4D6;vertical-align:top}
+th{font-size:12px;color:#6B6380}
+.big{font-family:'Unbounded',sans-serif;font-size:26px;font-weight:700}
+.muted{color:#6B6380;font-weight:700}
+pre{white-space:pre-wrap;word-break:break-word;background:#FBF6EE;border-radius:12px;padding:10px;font-size:12px;max-height:240px;overflow:auto}
+</style>
+</head>
+<body>
+<header><h1>Thử bài trước khi giao</h1><p>Kéo file bài vào, làm thử như học sinh, xem web có nhận được điểm không.</p></header>
+<main>
+<section class="card">
+<label class="drop" id="drop">
+<input type="file" id="file" accept=".html,.htm,text/html">
+<span>Kéo file index.html vào đây, hoặc bấm để chọn file</span>
+<span class="muted" id="tenFile">Chưa có file</span>
+</label>
+<iframe id="khung" title="Bài đang thử"></iframe>
+</section>
+<section style="display:flex;flex-direction:column;gap:16px">
+<div class="card"><h2>Kiểm tra chuẩn bài</h2><ul class="ck" id="ck"><li class="cho">Chưa nạp bài</li></ul></div>
+<div class="card"><h2>Kết quả web nhận được</h2><div id="kq"><p class="muted" style="margin:0">Làm thử và bấm Nộp bài trong khung bên trái.</p></div></div>
+</section>
+</main>
+<script>
+var ck = document.getElementById('ck'), kqBox = document.getElementById('kq'), khung = document.getElementById('khung');
+var trangThai = {};
+function dong(lop, chu) { var li = document.createElement('li'); li.className = lop; li.textContent = chu; return li; }
+function veCk() {
+  ck.innerHTML = '';
+  var t = trangThai;
+  ck.appendChild(dong(t.coMa ? 'ok' : 'loi', t.coMa ? 'File có đoạn Chuẩn bài Mr Thinh v1' : 'File thiếu đoạn Chuẩn bài Mr Thinh v1, web sẽ không nhận điểm'));
+  ck.appendChild(dong(t.coGoi ? 'ok' : 'loi', t.coGoi ? 'Bài có gọi guiKetQua khi nộp' : 'Không thấy bài gọi guiKetQua'));
+  ck.appendChild(dong(t.sanSang ? 'ok' : (t.daNap ? 'loi' : 'cho'), t.sanSang ? 'Bài đã báo sẵn sàng với web' : 'Bài chưa báo sẵn sàng với web'));
+  if (!t.ketQua) { ck.appendChild(dong('cho', 'Chưa nhận kết quả: hãy làm thử và nộp bài')); return; }
+  (t.loiKQ.length ? t.loiKQ : []).forEach(function (l) { ck.appendChild(dong('loi', l)); });
+  if (!t.loiKQ.length) ck.appendChild(dong('ok', 'Kết quả đúng chuẩn, đủ ' + t.ketQua.cau.length + ' câu. Bài sẵn sàng để giao.'));
+}
+function kiemKQ(g) {
+  var loi = [];
+  if (typeof g.diem !== 'number') loi.push('Thiếu điểm (diem)');
+  if (typeof g.diem_toi_da !== 'number' || g.diem_toi_da <= 0) loi.push('Thiếu điểm tối đa (diem_toi_da)');
+  if (!Array.isArray(g.cau) || !g.cau.length) { loi.push('Không có kết quả từng câu (cau): tính năng Câu hay sai sẽ không chạy'); return loi; }
+  var ma = {}, thieu = { ma: 0, de: 0, dap_an_dung: 0, em_tra_loi: 0, dung: 0 }, trung = 0;
+  g.cau.forEach(function (c) {
+    c = c || {};
+    if (!c.ma) thieu.ma++; else if (ma[c.ma]) trung++; else ma[c.ma] = 1;
+    if (!c.de) thieu.de++;
+    if (c.dap_an_dung === undefined || c.dap_an_dung === '') thieu.dap_an_dung++;
+    if (c.em_tra_loi === undefined) thieu.em_tra_loi++;
+    if (typeof c.dung !== 'boolean') thieu.dung++;
+  });
+  var ten = { ma: 'mã câu (ma)', de: 'đề câu (de)', dap_an_dung: 'đáp án đúng (dap_an_dung)', em_tra_loi: 'câu trả lời của em (em_tra_loi)', dung: 'đúng/sai (dung)' };
+  Object.keys(thieu).forEach(function (k) { if (thieu[k]) loi.push(thieu[k] + ' câu thiếu ' + ten[k]); });
+  if (trung) loi.push(trung + ' câu bị trùng mã');
+  return loi;
+}
+function esc(s) { var d = document.createElement('div'); d.textContent = s == null ? '' : String(s); return d.innerHTML; }
+function veKQ(g, lan) {
+  var h = '<div style="display:flex;gap:24px;flex-wrap:wrap"><div><div class="muted">Điểm</div><div class="big">' + esc(g.diem) + '/' + esc(g.diem_toi_da) + '</div></div>' +
+    '<div><div class="muted">Thời gian</div><div class="big">' + Math.floor(g.thoi_gian_giay / 60) + 'p ' + (g.thoi_gian_giay % 60) + 's</div></div>' +
+    '<div><div class="muted">Lần nộp</div><div class="big">' + lan + '</div></div></div>';
+  if (Array.isArray(g.cau)) {
+    h += '<table><thead><tr><th>Mã</th><th>Đề</th><th>Đáp án</th><th>Em trả lời</th><th></th></tr></thead><tbody>';
+    g.cau.forEach(function (c) { c = c || {}; h += '<tr><td>' + esc(c.ma) + '</td><td>' + esc(c.de) + '</td><td>' + esc(c.dap_an_dung) + '</td><td>' + esc(c.em_tra_loi) + '</td><td style="font-weight:800;color:' + (c.dung ? '#1F7A55' : '#B42318') + '">' + (c.dung ? 'Đúng' : 'Sai') + '</td></tr>'; });
+    h += '</tbody></table>';
+  }
+  h += '<details style="margin-top:8px"><summary class="muted" style="cursor:pointer">Xem dữ liệu gốc</summary><pre>' + esc(JSON.stringify(g, null, 2)) + '</pre></details>';
+  kqBox.innerHTML = h;
+}
+window.addEventListener('message', function (e) {
+  if (e.source !== khung.contentWindow) return;
+  var g = e.data || {};
+  if (g.loai === 'mrthinh-san-sang') { trangThai.sanSang = true; veCk(); }
+  if (g.loai === 'mrthinh-ket-qua') { trangThai.ketQua = g; trangThai.lan = (trangThai.lan || 0) + 1; trangThai.loiKQ = kiemKQ(g); veCk(); veKQ(g, trangThai.lan); }
+});
+function napFile(f) {
+  if (!f) return;
+  var r = new FileReader();
+  r.onload = function () {
+    var text = String(r.result);
+    trangThai = { daNap: true, coMa: text.indexOf('mrthinh-ket-qua') >= 0 && text.indexOf('CHUẨN BÀI MR THINH v1') >= 0, coGoi: /guiKetQua\s*\(/.test(text.replace(/window\.guiKetQua\s*=/, '')) };
+    document.getElementById('tenFile').textContent = f.name;
+    kqBox.innerHTML = '<p class="muted" style="margin:0">Làm thử và bấm Nộp bài trong khung bên trái.</p>';
+    veCk();
+    khung.srcdoc = text;
+  };
+  r.readAsText(f);
+}
+document.getElementById('file').addEventListener('change', function (e) { napFile(e.target.files[0]); });
+var drop = document.getElementById('drop');
+['dragenter', 'dragover'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.add('on'); }); });
+['dragleave', 'drop'].forEach(function (ev) { drop.addEventListener(ev, function (e) { e.preventDefault(); drop.classList.remove('on'); }); });
+drop.addEventListener('drop', function (e) { napFile(e.dataTransfer.files[0]); });
+</script>
+</body>
+</html>
