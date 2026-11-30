@@ -12,7 +12,7 @@
 
 ## Đưa bản mới lên
 1. Sửa `logic.js`, chạy `node supabase/xay-api.js`, chạy thử (`test-api.js`, các `e2e-*.js`), commit và push.
-2. Triển khai lại Edge Function `api` (verify_jwt = false). Lúc triển khai, index.ts nhập may.js theo đường dẫn raw GitHub ghim đúng mã commit vừa push.
+2. Triển khai lại Edge Function `api` (verify_jwt = false) với một tệp index.ts duy nhất: `import "https://raw.githubusercontent.com/englishwithmrthinh/englishwithmrthinh.github.io/<mã commit>/supabase/functions/api/chay.ts";` (chay.ts tự nhập may.js cùng commit).
 
 ## Tải file bài từ web lên GitHub (tuỳ chọn)
 Thầy tự tạo token GitHub fine-grained (chỉ kho englishwithmrthinh.github.io, quyền Contents: Read and write), rồi vào Supabase > dự án mrthinh-btvn > Edge Functions > Secrets, thêm secret tên `GITHUB_TOKEN`. Không dán token vào chat hay vào mã nguồn.
