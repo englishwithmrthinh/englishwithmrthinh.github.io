@@ -499,11 +499,13 @@
         return '<label class="chip"><input type="checkbox" value="' + t[0] + '"' + (l && l.thu.indexOf(t[0]) >= 0 ? ' checked' : '') + ' style="margin-right:5px">' + t[1] + '</label>';
       }).join('') + '</div></div>' +
       o('lGio', 'Giờ học', l ? l.gio : '', 'placeholder="Ví dụ: 18:00"') +
-      o('lLich', 'Ghi lịch cho học sinh xem (tuỳ chọn)', l ? l.lich : '', 'placeholder="Ví dụ: Thứ Ba và Thứ Sáu, 18:00"'));
+      o('lLich', 'Ghi lịch cho học sinh xem (tuỳ chọn)', l ? l.lich : '', 'placeholder="Ví dụ: Thứ Ba và Thứ Sáu, 18:00"') +
+      o('lSheet', 'Link Google Sheet nhật ký (nếu lớp ghi nhật ký trong Sheet)', l ? l.sheet_nhat_ky : '', 'placeholder="https://docs.google.com/spreadsheets/d/..."') +
+      '<p class="nhan-nho" style="margin:-4px 0 0">Có link thì Nhật ký buổi học của lớp lấy từ Sheet (tab có cột Học sinh, Điểm danh), web chỉ hiện lại.</p>');
     $('[data-luu]', hop).onclick = async function () {
       var thu = [].map.call(hop.querySelectorAll('input[type=checkbox]:checked'), function (x) { return x.value; });
       try {
-        var r = await MT.goi('gvLuuLop', { ma_lop: l ? l.ma_lop : '', ten_lop: l ? l.ten : $('#lTen', hop).value, thu: thu.join(','), gio: $('#lGio', hop).value, lich: $('#lLich', hop).value }, VAI);
+        var r = await MT.goi('gvLuuLop', { ma_lop: l ? l.ma_lop : '', ten_lop: l ? l.ten : $('#lTen', hop).value, thu: thu.join(','), gio: $('#lGio', hop).value, lich: $('#lLich', hop).value, sheet_nhat_ky: $('#lSheet', hop).value }, VAI);
         hop.remove(); MT.thongBao('Đã lưu lớp', 'tot'); duLieu = null; location.hash = '#/lop-hs/' + encodeURIComponent(r.ma_lop); veLopHs(r.ma_lop);
       } catch (e) { hop.loi(e.message); }
     };
@@ -578,16 +580,32 @@
         return '<a class="chip" aria-pressed="' + (l.ma_lop === ma) + '" href="#/nhat-ky/' + encodeURIComponent(l.ma_lop) + '">' + esc(l.ten) + '</a>';
       }).join('') + '</div>';
     if (!ma) { nd.innerHTML = h + '<div class="the">Chưa có lớp.</div>'; return; }
-    var ds = (await MT.goi('gvNhatKy', { ma_lop: ma }, VAI)).buoi;
-    if (!maBuoi && ds.length) maBuoi = ds[0].ma_buoi;
+    var nk = await MT.goi('gvNhatKy', { ma_lop: ma }, VAI), ds = nk.buoi;
+    if (!maBuoi && ds.length) {
+      var hn = MT.homNay(), qua = ds.filter(function (b) { return b.ngay <= hn; });
+      maBuoi = (qua.length ? qua[0] : ds[ds.length - 1]).ma_buoi; // buổi gần nhất đã học
+    }
+    if (nk.sheet) h += '<div class="the" style="display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:12px;background:#EEF8F3">' +
+      '<div><p style="margin:0;font-weight:800">Nhật ký lớp này lấy từ Google Sheet</p><p class="nhan-nho" style="margin:2px 0 0">Thầy (hoặc AI) điền trong Sheet, web tự cập nhật 5 phút một lần' + (nk.lan_dong_bo ? '. Lần gần nhất: ' + esc(MT.ngayNgan(nk.lan_dong_bo.slice(0, 10)) + ' ' + nk.lan_dong_bo.slice(11, 16)) : '. Chưa cập nhật lần nào.') + '</p></div>' +
+      '<div style="display:flex;gap:6px"><a class="nut nho" href="' + esc(nk.sheet) + '" target="_blank" rel="noopener">Mở Google Sheet</a><button class="nut nho chinh" id="nkDongBo">Cập nhật ngay</button></div></div>';
     h += '<div class="nk-khung"><aside class="nk-ds"><div class="the" style="padding:10px;display:flex;flex-direction:column;gap:6px">' +
-      '<div style="display:flex;gap:6px"><input class="o-nhap" type="date" id="nkNgayMoi" value="' + MT.homNay() + '" style="min-height:38px;flex:1"><button class="nut nho chinh" id="nkThem">+ Buổi</button></div>' +
-      (ds.length ? ds.map(function (b) {
+      (nk.sheet ? '' : '<div style="display:flex;gap:6px"><input class="o-nhap" type="date" id="nkNgayMoi" value="' + MT.homNay() + '" style="min-height:38px;flex:1"><button class="nut nho chinh" id="nkThem">+ Buổi</button></div>') +
+      (ds.length ? ds.slice().sort(function (a, b) { return a.ngay < b.ngay ? -1 : 1; }).map(function (b) {
         return '<a class="nk-buoi" aria-current="' + (b.ma_buoi === maBuoi) + '" href="#/nhat-ky/' + encodeURIComponent(ma) + '/' + encodeURIComponent(b.ma_buoi) + '"><b>Buổi ' + esc(b.so_buoi) + '</b> · ' + esc(ngayDep(b.ngay)) +
           '<span>' + (b.da_ghi ? b.co_mat + '/' + b.si_so + ' có mặt' : 'Chưa điểm danh') + '</span></a>';
       }).join('') : '<p class="nhan-nho" style="margin:4px">Chưa có buổi nào. Chọn ngày rồi bấm + Buổi.</p>') + '</div></aside><section class="nk-chinh" id="nkChinh"></section></div>';
     nd.innerHTML = h;
-    $('#nkThem').onclick = async function () {
+    var nutDb = $('#nkDongBo');
+    if (nutDb) nutDb.onclick = async function () {
+      var url = (window.CAU_HINH || {}).DONG_BO; if (!url) return MT.thongBao('Chưa có địa chỉ đồng bộ', 'xau');
+      nutDb.disabled = true; nutDb.textContent = 'Đang lấy từ Sheet...';
+      try {
+        var r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ hanh_dong: 'dongBoNgay' }) }).then(function (x) { return x.json(); });
+        if (!r.ok) throw new Error(r.loi);
+        MT.thongBao('Đã cập nhật từ Sheet', 'tot'); MT.moiKho(VAI, {}); veNhatKy(ma, maBuoi);
+      } catch (e) { MT.thongBao('Chưa cập nhật được: ' + e.message, 'xau'); nutDb.disabled = false; nutDb.textContent = 'Cập nhật ngay'; }
+    };
+    if ($('#nkThem')) $('#nkThem').onclick = async function () {
       try { var r = await MT.goi('gvLuuBuoi', { ma_lop: ma, ngay: $('#nkNgayMoi').value, noi_dung: 'Bài học:\nBTVN 1:\nBTVN 2:' }, VAI); location.hash = '#/nhat-ky/' + encodeURIComponent(ma) + '/' + encodeURIComponent(r.ma_buoi); }
       catch (e) { MT.thongBao(e.message, 'xau'); }
     };
@@ -621,6 +639,17 @@
     });
     h += '</tbody></table><datalist id="nkYThuc"><option>Tốt</option><option>Khá</option><option>Chưa tập trung</option><option>Nói chuyện riêng</option></datalist></div>';
     c.innerHTML = h;
+    if (b.tu_sheet) {
+      c.classList.add('nk-chi-xem');
+      c.querySelectorAll('[data-c], #nkNoiDung, #nkNgay').forEach(function (x) { x.disabled = true; });
+      ['#nkCoMat', '#nkXoa'].forEach(function (k) { var x = $(k, c); if (x) x.remove(); });
+      var ghiChu = $('label.nhan-o span.nhan-nho', c); if (ghiChu) ghiChu.textContent = '(sửa trong Google Sheet)';
+      $('#nkChep').onclick = function () {
+        var dong = [].map.call(c.querySelectorAll('tr[data-hs]'), function (tr) { var g = {}; tr.querySelectorAll('[data-c]').forEach(function (x) { g[x.dataset.c] = x.value; }); var t = $('td', tr).textContent; var x = [g.diem_danh, g.kt_dau_gio && 'KT ' + g.kt_dau_gio, g.nhan_xet].filter(Boolean).join('. '); return x ? t + ': ' + x : ''; }).filter(Boolean);
+        MT.chep('Buổi ' + b.so_buoi + ' (' + ngayDep(b.ngay) + ')\n' + dong.join('\n'));
+      };
+      return;
+    }
     // Tự lưu: mỗi dòng gom thay đổi, 0,7 giây sau lần gõ cuối thì gửi
     var cho = {}, hen = null;
     function giaTri(tr) { var o = { ma_hs: tr.dataset.hs }; tr.querySelectorAll('[data-c]').forEach(function (x) { o[x.dataset.c] = x.type === 'checkbox' ? (x.checked ? 'co' : '') : x.value; }); return o; }

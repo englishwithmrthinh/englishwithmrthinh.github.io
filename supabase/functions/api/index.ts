@@ -37,11 +37,13 @@ function taoNen(bm: Record<string, string>) {
   return {
     nap: async (ds: string[]) => Object.fromEntries(await Promise.all(ds.map(async (t) => [t, await docBang(t)]))),
     ghi: async (thayDoi: { loai: string; ten: string; hang?: object; id?: number; doi?: object }[]) => {
-      const them: Record<string, object[]> = {};
+      // Xoá trước (gom theo bảng), rồi thêm (gom theo bảng), rồi sửa từng dòng
+      const xoa: Record<string, number[]> = {}, them: Record<string, object[]> = {};
+      thayDoi.filter((g) => g.loai === 'xoa').forEach((g) => (xoa[g.ten] = xoa[g.ten] || []).push(g.id!));
+      for (const t of Object.keys(xoa)) for (let i = 0; i < xoa[t].length; i += 200) await hoi(encodeURIComponent(t) + '?id=in.(' + xoa[t].slice(i, i + 200).join(',') + ')', { method: 'DELETE', headers: { Prefer: 'return=minimal' } });
       thayDoi.filter((g) => g.loai === 'them').forEach((g) => (them[g.ten] = them[g.ten] || []).push(g.hang!));
       for (const t of Object.keys(them)) await hoi(encodeURIComponent(t), { method: 'POST', body: JSON.stringify(them[t]), headers: { Prefer: 'return=minimal' } });
       for (const g of thayDoi.filter((g) => g.loai === 'sua')) await hoi(encodeURIComponent(g.ten) + '?id=eq.' + g.id, { method: 'PATCH', body: JSON.stringify(g.doi), headers: { Prefer: 'return=minimal' } });
-      for (const g of thayDoi.filter((g) => g.loai === 'xoa')) await hoi(encodeURIComponent(g.ten) + '?id=eq.' + g.id, { method: 'DELETE', headers: { Prefer: 'return=minimal' } });
     },
     bien: (k: string) => Deno.env.get(k) || bm[k] || '',
     hmac: (s: string, k: string) => createHmac('sha256', k).update(s, 'utf8').digest('base64url'),

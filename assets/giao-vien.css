@@ -94,3 +94,5 @@ body{background:var(--tim);font-size:14px}
 .nk-bang textarea{resize:vertical;min-height:32px;line-height:1.35}
 .nk-bang input[type=checkbox]{width:18px;height:18px;accent-color:var(--tim)}
 .cd-luoi{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:12px}
+.nk-chi-xem select:disabled,.nk-chi-xem input:disabled,.nk-chi-xem textarea:disabled{opacity:1;color:var(--chu);-webkit-text-fill-color:var(--chu);appearance:none;-webkit-appearance:none;cursor:default}
+.nk-chi-xem input[type=checkbox]:disabled{appearance:auto;-webkit-appearance:auto}
