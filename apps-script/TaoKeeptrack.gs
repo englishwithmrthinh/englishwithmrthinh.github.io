@@ -35,7 +35,7 @@ function taoKeeptrackChay_(tenLop, hs, soBuoi, buoc, idCo) {
   var N = Math.max(hs.length, 1);
   // idCo: điền vào file có sẵn (file trống tạo từ Google Drive), không có thì tạo file mới
   var so = idCo ? SpreadsheetApp.openById(idCo) : SpreadsheetApp.create('Keeptrack lớp ' + tenLop + ' 2026 - 2027');
-  so.setSpreadsheetLocale('vi_VN');
+  so.setSpreadsheetLocale('en_US'); // công thức viết kiểu en_US (dấu phẩy); đổi sang vi_VN ở cuối, Google tự đổi công thức theo
   so.setSpreadsheetTimeZone('Asia/Ho_Chi_Minh');
   var nk = so.getSheets()[0]; nk.setName('Nhật ký buổi học');
   var TIM = '#4A2A7A', KEM = '#FBF6EE';
@@ -150,6 +150,8 @@ function taoKeeptrackChay_(tenLop, hs, soBuoi, buoc, idCo) {
   no.setFrozenRows(3); no.setColumnWidths(1, 7, 110);
 
   so.setActiveSheet(nk);
+  SpreadsheetApp.flush();
+  so.setSpreadsheetLocale('vi_VN');
   return so.getId();
 }
 
@@ -170,4 +172,21 @@ function dienKeeptrackVao(ds) {
   Logger.log(kq.join('\n'));
   dongBoNhatKy(true);
   return kq.join('\n');
+}
+
+/** Sửa công thức bị #ERROR! do đặt ngôn ngữ vi_VN trước khi ghi công thức (lỗi bản đầu). */
+function suaCongThucKeeptrack_(id) {
+  var so = SpreadsheetApp.openById(id);
+  so.setSpreadsheetLocale('en_US');
+  SpreadsheetApp.flush();
+  var nk = so.getSheetByName('Nhật ký buổi học'), n = nk.getLastRow() - 3;
+  [[2, 1], [13, 2], [19, 1]].forEach(function (c) { var g = nk.getRange(4, c[0], n, c[1]); g.setFormulas(g.getFormulas()); });
+  var th = so.getSheetByName('Tổng hợp'); if (th.getLastRow() >= 4) { var g2 = th.getRange(4, 3, th.getLastRow() - 3, 7); g2.setFormulas(g2.getFormulas()); }
+  var no = so.getSheetByName('Bài còn nợ'); var g3 = no.getRange(4, 1, 1, 7); g3.setFormulas(g3.getFormulas());
+  SpreadsheetApp.flush();
+  so.setSpreadsheetLocale('vi_VN');
+}
+function suaCongThucGB() {
+  ['1TPZsBI8Bp_80u_xl0IrtLNYwuIalNn1pcABbVZrJ5Io', '1t_yMA7urbuOJwBWT3365jdRJ7HhaHsklFxJ4WaEsw7I', '186SvaBuNhBTUk7DzVgo97uQN_kmmxqfWyLe8b5nRRVA'].forEach(suaCongThucKeeptrack_);
+  return 'xong';
 }
