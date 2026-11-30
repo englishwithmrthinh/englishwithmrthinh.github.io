@@ -761,7 +761,10 @@ var API = {
     if (!String(yc.ten_bai || '').trim()) loi_('Chưa có tên trang (ví dụ: Bài tập buổi 30/11)');
     var noiDung = String(yc.noi_dung || ''), ds = Array.isArray(yc.bai) ? yc.bai : [];
     if (noiDung.length > 45000) loi_('Nội dung quá dài (tối đa khoảng 45.000 ký tự)');
-    if (!ds.length) loi_('Trang chưa có bài tập nào');
+    var taiLieu = yc.tai_lieu === true; // trang chỉ để xem (ôn tập, mở rộng): không có bài, không tính vào thống kê
+    if (taiLieu) ds = [];
+    if (!ds.length && !taiLieu) loi_('Trang chưa có bài tập nào');
+    if (taiLieu && !noiDung.replace(/<[^>]*>/g, '').trim() && noiDung.indexOf('href=') < 0) loi_('Chưa có nội dung');
     if (ds.length > 15) loi_('Một trang tối đa 15 bài');
     // Kiểm tra hết trước, rồi mới đưa file lên
     ds.forEach(function (b, i) {
@@ -788,7 +791,7 @@ var API = {
       noiDung = noiDung.split('data-bai="' + String(b.tam || '').replace(/[^a-z0-9]/gi, '') + '"').join('data-bai="' + g.ma_giao + '"');
       return g;
     });
-    var trang = { ma_giao: maTrang, ma_bai: 'trang', ten_bai: String(yc.ten_bai).trim(), link: '', nhan: 'Trang buổi học', ma_lop: lop.ma_lop, hoc_sinh: hs,
+    var trang = { ma_giao: maTrang, ma_bai: 'trang', ten_bai: String(yc.ten_bai).trim(), link: '', nhan: taiLieu ? 'Tài liệu' : 'Trang buổi học', ma_lop: lop.ma_lop, hoc_sinh: hs,
       ngay_buoi: ngayBuoi, han_nop: han, cach_cham: 'trang', loi_dan: '', ngay_tao: luc, trang_thai: 'dang_giao', noi_dung: noiDung, thuoc_trang: '' };
     themNhieu_('BaiGiao', [trang].concat(hang));
     var r = moTaBai_(trang); r.bai = hang.map(moTaBai_);
@@ -928,7 +931,7 @@ function trangHocSinh_(maHs) {
 function moTaTrang_(t, giao, daMoTa) {
   var con = giao.filter(function (g) { return g.thuoc_trang === t.ma_giao; }).map(function (g) { return g.ma_giao; });
   var trangThai = (daMoTa || []).filter(function (b) { return con.indexOf(b.ma_giao) >= 0; });
-  return { ma_giao: t.ma_giao, ten_bai: t.ten_bai, ngay_buoi: ngay_(t.ngay_buoi), han_nop: ngay_(t.han_nop), so_bai: con.length,
+  return { ma_giao: t.ma_giao, ten_bai: t.ten_bai, ngay_buoi: ngay_(t.ngay_buoi), han_nop: ngay_(t.han_nop), so_bai: con.length, tai_lieu: !con.length,
     con_lam: trangThai.filter(function (b) { return !b.so_luot; }).length };
 }
 function ketQuaThang_(maHs, thang) {

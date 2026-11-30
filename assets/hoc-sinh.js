@@ -223,6 +223,8 @@
     if (trangs.length) {
       h += '<h2 style="font-size:19px;margin-bottom:10px">Trang buổi học</h2><div class="luoi-trang">' + trangs.map(function (t) {
         var xong = !t.con_lam;
+        if (t.tai_lieu || !t.so_bai) return '<a class="the-trang xong" href="#/trang/' + encodeURIComponent(t.ma_giao) + '"><span class="vien-tron vt-xam">Buổi ' + esc(MT.ngayCoThu(t.ngay_buoi)) + '</span>' +
+          '<b>' + esc(t.ten_bai) + '</b><span class="nhan-nho">Tài liệu ôn tập, mở rộng. Không phải bài tập, không tính điểm.</span><span class="nut nho" style="align-self:flex-start">Xem →</span></a>';
         return '<a class="the-trang' + (xong ? ' xong' : '') + '" href="#/trang/' + encodeURIComponent(t.ma_giao) + '"><span class="vien-tron ' + (xong ? 'vt-xanh' : 'vt-den') + '">Buổi ' + esc(MT.ngayCoThu(t.ngay_buoi)) + '</span>' +
           '<b>' + esc(t.ten_bai) + '</b><span class="tt-dong"><span><span class="nhan-nho">Bài tập</span><span class="so-to" style="font-size:22px">' + t.so_bai + ' bài</span></span>' +
           '<span><span class="nhan-nho">' + (xong ? 'Trạng thái' : 'Còn phải làm') + '</span><span style="display:block;font-weight:800;font-size:16px;color:' + (xong ? '#1F7A55' : 'var(--cam-dam)') + '">' + (xong ? 'Đã làm hết' : t.con_lam + ' bài') + '</span></span></span>' +
@@ -280,11 +282,11 @@
     var r = await MT.goi('hsTrang', { ma_giao: ma }, VAI);
     var t = r.trang, theoMa = {};
     r.bai.forEach(function (b) { theoMa[b.ma_giao] = b; });
-    var con = r.bai.filter(function (b) { return !b.so_luot; }).length;
+    var con = r.bai.filter(function (b) { return !b.so_luot; }).length, tl = !r.bai.length;
     nd.innerHTML = '<p style="margin:16px 0 0"><a href="' + (t.rieng ? '#/lop/bo-tro' : '#/lop/' + encodeURIComponent(t.ma_lop)) + '" style="font-weight:800">← Quay lại</a></p>' +
-      '<section class="tieu-de" style="padding-top:8px"><div><h1 style="font-size:clamp(24px,4vw,36px)">' + esc(t.ten_bai) + '</h1><p>Buổi ' + esc(MT.ngayCoThu(t.ngay_buoi)) + ', hạn ' + esc(MT.hanChu(t.han_nop)) + '</p></div>' +
-      '<div style="text-align:right"><p class="nhan-nho">Còn phải làm</p><p class="so-to" style="font-size:24px;color:' + (con ? 'var(--cam-dam)' : '#1F7A55') + '">' + (con ? con + '/' + r.bai.length + ' bài' : 'Xong hết') + '</p></div></section>' +
-      '<article class="the noi-dung-bai trang-buoi" id="trangND">' + MT.veNoiDung(t.noi_dung) + '</article>';
+      '<section class="tieu-de" style="padding-top:8px"><div><h1 style="font-size:clamp(24px,4vw,36px)">' + esc(t.ten_bai) + '</h1><p>Buổi ' + esc(MT.ngayCoThu(t.ngay_buoi)) + (tl ? ', tài liệu ôn tập, mở rộng' : ', hạn ' + esc(MT.hanChu(t.han_nop))) + '</p></div>' +
+      (tl ? '' : '<div style="text-align:right"><p class="nhan-nho">Còn phải làm</p><p class="so-to" style="font-size:24px;color:' + (con ? 'var(--cam-dam)' : '#1F7A55') + '">' + (con ? con + '/' + r.bai.length + ' bài' : 'Xong hết') + '</p></div>') + '</section>' +
+      '<article class="the noi-dung-bai trang-buoi" id="trangND">' + MT.veNoiDung(t.noi_dung, 'Mở →') + '</article>';
     var daDat = {};
     nd.querySelectorAll('#trangND span[data-bai]').forEach(function (sp) {
       var b = theoMa[sp.getAttribute('data-bai')];

@@ -145,13 +145,13 @@
     return goc.innerHTML;
   }
   // Nội dung cho học sinh xem: mỗi link thành nút "Vào làm".
-  function veNoiDung(html) {
+  function veNoiDung(html, chuNut) { // chuNut: chữ trên nút link (mặc định "Vào làm →"; tài liệu dùng "Mở →")
     var box = document.createElement('div'); box.innerHTML = lamSach(html);
     box.querySelectorAll('a').forEach(function (a) {
       var ten = a.textContent.trim(), url = a.getAttribute('href');
       var nut = document.createElement('a');
       nut.className = 'nut-lam'; nut.href = url; nut.target = '_blank'; nut.rel = 'noopener';
-      nut.innerHTML = '<span>' + esc(ten && ten !== url ? ten : 'Mở bài') + '</span><b>Vào làm →</b>';
+      nut.innerHTML = '<span>' + esc(ten && ten !== url ? ten : (chuNut ? 'Mở tài liệu' : 'Mở bài')) + '</span><b>' + esc(chuNut || 'Vào làm →') + '</b>';
       a.replaceWith(nut);
     });
     return box.innerHTML;

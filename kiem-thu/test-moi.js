@@ -44,4 +44,14 @@ const c1 = r.du_lieu.cau.find(c => c.ma_cau === 'c1'); kt('c1 0% luot dau', c1 &
 kt('ds bai co pt', r.du_lieu.bai.find(b => b.ma_giao === 'mau-g1').pt_dung != null, r.du_lieu.bai);
 kt('xoa kt', env.goi('gvXoaKiemTra', { token: t, ma_kt: mk }).ok && !env.db.DiemKT.length);
 kt('hs khong goi gv', !env.goi('gvKiemTra', { token: tAn, ma_lop: 'mau-builder' }).ok);
+// tài liệu ôn tập (trang không có bài): không tính vào kết quả tháng
+const soBaiTruoc = env.goi('hsKetQua', { token: tAn, thang: TH }).du_lieu.find(x => x.ma_lop === 'mau-builder').so_bai;
+kt('trang thuong van can bai', !env.goi('gvGiaoTrang', { token: t, ma_lop: 'mau-builder', ten_bai: 'x', noi_dung: '<p>a</p>', bai: [] }).ok);
+kt('tai lieu rong bi chan', !env.goi('gvGiaoTrang', { token: t, ma_lop: 'mau-builder', ten_bai: 'x', noi_dung: '', bai: [], tai_lieu: true }).ok);
+r = env.goi('gvGiaoTrang', { token: t, ma_lop: 'mau-builder', ten_bai: 'Review Unit 2', noi_dung: '<p><a href="https://vd.com">Ôn tập</a></p>', bai: [{ ten_bai: 'lén', link: 'https://x.com' }], tai_lieu: true }); kt('giao tai lieu', r.ok && r.du_lieu.bai.length === 0, r);
+const mtl = r.du_lieu.ma_giao;
+kt('tai lieu khong tinh', env.goi('hsKetQua', { token: tAn, thang: TH }).du_lieu.find(x => x.ma_lop === 'mau-builder').so_bai === soBaiTruoc);
+const tc = env.goi('hsTrangChu', { token: tAn }).du_lieu.lop.find(l => l.ma_lop === 'mau-builder').trang.find(x => x.ma_giao === mtl);
+kt('hs thay tai lieu', tc && tc.tai_lieu === true && tc.so_bai === 0, tc);
+kt('mo trang tai lieu', env.goi('hsTrang', { token: tAn, ma_giao: mtl }).du_lieu.bai.length === 0);
 console.log(`Đúng ${ok}, sai ${fail}`);
