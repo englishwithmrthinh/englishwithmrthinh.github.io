@@ -32,6 +32,8 @@ function trang_(ten) {
   var sh = so_().getSheetByName(ten);
   if (!sh) {
     sh = so_().insertSheet(ten);
+    // Giữ số 0 ở đầu (mật khẩu, số điện thoại): các tab này lưu dạng chữ
+    if (['CaiDat', 'Lop', 'HocSinh', 'PhuHuynh', 'BaiGiao', 'BoBai', 'HocPhi'].indexOf(ten) >= 0) sh.getRange(1, 1, sh.getMaxRows(), sh.getMaxColumns()).setNumberFormat('@');
     sh.getRange(1, 1, 1, BANG[ten].length).setValues([BANG[ten]]).setFontWeight('bold');
     sh.setFrozenRows(1);
   }
@@ -90,6 +92,7 @@ function ds_(s) { return String(s || '').split(',').map(function (x) { return x.
 function maMoi_(tienTo) { return tienTo + Utilities.getUuid().replace(/-/g, '').slice(0, 10); }
 function loi_(m) { var e = new Error(m); e.nguoiDung = true; throw e; }
 function chuan_(s) { return String(s || '').trim().toLowerCase(); }
+function khopMa_(luu, nhap) { luu = String(luu == null ? '' : luu).trim(); nhap = String(nhap || '').trim(); return !!luu && (luu === nhap || (/^\d+$/.test(luu) && /^0+\d+$/.test(nhap) && Number(nhap) === Number(luu))); }
 function pt_(r) { return (r.phan_tram === '' || r.phan_tram == null) ? null : Number(r.phan_tram); }
 function maxPt_(ds) { var v = ds.map(pt_).filter(function (x) { return x !== null; }); return v.length ? Math.max.apply(null, v) : null; }
 
@@ -144,14 +147,14 @@ var API = {
     }
     if (vai === 'hs') {
       var hs = doc_('HocSinh').filter(function (x) { return chuan_(x.ten_dang_nhap) === ten; })[0];
-      if (!hs || String(hs.mat_khau).trim() !== mk) loi_('Sai tên đăng nhập hoặc mật khẩu');
+      if (!hs || !khopMa_(hs.mat_khau, mk)) loi_('Sai tên đăng nhập hoặc mật khẩu');
       sua_('HocSinh', hs._dong, { lan_vao_cuoi: bayGio_() });
       return { token: taoToken_('hs', hs.ma_hs), ten: hs.ten_goi || hs.ho_ten };
     }
     if (vai === 'ph') {
       var sdt = String(yc.ten || '').replace(/\D/g, '');
-      var ph = doc_('PhuHuynh').filter(function (x) { return String(x.sdt).replace(/\D/g, '') === sdt; })[0];
-      if (!ph || String(ph.mat_khau).trim() !== mk) loi_('Sai số điện thoại hoặc mật khẩu');
+      var ph = doc_('PhuHuynh').filter(function (x) { var s2 = String(x.sdt).replace(/\D/g, ''); return s2 === sdt || '0' + s2 === sdt; })[0];
+      if (!ph || !khopMa_(ph.mat_khau, mk)) loi_('Sai số điện thoại hoặc mật khẩu');
       sua_('PhuHuynh', ph._dong, { lan_vao_cuoi: bayGio_() });
       return { token: taoToken_('ph', ph.ma_ph), ten: ph.ho_ten };
     }
