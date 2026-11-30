@@ -574,7 +574,7 @@ var API = {
           if (daBo_(g.ma_giao, h.ma_hs)) return { trang_thai: 'da_bo' };
           var kq = doc_('KetQua').filter(function (r) { return r.ma_giao === g.ma_giao && r.ma_hs === h.ma_hs; });
           if (!kq.length) return { trang_thai: (ngay_(g.han_nop) && ngay_(g.han_nop) < hom) ? 'qua_han' : 'chua_lam' };
-          return { trang_thai: 'da_lam', luot: kq.length, phan_tram_dau: pt_(kq[0]), phan_tram_cao: maxPt_(kq), thoi_gian_giay: Number(kq[0].thoi_gian_giay) || 0, ghi_chu: kq[kq.length - 1].ghi_chu || '', luc: kq[kq.length - 1].thoi_diem };
+          return { trang_thai: 'da_lam', luot: kq.length, phan_tram_dau: pt_(kq[0]), phan_tram_cao: maxPt_(kq), thoi_gian_giay: Number(kq[0].thoi_gian_giay) || 0, ghi_chu: kq[kq.length - 1].ghi_chu || '', luc: kq[kq.length - 1].thoi_diem, so_anh: ds_(kq[kq.length - 1].anh).length };
         }) };
       })
     };
