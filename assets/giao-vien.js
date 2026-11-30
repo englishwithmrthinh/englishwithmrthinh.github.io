@@ -142,8 +142,8 @@
     var web = (d.web_goc || location.origin).replace(/\/+$/, '');
     nd.innerHTML = '<div class="dau-gv"><h1>Giao bài mới</h1></div><form id="fGiao" class="form-gv" novalidate>' +
       '<div class="the">' +
-      '<div><p class="nhan-o" style="margin-bottom:5px">Giao cho lớp</p><div id="chonLop" style="display:flex;flex-wrap:wrap;gap:6px"></div></div>' +
-      '<div><p class="nhan-o" style="margin-bottom:5px">Ai làm</p><div style="display:flex;gap:6px"><button type="button" class="chip" data-ai="ca_lop">Cả lớp</button><button type="button" class="chip" data-ai="tung_em">Chọn từng em</button></div><div id="dsEm" class="an" style="display:flex;flex-wrap:wrap;gap:6px;margin-top:8px"></div></div>' +
+      '<div id="phanLop"><p class="nhan-o" style="margin-bottom:5px">Giao cho lớp</p><div id="chonLop" style="display:flex;flex-wrap:wrap;gap:6px"></div></div>' +
+      '<div><p class="nhan-o" style="margin-bottom:5px">Ai làm</p><div style="display:flex;gap:6px"><button type="button" class="chip" data-ai="ca_lop">Cả lớp</button><button type="button" class="chip" data-ai="tung_em">Chọn từng em</button></div><div id="dsEm" class="an" style="display:flex;flex-direction:column;gap:10px;margin-top:8px"></div></div>' +
       '<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px"><label class="nhan-o">Bài của buổi<input class="o-nhap" type="date" id="gNgay" value="' + MT.homNay() + '"></label>' +
       '<label class="nhan-o">Hạn nộp<input class="o-nhap" type="date" id="gHan"></label></div>' +
       '<p class="nhan-nho" style="margin-top:-6px">Bài tính cho buổi đã chọn. Để trống hạn nộp thì web tự đặt là trước buổi học tiếp theo.</p>' +
@@ -172,19 +172,32 @@
       var coBlock = tt.cach === 'noi_dung' && !!$('#soan').querySelector('span[data-bai]');
       $('#phanLoai').classList.toggle('an', tt.cach === 'file' || coBlock);
       $('#gHan').disabled = tt.loai === 'tai_lieu' && tt.cach !== 'file' && !coBlock;
-      var hs = d.hoc_sinh.filter(function (h) { return h.lop.indexOf(tt.lop) >= 0; });
-      $('#dsEm').innerHTML = hs.map(function (h) { return '<button type="button" class="chip" data-em="' + esc(h.ma_hs) + '" aria-pressed="' + (tt.em.indexOf(h.ma_hs) >= 0) + '">' + esc(h.ho_ten) + '</button>'; }).join('') || '<span class="nhan-nho">Lớp chưa có học sinh</span>';
+      var thuTu = d.lop.filter(function (l) { return l.ma_lop === tt.lop; }).concat(d.lop.filter(function (l) { return l.ma_lop !== tt.lop; }));
+      $('#dsEm').innerHTML = '<p class="nhan-nho" style="margin:0">Chọn em ở bất kỳ lớp nào. ' + (tt.em.length ? '<b style="color:var(--tim)">Đã chọn ' + tt.em.length + ' em' + (demLop() > 1 ? ' ở ' + demLop() + ' lớp' : '') + '</b>' : '') + '</p>' +
+        thuTu.map(function (l) {
+          var hs = d.hoc_sinh.filter(function (h) { return h.lop.indexOf(l.ma_lop) >= 0; });
+          if (!hs.length) return '';
+          return '<div><p class="nhan-o" style="margin-bottom:4px">' + esc(l.ten) + '</p><div style="display:flex;flex-wrap:wrap;gap:6px">' + hs.map(function (h) {
+            var k = l.ma_lop + '|' + h.ma_hs;
+            return '<button type="button" class="chip" data-em="' + esc(k) + '" aria-pressed="' + (tt.em.indexOf(k) >= 0) + '">' + esc(h.ho_ten) + '</button>';
+          }).join('') + '</div></div>';
+        }).join('');
       $('#dsEm').classList.toggle('an', tt.choAi !== 'tung_em');
+      $('#phanLop').classList.toggle('an', tt.choAi === 'tung_em');
       $('#phanFile').classList.toggle('an', tt.cach !== 'file'); $('#phanLink').classList.toggle('an', tt.cach !== 'link'); $('#phanNoiDung').classList.toggle('an', tt.cach !== 'noi_dung');
       $('#nhanTenBai').textContent = tt.cach === 'noi_dung' ? 'Tên trang (ví dụ: Bài tập về nhà buổi 30/11)' : 'Tên bài';
     }
+    function nhomEm() { // { ma_lop: [ma_hs] } theo các em đã chọn
+      var n = {}; tt.em.forEach(function (k) { var p = k.split('|'); (n[p[0]] = n[p[0]] || []).push(p[1]); }); return n;
+    }
+    function demLop() { return Object.keys(nhomEm()).length; }
     veChon();
     var baiTrong = {}, demTam = 0;
     ganSoan($('#soan'), $('#thanhSoan'), function (info) { var tam = 'tam' + (++demTam) + Date.now().toString(36); baiTrong[tam] = info; return tam; });
     $('#soan').addEventListener('input', function () { veChon(); }); // có/không có khối + Bài tập thì ẩn/hiện lựa chọn loại
     nd.addEventListener('click', function (ev) {
       var b = ev.target.closest('button'); if (!b || !nd.contains(b) || b.closest('#thanhSoan')) return;
-      if (b.dataset.lop) { tt.lop = b.dataset.lop; tt.em = []; }
+      if (b.dataset.lop) tt.lop = b.dataset.lop;
       else if (b.dataset.nhan) tt.nhan = b.dataset.nhan;
       else if (b.dataset.ai) tt.choAi = b.dataset.ai;
       else if (b.dataset.cach) tt.cach = b.dataset.cach;
@@ -227,7 +240,7 @@
       if (!tt.lop) return bao('Chưa chọn lớp');
       if (tt.choAi === 'tung_em' && !tt.em.length) return bao('Chưa chọn em nào');
       if (!$('#gTen').value.trim()) return bao('Chưa có tên bài');
-      var yc = { ma_lop: tt.lop, hoc_sinh: tt.choAi === 'tung_em' ? tt.em : [], ngay_buoi: $('#gNgay').value, han_nop: $('#gHan').value, ten_bai: $('#gTen').value.trim(), nhan: tt.nhan, loi_dan: $('#gDan').value.trim() };
+      var yc = { ma_lop: tt.lop, hoc_sinh: [], ngay_buoi: $('#gNgay').value, han_nop: $('#gHan').value, ten_bai: $('#gTen').value.trim(), nhan: tt.nhan, loi_dan: $('#gDan').value.trim() };
       if (tt.cach === 'file') {
         if (!tt.file) return bao('Chưa chọn file bài');
         var l = MT.kiemChuan(tt.file); if (l.length) return bao(l[0]);
@@ -253,20 +266,33 @@
         } else yc.link = $('#gLink').value.trim();
       }
       if (yc.tai_lieu) { yc.han_nop = ''; yc.noi_dung = yc.noi_dung + (tt.cach === 'noi_dung' && yc.loi_dan ? '<p>' + esc(yc.loi_dan) + '</p>' : ''); }
+      var nhom = tt.choAi === 'tung_em' ? nhomEm() : {}; if (tt.choAi !== 'tung_em') nhom[tt.lop] = [];
+      var cacLop = Object.keys(nhom);
       nut.disabled = true; nut.textContent = tt.cach === 'file' ? 'Đang đưa bài lên...' : 'Đang giao...';
       try {
         var laTrang = !!yc.laTrang; delete yc.laTrang;
-        var g = await MT.goi(laTrang ? 'gvGiaoTrang' : 'gvGiaoBai', yc, VAI);
-        if (laTrang) g.link = web + '/#/trang/' + g.ma_giao;
+        var kq = [];
+        for (var iL = 0; iL < cacLop.length; iL++) { // mỗi lớp một bản, chỉ các em đã chọn ở lớp đó thấy
+          var yc1 = Object.assign({}, yc, { ma_lop: cacLop[iL], hoc_sinh: nhom[cacLop[iL]] });
+          var g1 = await MT.goi(laTrang ? 'gvGiaoTrang' : 'gvGiaoBai', yc1, VAI);
+          if (laTrang) g1.link = web + '/#/trang/' + g1.ma_giao;
+          kq.push(g1);
+          if (iL === 0) { // file chỉ đưa lên GitHub một lần, các lớp sau dùng link đã có
+            if (yc.file_html) { delete yc.file_html; delete yc.ma_bai; yc.link = g1.link; }
+            if (yc.bai) yc.bai = yc.bai.map(function (b, j) { if (!b.file_html) return b; var c = Object.assign({}, b); delete c.file_html; delete c.ma_bai; c.link = g1.bai[j].link; return c; });
+          }
+        }
+        var g = kq[0];
         $('#ketQuaGiao').innerHTML = '<div class="the" style="background:var(--xanh-nen);display:flex;flex-direction:column;gap:8px"><h2 style="font-size:17px;color:var(--xanh-chu)">' + (yc.tai_lieu ? 'Đã gửi tài liệu (không tính là bài tập)' : laTrang ? 'Đã giao trang buổi học, ' + g.bai.length + ' bài' : 'Đã giao bài') + '</h2>' +
-          '<p style="margin:0;font-weight:800">' + esc(g.ten_bai) + '</p><p class="nhan-nho" style="color:var(--xanh-chu)">' + esc(tenLop(g.ma_lop)) + ', buổi ' + esc(MT.ngayCoThu(g.ngay_buoi)) + (yc.tai_lieu ? '' : ', hạn ' + esc(MT.ngayCoThu(g.han_nop))) + '</p>' +
-          (g.link ? '<p style="margin:0;word-break:break-all"><a href="' + esc(g.link) + '" target="_blank" rel="noopener">' + esc(g.link) + '</a></p>' : '<p style="margin:0;font-weight:700">Học sinh xem nội dung ngay trong web.</p>') +
+          '<p style="margin:0;font-weight:800">' + esc(g.ten_bai) + '</p>' + (tt.choAi === 'tung_em' ? '<p style="margin:0;font-weight:700">Giao riêng cho ' + tt.em.length + ' em: ' + kq.map(function (x) { return esc(tenLop(x.ma_lop)) + ' (' + nhom[x.ma_lop].length + ' em)'; }).join(', ') + '</p>' : '') +
+          '<p class="nhan-nho" style="color:var(--xanh-chu)">' + (kq.length > 1 ? '' : esc(tenLop(g.ma_lop)) + ', ') + 'buổi ' + esc(MT.ngayCoThu(g.ngay_buoi)) + (yc.tai_lieu ? '' : ', hạn ' + esc(MT.ngayCoThu(g.han_nop))) + '</p>' +
+          (g.link ? kq.map(function (x) { return '<p style="margin:0;word-break:break-all">' + (kq.length > 1 && laTrang ? esc(tenLop(x.ma_lop)) + ': ' : '') + '<a href="' + esc(x.link) + '" target="_blank" rel="noopener">' + esc(x.link) + '</a></p>'; }).filter(function (x, i) { return laTrang || i === 0; }).join('') : '<p style="margin:0;font-weight:700">Học sinh xem nội dung ngay trong web.</p>') +
           (tt.cach === 'file' ? '<p class="nhan-nho" style="color:var(--xanh-chu)">Khoảng 1 phút nữa link mới mở được.</p>' : '') +
           (laTrang && !yc.tai_lieu ? '<p class="nhan-nho" style="color:var(--xanh-chu)">Gửi link trang này lên Zalo, học sinh đăng nhập là thấy cả trang.</p>' : '') +
           '<div style="display:flex;gap:6px;flex-wrap:wrap">' + (g.link ? '<button type="button" class="nut nho" id="chepLink">' + (laTrang ? 'Chép link trang gửi Zalo' : 'Chép link') + '</button>' : '') + '<a class="nut nho" href="#/lop/' + encodeURIComponent(g.ma_lop) + '">Xem lớp</a></div></div>';
-        if ($('#chepLink')) $('#chepLink').onclick = function () { MT.chep(g.link); };
+        if ($('#chepLink')) $('#chepLink').onclick = function () { MT.chep(laTrang && kq.length > 1 ? kq.map(function (x) { return tenLop(x.ma_lop) + ': ' + x.link; }).join('\n') : g.link); };
         MT.thongBao('Đã giao bài', 'tot');
-        $('#gTen').value = ''; $('#gLink').value = ''; $('#gMa').value = ''; $('#gDan').value = ''; $('#soan').innerHTML = ''; baiTrong = {}; tt.file = null; tt.loai = ''; veChon(); $('#tenFile').textContent = 'Kéo file index.html vào đây, hoặc bấm để chọn'; $('#kiemFile').innerHTML = '';
+        $('#gTen').value = ''; $('#gLink').value = ''; $('#gMa').value = ''; $('#gDan').value = ''; $('#soan').innerHTML = ''; baiTrong = {}; tt.file = null; tt.loai = ''; tt.em = []; veChon(); $('#tenFile').textContent = 'Kéo file index.html vào đây, hoặc bấm để chọn'; $('#kiemFile').innerHTML = '';
       } catch (e) { bao(e.message); }
       nut.disabled = false; nut.textContent = 'Giao bài';
     };
