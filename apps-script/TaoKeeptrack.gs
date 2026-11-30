@@ -27,6 +27,11 @@ function taoKeeptrackGB() {
 }
 
 function taoKeeptrack_(tenLop, hs, soBuoi) {
+  var buoc = 'bắt đầu';
+  try { return taoKeeptrackChay_(tenLop, hs, soBuoi, function (b) { buoc = b; }); }
+  catch (e) { throw new Error('Tạo Sheet lớp ' + tenLop + ' lỗi ở bước ' + buoc + ': ' + e.message); }
+}
+function taoKeeptrackChay_(tenLop, hs, soBuoi, buoc) {
   var N = Math.max(hs.length, 1);
   var so = SpreadsheetApp.create('Keeptrack lớp ' + tenLop + ' 2026 - 2027');
   so.setSpreadsheetLocale('vi_VN');
@@ -34,6 +39,7 @@ function taoKeeptrack_(tenLop, hs, soBuoi) {
   var nk = so.getSheets()[0]; nk.setName('Nhật ký buổi học');
   var TIM = '#4A2A7A', KEM = '#FBF6EE';
 
+  buoc('nhật ký');
   // ----- Nhật ký buổi học -----
   var cot = ['Buổi', 'Ngày', 'Nội dung học và BTVN', 'STT', 'Học sinh', 'Điểm danh', 'Muộn (phút)', 'BTVN 1', 'BTVN 2', 'BTVN 3', 'BTVN 4',
     'Ngày nộp bù', '% BTVN', 'Tiến độ', 'KT đầu giờ (/10)', 'Ý thức trong lớp', 'Nhận xét', 'Đã báo PH', 'Buổi (tự động)'];
@@ -76,6 +82,7 @@ function taoKeeptrack_(tenLop, hs, soBuoi) {
   vung.setVerticalAlignment('top').setFontSize(10);
   nk.getRange(4, 3, giaTri.length, 1).setWrap(true);
   nk.getRange(4, 17, giaTri.length, 1).setWrap(true);
+  buoc('chọn và màu');
   // Danh sách chọn
   function chon(cotSo, ds) { nk.getRange(4, cotSo, giaTri.length, 1).setDataValidation(SpreadsheetApp.newDataValidation().requireValueInList(ds, true).setAllowInvalid(false).build()); }
   chon(6, DIEM_DANH_DS); [8, 9, 10, 11].forEach(function (c) { chon(c, BTVN_DS); }); chon(16, Y_THUC_DS);
@@ -96,12 +103,14 @@ function taoKeeptrack_(tenLop, hs, soBuoi) {
   var NK = "'Nhật ký buổi học'!", H = 4, C = 3 + soBuoi * N;
   function vg(c) { return NK + '$' + c + '$' + H + ':$' + c + '$' + C; }
 
+  buoc('danh sách');
   // ----- Danh sách -----
   var ds = so.insertSheet('Danh sách');
   ds.getRange(1, 1, 1, 4).setValues([['STT', 'Tên gọi', 'Họ và tên', 'Ngày sinh (ngày/tháng)']]).setFontWeight('bold').setFontColor('#FFFFFF').setBackground(TIM);
   if (hs.length) ds.getRange(2, 1, hs.length, 4).setValues(hs.map(function (h, j) { return [j + 1, h.ten_goi, h.ho_ten, h.ngay_sinh ? h.ngay_sinh.slice(0, 2) + '/' + h.ngay_sinh.slice(2) : '']; }));
   ds.getRange('D:D').setNumberFormat('@'); ds.setFrozenRows(1); ds.setColumnWidths(1, 4, 140);
 
+  buoc('tổng hợp');
   // ----- Tổng hợp -----
   var th = so.insertSheet('Tổng hợp');
   th.getRange('A1').setValue('TỔNG HỢP LỚP ' + tenLop.toUpperCase()).setFontSize(14).setFontWeight('bold').setFontColor(TIM);
@@ -125,12 +134,18 @@ function taoKeeptrack_(tenLop, hs, soBuoi) {
   }
   th.setFrozenRows(3); th.setColumnWidths(1, 9, 110);
 
+  buoc('bài còn nợ');
   // ----- Bài còn nợ -----
   var no = so.insertSheet('Bài còn nợ');
   no.getRange('A1').setValue('BÀI CÒN NỢ (◐ Thiếu hoặc ✗ Chưa làm)').setFontSize(14).setFontWeight('bold').setFontColor(TIM);
+  buoc('tiêu đề bài còn nợ');
   no.getRange(3, 1, 1, 7).setValues([['Buổi', 'Ngày', 'Học sinh', 'BTVN 1', 'BTVN 2', 'BTVN 3', 'BTVN 4']]).setFontWeight('bold').setFontColor('#FFFFFF').setBackground(TIM);
+  buoc('công thức bài còn nợ');
   var dk = ['H', 'I', 'J', 'K'].map(function (c) { return '(' + vg(c) + '="◐ Thiếu")+(' + vg(c) + '="✗ Chưa làm")'; }).join('+');
-  no.getRange('A4').setFormula('=IFERROR(FILTER({' + vg('S') + ',TEXT(' + vg('B') + ',"dd/MM"),' + vg('E') + ',' + vg('H') + ',' + vg('I') + ',' + vg('J') + ',' + vg('K') + '},' + dk + '),"Không còn bài nợ")');
+  // Mỗi cột một FILTER (tránh mảng {…} vì dấu phân cách khác nhau theo ngôn ngữ)
+  var cotNo = [vg('S'), vg('B'), vg('E'), vg('H'), vg('I'), vg('J'), vg('K')];
+  no.getRange(4, 1, 1, 7).setFormulas([cotNo.map(function (v, j) { return '=IFERROR(FILTER(' + v + ',' + dk + '),' + (j === 0 ? '"Không còn bài nợ"' : '""') + ')'; })]);
+  no.getRange('B4:B').setNumberFormat('dd/MM');
   no.setFrozenRows(3); no.setColumnWidths(1, 7, 110);
 
   so.setActiveSheet(nk);
