@@ -1,0 +1,35 @@
+/* Web BTVN Mr Thinh: kiểu dùng chung */
+:root{--tim:#4A2A7A;--cam:#FF6A2B;--cam-dam:#D2500F;--vang:#FFC93C;--bac-ha:#7ED3B2;--hong:#F6B8D1;--kem:#FBF6EE;--kem-2:#F3ECDF;--vien:#241B3A;--chu:#241B3A;--phu:#6B6380;--phu-2:#4E4766;--xanh-nen:#DDF3EA;--xanh-chu:#123B2C;--xanh:#1F9E6A;--vang-nen:#FFF0C7;--do:#C0262D;--do-nen:#FCE1E1;--do-chu:#8A1C1C;--tim-nen:#E9DFF7}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--kem);color:var(--chu);font-family:'Nunito',system-ui,-apple-system,sans-serif;font-size:15px;line-height:1.45}
+h1,h2,h3,.td{font-family:'Unbounded',sans-serif;letter-spacing:-.01em}
+h1,h2,h3{margin:0}
+a{color:var(--tim)}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--tim);outline-offset:2px}
+.an{display:none!important}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.khung{max-width:1120px;margin:0 auto;padding:0 18px 90px}
+.nut{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:0 18px;border-radius:999px;border:2px solid var(--vien);background:#fff;font-weight:800;text-decoration:none;color:var(--chu);cursor:pointer}
+.nut.chinh{background:var(--cam);color:#fff;box-shadow:3px 3px 0 var(--vien)}
+.nut.den{background:var(--vien);color:#fff}
+.nut.vang{background:var(--vang)}
+.nut.nho{min-height:34px;padding:0 13px;font-size:13px}
+.nut.do{border-color:#B42318;color:#B42318}
+.nut:disabled{opacity:.55;cursor:default}
+.the{background:#fff;border:2px solid var(--vien);border-radius:26px;padding:16px 18px}
+.nhan-nho{font-size:12px;font-weight:800;color:var(--phu);margin:0}
+.so-to{font-family:'Unbounded',sans-serif;font-weight:700;font-size:30px;line-height:1.1;margin:0}
+.vien-tron{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;font-size:12px;font-weight:800}
+.vt-den{background:var(--vien);color:#fff}.vt-do{background:var(--do);color:#fff}.vt-xam{background:var(--kem-2);color:var(--phu-2)}.vt-xanh{background:var(--xanh-nen);color:var(--xanh-chu)}.vt-vang{background:var(--vang-nen);color:#5C4200}
+.o-nhap{display:block;width:100%;margin-top:4px;padding:10px 12px;border-radius:14px;border:2px solid var(--vien);background:#fff;font-weight:700}
+.nhan-o{display:block;font-size:12.5px;font-weight:800;color:var(--phu)}
+.thong-bao{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);z-index:50;max-width:92vw;padding:11px 18px;border-radius:16px;border:2px solid var(--vien);background:#fff;font-weight:800;box-shadow:4px 4px 0 var(--vien)}
+.thong-bao.tot{background:var(--xanh-nen)}.thong-bao.xau{background:var(--do-nen)}
+.dang-tai{padding:40px 0;text-align:center;font-weight:800;color:var(--phu)}
+.loi-hop{padding:12px 14px;border-radius:16px;background:var(--do-nen);color:var(--do-chu);font-weight:800}
+.chip{display:inline-flex;align-items:center;min-height:36px;padding:0 13px;border-radius:999px;border:2px solid var(--vien);background:#fff;color:var(--chu);text-decoration:none;font-weight:800;font-size:13px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--tim);color:#fff!important}
+table{border-collapse:separate;border-spacing:0 6px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}

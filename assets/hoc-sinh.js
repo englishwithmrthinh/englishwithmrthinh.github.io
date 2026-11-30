@@ -1,0 +1,286 @@
+// Web học sinh: đăng nhập, trang chủ, bài tập, làm bài, kết quả, cá nhân.
+(function () {
+  var $ = function (s, g) { return (g || document).querySelector(s); };
+  var esc = MT.esc, VAI = 'hs';
+  var nd = $('#noiDung'), dau = $('#dau');
+  var duLieu = null; // trang chủ học sinh (lớp, bài)
+
+  // ---------- Nhân vật nhỏ (hình tạm, sẽ thay bằng nhân vật 3D của thầy) ----------
+  function banNho(vui) {
+    var mat = vui
+      ? '<g class="mat"><path d="M60 74 Q66 68 72 74" fill="none" stroke="#241B3A" stroke-width="3.5" stroke-linecap="round"/><path d="M86 74 Q92 68 98 74" fill="none" stroke="#241B3A" stroke-width="3.5" stroke-linecap="round"/></g><path d="M66 88 Q79 104 92 88 Z" fill="#241B3A"/>'
+      : '<g class="mat"><ellipse cx="66" cy="74" rx="6" ry="8" fill="#241B3A"/><ellipse cx="92" cy="74" rx="6" ry="8" fill="#241B3A"/><circle cx="68" cy="71" r="2" fill="#fff"/><circle cx="94" cy="71" r="2" fill="#fff"/></g><path d="M68 90 Q79 101 90 90" fill="none" stroke="#241B3A" stroke-width="3" stroke-linecap="round"/>';
+    return '<svg class="ban-nho" aria-hidden="true" width="130" height="134" viewBox="0 0 130 134">' +
+      '<path class="sao" d="M14 30 l3 8 l8 3 l-8 3 l-3 8 l-3 -8 l-8 -3 l8 -3z" fill="#fff" stroke="#241B3A" stroke-width="2"/>' +
+      '<path class="sao s2" d="M40 14 l2 6 l6 2 l-6 2 l-2 6 l-2 -6 l-6 -2 l6 -2z" fill="#7ED3B2" stroke="#241B3A" stroke-width="2"/>' +
+      '<line x1="78" y1="36" x2="78" y2="22" stroke="#241B3A" stroke-width="3" stroke-linecap="round"/>' +
+      '<path d="M78 8 l3 7 l7 1 l-5 5 l1 7 l-6 -3 l-6 3 l1 -7 l-5 -5 l7 -1z" fill="#FFC93C" stroke="#241B3A" stroke-width="2.5" stroke-linejoin="round"/>' +
+      '<path d="M36 134 C30 76 46 38 78 38 C110 38 124 76 118 134 Z" fill="#7B4FC0" stroke="#241B3A" stroke-width="3"/>' + mat +
+      '<circle cx="56" cy="88" r="5" fill="#F6B8D1"/><circle cx="102" cy="88" r="5" fill="#F6B8D1"/>' +
+      '<g class="tay"><path d="M44 106 L26 86" stroke="#241B3A" stroke-width="13" stroke-linecap="round"/><path d="M44 106 L26 86" stroke="#7B4FC0" stroke-width="7" stroke-linecap="round"/>' +
+      '<rect x="6" y="50" width="12" height="28" rx="6" fill="#FFC93C" stroke="#241B3A" stroke-width="3" transform="rotate(-14 12 76)"/>' +
+      '<rect x="8" y="68" width="34" height="27" rx="9" fill="#FFC93C" stroke="#241B3A" stroke-width="3"/>' +
+      '<path d="M24 75 h14 M24 81.5 h14 M24 88 h12" stroke="#241B3A" stroke-width="2.2" stroke-linecap="round"/>' +
+      '<path d="M16 73 q4 4 0 9" fill="none" stroke="#241B3A" stroke-width="2" stroke-linecap="round"/></g></svg>';
+  }
+  var HINH = [
+    '<svg class="hinh" aria-hidden="true" width="190" height="190" viewBox="0 0 190 190"><circle cx="110" cy="110" r="80" fill="#FF6A2B"/><g transform="rotate(-10 95 120)"><rect x="40" y="120" width="120" height="26" rx="6" fill="#4A2A7A" stroke="#241B3A" stroke-width="3"/><rect x="50" y="94" width="104" height="26" rx="6" fill="#7ED3B2" stroke="#241B3A" stroke-width="3"/><rect x="34" y="68" width="112" height="26" rx="6" fill="#fff" stroke="#241B3A" stroke-width="3"/><line x1="48" y1="81" x2="120" y2="81" stroke="#241B3A" stroke-width="3" stroke-linecap="round"/></g></svg>',
+    '<svg class="hinh" aria-hidden="true" width="190" height="190" viewBox="0 0 190 190"><circle cx="110" cy="110" r="80" fill="#4A2A7A"/><path d="M60 120 a40 40 0 0 1 80 0" fill="none" stroke="#241B3A" stroke-width="10" stroke-linecap="round"/><rect x="46" y="112" width="26" height="42" rx="10" fill="#FF6A2B" stroke="#241B3A" stroke-width="3"/><rect x="128" y="112" width="26" height="42" rx="10" fill="#FF6A2B" stroke="#241B3A" stroke-width="3"/></svg>',
+    '<svg class="hinh" aria-hidden="true" width="150" height="150" viewBox="0 0 150 150" style="right:6px;bottom:6px"><rect x="30" y="20" width="90" height="112" rx="12" fill="#fff" stroke="#241B3A" stroke-width="3" transform="rotate(8 75 76)"/><g transform="rotate(8 75 76)" stroke="#C9B8EC" stroke-width="5" stroke-linecap="round"><line x1="46" y1="50" x2="104" y2="50"/><line x1="46" y1="68" x2="104" y2="68"/><line x1="46" y1="86" x2="86" y2="86"/></g><circle cx="112" cy="110" r="20" fill="#FF6A2B" stroke="#241B3A" stroke-width="3"/><path d="M103 110 l6 6 l12 -12" fill="none" stroke="#fff" stroke-width="4" stroke-linecap="round"/></svg>'
+  ];
+
+  // ---------- Điều hướng ----------
+  function datTab(tab) {
+    document.querySelectorAll('#menu a').forEach(function (a) { if (a.dataset.tab === tab) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); });
+  }
+  function loiVe(e) {
+    if (e.hetPhien) { location.hash = '#/dang-nhap'; return; }
+    nd.innerHTML = '<div class="loi-hop" style="margin-top:24px">' + esc(e.message) + '</div><p><button class="nut" onclick="location.reload()">Thử lại</button></p>';
+  }
+  async function taiDuLieu(lamMoi) {
+    if (!duLieu || lamMoi) duLieu = await MT.goi('hsTrangChu', {}, VAI);
+    $('#chuDau').textContent = (duLieu.ten || '?').trim().charAt(0).toUpperCase();
+    return duLieu;
+  }
+  async function dieuHuong() {
+    var h = location.hash.replace(/^#\/?/, ''), phan = h.split('/');
+    var p = MT.phien(VAI);
+    if (!p && phan[0] !== 'dang-nhap') { location.hash = '#/dang-nhap'; return; }
+    window.scrollTo(0, 0);
+    if (phan[0] === 'dang-nhap') { dau.classList.add('an'); return veDangNhap(); }
+    dau.classList.remove('an');
+    nd.innerHTML = '<p class="dang-tai">Đang tải...</p>';
+    try {
+      if (phan[0] === '' || phan[0] === 'trang-chu') { datTab('trang-chu'); return await veTrangChu(); }
+      if (phan[0] === 'bai-tap') { datTab('bai-tap'); return await veBaiTap(); }
+      if (phan[0] === 'lop') { datTab('bai-tap'); return await veLop(decodeURIComponent(phan[1] || '')); }
+      if (phan[0] === 'lam') { datTab('bai-tap'); return await veLamBai(decodeURIComponent(phan[1] || '')); }
+      if (phan[0] === 'ket-qua') { datTab('ket-qua'); return await veKetQua(phan[1]); }
+      if (phan[0] === 'ca-nhan') { datTab('ca-nhan'); return await veCaNhan(); }
+      location.hash = '#/';
+    } catch (e) { loiVe(e); }
+  }
+  window.addEventListener('hashchange', dieuHuong);
+
+  // ---------- Đăng nhập ----------
+  function veDangNhap() {
+    var vai = 'hs';
+    nd.innerHTML = '<div class="dn"><div class="the">' +
+      '<p class="logo" style="margin:0">Mr Thinh<span>.</span></p>' +
+      '<h1 style="margin-top:14px;font-size:24px;color:var(--tim)">Đăng nhập</h1>' +
+      '<div class="chon-vai" role="group" aria-label="Em là"><button type="button" data-vai="hs" aria-pressed="true">Học sinh</button><button type="button" data-vai="ph" aria-pressed="false">Phụ huynh</button></div>' +
+      '<form id="fDn" style="display:flex;flex-direction:column;gap:12px">' +
+      '<label class="nhan-o"><span id="nhanTen">Tên đăng nhập</span><input class="o-nhap" id="dnTen" autocomplete="username" autocapitalize="none" required></label>' +
+      '<label class="nhan-o">Mật khẩu<input class="o-nhap" id="dnMk" type="password" autocomplete="current-password" required></label>' +
+      '<div id="dnLoi" class="loi-hop an"></div>' +
+      '<button class="nut chinh" id="dnNut" style="margin-top:4px">Vào học</button>' +
+      '<p class="nhan-nho" style="text-align:center">Quên mật khẩu thì nhắn thầy Thịnh nhé.</p></form></div></div>';
+    nd.querySelectorAll('.chon-vai button').forEach(function (b) {
+      b.onclick = function () {
+        vai = b.dataset.vai;
+        nd.querySelectorAll('.chon-vai button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
+        $('#nhanTen').textContent = vai === 'ph' ? 'Số điện thoại' : 'Tên đăng nhập';
+        $('#dnTen').inputMode = vai === 'ph' ? 'tel' : 'text';
+      };
+    });
+    $('#fDn').onsubmit = async function (ev) {
+      ev.preventDefault();
+      var nut = $('#dnNut'), loi = $('#dnLoi'); nut.disabled = true; nut.textContent = 'Đang vào...'; loi.classList.add('an');
+      try {
+        var r = await MT.goi('dangNhap', { vai: vai, ten: $('#dnTen').value, mat_khau: $('#dnMk').value });
+        MT.luu(vai, r.token, r.ten);
+        if (vai === 'ph') { location.href = '/phu-huynh/'; return; }
+        duLieu = null; location.hash = '#/';
+      } catch (e) { loi.textContent = e.message; loi.classList.remove('an'); nut.disabled = false; nut.textContent = 'Vào học'; }
+    };
+  }
+
+  // ---------- Trang chủ ----------
+  function tatCaBaiCan(d) {
+    var ds = [];
+    d.lop.forEach(function (l) { l.bai.forEach(function (b) { if (!b.so_luot) ds.push(Object.assign({ ten_lop: l.ten }, b)); }); });
+    d.bo_tro.forEach(function (b) { if (!b.so_luot) ds.push(Object.assign({ ten_lop: 'Bài bổ trợ' }, b)); });
+    return ds.sort(function (a, b) { return (a.han_nop || '9') < (b.han_nop || '9') ? -1 : 1; });
+  }
+  async function veTrangChu() {
+    var d = await taiDuLieu(true);
+    var can = tatCaBaiCan(d), gap = can[0];
+    var kq = []; try { kq = await MT.goi('hsKetQua', {}, VAI); } catch (e) {}
+    var hn = d.hom_nay || MT.homNay(), dHn = new Date(hn + 'T12:00:00');
+    var ngayTo = (MT.THU[dHn.getDay()] + ', ' + dHn.getDate() + ' tháng ' + (dHn.getMonth() + 1)).toUpperCase();
+    var h = '<section class="hero"><div class="hero-chu"><p class="hero-ngay">' + esc(ngayTo) + '</p>' +
+      '<h1 class="hero-chao">Chào <span>' + esc(d.ten) + '!<svg aria-hidden="true" viewBox="0 0 200 18" preserveAspectRatio="none"><path d="M3 11c30-8 62-8 94-2s70 6 100-4" fill="none" stroke="#FFC93C" stroke-width="7" stroke-linecap="round"/></svg></span></h1>' +
+      '<div class="hero-lop">' + d.lop.map(function (l) { return '<span>Lớp ' + esc(l.ten) + '</span>'; }).join('') + '</div>' +
+      '<p class="hero-con">' + (can.length ? 'Hôm nay em có <mark>' + can.length + ' bài</mark> cần làm.' : 'Em đã làm hết bài rồi, giỏi lắm!') + '</p></div>' +
+      '<div class="hero-hinh" aria-hidden="true"><div class="hh1"></div><div class="hh2"></div><div class="hh3"></div>' +
+      '<svg class="hh-sao" width="44" height="44" viewBox="0 0 24 24"><path d="M12 1l2.6 8.4L23 12l-8.4 2.6L12 23l-2.6-8.4L1 12l8.4-2.6z" fill="#FFC93C" stroke="#241B3A" stroke-width=".8"/></svg>' +
+      '<div class="hh-ban">' + banNho(!can.length) + '</div></div></section>';
+    h += '<div class="hai-the">';
+    if (gap) {
+      h += '<section class="the-gap" aria-labelledby="hGap"><div class="tg-trai"><p id="hGap" class="tg-nhan">Cần làm gấp nhất</p>' +
+        '<h2>' + esc(gap.ten_bai) + '</h2><p class="tg-lop">' + esc(gap.ten_lop) + '</p>' +
+        (gap.loi_dan ? '<p class="tg-dan">Lời dặn: ' + esc(gap.loi_dan) + '</p>' : '') +
+        '<a class="tg-nut" href="#/lam/' + encodeURIComponent(gap.ma_giao) + '">Làm bài ngay<span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a></div>' +
+        '<div class="tg-phai"><div class="tg-hinh" aria-hidden="true"><i class="cham-bi"></i><b><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#241B3A" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3.5h11l3 3V20.5H5z"/><path d="M8 10h8M8 13.5h8M8 17h5"/></svg></b></div>' +
+        '<div class="tg-o"><p>Hạn nộp</p><p style="color:' + (gap.qua_han ? '#B42318' : '#C2410C') + '">' + esc(MT.hanChu(gap.han_nop)) + '</p></div>' +
+        '<div class="tg-o"><p>Còn phải làm</p><p>' + can.length + ' bài</p></div></div></section>';
+    } else {
+      h += '<section class="the-gap xong"><div class="tg-trai"><p class="tg-nhan">Bài tập</p><h2>Không còn bài nào cần làm</h2><p class="tg-lop">Có bài mới thầy giao, bài sẽ hiện ở đây.</p><a class="tg-nut" href="#/bai-tap">Xem bài đã làm<span><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M7 17L17 7M9 7h8v8"/></svg></span></a></div></section>';
+    }
+    var bai = []; kq.forEach(function (k) { bai = bai.concat(k.bai); });
+    bai.sort(function (a, b) { return a.ngay_buoi < b.ngay_buoi ? -1 : 1; });
+    var lam = bai.filter(function (b) { return b.da_lam; });
+    var tb = lam.length ? Math.round(lam.reduce(function (s, b) { return s + b.cao; }, 0) / lam.length) : null;
+    var hanCua = {}; d.lop.forEach(function (l) { l.bai.forEach(function (b) { hanCua[b.ma_giao] = b; }); });
+    var quaHan = bai.filter(function (b) { return !b.da_lam && hanCua[b.ma_giao] && hanCua[b.ma_giao].qua_han; }).length;
+    var conLam = bai.length - lam.length - quaHan;
+    h += '<section class="the-thang" aria-labelledby="hThang"><div class="tt-dau"><div><h2 id="hThang">Tháng ' + (dHn.getMonth() + 1) + ' của em</h2><p>' + (bai.length ? 'Xong ' + lam.length + ' trên ' + bai.length + ' bài' : 'Tháng này chưa có bài') + '</p></div>' +
+      '<p class="tt-so">' + (tb == null ? '–' : tb + '%') + '</p></div>';
+    if (bai.length) {
+      var gan = bai.slice(-10);
+      h += '<div class="tt-dai" style="grid-template-columns:repeat(' + gan.length + ',minmax(0,1fr))">' + gan.map(function (b) {
+        var mau = b.da_lam ? '#7ED3B2' : (hanCua[b.ma_giao] && hanCua[b.ma_giao].qua_han ? '#E5484D' : '#FFC93C');
+        return '<span title="' + esc(b.ten_bai) + '"><i style="background:' + mau + '"></i>' + esc(MT.ngayNgan(b.ngay_buoi)) + '</span>';
+      }).join('') + '</div>';
+    }
+    h += '<div class="tt-ba"><div class="x"><p>' + lam.length + '</p><p>Đã xong</p></div><div class="v"><p>' + conLam + '</p><p>Còn làm</p></div><div class="d"><p>' + quaHan + '</p><p>Quá hạn</p></div></div>' +
+      '<a class="nut nho" style="align-self:flex-start" href="#/ket-qua">Xem kết quả →</a></section></div>';
+    nd.innerHTML = h;
+  }
+
+  // ---------- Bài tập (các ô lớp) ----------
+  async function veBaiTap() {
+    var d = await taiDuLieu(true);
+    var tong = d.lop.reduce(function (s, l) { return s + l.can_lam; }, 0) + d.bo_tro_can_lam;
+    var h = '<section class="tieu-de"><div><h1>Bài tập</h1><p>Chọn ô để làm bài.</p></div><div style="text-align:right"><p class="nhan-nho">Còn phải làm</p><p class="so-to" style="font-size:24px">' + tong + ' bài</p></div></section><div class="luoi">';
+    var oCo = function (o, i) {
+      var co = o.can > 0;
+      return '<a href="' + o.href + '" class="o-lop ' + (co ? 'co' : 'khong') + '" style="' + (co ? 'background:' + esc(o.mau) : '') + '">' +
+        HINH[i % HINH.length] + '<span class="bong-bong">' + esc(co ? (o.can === 1 ? 'Cố lên, 1 bài thôi!' : 'Cố lên, ' + o.can + ' bài thôi!') : 'Hết bài rồi, giỏi lắm!') + '</span>' + banNho(!co) +
+        '<span class="vien-tron ' + (co ? 'vt-den' : 'vt-xam') + '" style="position:relative">' + esc(o.lich) + '</span>' +
+        '<h2>' + esc(o.ten) + '</h2>' +
+        (co ? '<div class="hang"><div><p class="nhan-nho" style="color:var(--chu)">Cần làm</p><p class="so-to">' + o.can + ' bài</p></div>' +
+          '<div style="padding-bottom:4px"><p class="nhan-nho" style="color:var(--chu)">Hạn gần nhất</p><p style="margin:1px 0 0;font-weight:800;font-size:17px">' + esc(MT.hanChu(o.han)) + '</p></div></div>' +
+          (o.qua ? '<p style="position:relative;margin:12px 0 0"><span class="vien-tron vt-do">' + o.qua + ' bài quá hạn</span></p>' : '')
+          : '<div style="position:relative;margin-top:16px"><p class="nhan-nho">Cần làm</p><p class="so-to ghi" style="font-size:20px;font-weight:600">Không có bài</p><p class="ghi" style="margin:8px 0 0;font-size:13px;font-weight:700">Em đã làm hết bài của ' + esc(o.cua) + '.</p></div>') +
+        '<span class="cta">' + (co ? 'Làm bài →' : 'Xem lại bài đã làm →') + '</span></a>';
+    };
+    d.lop.forEach(function (l, i) { h += oCo({ href: '#/lop/' + encodeURIComponent(l.ma_lop), mau: l.mau, can: l.can_lam, lich: l.lich, ten: l.ten, han: l.han_gan, qua: l.qua_han, cua: 'lớp này' }, i); });
+    if (d.bo_tro.length) {
+      var hanBt = d.bo_tro.filter(function (b) { return !b.so_luot; }).map(function (b) { return b.han_nop; }).sort()[0];
+      h += oCo({ href: '#/lop/bo-tro', mau: '#F6B8D1', can: d.bo_tro_can_lam, lich: 'Thầy giao riêng cho em', ten: 'Bài bổ trợ', han: hanBt, qua: d.bo_tro.filter(function (b) { return b.qua_han; }).length, cua: 'phần này' }, 2);
+    }
+    if (!d.lop.length && !d.bo_tro.length) h += '<p class="the">Em chưa được xếp vào lớp nào. Nhắn thầy Thịnh nhé.</p>';
+    h += '</div>';
+    nd.innerHTML = h;
+    // Trên điện thoại: chạm thì cho bạn nhỏ trồi lên like một cái rồi mới mở lớp.
+    if (window.matchMedia('(hover: none)').matches) {
+      nd.querySelectorAll('.o-lop').forEach(function (a) {
+        a.addEventListener('click', function (ev) {
+          if (a.classList.contains('cham')) return;
+          ev.preventDefault(); a.classList.add('cham');
+          setTimeout(function () { location.hash = a.getAttribute('href'); }, 750);
+        });
+      });
+    }
+  }
+
+  // ---------- Một lớp ----------
+  function dongBai(b) {
+    var xong = b.so_luot > 0;
+    return '<li class="dong-bai' + (xong ? ' da' : '') + '"><div class="ten"><b>' + esc(b.ten_bai) + '</b><span>Buổi ' + esc(MT.ngayCoThu(b.ngay_buoi)) + (b.nhan ? ', ' + esc(b.nhan) : '') + '</span></div>' +
+      (xong ? '<div><p class="nhan-nho">Điểm cao nhất</p><p style="margin:0;font-weight:800;font-size:18px">' + b.diem_cao + '%</p></div>'
+        : '<div><p class="nhan-nho">Hạn nộp</p><p class="han' + (b.qua_han ? ' gap' : '') + '" style="margin:0">' + esc(MT.hanChu(b.han_nop)) + '</p></div>') +
+      '<a class="nut ' + (xong ? '' : 'chinh') + '" href="#/lam/' + encodeURIComponent(b.ma_giao) + '">' + (xong ? 'Làm lại' : 'Làm bài') + '</a></li>';
+  }
+  async function veLop(ma) {
+    var d = await taiDuLieu(true);
+    var l = ma === 'bo-tro' ? { ten: 'Bài bổ trợ', lich: 'Thầy giao riêng cho em', bai: d.bo_tro } : d.lop.filter(function (x) { return x.ma_lop === ma; })[0];
+    if (!l) { location.hash = '#/bai-tap'; return; }
+    var can = l.bai.filter(function (b) { return !b.so_luot; }).sort(function (a, b) { return (a.han_nop || '9') < (b.han_nop || '9') ? -1 : 1; });
+    var da = l.bai.filter(function (b) { return b.so_luot; });
+    var h = '<p style="margin:16px 0 0"><a href="#/bai-tap" style="font-weight:800">← Bài tập</a></p>' +
+      '<section class="tieu-de" style="padding-top:8px"><div><h1>' + esc(l.ten) + '</h1><p>' + esc(l.lich || '') + '</p></div></section>';
+    h += '<h2 style="font-size:19px;margin-bottom:10px">Bài cần làm</h2>' + (can.length ? '<ul class="ds-bai">' + can.map(dongBai).join('') + '</ul>' : '<p class="the" style="font-weight:800;background:var(--xanh-nen)">Không còn bài nào cần làm.</p>');
+    if (da.length) h += '<h2 style="font-size:19px;margin:24px 0 10px">Đã làm</h2><ul class="ds-bai">' + da.map(dongBai).join('') + '</ul>';
+    nd.innerHTML = h;
+  }
+
+  // ---------- Làm bài ----------
+  var ngheBai = null;
+  async function veLamBai(maGiao) {
+    var r = await MT.goi('hsBai', { ma_giao: maGiao }, VAI);
+    var b = r.bai, luot = r.luot;
+    var quay = b.rieng ? '#/lop/bo-tro' : '#/lop/' + encodeURIComponent(b.ma_lop);
+    nd.innerHTML = '<div class="thanh-lam"><div style="display:flex;align-items:center;gap:12px;min-width:0">' +
+      '<a class="nut nho" href="' + quay + '" aria-label="Quay lại">←</a><div style="min-width:0"><h1 style="font-size:18px">' + esc(b.ten_bai) + '</h1>' +
+      '<p class="nhan-nho">Hạn ' + esc(MT.hanChu(b.han_nop)) + (luot.length ? ', đã làm ' + luot.length + ' lần, cao nhất ' + Math.max.apply(null, luot.map(function (x) { return x.phan_tram; })) + '%' : '') + '</p></div></div>' +
+      '<span class="trang-thai-bai vt-xam" id="ttBai">Đang mở bài...</span></div>' +
+      (b.loi_dan ? '<p class="the" style="padding:10px 14px;margin:0 0 10px;background:var(--vang-nen);border-color:#E3C879;font-weight:700">Thầy dặn: ' + esc(b.loi_dan) + '</p>' : '') +
+      '<iframe class="khung-bai" id="khungBai" title="' + esc(b.ten_bai) + '" src="' + esc(b.link) + '" sandbox="allow-scripts allow-forms allow-popups allow-modals allow-downloads" allow="autoplay; microphone"></iframe>';
+    var khung = $('#khungBai'), tt = $('#ttBai'), chuan = false;
+    function datTT(chu, kieu) { tt.textContent = chu; tt.className = 'trang-thai-bai ' + kieu; }
+    setTimeout(function () { if (!chuan && $('#khungBai') === khung) datTT('Bài này chưa tự lưu điểm: làm xong em chụp màn hình gửi thầy', 'vt-vang'); }, 6000);
+    if (ngheBai) window.removeEventListener('message', ngheBai);
+    ngheBai = async function (e) {
+      if (!khung.isConnected || e.source !== khung.contentWindow) return;
+      var g = e.data || {};
+      if (g.loai === 'mrthinh-san-sang') { chuan = true; datTT('Làm xong bấm Nộp bài, web tự lưu điểm', 'vt-xanh'); }
+      if (g.loai === 'mrthinh-ket-qua') {
+        chuan = true; datTT('Đang lưu điểm...', 'vt-xam');
+        try {
+          var kq = await MT.goi('nopKetQua', { ma_giao: maGiao, ket_qua: g }, VAI);
+          datTT('Đã lưu lần ' + kq.luot + ': ' + kq.phan_tram + '%', 'vt-xanh');
+          MT.thongBao('Đã lưu điểm lần ' + kq.luot + ': ' + kq.phan_tram + '%', 'tot');
+          duLieu = null;
+        } catch (err) { datTT('Chưa lưu được điểm: ' + err.message, 'vt-do'); MT.thongBao('Chưa lưu được điểm, em chụp màn hình gửi thầy nhé', 'xau'); }
+      }
+    };
+    window.addEventListener('message', ngheBai);
+  }
+
+  // ---------- Kết quả ----------
+  async function veKetQua(thang) {
+    var hn = MT.homNay(); thang = /^\d{4}-\d{2}$/.test(thang || '') ? thang : hn.slice(0, 7);
+    var kq = await MT.goi('hsKetQua', { thang: thang }, VAI);
+    var y = Number(thang.slice(0, 4)), m = Number(thang.slice(5, 7));
+    var truoc = (m === 1 ? (y - 1) + '-12' : y + '-' + String(m - 1).padStart(2, '0'));
+    var sau = (m === 12 ? (y + 1) + '-01' : y + '-' + String(m + 1).padStart(2, '0'));
+    var h = '<section class="tieu-de"><div><h1>Kết quả</h1><p>Điểm trung bình chỉ tính các bài em đã làm.</p></div>' +
+      '<div style="display:flex;align-items:center;gap:8px"><a class="nut nho" href="#/ket-qua/' + truoc + '" aria-label="Tháng trước">←</a><b style="font-size:17px">Tháng ' + m + '/' + y + '</b>' +
+      (thang < hn.slice(0, 7) ? '<a class="nut nho" href="#/ket-qua/' + sau + '" aria-label="Tháng sau">→</a>' : '') + '</div></section>';
+    if (!kq.length) h += '<p class="the">Chưa có lớp nào.</p>';
+    kq.forEach(function (k) {
+      h += '<section class="the" style="margin-bottom:16px"><h2 style="font-size:19px">' + esc(k.ten) + '</h2>' +
+        '<div style="display:flex;flex-wrap:wrap;gap:26px;margin:12px 0 4px">' +
+        '<div><p class="nhan-nho">Điểm trung bình</p><p class="so-to">' + (k.tb == null ? '–' : k.tb + '%') + '</p></div>' +
+        '<div><p class="nhan-nho">Đã làm</p><p class="so-to">' + k.da_lam + '/' + k.so_bai + '</p></div>' +
+        '<div><p class="nhan-nho">Chưa làm</p><p class="so-to" style="color:' + (k.chua_lam ? 'var(--do)' : 'inherit') + '">' + k.chua_lam + '</p></div>' +
+        '<div><p class="nhan-nho">Cả lớp</p><p class="so-to" style="font-size:22px;color:var(--phu-2)">' + (k.tb_lop == null ? '–' : k.tb_lop + '%') + '</p></div></div>';
+      if (k.bai.length) {
+        h += '<div style="overflow-x:auto"><table style="width:100%;min-width:420px"><thead><tr style="text-align:left;font-size:12px;color:var(--phu)"><th style="padding:0 8px">Bài</th><th style="padding:0 8px">Lần đầu</th><th style="padding:0 8px">Cao nhất</th></tr></thead><tbody>' +
+          k.bai.map(function (b) {
+            return '<tr style="background:' + (b.da_lam ? 'var(--kem)' : 'var(--do-nen)') + '"><td style="padding:8px;border-radius:12px 0 0 12px"><b>' + esc(b.ten_bai) + '</b><br><span class="nhan-nho">Buổi ' + esc(MT.ngayNgan(b.ngay_buoi)) + '</span></td>' +
+              (b.da_lam ? '<td style="padding:8px;font-weight:800">' + b.dau + '%</td><td style="padding:8px;border-radius:0 12px 12px 0;font-weight:800">' + b.cao + '%' + (b.so_luot > 1 ? ' <span class="nhan-nho">(' + b.so_luot + ' lần)</span>' : '') + '</td>'
+                : '<td colspan="2" style="padding:8px;border-radius:0 12px 12px 0;font-weight:800;color:var(--do-chu)">Chưa làm</td>') + '</tr>';
+          }).join('') + '</tbody></table></div>';
+      } else h += '<p class="nhan-nho" style="margin-top:8px">Tháng này chưa có bài.</p>';
+      h += '</section>';
+    });
+    nd.innerHTML = h;
+  }
+
+  // ---------- Cá nhân ----------
+  async function veCaNhan() {
+    var d = await taiDuLieu();
+    nd.innerHTML = '<section class="tieu-de"><div><h1>Cá nhân</h1></div></section><section class="the" style="max-width:520px">' +
+      '<p class="nhan-nho">Họ tên</p><p style="margin:2px 0 12px;font-weight:800;font-size:18px">' + esc(d.ho_ten) + '</p>' +
+      '<p class="nhan-nho">Tên đăng nhập</p><p style="margin:2px 0 12px;font-weight:800">' + esc(d.ten_dang_nhap) + '</p>' +
+      '<p class="nhan-nho">Lớp</p><p style="margin:2px 0 16px;font-weight:800">' + esc(d.lop.map(function (l) { return l.ten; }).join(', ') || 'Chưa có') + '</p>' +
+      '<p class="nhan-nho" style="margin-bottom:14px">Cần đổi mật khẩu thì nhắn thầy Thịnh.</p>' +
+      '<button class="nut do" id="nutThoat">Đăng xuất</button></section>';
+    $('#nutThoat').onclick = function () { MT.thoat(VAI); duLieu = null; location.hash = '#/dang-nhap'; };
+  }
+
+  dieuHuong();
+})();
