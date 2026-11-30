@@ -645,7 +645,13 @@ var API = {
     var thang = yc.thang || homNay_().slice(0, 7);
     var con = doc_('HocSinh').filter(function (x) { return x.ma_ph === me.id; }).map(function (hs) {
       var kq = ketQuaThang_(hs.ma_hs, thang);
+      kq.forEach(function (k) { // % BTVN theo nhật ký buổi học (em và trung bình lớp)
+        k.btvn_nk = tbPt_(lichHocEm_(hs.ma_hs, k.ma_lop, thang).map(function (x) { return x.pt_btvn; }));
+        var tatCa = []; hocSinhLop_(k.ma_lop).forEach(function (h) { tatCa = tatCa.concat(lichHocEm_(h.ma_hs, k.ma_lop, thang).map(function (x) { return x.pt_btvn; })); });
+        k.btvn_nk_lop = tbPt_(tatCa);
+      });
       return { ma_hs: hs.ma_hs, ten: hs.ten_goi || hs.ho_ten, ho_ten: hs.ho_ten, ket_qua: kq,
+        bao_cao: doc_('BaoCao').filter(function (b) { return b.ma_hs === hs.ma_hs && b.trang_thai === 'da_gui'; }).map(function (b) { return { thang: b.thang, ma_lop: b.ma_lop, ngay_gui: b.ngay_gui || '' }; }),
         hoc_phi: doc_('HocPhi').filter(function (h) { return h.ma_hs === hs.ma_hs; }).map(function (h) {
           return { thang: String(h.thang), so_tien: Number(h.so_tien), so_buoi: h.so_buoi, han: ngay_(h.han), trang_thai: h.trang_thai, noi_dung_ck: h.noi_dung_ck };
         }) };

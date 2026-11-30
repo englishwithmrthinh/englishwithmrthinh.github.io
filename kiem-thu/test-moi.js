@@ -31,6 +31,7 @@ r = env.goi('gvBaoCao', { token: t, ma_lop: 'mau-builder', thang: TH }).du_lieu;
 kt('luu nhap', env.goi('gvLuuBaoCao', { token: t, ma_lop: 'mau-builder', thang: TH, hang: [{ ma_hs: 'mau-an', diem_sang: 'Làm bài đầy đủ', can_co: 'Nghe', loi_nhan: 'Cố lên' }] }).ok);
 kt('nhap chua hien ph', env.goi('phBaoCao', { token: tPh }).du_lieu.con.find(c => c.ma_hs === 'mau-an').bao_cao.length === 0);
 env.goi('gvLuuBaoCao', { token: t, ma_lop: 'mau-builder', thang: TH, hang: [{ ma_hs: 'mau-an', gui: true }] });
+kt('ph trang chu co bao cao', env.goi('phTrangChu', { token: tPh }).du_lieu.con.find(c => c.ma_hs === 'mau-an').bao_cao.length === 1);
 let pb = env.goi('phBaoCao', { token: tPh }).du_lieu.con.find(c => c.ma_hs === 'mau-an').bao_cao; kt('ph thay bao cao', pb.length === 1 && pb[0].diem_sang === 'Làm bài đầy đủ' && pb[0].ket_qua.kt.tb === 8.7, pb[0]);
 // câu sai
 const tCh = env.goi('dangNhap', { vai: 'hs', lop: 'mau-builder', ten: '0303', mat_khau: '0303' }).du_lieu.token;

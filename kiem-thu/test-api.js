@@ -71,7 +71,7 @@ kt('giao link', r.ok && r.du_lieu.han_nop === '2026-12-02', r);
 r = env.goi('gvKiemTrung', { token: tGv, link: 'https://GB9-x.netlify.app?a=1' });
 kt('kiem trung link', r.du_lieu.trung_link.length === 1, r);
 // giao bai bang file: chua co token
-const html = require('fs').readFileSync('/home/claude/web-start/bai/bai-mau/index.html', 'utf8');
+const html = require('fs').readFileSync(__dirname + '/../bai/bai-mau/index.html', 'utf8');
 r = env.goi('gvGiaoBai', { token: tGv, ma_lop: 'mau-builder', ten_bai: 'File', file_html: html, ma_bai: 'gs9-test' });
 kt('file thieu github -> loi', !r.ok && /GitHub/.test(r.loi), r);
 env.props.GITHUB_TOKEN = 'fake';

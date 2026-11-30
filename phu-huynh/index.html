@@ -21,14 +21,47 @@
 .dong-ck{display:flex;align-items:center;gap:8px;padding:8px 8px 8px 12px;border-radius:14px;background:var(--kem)}
 .dong-ck span{flex:1;min-width:0}
 .dong-ck b{display:block;font-size:15px;word-break:break-all}
+.thanh-duoi a{position:relative}
+.huy{position:absolute;top:2px;left:calc(50% + 6px)}
+.huy-moi{padding:1px 6px;border-radius:999px;background:var(--bac-ha);border:1.5px solid var(--vien);color:var(--chu);font-size:10px;line-height:1.3}
+.huy-cham{width:10px;height:10px;border-radius:50%;background:var(--do);border:1.5px solid #fff;left:calc(50% + 8px);top:5px}
+.nut-ve{flex:none;width:44px;height:44px;border-radius:50%;background:#fff;border:2px solid var(--vien);display:grid;place-items:center;color:var(--chu);text-decoration:none;box-shadow:2px 2px 0 var(--vien)}
+.di-hoc{display:flex;align-items:center;gap:12px;margin-top:12px;padding:10px 12px;border-radius:16px;background:var(--kem);color:var(--chu);text-decoration:none}
+.di-hoc small{font-size:12px}.di-hoc .mui{margin-left:auto;font-size:22px;color:var(--tim)}
+.o-buoi{display:flex;flex-wrap:wrap;gap:4px;flex:1;min-width:0}
+.o-buoi span{width:26px;height:26px;border-radius:8px;border:1.5px solid var(--vien);display:grid;place-items:center;font-size:11px;font-weight:800}
+.lich-dau{display:flex;justify-content:space-between;align-items:center}.lich-dau b{font-family:Unbounded,sans-serif;font-size:15px}
+.nut-thang{width:36px;height:36px;display:grid;place-items:center;border-radius:50%;font-size:22px;font-weight:800;color:var(--tim);text-decoration:none}.nut-thang.tat{color:#D5CDE3}
+.lich{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;margin-top:8px;text-align:center}
+.lich-thu{font-size:11px;font-weight:800;color:var(--phu)}
+.lich-ngay{height:38px;display:grid;place-items:center;font-weight:700;color:#B5AEC6;border-radius:11px}.lich-ngay.hom-nay{outline:2px solid #D5CDE3}
+.lich-buoi{height:38px;border-radius:11px;font:inherit;font-weight:800;cursor:pointer;color:var(--chu);border:2px solid var(--vien);padding:0}
+.l-co{background:#7ED3B2}.l-muon{background:#FFC93C}.l-nghi{background:#E5484D;color:#fff}.l-chua{background:#fff;border:1.5px dashed var(--vien)}
+.lich-buoi.dang-chon{box-shadow:0 0 0 3px var(--cam)}
+.chu-giai{display:flex;flex-wrap:wrap;gap:10px;margin-top:8px;font-size:11.5px;font-weight:800}
+.chu-giai i{display:inline-block;width:10px;height:10px;border-radius:3px;border:1.5px solid var(--vien);margin-right:4px;vertical-align:-1px}
+.ct-so{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}.ct-so>div{padding:10px 12px;border-radius:14px}
+.ct-bai{display:flex;justify-content:space-between;gap:8px;padding:7px 10px;border-radius:12px;background:var(--kem);font-weight:700;font-size:13px}.ct-bai b{flex:none}
+.ct-dong{display:flex;justify-content:space-between;gap:8px;margin-top:10px;padding-top:10px;border-top:1.5px solid #EDE4D6}
+.ct-nx{margin-top:8px;padding:10px 12px;border-radius:14px;background:var(--kem);border-left:5px solid var(--cam)}.ct-nx p:last-child{margin:2px 0 0;font-weight:700;line-height:1.45}
+.ct-nd{margin-top:8px}.ct-nd summary{cursor:pointer;font-weight:800;color:var(--tim);font-size:13px;padding:4px 0}.ct-nd p{margin:4px 0;font-size:13px;font-weight:600;overflow-wrap:anywhere}.ct-nd a{color:var(--tim)}
+.chip-thang{display:flex;gap:6px;margin-bottom:10px;overflow-x:auto;padding-bottom:2px}
+.chip-thang a{flex:none;padding:6px 12px;border-radius:999px;background:#fff;border:2px solid var(--vien);font-weight:800;font-size:12.5px;color:var(--chu);text-decoration:none}
+.chip-thang a[aria-current]{background:var(--vien);color:#fff}
+.bc-ba{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:10px;text-align:center}
+.bc-ba div{padding:8px 4px;border-radius:12px;display:flex;flex-direction:column}.bc-ba b{font-family:Unbounded,sans-serif;font-size:17px}.bc-ba span{font-size:11px;font-weight:800}
+.bc-muc{display:flex;flex-direction:column;gap:8px}
+.bc-muc div{padding:12px 14px;border-radius:16px;background:#fff;border:2px solid #EDE4D6;border-left:6px solid}.bc-muc p:last-child{margin:3px 0 0;font-weight:700;line-height:1.5}
+.bc-nut{display:flex;gap:8px;margin-top:12px}.bc-nut>*{flex:1}
+hr.ngan{border:0;border-top:2px dashed #E2D9C9;margin:18px 0}
 </style>
 </head>
 <body>
 <div class="ph"><main id="noiDung"><p class="dang-tai">Đang mở...</p></main></div>
 <nav class="thanh-duoi an" id="thanhDuoi" aria-label="Phụ huynh">
 <a href="#/" data-tab="tong-quan"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Tổng quan</a>
-<a href="#/sap-co/lich" data-tab="lich"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Lịch học</a>
-<a href="#/sap-co/bao-cao" data-tab="bao-cao"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l3 3v15H6z"/><path d="M9 11h6M9 15h6"/></svg>Báo cáo</a>
+<a href="#/lich" data-tab="lich"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Lịch học</a>
+<a href="#/bao-cao" data-tab="bao-cao"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h9l3 3v15H6z"/><path d="M9 11h6M9 15h6"/></svg>Báo cáo</a>
 <a href="#/hoc-phi" data-tab="hoc-phi"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="13" rx="3"/><path d="M2 10h20M6 15h4"/></svg>Học phí</a>
 </nav>
 <script src="/assets/cau-hinh.js"></script>
