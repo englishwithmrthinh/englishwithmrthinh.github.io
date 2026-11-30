@@ -55,5 +55,64 @@
     if (html.length > 900000) loi.push('File quá lớn');
     return loi;
   }
-  window.MT = { goi: goi, luu: luu, phien: phien, thoat: thoat, esc: esc, homNay: homNay, ngayNgan: ngayNgan, ngayCoThu: ngayCoThu, hanChu: hanChu, thongBao: thongBao, chep: chep, kiemChuan: kiemChuan, THU: THU };
+
+  // Làm sạch nội dung thầy soạn: chỉ giữ chữ đậm, nghiêng, gạch chân, màu, tô nổi bật, cỡ chữ, căn lề, danh sách, link.
+  var THE_OK = { P: 1, DIV: 1, BR: 1, B: 1, STRONG: 1, I: 1, EM: 1, U: 1, SPAN: 1, UL: 1, OL: 1, LI: 1, A: 1, H2: 1, H3: 1 };
+  var CO_OK = { 'xx-small': 1, 'x-small': 1, small: 1, medium: 1, large: 1, 'x-large': 1, 'xx-large': 1 };
+  function kieuSach(st) {
+    var ra = [];
+    String(st || '').split(';').forEach(function (p) {
+      var i = p.indexOf(':'); if (i < 0) return;
+      var k = p.slice(0, i).trim().toLowerCase(), v = p.slice(i + 1).trim().toLowerCase();
+      if ((k === 'color' || k === 'background-color') && /^(#[0-9a-f]{3,8}|rgba?\([\d\s.,%]+\)|[a-z]+)$/.test(v)) ra.push(k + ':' + v);
+      else if (k === 'font-size' && (CO_OK[v] || /^\d{1,2}(\.\d+)?(px|pt|em|rem)$/.test(v))) ra.push(k + ':' + v);
+      else if (k === 'text-align' && /^(left|right|center|justify|start|end)$/.test(v)) ra.push(k + ':' + v);
+      else if (k === 'font-weight' && /^(bold|bolder|[5-9]00)$/.test(v)) ra.push(k + ':' + v);
+      else if (k === 'font-style' && v === 'italic') ra.push(k + ':' + v);
+      else if (k === 'text-decoration' || k === 'text-decoration-line') { if (/underline/.test(v)) ra.push('text-decoration:underline'); }
+    });
+    return ra.join(';');
+  }
+  function lamSach(html) {
+    var doc = new DOMParser().parseFromString('<div>' + String(html || '') + '</div>', 'text/html');
+    var goc = doc.body.firstChild;
+    (function di(nut) {
+      Array.prototype.slice.call(nut.childNodes).forEach(function (c) {
+        if (c.nodeType === 3) return;
+        if (c.nodeType !== 1) { c.remove(); return; }
+        var t = c.tagName;
+        if (t === 'FONT') { // bản cũ của trình duyệt: đổi <font> thành <span style>
+          var sp = doc.createElement('span'), st = [];
+          if (c.getAttribute('color')) st.push('color:' + c.getAttribute('color'));
+          var sz = { 1: 'x-small', 2: 'small', 3: 'medium', 4: 'large', 5: 'x-large', 6: 'xx-large', 7: 'xx-large' }[c.getAttribute('size')];
+          if (sz) st.push('font-size:' + sz);
+          sp.setAttribute('style', st.join(';'));
+          while (c.firstChild) sp.appendChild(c.firstChild);
+          c.replaceWith(sp); c = sp; t = 'SPAN';
+        }
+        if (/^(SCRIPT|STYLE|IFRAME|OBJECT|EMBED|svg|SVG|MATH|TEMPLATE|NOSCRIPT)$/.test(t)) { c.remove(); return; }
+        if (!THE_OK[t]) { di(c); while (c.firstChild) c.parentNode.insertBefore(c.firstChild, c); c.remove(); return; }
+        var href = t === 'A' ? (c.getAttribute('href') || '').trim() : '';
+        var st2 = kieuSach(c.getAttribute('style'));
+        Array.prototype.slice.call(c.attributes).forEach(function (a) { c.removeAttribute(a.name); });
+        if (st2) c.setAttribute('style', st2);
+        if (t === 'A') { if (/^https?:\/\//i.test(href)) c.setAttribute('href', href); else { while (c.firstChild) c.parentNode.insertBefore(c.firstChild, c); c.remove(); return; } }
+        di(c);
+      });
+    })(goc);
+    return goc.innerHTML;
+  }
+  // Nội dung cho học sinh xem: mỗi link thành nút "Vào làm".
+  function veNoiDung(html) {
+    var box = document.createElement('div'); box.innerHTML = lamSach(html);
+    box.querySelectorAll('a').forEach(function (a) {
+      var ten = a.textContent.trim(), url = a.getAttribute('href');
+      var nut = document.createElement('a');
+      nut.className = 'nut-lam'; nut.href = url; nut.target = '_blank'; nut.rel = 'noopener';
+      nut.innerHTML = '<span>' + esc(ten && ten !== url ? ten : 'Mở bài') + '</span><b>Vào làm →</b>';
+      a.replaceWith(nut);
+    });
+    return box.innerHTML;
+  }
+  window.MT = { goi: goi, luu: luu, phien: phien, thoat: thoat, esc: esc, homNay: homNay, ngayNgan: ngayNgan, ngayCoThu: ngayCoThu, hanChu: hanChu, thongBao: thongBao, chep: chep, kiemChuan: kiemChuan, THU: THU, lamSach: lamSach, veNoiDung: veNoiDung };
 })();

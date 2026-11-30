@@ -33,3 +33,11 @@ button,input,select,textarea{font:inherit;color:inherit}
 .chip[aria-pressed="true"]{background:var(--tim);color:#fff!important}
 table{border-collapse:separate;border-spacing:0 6px}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.noi-dung-bai{font-size:16px;line-height:1.6;overflow-wrap:anywhere}
+.noi-dung-bai p,.noi-dung-bai div{margin:0 0 8px}
+.noi-dung-bai ul,.noi-dung-bai ol{margin:0 0 8px;padding-left:22px}
+.noi-dung-bai h2,.noi-dung-bai h3{margin:8px 0;color:var(--tim)}
+.nut-lam{display:inline-flex;align-items:center;gap:10px;max-width:100%;margin:4px 0;padding:6px 6px 6px 14px;border-radius:999px;border:2px solid var(--vien);background:#fff;color:var(--chu);text-decoration:none;font-weight:800;box-shadow:3px 3px 0 var(--vien);vertical-align:middle}
+.nut-lam span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.nut-lam b{flex:none;padding:6px 12px;border-radius:999px;background:var(--cam);color:#fff;font-size:13px}
+.nut-lam:hover{transform:translateY(-1px)}

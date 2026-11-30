@@ -130,7 +130,8 @@
     var bai = []; kq.forEach(function (k) { bai = bai.concat(k.bai); });
     bai.sort(function (a, b) { return a.ngay_buoi < b.ngay_buoi ? -1 : 1; });
     var lam = bai.filter(function (b) { return b.da_lam; });
-    var tb = lam.length ? Math.round(lam.reduce(function (s, b) { return s + b.cao; }, 0) / lam.length) : null;
+    var coDiem = lam.filter(function (b) { return b.cao != null; });
+    var tb = coDiem.length ? Math.round(coDiem.reduce(function (s, b) { return s + b.cao; }, 0) / coDiem.length) : null;
     var hanCua = {}; d.lop.forEach(function (l) { l.bai.forEach(function (b) { hanCua[b.ma_giao] = b; }); });
     var quaHan = bai.filter(function (b) { return !b.da_lam && hanCua[b.ma_giao] && hanCua[b.ma_giao].qua_han; }).length;
     var conLam = bai.length - lam.length - quaHan;
@@ -189,9 +190,9 @@
   function dongBai(b) {
     var xong = b.so_luot > 0;
     return '<li class="dong-bai' + (xong ? ' da' : '') + '"><div class="ten"><b>' + esc(b.ten_bai) + '</b><span>Buổi ' + esc(MT.ngayCoThu(b.ngay_buoi)) + (b.nhan ? ', ' + esc(b.nhan) : '') + '</span></div>' +
-      (xong ? '<div><p class="nhan-nho">Điểm cao nhất</p><p style="margin:0;font-weight:800;font-size:18px">' + b.diem_cao + '%</p></div>'
+      (xong ? (b.diem_cao == null ? '<div><p class="nhan-nho">Trạng thái</p><p style="margin:0;font-weight:800;font-size:16px;color:#1F7A55">Đã làm xong</p></div>' : '<div><p class="nhan-nho">Điểm cao nhất</p><p style="margin:0;font-weight:800;font-size:18px">' + b.diem_cao + '%</p></div>')
         : '<div><p class="nhan-nho">Hạn nộp</p><p class="han' + (b.qua_han ? ' gap' : '') + '" style="margin:0">' + esc(MT.hanChu(b.han_nop)) + '</p></div>') +
-      '<a class="nut ' + (xong ? '' : 'chinh') + '" href="#/lam/' + encodeURIComponent(b.ma_giao) + '">' + (xong ? 'Làm lại' : 'Làm bài') + '</a></li>';
+      '<a class="nut ' + (xong ? '' : 'chinh') + '" href="#/lam/' + encodeURIComponent(b.ma_giao) + '">' + (xong ? (b.diem_cao == null ? 'Xem lại' : 'Làm lại') : 'Làm bài') + '</a></li>';
   }
   async function veLop(ma) {
     var d = await taiDuLieu(true);
@@ -212,10 +213,11 @@
     var r = await MT.goi('hsBai', { ma_giao: maGiao }, VAI);
     var b = r.bai, luot = r.luot;
     var quay = b.rieng ? '#/lop/bo-tro' : '#/lop/' + encodeURIComponent(b.ma_lop);
+    if (b.noi_dung) return veBaiNoiDung(b, luot, quay);
     nd.innerHTML = '<div class="thanh-lam"><div style="display:flex;align-items:center;gap:12px;min-width:0">' +
       '<a class="nut nho" href="' + quay + '" aria-label="Quay lại">←</a><div style="min-width:0"><h1 style="font-size:18px">' + esc(b.ten_bai) + '</h1>' +
       '<p class="nhan-nho">Hạn ' + esc(MT.hanChu(b.han_nop)) + (luot.length ? ', đã làm ' + luot.length + ' lần, cao nhất ' + Math.max.apply(null, luot.map(function (x) { return x.phan_tram; })) + '%' : '') + '</p></div></div>' +
-      '<span class="trang-thai-bai vt-xam" id="ttBai">Đang mở bài...</span></div>' +
+      '<span style="display:flex;flex-wrap:wrap;align-items:center;gap:8px"><span class="trang-thai-bai vt-xam" id="ttBai">Đang mở bài...</span><a class="nut nho" href="' + esc(b.link) + '" target="_blank" rel="noopener">Mở ở tab mới</a></span></div>' +
       (b.loi_dan ? '<p class="the" style="padding:10px 14px;margin:0 0 10px;background:var(--vang-nen);border-color:#E3C879;font-weight:700">Thầy dặn: ' + esc(b.loi_dan) + '</p>' : '') +
       '<iframe class="khung-bai" id="khungBai" title="' + esc(b.ten_bai) + '" src="' + esc(b.link) + '" sandbox="allow-scripts allow-forms allow-popups allow-modals allow-downloads" allow="autoplay; microphone"></iframe>';
     var khung = $('#khungBai'), tt = $('#ttBai'), chuan = false;
@@ -237,6 +239,22 @@
       }
     };
     window.addEventListener('message', ngheBai);
+  }
+
+  function veBaiNoiDung(b, luot, quay) {
+    var xong = luot.length > 0;
+    nd.innerHTML = '<p style="margin:16px 0 0"><a href="' + quay + '" style="font-weight:800">← Quay lại</a></p>' +
+      '<section class="tieu-de" style="padding-top:8px"><div><h1 style="font-size:clamp(24px,4vw,34px)">' + esc(b.ten_bai) + '</h1><p>Buổi ' + esc(MT.ngayCoThu(b.ngay_buoi)) + ', hạn ' + esc(MT.hanChu(b.han_nop)) + '</p></div></section>' +
+      (b.loi_dan ? '<p class="the" style="padding:10px 14px;margin:0 0 12px;background:var(--vang-nen);border-color:#E3C879;font-weight:700">Thầy dặn: ' + esc(b.loi_dan) + '</p>' : '') +
+      '<article class="the noi-dung-bai" style="max-width:820px">' + MT.veNoiDung(b.noi_dung) + '</article>' +
+      '<div style="max-width:820px;margin-top:14px;display:flex;flex-wrap:wrap;align-items:center;gap:10px">' +
+      (b.cach_cham === 'danh_dau' ? (xong ? '<span class="vien-tron vt-xanh" style="font-size:14px;padding:8px 14px">Em đã làm xong bài này</span>' : '<button class="nut chinh" id="nutXong">Em đã làm xong</button><span class="nhan-nho">Làm hết các phần ở trên rồi bấm nhé.</span>') : '') + '</div>';
+    var nut = $('#nutXong');
+    if (nut) nut.onclick = async function () {
+      nut.disabled = true; nut.textContent = 'Đang lưu...';
+      try { await MT.goi('hsDanhDauXong', { ma_giao: b.ma_giao }, VAI); duLieu = null; MT.thongBao('Giỏi lắm! Đã báo thầy là em làm xong', 'tot'); nut.outerHTML = '<span class="vien-tron vt-xanh" style="font-size:14px;padding:8px 14px">Em đã làm xong bài này</span>'; }
+      catch (e) { nut.disabled = false; nut.textContent = 'Em đã làm xong'; MT.thongBao(e.message, 'xau'); }
+    };
   }
 
   // ---------- Kết quả ----------
@@ -261,7 +279,8 @@
         h += '<div style="overflow-x:auto"><table style="width:100%;min-width:420px"><thead><tr style="text-align:left;font-size:12px;color:var(--phu)"><th style="padding:0 8px">Bài</th><th style="padding:0 8px">Lần đầu</th><th style="padding:0 8px">Cao nhất</th></tr></thead><tbody>' +
           k.bai.map(function (b) {
             return '<tr style="background:' + (b.da_lam ? 'var(--kem)' : 'var(--do-nen)') + '"><td style="padding:8px;border-radius:12px 0 0 12px"><b>' + esc(b.ten_bai) + '</b><br><span class="nhan-nho">Buổi ' + esc(MT.ngayNgan(b.ngay_buoi)) + '</span></td>' +
-              (b.da_lam ? '<td style="padding:8px;font-weight:800">' + b.dau + '%</td><td style="padding:8px;border-radius:0 12px 12px 0;font-weight:800">' + b.cao + '%' + (b.so_luot > 1 ? ' <span class="nhan-nho">(' + b.so_luot + ' lần)</span>' : '') + '</td>'
+              (b.da_lam && b.cao == null ? '<td colspan="2" style="padding:8px;border-radius:0 12px 12px 0;font-weight:800;color:#1F7A55">Đã làm xong</td>' :
+               b.da_lam ? '<td style="padding:8px;font-weight:800">' + b.dau + '%</td><td style="padding:8px;border-radius:0 12px 12px 0;font-weight:800">' + b.cao + '%' + (b.so_luot > 1 ? ' <span class="nhan-nho">(' + b.so_luot + ' lần)</span>' : '') + '</td>'
                 : '<td colspan="2" style="padding:8px;border-radius:0 12px 12px 0;font-weight:800;color:var(--do-chu)">Chưa làm</td>') + '</tr>';
           }).join('') + '</tbody></table></div>';
       } else h += '<p class="nhan-nho" style="margin-top:8px">Tháng này chưa có bài.</p>';

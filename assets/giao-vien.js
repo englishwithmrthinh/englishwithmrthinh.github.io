@@ -104,6 +104,7 @@
         var b = r.bai[i], k = esc(JSON.stringify({ ma_giao: b.ma_giao, ma_hs: hs.ma_hs }));
         if (o.trang_thai === 'khong_giao') return '<td style="color:var(--phu)">Không giao</td>';
         if (o.trang_thai === 'da_bo') return '<td><b style="color:var(--phu)">Đã bỏ qua</b><br><button class="nut-chu" data-hoan="' + k + '">Hoàn tác</button></td>';
+        if (o.trang_thai === 'da_lam' && o.phan_tram_cao == null) return '<td><b style="color:#1F7A55">Đã làm xong</b></td>';
         if (o.trang_thai === 'da_lam') return '<td><b style="color:' + (o.phan_tram_cao >= 80 ? '#1F7A55' : o.phan_tram_cao >= 50 ? '#8A5A00' : '#B42318') + '">' + o.phan_tram_cao + '%</b>' + (o.luot > 1 ? ' <span class="nhan-nho" style="display:inline">lần đầu ' + o.phan_tram_dau + '%</span>' : '') + '<br><span class="nhan-nho" style="display:inline">' + (o.thoi_gian_giay ? Math.round(o.thoi_gian_giay / 60) + ' phút, ' : '') + o.luot + ' lần</span></td>';
         return '<td class="o-mau"><b style="color:#B42318">' + (o.trang_thai === 'qua_han' ? 'Chưa làm, quá hạn' : 'Chưa làm') + '</b><br><button class="nut nho" style="min-height:28px;margin-top:3px;font-size:11.5px" data-bo="' + k + '">Bỏ bài này cho em</button></td>';
       }).join('') + '</tr>';
@@ -133,11 +134,13 @@
       '<p class="nhan-nho" style="margin-top:-6px">Bài tính cho buổi đã chọn. Để trống hạn nộp thì web tự đặt là trước buổi học tiếp theo.</p>' +
       '<label class="nhan-o">Tên bài<input class="o-nhap" id="gTen" placeholder="Ví dụ: Practice conditional sentences part 1"></label>' +
       '<div><p class="nhan-o" style="margin-bottom:5px">Nhãn</p><div id="chonNhan" style="display:flex;flex-wrap:wrap;gap:6px"></div></div>' +
-      '<div><p class="nhan-o" style="margin-bottom:5px">Bài lấy từ đâu</p><div style="display:flex;gap:6px"><button type="button" class="chip" data-cach="file">Tải file bài lên</button><button type="button" class="chip" data-cach="link">Dán link có sẵn</button></div></div>' +
+      '<div><p class="nhan-o" style="margin-bottom:5px">Bài lấy từ đâu</p><div style="display:flex;gap:6px"><button type="button" class="chip" data-cach="file">Tải file bài lên</button><button type="button" class="chip" data-cach="link">Dán link có sẵn</button><button type="button" class="chip" data-cach="noi_dung">Soạn nội dung</button></div></div>' +
       '<div id="phanFile"><label class="tha-file" id="thaFile"><input type="file" id="gFile" accept=".html,.htm,text/html" class="sr"><span id="tenFile">Kéo file index.html vào đây, hoặc bấm để chọn</span><span class="nhan-nho">File AI làm theo Chuẩn bài Mr Thinh</span></label>' +
       '<ul class="kiem" id="kiemFile" style="margin-top:8px"></ul>' +
       '<label class="nhan-o" style="margin-top:10px">Link bài sẽ là<span style="display:flex;align-items:center;margin-top:4px;border-radius:14px;border:2px solid var(--vien);background:#fff;overflow:hidden"><span style="padding:10px 0 10px 12px;color:var(--phu);white-space:nowrap">' + esc(web.replace(/^https?:\/\//, '')) + '/bai/</span><input id="gMa" aria-label="Phần cuối của link bài" style="flex:1;min-width:0;border:0;outline:none;padding:10px 12px 10px 0;font-weight:800;background:transparent"></span></label>' +
       (d.co_github ? '' : '<p class="loi-hop" style="margin-top:8px;font-size:13px">Chưa nối GitHub nên chưa tải file lên được. Tạm thời dùng cách Dán link.</p>') + '</div>' +
+      '<div id="phanNoiDung" class="an">' + THANH_CONG_CU + '<div class="soan" id="soan" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Nội dung bài" data-goi-y="Viết dặn dò, nội dung bài... Bấm nút Link để chèn link bài, học sinh sẽ thấy nút Vào làm."></div>' +
+      '<p class="nhan-nho" style="margin-top:6px">Học sinh đọc nội dung trong web, link thành nút Vào làm, xong bấm "Em đã làm xong".</p></div>' +
       '<div id="phanLink" class="an"><label class="nhan-o">Link bài<input class="o-nhap" id="gLink" placeholder="https://..."></label><div id="trungLink" style="margin-top:8px"></div></div>' +
       '<label class="nhan-o">Lời dặn học sinh (không bắt buộc)<textarea class="o-nhap" id="gDan" rows="2"></textarea></label>' +
       '<div id="gLoi" class="loi-hop an"></div>' +
@@ -151,11 +154,12 @@
       var hs = d.hoc_sinh.filter(function (h) { return h.lop.indexOf(tt.lop) >= 0; });
       $('#dsEm').innerHTML = hs.map(function (h) { return '<button type="button" class="chip" data-em="' + esc(h.ma_hs) + '" aria-pressed="' + (tt.em.indexOf(h.ma_hs) >= 0) + '">' + esc(h.ho_ten) + '</button>'; }).join('') || '<span class="nhan-nho">Lớp chưa có học sinh</span>';
       $('#dsEm').classList.toggle('an', tt.choAi !== 'tung_em');
-      $('#phanFile').classList.toggle('an', tt.cach !== 'file'); $('#phanLink').classList.toggle('an', tt.cach !== 'link');
+      $('#phanFile').classList.toggle('an', tt.cach !== 'file'); $('#phanLink').classList.toggle('an', tt.cach !== 'link'); $('#phanNoiDung').classList.toggle('an', tt.cach !== 'noi_dung');
     }
     veChon();
+    ganSoan($('#soan'), $('#thanhSoan'));
     nd.addEventListener('click', function (ev) {
-      var b = ev.target.closest('button'); if (!b || !nd.contains(b)) return;
+      var b = ev.target.closest('button'); if (!b || !nd.contains(b) || b.closest('#thanhSoan')) return;
       if (b.dataset.lop) { tt.lop = b.dataset.lop; tt.em = []; }
       else if (b.dataset.nhan) tt.nhan = b.dataset.nhan;
       else if (b.dataset.ai) tt.choAi = b.dataset.ai;
@@ -204,6 +208,11 @@
         var l = MT.kiemChuan(tt.file); if (l.length) return bao(l[0]);
         if (!$('#gMa').value.trim()) return bao('Chưa có phần cuối của link bài');
         yc.file_html = tt.file; yc.ma_bai = $('#gMa').value.trim();
+      } else if (tt.cach === 'noi_dung') {
+        var html = MT.lamSach($('#soan').innerHTML);
+        var tam = document.createElement('div'); tam.innerHTML = html;
+        if (!tam.textContent.trim()) return bao('Chưa có nội dung');
+        yc.cach = 'noi_dung'; yc.noi_dung = html; yc.cach_cham = 'danh_dau';
       } else {
         if (!/^https?:\/\//.test($('#gLink').value.trim())) return bao('Link bài phải bắt đầu bằng https://');
         yc.link = $('#gLink').value.trim();
@@ -213,15 +222,78 @@
         var g = await MT.goi('gvGiaoBai', yc, VAI);
         $('#ketQuaGiao').innerHTML = '<div class="the" style="background:var(--xanh-nen);display:flex;flex-direction:column;gap:8px"><h2 style="font-size:17px;color:var(--xanh-chu)">Đã giao bài</h2>' +
           '<p style="margin:0;font-weight:800">' + esc(g.ten_bai) + '</p><p class="nhan-nho" style="color:var(--xanh-chu)">' + esc(tenLop(g.ma_lop)) + ', buổi ' + esc(MT.ngayCoThu(g.ngay_buoi)) + ', hạn ' + esc(MT.ngayCoThu(g.han_nop)) + '</p>' +
-          '<p style="margin:0;word-break:break-all"><a href="' + esc(g.link) + '" target="_blank" rel="noopener">' + esc(g.link) + '</a></p>' +
+          (g.link ? '<p style="margin:0;word-break:break-all"><a href="' + esc(g.link) + '" target="_blank" rel="noopener">' + esc(g.link) + '</a></p>' : '<p style="margin:0;font-weight:700">Học sinh xem nội dung ngay trong web.</p>') +
           (tt.cach === 'file' ? '<p class="nhan-nho" style="color:var(--xanh-chu)">Khoảng 1 phút nữa link mới mở được.</p>' : '') +
-          '<div style="display:flex;gap:6px;flex-wrap:wrap"><button type="button" class="nut nho" id="chepLink">Chép link</button><a class="nut nho" href="#/lop/' + encodeURIComponent(g.ma_lop) + '">Xem lớp</a></div></div>';
-        $('#chepLink').onclick = function () { MT.chep(g.link); };
+          '<div style="display:flex;gap:6px;flex-wrap:wrap">' + (g.link ? '<button type="button" class="nut nho" id="chepLink">Chép link</button>' : '') + '<a class="nut nho" href="#/lop/' + encodeURIComponent(g.ma_lop) + '">Xem lớp</a></div></div>';
+        if ($('#chepLink')) $('#chepLink').onclick = function () { MT.chep(g.link); };
         MT.thongBao('Đã giao bài', 'tot');
-        $('#gTen').value = ''; $('#gLink').value = ''; $('#gMa').value = ''; $('#gDan').value = ''; tt.file = null; $('#tenFile').textContent = 'Kéo file index.html vào đây, hoặc bấm để chọn'; $('#kiemFile').innerHTML = '';
+        $('#gTen').value = ''; $('#gLink').value = ''; $('#gMa').value = ''; $('#gDan').value = ''; $('#soan').innerHTML = ''; tt.file = null; $('#tenFile').textContent = 'Kéo file index.html vào đây, hoặc bấm để chọn'; $('#kiemFile').innerHTML = '';
       } catch (e) { bao(e.message); }
       nut.disabled = false; nut.textContent = 'Giao bài';
     };
+  }
+
+
+  // ---------- Trình soạn nội dung (kiểu Docs) ----------
+  var MAU_CHU = ['#241B3A', '#4A2A7A', '#FF6A2B', '#C0262D', '#1F7A55', '#1D4ED8', '#8A5A00', '#6B6380'];
+  var MAU_TO = ['#FFF3A3', '#FFD9C7', '#DDF3EA', '#E9DFF7', '#D6E8FF', '#FCE1E1', 'transparent'];
+  var ICON = function (d) { return '<svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">' + d + '</svg>'; };
+  var THANH_CONG_CU = '<div class="thanh-soan" id="thanhSoan" role="toolbar" aria-label="Định dạng chữ">' +
+    '<button type="button" data-lenh="bold" title="In đậm" aria-label="In đậm"><b>B</b></button>' +
+    '<button type="button" data-lenh="italic" title="In nghiêng" aria-label="In nghiêng"><i style="font-family:Georgia,serif">I</i></button>' +
+    '<button type="button" data-lenh="underline" title="Gạch chân" aria-label="Gạch chân"><u>U</u></button>' +
+    '<span class="vach"></span>' +
+    '<label class="co-chu" title="Cỡ chữ"><span class="sr">Cỡ chữ</span><select data-co aria-label="Cỡ chữ"><option value="">Cỡ chữ</option><option value="2">Nhỏ</option><option value="3">Thường</option><option value="5">To</option><option value="6">Rất to</option></select></label>' +
+    '<span class="hop-nut"><button type="button" data-mo="mauChu" title="Màu chữ" aria-label="Màu chữ"><span class="chu-a">A<i id="vachMau"></i></span></button><span class="bang-mau an" id="mauChu">' + MAU_CHU.map(function (m) { return '<button type="button" data-mau="' + m + '" style="background:' + m + '" aria-label="Màu ' + m + '"></button>'; }).join('') + '</span></span>' +
+    '<span class="hop-nut"><button type="button" data-mo="mauTo" title="Tô nổi bật" aria-label="Tô nổi bật">' + ICON('<path d="M9 11l-5 5v4h4l5-5"/><path d="M14 6l4 4-6 6-4-4z"/><path d="M14 6l2-2 4 4-2 2"/>') + '</button><span class="bang-mau an" id="mauTo">' + MAU_TO.map(function (m) { return '<button type="button" data-to="' + m + '" style="background:' + (m === 'transparent' ? '#fff' : m) + '" aria-label="' + (m === 'transparent' ? 'Bỏ tô' : 'Tô ' + m) + '">' + (m === 'transparent' ? '×' : '') + '</button>'; }).join('') + '</span></span>' +
+    '<span class="vach"></span>' +
+    '<button type="button" data-lenh="justifyLeft" title="Căn trái" aria-label="Căn trái">' + ICON('<path d="M4 6h16M4 10h10M4 14h16M4 18h10"/>') + '</button>' +
+    '<button type="button" data-lenh="justifyCenter" title="Căn giữa" aria-label="Căn giữa">' + ICON('<path d="M4 6h16M7 10h10M4 14h16M7 18h10"/>') + '</button>' +
+    '<button type="button" data-lenh="justifyRight" title="Căn phải" aria-label="Căn phải">' + ICON('<path d="M4 6h16M10 10h10M4 14h16M10 18h10"/>') + '</button>' +
+    '<button type="button" data-lenh="justifyFull" title="Căn đều hai bên" aria-label="Căn đều hai bên">' + ICON('<path d="M4 6h16M4 10h16M4 14h16M4 18h16"/>') + '</button>' +
+    '<button type="button" data-lenh="insertUnorderedList" title="Danh sách" aria-label="Danh sách">' + ICON('<path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1"/><circle cx="4.5" cy="12" r="1"/><circle cx="4.5" cy="18" r="1"/>') + '</button>' +
+    '<span class="vach"></span>' +
+    '<span class="hop-nut"><button type="button" data-mo="hopLink" class="nut-link" title="Chèn link bài" aria-label="Chèn link bài">' + ICON('<path d="M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1"/><path d="M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1"/>') + '<span>Link</span></button>' +
+    '<span class="bang-link an" id="hopLink"><label class="nhan-o">Chữ trên nút<input class="o-nhap" id="lkChu" placeholder="Ví dụ: Bài nghe Unit 4"></label><label class="nhan-o">Link<input class="o-nhap" id="lkUrl" placeholder="https://..."></label><span style="display:flex;gap:6px;justify-content:flex-end"><button type="button" class="nut nho" data-huy-link>Huỷ</button><button type="button" class="nut nho chinh" data-chen-link>Chèn</button></span></span></span>' +
+    '<button type="button" data-lenh="removeFormat" title="Xoá định dạng" aria-label="Xoá định dạng">' + ICON('<path d="M4 7V5h11v2M9 5l-3 14M13 19H5M16 14l5 5M21 14l-5 5"/>') + '</button>' +
+    '</div>';
+  function ganSoan(soan, thanh) {
+    var vung = null;
+    function giu() { var s = window.getSelection(); if (s.rangeCount && soan.contains(s.getRangeAt(0).commonAncestorContainer)) vung = s.getRangeAt(0).cloneRange(); }
+    function traLai() { var v = vung; soan.focus(); if (v) { var s = window.getSelection(); s.removeAllRanges(); s.addRange(v); vung = v; } }
+    function lenh(c, v) { traLai(); try { document.execCommand('styleWithCSS', false, true); } catch (e) {} document.execCommand(c, false, v == null ? null : v); giu(); }
+    function dongHop() { thanh.querySelectorAll('.bang-mau,.bang-link').forEach(function (h) { h.classList.add('an'); }); }
+    ['keyup', 'mouseup', 'input', 'focus'].forEach(function (n) { soan.addEventListener(n, giu); });
+    document.addEventListener('selectionchange', giu);
+    // giữ vùng chọn khi bấm nút trên thanh công cụ
+    thanh.addEventListener('mousedown', function (e) { if (e.target.closest('button') && !e.target.closest('.bang-link')) e.preventDefault(); });
+    thanh.addEventListener('click', function (e) {
+      var b = e.target.closest('button'); if (!b) return;
+      if (b.dataset.lenh) { dongHop(); lenh(b.dataset.lenh); }
+      else if (b.dataset.mo) {
+        var hop = thanh.querySelector('#' + b.dataset.mo), dangAn = hop.classList.contains('an');
+        dongHop(); if (dangAn) hop.classList.remove('an');
+        if (b.dataset.mo === 'hopLink' && dangAn) { $('#lkChu').value = vung ? vung.toString().trim() : ''; $('#lkUrl').value = ''; setTimeout(function () { ($('#lkChu').value ? $('#lkUrl') : $('#lkChu')).focus(); }, 0); }
+      }
+      else if (b.dataset.mau) { dongHop(); lenh('foreColor', b.dataset.mau); $('#vachMau').style.background = b.dataset.mau; }
+      else if (b.dataset.to) { dongHop(); lenh('hiliteColor', b.dataset.to); }
+      else if (b.hasAttribute('data-huy-link')) { dongHop(); traLai(); }
+      else if (b.hasAttribute('data-chen-link')) {
+        var url = $('#lkUrl').value.trim(), chu = $('#lkChu').value.trim();
+        if (!/^https?:\/\//i.test(url)) { $('#lkUrl').focus(); MT.thongBao('Link phải bắt đầu bằng https://', 'xau'); return; }
+        dongHop();
+        lenh('insertHTML', '<a href="' + esc(url) + '">' + esc(chu || url) + '</a>&nbsp;');
+      }
+    });
+    thanh.querySelector('[data-co]').addEventListener('change', function () { if (this.value) lenh('fontSize', this.value); this.value = ''; });
+    // dán từ Word/Docs: giữ định dạng cho phép, bỏ phần rác
+    soan.addEventListener('paste', function (e) {
+      var cd = e.clipboardData; if (!cd) return;
+      var h = cd.getData('text/html'), t = cd.getData('text/plain');
+      e.preventDefault();
+      if (h) document.execCommand('insertHTML', false, MT.lamSach(h));
+      else document.execCommand('insertText', false, t);
+    });
   }
 
   // ---------- Kho bài tập ----------
@@ -241,7 +313,7 @@
             (g.nhan ? '<span class="vien-tron" style="border:2px solid var(--vien);background:var(--vang-nen)">' + esc(g.nhan) + '</span>' : '') +
             '<span style="flex:1 1 200px;font-weight:700">' + esc(g.ten_bai) + (g.rieng ? ' <span class="vien-tron vt-xam">giao riêng</span>' : '') + '</span>' +
             '<span class="nhan-nho" style="white-space:nowrap">' + g.da_lam + '/' + g.tong + ' đã làm</span>' +
-            '<a class="nut nho den" href="' + esc(g.link) + '" target="_blank" rel="noopener">Mở link</a>' +
+            (g.link ? '<a class="nut nho den" href="' + esc(g.link) + '" target="_blank" rel="noopener">Mở link</a>' : '<span class="vien-tron vt-xam">Nội dung soạn</span>') +
             '<button class="nut nho" data-bobai="' + esc(g.ma_giao) + '">Bỏ bài</button></li>';
         }).join('') + '</ul></li>';
     }).join('') + '</ol>';

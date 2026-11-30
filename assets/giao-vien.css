@@ -47,3 +47,27 @@ body{background:var(--tim);font-size:14px}
   .chinh-gv{border-radius:24px 24px 0 0;padding:18px 14px}
   .form-gv{grid-template-columns:1fr}
 }
+
+/* Trình soạn nội dung */
+.thanh-soan{display:flex;flex-wrap:wrap;align-items:center;gap:3px;padding:6px;border:2px solid var(--vien);border-bottom:0;border-radius:16px 16px 0 0;background:var(--kem-2);position:relative}
+.thanh-soan button{min-width:36px;height:36px;padding:0 8px;border:0;border-radius:10px;background:transparent;color:var(--chu);font-size:15px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:4px}
+.thanh-soan button:hover{background:#fff}
+.thanh-soan .vach{width:1.5px;height:22px;background:#CFC4B2;margin:0 3px}
+.thanh-soan select{height:36px;border:0;border-radius:10px;background:transparent;font-weight:800;font-size:13px;padding:0 6px;cursor:pointer}
+.thanh-soan .nut-link{background:#fff;border:1.5px solid var(--vien);font-weight:800;font-size:13px}
+.chu-a{position:relative;font-weight:800;font-size:16px;line-height:1}
+.chu-a i{display:block;height:3px;border-radius:2px;background:#C0262D;margin-top:1px}
+.hop-nut{position:relative}
+.bang-mau,.bang-link{position:absolute;top:40px;left:0;z-index:5;background:#fff;border:2px solid var(--vien);border-radius:14px;padding:8px;box-shadow:3px 3px 0 var(--vien)}
+.bang-mau{display:grid;grid-template-columns:repeat(4,26px);gap:6px}
+.bang-mau button{min-width:26px;width:26px;height:26px;padding:0;border-radius:50%!important;border:2px solid var(--vien)!important;font-weight:800}
+.bang-link{width:280px;display:flex;flex-direction:column;gap:8px;right:auto}
+.bang-mau.an,.bang-link.an{display:none!important}
+.soan{min-height:220px;max-height:520px;overflow:auto;padding:14px 16px;border:2px solid var(--vien);border-radius:0 0 16px 16px;background:#fff;font-size:16px;line-height:1.6;outline:none;overflow-wrap:anywhere}
+.soan:focus{box-shadow:0 0 0 3px var(--tim-nen)}
+.soan:empty::before{content:attr(data-goi-y);color:var(--phu);font-weight:600}
+.soan p,.soan div{margin:0 0 6px}
+.soan ul,.soan ol{margin:0 0 6px;padding-left:22px}
+.soan a{display:inline-block;padding:2px 10px;border-radius:999px;border:2px solid var(--vien);background:var(--vang-nen);color:var(--chu);text-decoration:none;font-weight:800}
+.soan a::after{content:" → Vào làm";color:var(--cam-dam);font-size:12px}
+@media (max-width:860px){.bang-link{width:240px}}

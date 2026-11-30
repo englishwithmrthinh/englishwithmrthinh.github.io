@@ -16,7 +16,7 @@ var BANG = {
   Lop: ['ma_lop', 'ten_lop', 'lich', 'thu', 'gio', 'ngay_bat_dau', 'mau', 'ghi_chu', 'dang_hoc'],
   HocSinh: ['ma_hs', 'ho_ten', 'ten_goi', 'ten_dang_nhap', 'mat_khau', 'lop', 'ma_ph', 'lan_vao_cuoi', 'ghi_chu'],
   PhuHuynh: ['ma_ph', 'ho_ten', 'sdt', 'mat_khau', 'lan_vao_cuoi', 'ghi_chu'],
-  BaiGiao: ['ma_giao', 'ma_bai', 'ten_bai', 'link', 'nhan', 'ma_lop', 'hoc_sinh', 'ngay_buoi', 'han_nop', 'cach_cham', 'loi_dan', 'ngay_tao', 'trang_thai'],
+  BaiGiao: ['ma_giao', 'ma_bai', 'ten_bai', 'link', 'nhan', 'ma_lop', 'hoc_sinh', 'ngay_buoi', 'han_nop', 'cach_cham', 'loi_dan', 'ngay_tao', 'trang_thai', 'noi_dung'],
   BoBai: ['ma_giao', 'ma_hs', 'ngay'],
   KetQua: ['thoi_diem', 'ma_giao', 'ma_hs', 'luot', 'diem', 'diem_toi_da', 'phan_tram', 'thoi_gian_giay', 'so_cau'],
   KetQuaCau: ['thoi_diem', 'ma_giao', 'ma_hs', 'luot', 'ma_cau', 'de', 'dang', 'dap_an_dung', 'em_tra_loi', 'dung', 'kien_thuc'],
@@ -49,14 +49,20 @@ function doc_(ten) {
   _cache[ten] = ds;
   return ds;
 }
-function them_(ten, o) {
+function cot_(ten) {
   var sh = trang_(ten), cot = sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0];
+  var thieu = BANG[ten].filter(function (c) { return cot.indexOf(c) < 0; });
+  if (thieu.length) { sh.getRange(1, cot.length + 1, 1, thieu.length).setValues([thieu]).setFontWeight('bold'); cot = cot.concat(thieu); }
+  return cot;
+}
+function them_(ten, o) {
+  var sh = trang_(ten), cot = cot_(ten);
   sh.appendRow(cot.map(function (c) { return o[c] === undefined ? '' : o[c]; }));
   delete _cache[ten];
 }
 function themNhieu_(ten, ds) {
   if (!ds.length) return;
-  var sh = trang_(ten), cot = sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0];
+  var sh = trang_(ten), cot = cot_(ten);
   sh.getRange(sh.getLastRow() + 1, 1, ds.length, cot.length)
     .setValues(ds.map(function (o) { return cot.map(function (c) { return o[c] === undefined ? '' : o[c]; }); }));
   delete _cache[ten];
@@ -84,6 +90,8 @@ function ds_(s) { return String(s || '').split(',').map(function (x) { return x.
 function maMoi_(tienTo) { return tienTo + Utilities.getUuid().replace(/-/g, '').slice(0, 10); }
 function loi_(m) { var e = new Error(m); e.nguoiDung = true; throw e; }
 function chuan_(s) { return String(s || '').trim().toLowerCase(); }
+function pt_(r) { return (r.phan_tram === '' || r.phan_tram == null) ? null : Number(r.phan_tram); }
+function maxPt_(ds) { var v = ds.map(pt_).filter(function (x) { return x !== null; }); return v.length ? Math.max.apply(null, v) : null; }
 
 // ======================= TOKEN =======================
 function ky_(s) {
@@ -124,7 +132,7 @@ function doPost(e) {
 }
 function traVe_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
 
-var GHI = { nopKetQua: 1, gvGiaoBai: 1, gvBoBai: 1, gvHoanBoBai: 1, gvXoaBai: 1 };
+var GHI = { hsDanhDauXong: 1, nopKetQua: 1, gvGiaoBai: 1, gvBoBai: 1, gvHoanBoBai: 1, gvXoaBai: 1 };
 
 var API = {
   // ---------- chung ----------
@@ -159,8 +167,9 @@ var API = {
     var me = docToken_(yc.token, 'hs');
     var g = baiCuaEm_(me.id, yc.ma_giao);
     var kq = doc_('KetQua').filter(function (r) { return r.ma_giao === g.ma_giao && r.ma_hs === me.id; })
-      .map(function (r) { return { luot: Number(r.luot), diem: Number(r.diem), diem_toi_da: Number(r.diem_toi_da), phan_tram: Number(r.phan_tram), thoi_gian_giay: Number(r.thoi_gian_giay), luc: String(r.thoi_diem) }; });
-    return { bai: moTaBai_(g), luot: kq };
+      .map(function (r) { return { luot: Number(r.luot), diem: Number(r.diem), diem_toi_da: Number(r.diem_toi_da), phan_tram: pt_(r), thoi_gian_giay: Number(r.thoi_gian_giay), luc: String(r.thoi_diem) }; });
+    var mt = moTaBai_(g); mt.noi_dung = String(g.noi_dung || '');
+    return { bai: mt, luot: kq };
   },
   nopKetQua: function (yc) {
     var me = docToken_(yc.token, 'hs');
@@ -180,6 +189,14 @@ var API = {
         em_tra_loi: String(c.em_tra_loi == null ? '' : c.em_tra_loi).slice(0, 200), dung: c.dung === true, kien_thuc: String(c.kien_thuc || '').slice(0, 100) };
     }));
     return { luot: luot, phan_tram: Math.round(diem / toiDa * 100) };
+  },
+  hsDanhDauXong: function (yc) {
+    var me = docToken_(yc.token, 'hs');
+    var g = baiCuaEm_(me.id, yc.ma_giao);
+    if (g.cach_cham !== 'danh_dau') loi_('Bài này tự chấm điểm, em làm bài rồi bấm Nộp bài nhé');
+    var luot = doc_('KetQua').filter(function (r) { return r.ma_giao === g.ma_giao && r.ma_hs === me.id; }).length;
+    if (!luot) them_('KetQua', { thoi_diem: bayGio_(), ma_giao: g.ma_giao, ma_hs: me.id, luot: 1, diem: '', diem_toi_da: '', phan_tram: '', thoi_gian_giay: '', so_cau: 0 });
+    return { luot: luot || 1 };
   },
   hsKetQua: function (yc) {
     var me = docToken_(yc.token, 'hs');
@@ -248,8 +265,7 @@ var API = {
           if (daBo_(g.ma_giao, h.ma_hs)) return { trang_thai: 'da_bo' };
           var kq = doc_('KetQua').filter(function (r) { return r.ma_giao === g.ma_giao && r.ma_hs === h.ma_hs; });
           if (!kq.length) return { trang_thai: (ngay_(g.han_nop) && ngay_(g.han_nop) < hom) ? 'qua_han' : 'chua_lam' };
-          var cao = kq.reduce(function (m, r) { return Number(r.phan_tram) > Number(m.phan_tram) ? r : m; });
-          return { trang_thai: 'da_lam', luot: kq.length, phan_tram_dau: Number(kq[0].phan_tram), phan_tram_cao: Number(cao.phan_tram), thoi_gian_giay: Number(kq[0].thoi_gian_giay) };
+          return { trang_thai: 'da_lam', luot: kq.length, phan_tram_dau: pt_(kq[0]), phan_tram_cao: maxPt_(kq), thoi_gian_giay: Number(kq[0].thoi_gian_giay) || 0 };
         }) };
       })
     };
@@ -266,12 +282,15 @@ var API = {
       if (!maBai) loi_('Chưa có phần cuối của link bài');
       link = dayLenGithub_(maBai, yc.file_html, yc.ghi_de === true);
     }
-    if (!link) loi_('Chưa có file bài hoặc link bài');
+    var noiDung = String(yc.noi_dung || '');
+    if (noiDung.length > 45000) loi_('Nội dung quá dài (tối đa khoảng 45.000 ký tự)');
+    if (yc.cach === 'noi_dung' && !noiDung.replace(/<[^>]*>/g, '').trim()) loi_('Chưa có nội dung');
+    if (!link && !noiDung) loi_('Chưa có file bài, link bài hoặc nội dung');
     var ngayBuoi = yc.ngay_buoi || homNay_();
-    var g = { ma_giao: maMoi_('g'), ma_bai: maBai || chuanLink_(link), ten_bai: String(yc.ten_bai).trim(), link: link,
+    var g = { ma_giao: maMoi_('g'), ma_bai: maBai || (link ? chuanLink_(link) : 'noi-dung'), ten_bai: String(yc.ten_bai).trim(), link: link,
       nhan: yc.nhan || '', ma_lop: lop.ma_lop, hoc_sinh: (yc.hoc_sinh || []).join(','), ngay_buoi: ngayBuoi,
-      han_nop: yc.han_nop || hanMacDinh_(lop, ngayBuoi), cach_cham: yc.cach_cham || 'web', loi_dan: yc.loi_dan || '',
-      ngay_tao: bayGio_(), trang_thai: 'dang_giao' };
+      han_nop: yc.han_nop || hanMacDinh_(lop, ngayBuoi), cach_cham: yc.cach_cham || (noiDung ? 'danh_dau' : 'web'), loi_dan: yc.loi_dan || '',
+      ngay_tao: bayGio_(), trang_thai: 'dang_giao', noi_dung: noiDung };
     them_('BaiGiao', g);
     return moTaBai_(g);
   },
@@ -333,7 +352,7 @@ function baiCuaEm_(maHs, maGiao) {
 }
 function moTaBai_(g) {
   return { ma_giao: g.ma_giao, ma_bai: g.ma_bai, ten_bai: g.ten_bai, link: g.link, nhan: g.nhan, ma_lop: g.ma_lop,
-    rieng: ds_(g.hoc_sinh).length > 0, ngay_buoi: ngay_(g.ngay_buoi), han_nop: ngay_(g.han_nop), cach_cham: g.cach_cham, loi_dan: g.loi_dan };
+    rieng: ds_(g.hoc_sinh).length > 0, ngay_buoi: ngay_(g.ngay_buoi), han_nop: ngay_(g.han_nop), cach_cham: g.cach_cham, loi_dan: g.loi_dan, co_noi_dung: !!String(g.noi_dung || '') };
 }
 function hanMacDinh_(lop, ngayBuoi) {
   // Trước buổi học tiếp theo: tìm thứ học kế tiếp sau ngày buổi.
@@ -355,7 +374,7 @@ function trangHocSinh_(maHs) {
     var kq = doc_('KetQua').filter(function (r) { return r.ma_giao === g.ma_giao && r.ma_hs === maHs; });
     var o = moTaBai_(g);
     o.so_luot = kq.length;
-    o.diem_cao = kq.length ? Math.max.apply(null, kq.map(function (r) { return Number(r.phan_tram); })) : null;
+    o.diem_cao = maxPt_(kq);
     o.qua_han = !kq.length && o.han_nop && o.han_nop < hom;
     return o;
   }
@@ -385,11 +404,11 @@ function ketQuaThang_(maHs, thang) {
     var bai = giao.map(function (g) {
       var kq = doc_('KetQua').filter(function (r) { return r.ma_giao === g.ma_giao && r.ma_hs === maHs; });
       return { ma_giao: g.ma_giao, ten_bai: g.ten_bai, ngay_buoi: ngay_(g.ngay_buoi), da_lam: kq.length > 0,
-        dau: kq.length ? Number(kq[0].phan_tram) : null,
-        cao: kq.length ? Math.max.apply(null, kq.map(function (r) { return Number(r.phan_tram); })) : null, so_luot: kq.length };
+        dau: kq.length ? pt_(kq[0]) : null, cao: maxPt_(kq), so_luot: kq.length };
     });
     var lam = bai.filter(function (b) { return b.da_lam; });
-    var tb = lam.length ? Math.round(lam.reduce(function (s, b) { return s + b.cao; }, 0) / lam.length) : null;
+    var coDiem = lam.filter(function (b) { return b.cao !== null; });
+    var tb = coDiem.length ? Math.round(coDiem.reduce(function (s, b) { return s + b.cao; }, 0) / coDiem.length) : null;
     return { ma_lop: maLop, ten: l.ten_lop, thang: thang, so_bai: bai.length, da_lam: lam.length, chua_lam: bai.length - lam.length,
       tb: tb, tb_lop: trungBinhLop_(maLop, thang), bai: bai };
   }).filter(Boolean);
@@ -399,7 +418,7 @@ function trungBinhLop_(maLop, thang) {
   var tong = 0, n = 0;
   giao.forEach(function (g) {
     var cao = {};
-    doc_('KetQua').forEach(function (r) { if (r.ma_giao === g.ma_giao) cao[r.ma_hs] = Math.max(cao[r.ma_hs] || 0, Number(r.phan_tram)); });
+    doc_('KetQua').forEach(function (r) { var p = pt_(r); if (r.ma_giao === g.ma_giao && p !== null) cao[r.ma_hs] = Math.max(cao[r.ma_hs] == null ? -1 : cao[r.ma_hs], p); });
     Object.keys(cao).forEach(function (k) { tong += cao[k]; n++; });
   });
   return n ? Math.round(tong / n) : null;
