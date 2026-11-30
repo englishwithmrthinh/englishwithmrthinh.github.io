@@ -26,14 +26,15 @@ function taoKeeptrackGB() {
   return kq.join('\n');
 }
 
-function taoKeeptrack_(tenLop, hs, soBuoi) {
+function taoKeeptrack_(tenLop, hs, soBuoi, idCo) {
   var buoc = 'bắt đầu';
-  try { return taoKeeptrackChay_(tenLop, hs, soBuoi, function (b) { buoc = b; }); }
+  try { return taoKeeptrackChay_(tenLop, hs, soBuoi, function (b) { buoc = b; }, idCo); }
   catch (e) { throw new Error('Tạo Sheet lớp ' + tenLop + ' lỗi ở bước ' + buoc + ': ' + e.message); }
 }
-function taoKeeptrackChay_(tenLop, hs, soBuoi, buoc) {
+function taoKeeptrackChay_(tenLop, hs, soBuoi, buoc, idCo) {
   var N = Math.max(hs.length, 1);
-  var so = SpreadsheetApp.create('Keeptrack lớp ' + tenLop + ' 2026 - 2027');
+  // idCo: điền vào file có sẵn (file trống tạo từ Google Drive), không có thì tạo file mới
+  var so = idCo ? SpreadsheetApp.openById(idCo) : SpreadsheetApp.create('Keeptrack lớp ' + tenLop + ' 2026 - 2027');
   so.setSpreadsheetLocale('vi_VN');
   so.setSpreadsheetTimeZone('Asia/Ho_Chi_Minh');
   var nk = so.getSheets()[0]; nk.setName('Nhật ký buổi học');
@@ -150,4 +151,23 @@ function taoKeeptrackChay_(tenLop, hs, soBuoi, buoc) {
 
   so.setActiveSheet(nk);
   return so.getId();
+}
+
+/**
+ * Điền cấu trúc keeptrack vào các file Sheet trống có sẵn rồi gắn vào lớp.
+ * ds = [{ ma_lop: 'gb7', id: '<mã file mới>', cu: '<mã file cũ cần đánh dấu thừa, tuỳ chọn>' }]
+ */
+function dienKeeptrackVao(ds) {
+  var k = PropertiesService.getScriptProperties().getProperty('KHOA_DONG_BO');
+  var kq = [];
+  ds.forEach(function (c) {
+    var d = goiSupa_({ hanh_dong: 'lopDongBo', khoa: k, ma_lop: c.ma_lop });
+    taoKeeptrack_(d.ten_lop, d.hoc_sinh, SO_BUOI_MAC_DINH, c.id);
+    goiSupa_({ hanh_dong: 'ganSheetDongBo', khoa: k, ma_lop: c.ma_lop, sheet_id: c.id });
+    if (c.cu) { try { var cu = SpreadsheetApp.openById(c.cu); cu.rename('(BẢN THỪA, XOÁ ĐI) ' + cu.getName()); } catch (e) {} }
+    kq.push(c.ma_lop + ': https://docs.google.com/spreadsheets/d/' + c.id + '/edit');
+  });
+  Logger.log(kq.join('\n'));
+  dongBoNhatKy(true);
+  return kq.join('\n');
 }
