@@ -220,6 +220,18 @@ var API = {
     kiemKhoaDongBo_(yc.khoa);
     return doc_('Lop').filter(function (l) { return l.sheet_nhat_ky && dangHoc_(l); }).map(function (l) { return { ma_lop: l.ma_lop, sheet_id: l.sheet_nhat_ky }; });
   },
+  lopDongBo: function (yc) {
+    kiemKhoaDongBo_(yc.khoa);
+    var l = lopTheoMa_(yc.ma_lop); if (!l) loi_('Không có lớp ' + yc.ma_lop);
+    return { ten_lop: l.ten_lop, sheet_id: l.sheet_nhat_ky, hoc_sinh: hocSinhLop_(l.ma_lop).map(function (h) { return { ten_goi: h.ten_goi || h.ho_ten, ho_ten: h.ho_ten, ngay_sinh: h.ten_dang_nhap }; }) };
+  },
+  ganSheetDongBo: function (yc) {
+    kiemKhoaDongBo_(yc.khoa);
+    var l = lopTheoMa_(yc.ma_lop); if (!l) loi_('Không có lớp ' + yc.ma_lop);
+    var id = maSheet_(yc.sheet_id); if (!/^[a-zA-Z0-9_-]{20,}$/.test(id)) loi_('Mã Sheet không đúng');
+    sua_('Lop', l._dong, { sheet_nhat_ky: id });
+    return { ok: true };
+  },
   dongBoNhatKy: function (yc) {
     kiemKhoaDongBo_(yc.khoa);
     var lop = lopTheoMa_(yc.ma_lop);
