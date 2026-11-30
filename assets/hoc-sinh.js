@@ -42,14 +42,15 @@
     $('#chuDau').textContent = (duLieu.ten || '?').trim().charAt(0).toUpperCase();
     return duLieu;
   }
-  async function dieuHuong() {
+  async function dieuHuong(yen) {
+    yen = yen === true;
     var h = location.hash.replace(/^#\/?/, ''), phan = h.split('/');
     var p = MT.phien(VAI);
     if (!p && phan[0] !== 'dang-nhap') { location.hash = '#/dang-nhap'; return; }
-    window.scrollTo(0, 0);
+    if (!yen) window.scrollTo(0, 0);
     if (phan[0] === 'dang-nhap') { dau.classList.add('an'); return veDangNhap(); }
     dau.classList.remove('an');
-    nd.innerHTML = '<p class="dang-tai">Đang tải...</p>';
+    if (!yen) nd.innerHTML = '<p class="dang-tai">Đang tải...</p>';
     try {
       if (phan[0] === '' || phan[0] === 'trang-chu') { datTab('trang-chu'); return await veTrangChu(); }
       if (phan[0] === 'bai-tap') { datTab('bai-tap'); return await veBaiTap(); }
@@ -61,7 +62,13 @@
       location.hash = '#/';
     } catch (e) { loiVe(e); }
   }
-  window.addEventListener('hashchange', dieuHuong);
+  window.addEventListener('hashchange', function () { dieuHuong(); });
+  // Bản mới từ máy chủ khác bản đang hiện: vẽ lại tại chỗ (trừ lúc đang làm bài, đang đăng nhập)
+  window.addEventListener('mt-moi', function () {
+    var p0 = location.hash.replace(/^#\/?/, '').split('/')[0];
+    if (p0 === 'lam' || p0 === 'dang-nhap' || !MT.phien(VAI)) return;
+    duLieu = null; dieuHuong(true);
+  });
 
   // ---------- Đăng nhập ----------
   function veDangNhap() {
@@ -89,7 +96,7 @@
       var nut = $('#dnNut'), loi = $('#dnLoi'); nut.disabled = true; nut.textContent = 'Đang vào...'; loi.classList.add('an');
       try {
         var r = await MT.goi('dangNhap', { vai: vai, ten: $('#dnTen').value, mat_khau: $('#dnMk').value });
-        MT.luu(vai, r.token, r.ten);
+        MT.luu(vai, r.token, r.ten); MT.moiKho(vai, r.kem);
         if (vai === 'ph') { location.href = '/phu-huynh/'; return; }
         duLieu = null; location.hash = '#/';
       } catch (e) { loi.textContent = e.message; loi.classList.remove('an'); nut.disabled = false; nut.textContent = 'Vào học'; }
@@ -104,9 +111,10 @@
     return ds.sort(function (a, b) { return (a.han_nop || '9') < (b.han_nop || '9') ? -1 : 1; });
   }
   async function veTrangChu() {
+    var hua = MT.goi('hsKetQua', {}, VAI).catch(function () { return []; });
     var d = await taiDuLieu(true);
     var can = tatCaBaiCan(d), gap = can[0];
-    var kq = []; try { kq = await MT.goi('hsKetQua', {}, VAI); } catch (e) {}
+    var kq = await hua;
     var hn = d.hom_nay || MT.homNay(), dHn = new Date(hn + 'T12:00:00');
     var ngayTo = (MT.THU[dHn.getDay()] + ', ' + dHn.getDate() + ' tháng ' + (dHn.getMonth() + 1)).toUpperCase();
     var h = '<section class="hero"><div class="hero-chu"><p class="hero-ngay">' + esc(ngayTo) + '</p>' +

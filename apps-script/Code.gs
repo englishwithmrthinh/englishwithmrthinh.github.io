@@ -82,7 +82,12 @@ function themNhieu_(ten, ds) {
 }
 function sua_(ten, dong, o) {
   var sh = trang_(ten), cot = sh.getRange(1, 1, 1, sh.getLastColumn()).getValues()[0];
-  Object.keys(o).forEach(function (k) { var j = cot.indexOf(k); if (j >= 0) sh.getRange(dong, j + 1).setValue(o[k]); });
+  Object.keys(o).forEach(function (k) {
+    var j = cot.indexOf(k); if (j < 0) return;
+    var o2 = sh.getRange(dong, j + 1);
+    if (typeof o[k] === 'string' && /^0\d/.test(o[k])) o2.setNumberFormat('@'); // giữ số 0 ở đầu
+    o2.setValue(o[k]);
+  });
   delete _cache[ten];
 }
 function caiDat_(khoa) {
@@ -128,6 +133,13 @@ function docToken_(t, canVai) {
   return { vai: a[0], id: a[1] };
 }
 
+// Dữ liệu trang đầu gửi kèm lúc đăng nhập, để web khỏi phải gọi thêm lần nữa (mỗi lần gọi mất 2 đến 3 giây)
+function kem_(token, ds) {
+  var o = {};
+  ds.forEach(function (h) { try { o[h] = API[h]({ token: token }); } catch (e) {} });
+  return o;
+}
+
 // ======================= CỔNG API =======================
 function doGet(e) {
   return traVe_({ ok: true, ten: 'API Web BTVN Mr Thinh', luc: bayGio_() });
@@ -146,7 +158,7 @@ function doPost(e) {
 }
 function traVe_(o) { return ContentService.createTextOutput(JSON.stringify(o)).setMimeType(ContentService.MimeType.JSON); }
 
-var GHI = { gvGiaoTrang: 1, hsDanhDauXong: 1, nopKetQua: 1, gvGiaoBai: 1, gvBoBai: 1, gvHoanBoBai: 1, gvXoaBai: 1 };
+var GHI = { gvDatMatKhau: 1, gvGiaoTrang: 1, hsDanhDauXong: 1, nopKetQua: 1, gvGiaoBai: 1, gvBoBai: 1, gvHoanBoBai: 1, gvXoaBai: 1 };
 
 var API = {
   // ---------- chung ----------
@@ -154,22 +166,43 @@ var API = {
     var vai = yc.vai, ten = chuan_(yc.ten), mk = String(yc.mat_khau || '').trim();
     if (vai === 'gv') {
       if (!mk || mk !== caiDat_('mat_khau_giao_vien')) loi_('Sai mật khẩu giáo viên');
-      return { token: taoToken_('gv', 'gv'), ten: caiDat_('ten_giao_vien') || 'Thầy Thịnh' };
+      var tkGv = taoToken_('gv', 'gv');
+      return { token: tkGv, ten: caiDat_('ten_giao_vien') || 'Thầy Thịnh', kem: kem_(tkGv, ['gvTongQuan', 'gvDuLieu']) };
     }
     if (vai === 'hs') {
       var hs = doc_('HocSinh').filter(function (x) { return chuan_(x.ten_dang_nhap) === ten; })[0];
       if (!hs || !khopMa_(hs.mat_khau, mk)) loi_('Sai tên đăng nhập hoặc mật khẩu');
       sua_('HocSinh', hs._dong, { lan_vao_cuoi: bayGio_() });
-      return { token: taoToken_('hs', hs.ma_hs), ten: hs.ten_goi || hs.ho_ten };
+      var tkHs = taoToken_('hs', hs.ma_hs);
+      return { token: tkHs, ten: hs.ten_goi || hs.ho_ten, kem: kem_(tkHs, ['hsTrangChu', 'hsKetQua']) };
     }
     if (vai === 'ph') {
       var sdt = String(yc.ten || '').replace(/\D/g, '');
       var ph = doc_('PhuHuynh').filter(function (x) { var s2 = String(x.sdt).replace(/\D/g, ''); return s2 === sdt || '0' + s2 === sdt; })[0];
       if (!ph || !khopMa_(ph.mat_khau, mk)) loi_('Sai số điện thoại hoặc mật khẩu');
       sua_('PhuHuynh', ph._dong, { lan_vao_cuoi: bayGio_() });
-      return { token: taoToken_('ph', ph.ma_ph), ten: ph.ho_ten };
+      var tkPh = taoToken_('ph', ph.ma_ph);
+      return { token: tkPh, ten: ph.ho_ten, kem: kem_(tkPh, ['phTrangChu']) };
     }
     loi_('Chọn Học sinh hoặc Phụ huynh');
+  },
+
+  // Thầy đặt lại mật khẩu: ds = [{ ma_hs | ten_dang_nhap | sdt, mat_khau }]
+  gvDatMatKhau: function (yc) {
+    docToken_(yc.token, 'gv');
+    var laPh = yc.vai === 'ph', bang = laPh ? 'PhuHuynh' : 'HocSinh', ds = doc_(bang), xong = [];
+    (yc.ds || []).forEach(function (m) {
+      var mk = String(m.mat_khau || '').trim();
+      if (!mk) loi_('Thiếu mật khẩu mới');
+      var x = ds.filter(function (r) {
+        if (laPh) { var a = String(r.sdt).replace(/\D/g, ''), b = String(m.sdt || '').replace(/\D/g, ''); return a === b || '0' + a === b || a === '0' + b; }
+        return (m.ma_hs && r.ma_hs === m.ma_hs) || (m.ten_dang_nhap && chuan_(r.ten_dang_nhap) === chuan_(m.ten_dang_nhap));
+      })[0];
+      if (!x) loi_('Không tìm thấy ' + (m.ma_hs || m.ten_dang_nhap || m.sdt));
+      sua_(bang, x._dong, { mat_khau: mk });
+      xong.push(laPh ? x.sdt : x.ten_dang_nhap);
+    });
+    return { da_doi: xong };
   },
 
   // ---------- học sinh ----------

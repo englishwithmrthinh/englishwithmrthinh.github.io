@@ -17,13 +17,13 @@
   }
   function datTab(t) { document.querySelectorAll('#thanhDuoi a').forEach(function (a) { if (a.dataset.tab === t) a.setAttribute('aria-current', 'page'); else a.removeAttribute('aria-current'); }); }
 
-  async function dieuHuong() {
+  async function dieuHuong(yen) {
+    yen = yen === true;
     var phan = location.hash.replace(/^#\/?/, '').split('/');
     if (!MT.phien(VAI)) { location.href = '/#/dang-nhap'; return; }
-    $('#thanhDuoi').classList.remove('an'); window.scrollTo(0, 0);
-    nd.innerHTML = '<p class="dang-tai">Đang tải...</p>';
+    $('#thanhDuoi').classList.remove('an'); if (!yen) { window.scrollTo(0, 0); nd.innerHTML = '<p class="dang-tai">Đang tải...</p>'; }
     try {
-      if (!duLieu) duLieu = await MT.goi('phTrangChu', {}, VAI);
+      duLieu = await MT.goi('phTrangChu', {}, VAI);
       if (phan[0] === 'hoc-phi') { datTab('hoc-phi'); return veHocPhi(); }
       if (phan[0] === 'sap-co') { datTab(phan[1]); return veSapCo(); }
       datTab('tong-quan'); veTongQuan();
@@ -32,7 +32,8 @@
       nd.innerHTML = '<div class="loi-hop">' + esc(e.message) + '</div><p><button class="nut" onclick="location.reload()">Thử lại</button></p>';
     }
   }
-  window.addEventListener('hashchange', dieuHuong);
+  window.addEventListener('hashchange', function () { dieuHuong(); });
+  window.addEventListener('mt-moi', function () { if (MT.phien(VAI)) dieuHuong(true); });
 
   function dauTrang(tieuDe) {
     return '<div class="ph-dau"><div><p class="nhan-nho">' + esc(duLieu.ten || 'Phụ huynh') + '</p><h1>' + esc(tieuDe) + '</h1></div><button class="nut nho" id="thoat">Đăng xuất</button></div>';

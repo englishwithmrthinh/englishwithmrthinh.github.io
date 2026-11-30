@@ -3,9 +3,49 @@
   var KHOA = 'mrthinh_phien';
   function luu(vai, token, ten) { try { localStorage.setItem(KHOA + '_' + vai, JSON.stringify({ token: token, ten: ten })); } catch (e) {} }
   function phien(vai) { try { return JSON.parse(localStorage.getItem(KHOA + '_' + vai) || 'null'); } catch (e) { return null; } }
-  function thoat(vai) { try { localStorage.removeItem(KHOA + '_' + vai); } catch (e) {} }
+  function thoat(vai) { try { localStorage.removeItem(KHOA + '_' + vai); localStorage.removeItem(KHO + vai); } catch (e) {} BO_NHO[vai] = null; }
+
+  // ---------- Bộ nhớ tạm: hiện ngay dữ liệu lần trước, lấy bản mới ở phía sau ----------
+  // Máy chủ Google mất khoảng 2 đến 3 giây mỗi lần gọi, nên trang hiện bản đã lưu trước,
+  // khi bản mới về mà khác thì báo sự kiện 'mt-moi' để trang vẽ lại.
+  var KHO = 'mrthinh_kho_';
+  var GHI = { nopKetQua: 1, hsDanhDauXong: 1, gvGiaoBai: 1, gvGiaoTrang: 1, gvBoBai: 1, gvHoanBoBai: 1, gvXoaBai: 1, gvDatMatKhau: 1, dangNhap: 1 };
+  var KHONG_LUU = { hsBai: 1, gvKiemTrung: 1 };
+  var BO_NHO = {}, DANG_GOI = {};
+  function kho(vai) {
+    if (!BO_NHO[vai]) { try { BO_NHO[vai] = JSON.parse(localStorage.getItem(KHO + vai) || '{}'); } catch (e) { BO_NHO[vai] = {}; } }
+    return BO_NHO[vai];
+  }
+  function ghiKho(vai) { try { localStorage.setItem(KHO + vai, JSON.stringify(BO_NHO[vai] || {})); } catch (e) {} }
+  function khoaGoi(hanhDong, duLieu) { var d = Object.assign({}, duLieu || {}); delete d.token; return hanhDong + ':' + JSON.stringify(d); }
+  function moiKho(vai, kem) { // dữ liệu máy chủ gửi kèm lúc đăng nhập
+    BO_NHO[vai] = {};
+    Object.keys(kem || {}).forEach(function (h) { BO_NHO[vai][khoaGoi(h, {})] = kem[h]; });
+    ghiKho(vai);
+  }
+  var henBao = null;
+  function bao(hanhDong) { clearTimeout(henBao); henBao = setTimeout(function () { window.dispatchEvent(new CustomEvent('mt-moi', { detail: hanhDong })); }, 250); }
 
   async function goi(hanhDong, duLieu, vai) {
+    var luuDuoc = vai && !GHI[hanhDong] && !KHONG_LUU[hanhDong];
+    if (luuDuoc) {
+      var k = khoaGoi(hanhDong, duLieu), c = kho(vai)[k];
+      var lay = DANG_GOI[vai + k] || (DANG_GOI[vai + k] = goiMay(hanhDong, duLieu, vai).finally(function () { delete DANG_GOI[vai + k]; }));
+      var moi = lay.then(function (r) {
+        var cu = JSON.stringify(kho(vai)[k]), ms = JSON.stringify(r);
+        kho(vai)[k] = r; ghiKho(vai);
+        if (c !== undefined && cu !== ms) bao(hanhDong);
+        return r;
+      });
+      if (c !== undefined) { moi.catch(function () {}); return c; }
+      return moi;
+    }
+    var r = await goiMay(hanhDong, duLieu, vai);
+    if (vai && GHI[hanhDong]) { BO_NHO[vai] = {}; ghiKho(vai); } // vừa ghi: bỏ bản cũ
+    return r;
+  }
+
+  async function goiMay(hanhDong, duLieu, vai) {
     var url = (window.CAU_HINH || {}).API;
     if (!url) throw new Error('Web chưa nối dữ liệu (thiếu link API trong assets/cau-hinh.js)');
     var than = Object.assign({ hanh_dong: hanhDong }, duLieu || {});
@@ -116,5 +156,5 @@
     });
     return box.innerHTML;
   }
-  window.MT = { goi: goi, luu: luu, phien: phien, thoat: thoat, esc: esc, homNay: homNay, ngayNgan: ngayNgan, ngayCoThu: ngayCoThu, hanChu: hanChu, thongBao: thongBao, chep: chep, kiemChuan: kiemChuan, THU: THU, lamSach: lamSach, veNoiDung: veNoiDung };
+  window.MT = { goi: goi, moiKho: moiKho, luu: luu, phien: phien, thoat: thoat, esc: esc, homNay: homNay, ngayNgan: ngayNgan, ngayCoThu: ngayCoThu, hanChu: hanChu, thongBao: thongBao, chep: chep, kiemChuan: kiemChuan, THU: THU, lamSach: lamSach, veNoiDung: veNoiDung };
 })();

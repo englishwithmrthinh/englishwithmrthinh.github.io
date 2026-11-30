@@ -13,13 +13,14 @@
   async function taiDuLieu(moi) { if (!duLieu || moi) duLieu = await MT.goi('gvDuLieu', {}, VAI); return duLieu; }
   function tenLop(ma) { var l = (duLieu ? duLieu.lop : []).filter(function (x) { return x.ma_lop === ma; })[0]; return l ? l.ten : ma; }
 
-  async function dieuHuong() {
+  async function dieuHuong(yen) {
+    yen = yen === true;
     var phan = location.hash.replace(/^#\/?/, '').split('/');
     if (!MT.phien(VAI) && phan[0] !== 'dang-nhap') { location.hash = '#/dang-nhap'; return; }
-    window.scrollTo(0, 0);
+    if (!yen) window.scrollTo(0, 0);
     if (phan[0] === 'dang-nhap') { ben.classList.add('an'); gv.classList.add('dn'); return veDangNhap(); }
     ben.classList.remove('an'); gv.classList.remove('dn');
-    nd.innerHTML = '<p class="dang-tai">Đang tải...</p>';
+    if (!yen) nd.innerHTML = '<p class="dang-tai">Đang tải...</p>';
     try {
       if (!phan[0] || phan[0] === 'tong-quan') { datTab('tong-quan'); return await veTongQuan(); }
       if (phan[0] === 'lop') { datTab('tong-quan'); return await veBangLop(decodeURIComponent(phan[1] || '')); }
@@ -29,7 +30,14 @@
       location.hash = '#/tong-quan';
     } catch (e) { loiVe(e); }
   }
-  window.addEventListener('hashchange', dieuHuong);
+  window.addEventListener('hashchange', function () { dieuHuong(); });
+  // Bản mới về: vẽ lại tại chỗ, trừ màn Giao bài (đang soạn thì không xoá)
+  window.addEventListener('mt-moi', function () {
+    var p0 = location.hash.replace(/^#\/?/, '').split('/')[0];
+    if (p0 === 'giao-bai' || p0 === 'dang-nhap' || p0 === 'sap-co' || !MT.phien(VAI)) return;
+    if (document.querySelector('.hop-mo, [role=dialog]')) return; // đang mở hộp thoại
+    duLieu = null; dieuHuong(true);
+  });
   $('#thoatGv').onclick = function () { MT.thoat(VAI); duLieu = null; location.hash = '#/dang-nhap'; };
 
   // ---------- Đăng nhập ----------
@@ -40,7 +48,7 @@
       '<div id="dnLoi" class="loi-hop an"></div><button class="nut chinh" id="dnNut">Vào</button></form></div>';
     $('#fDn').onsubmit = async function (ev) {
       ev.preventDefault(); var nut = $('#dnNut'); nut.disabled = true; $('#dnLoi').classList.add('an');
-      try { var r = await MT.goi('dangNhap', { vai: 'gv', mat_khau: $('#dnMk').value }); MT.luu('gv', r.token, r.ten); duLieu = null; location.hash = '#/tong-quan'; }
+      try { var r = await MT.goi('dangNhap', { vai: 'gv', mat_khau: $('#dnMk').value }); MT.luu('gv', r.token, r.ten); MT.moiKho('gv', r.kem); duLieu = null; location.hash = '#/tong-quan'; }
       catch (e) { $('#dnLoi').textContent = e.message; $('#dnLoi').classList.remove('an'); nut.disabled = false; }
     };
   }
