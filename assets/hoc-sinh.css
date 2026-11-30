@@ -136,3 +136,6 @@
 .tbt-chu{display:flex;flex-direction:column;gap:5px;min-width:0;flex:1 1 220px}
 .tbt-chu b{font-size:16px;line-height:1.3}
 .tbt-chu .vien-tron{align-self:flex-start}
+
+.luoi-anh{display:flex;flex-wrap:wrap;gap:8px}
+.luoi-anh img{width:96px;height:96px;object-fit:cover;border-radius:12px;border:2px solid var(--vien);background:#fff}

@@ -6,6 +6,7 @@ import { Buffer } from 'node:buffer';
 import { taoMay } from './may.js';
 
 const URL_DB = Deno.env.get('SUPABASE_URL') + '/rest/v1/';
+const KHO_ANH = Deno.env.get('SUPABASE_URL') + '/storage/v1/';
 const KHOA = Deno.env.get('SUPABASE_SERVICE_ROLE_KEY')!;
 const DAU = { apikey: KHOA, Authorization: 'Bearer ' + KHOA, 'Content-Type': 'application/json' };
 const CORS = { 'Access-Control-Allow-Origin': '*', 'Access-Control-Allow-Methods': 'POST, OPTIONS', 'Access-Control-Allow-Headers': 'content-type, authorization, apikey' };
@@ -45,6 +46,18 @@ function taoNen(bm: Record<string, string>) {
       for (const t of Object.keys(them)) await hoi(encodeURIComponent(t), { method: 'POST', body: JSON.stringify(them[t]), headers: { Prefer: 'return=minimal' } });
       for (const g of thayDoi.filter((g) => g.loai === 'sua')) await hoi(encodeURIComponent(g.ten) + '?id=eq.' + g.id, { method: 'PATCH', body: JSON.stringify(g.doi), headers: { Prefer: 'return=minimal' } });
     },
+    // Ảnh bài nộp: kho riêng tư "bai-nop", xem bằng link có hạn 1 giờ
+    luuAnh: async (duong: string, b64: string, loai: string) => {
+      const r = await fetch(KHO_ANH + 'object/bai-nop/' + duong, { method: 'POST', headers: { apikey: KHOA, Authorization: 'Bearer ' + KHOA, 'Content-Type': loai, 'x-upsert': 'true' }, body: Buffer.from(b64, 'base64') });
+      if (!r.ok) throw new Error('Chưa lưu được ảnh (' + r.status + ')');
+    },
+    linkAnh: async (ds: string[]) => {
+      if (!ds.length) return [];
+      const r = await fetch(KHO_ANH + 'object/sign/bai-nop', { method: 'POST', headers: DAU, body: JSON.stringify({ expiresIn: 3600, paths: ds }) });
+      if (!r.ok) return [];
+      return (await r.json()).filter((x: { signedURL?: string }) => x.signedURL).map((x: { signedURL: string }) => KHO_ANH.replace(/\/$/, '') + x.signedURL);
+    },
+    xoaAnh: async (ds: string[]) => { await fetch(KHO_ANH + 'object/bai-nop', { method: 'DELETE', headers: DAU, body: JSON.stringify({ prefixes: ds }) }); },
     bien: (k: string) => Deno.env.get(k) || bm[k] || '',
     hmac: (s: string, k: string) => createHmac('sha256', k).update(s, 'utf8').digest('base64url'),
     b64: (s: string) => Buffer.from(s, 'utf8').toString('base64url'),

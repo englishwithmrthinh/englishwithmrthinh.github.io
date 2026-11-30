@@ -241,7 +241,7 @@
     var b = r.bai, luot = r.luot;
     var quay = b.thuoc_trang ? '#/trang/' + encodeURIComponent(b.thuoc_trang) : (b.rieng ? '#/lop/bo-tro' : '#/lop/' + encodeURIComponent(b.ma_lop));
     if (b.noi_dung) return veBaiNoiDung(b, luot, quay);
-    if (b.cach_cham === 'danh_dau') return veBaiLinkNgoai(b, luot, quay);
+    if (b.cach_cham === 'danh_dau') return veBaiLinkNgoai(b, luot, quay, r.anh);
     nd.innerHTML = '<div class="thanh-lam"><div style="display:flex;align-items:center;gap:12px;min-width:0">' +
       '<a class="nut nho" href="' + quay + '" aria-label="Quay lại">←</a><div style="min-width:0"><h1 style="font-size:18px">' + esc(b.ten_bai) + '</h1>' +
       '<p class="nhan-nho">Hạn ' + esc(MT.hanChu(b.han_nop)) + (luot.length ? ', đã làm ' + luot.length + ' lần, cao nhất ' + Math.max.apply(null, luot.map(function (x) { return x.phan_tram; })) + '%' : '') + '</p></div></div>' +
@@ -296,23 +296,58 @@
     if (conLai.length) $('#trangND').insertAdjacentHTML('beforeend', conLai.map(theBaiTrang).join(''));
   }
 
-  // Bài ở trang ngoài (Google Doc, Kahoot, web khác): mở trang đó, làm xong quay lại báo thầy, có thể dán link bài làm
-  function veBaiLinkNgoai(b, luot, quay) {
-    var xong = luot.length > 0, gc = xong ? (luot[luot.length - 1].ghi_chu || '') : '';
+  // Thu nhỏ ảnh trước khi gửi (cạnh dài tối đa 1400px, JPEG), để gửi nhanh và đỡ tốn chỗ
+  function nenAnh(file) {
+    return new Promise(function (ok, hong) {
+      var fr = new FileReader();
+      fr.onerror = function () { hong(new Error('Không đọc được ảnh')); };
+      fr.onload = function () {
+        var img = new Image();
+        img.onerror = function () { hong(new Error('File này không phải ảnh')); };
+        img.onload = function () {
+          var k = Math.min(1, 1400 / Math.max(img.width, img.height)), c = document.createElement('canvas');
+          c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+          var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
+          ok(c.toDataURL('image/jpeg', 0.72));
+        };
+        img.src = fr.result;
+      };
+      fr.readAsDataURL(file);
+    });
+  }
+  // Bài ở trang ngoài (Google Doc, Kahoot, web khác): mở trang đó, làm xong chụp màn hình gửi lên, bấm Nộp bài
+  function veBaiLinkNgoai(b, luot, quay, anhCu) {
+    var xong = luot.length > 0, gc = xong ? (luot[luot.length - 1].ghi_chu || '') : '', anhMoi = [];
     nd.innerHTML = '<p style="margin:16px 0 0"><a href="' + quay + '" style="font-weight:800">← Quay lại</a></p>' +
       '<section class="tieu-de" style="padding-top:8px"><div><h1 style="font-size:clamp(24px,4vw,34px)">' + esc(b.ten_bai) + '</h1><p>Buổi ' + esc(MT.ngayCoThu(b.ngay_buoi)) + ', hạn ' + esc(MT.hanChu(b.han_nop)) + '</p></div></section>' +
       (b.loi_dan ? '<p class="the" style="padding:10px 14px;margin:0 0 12px;background:var(--vang-nen);border-color:#E3C879;font-weight:700">Thầy dặn: ' + esc(b.loi_dan) + '</p>' : '') +
       '<div class="the" style="max-width:640px;display:flex;flex-direction:column;gap:12px">' +
       '<p style="margin:0;font-weight:800">Bước 1. Mở bài và làm</p><a class="nut chinh" href="' + esc(b.link) + '" target="_blank" rel="noopener" style="align-self:flex-start">Mở bài →</a>' +
-      '<p style="margin:6px 0 0;font-weight:800">Bước 2. Nộp bài cho thầy</p>' +
-      '<label class="nhan-o">Link bài làm của em hoặc ghi chú (nếu thầy dặn nộp, ví dụ link Google Doc, link ghi âm)<textarea class="o-nhap" id="ghiChuBai" rows="2" style="min-height:60px;padding:10px;font-family:inherit" placeholder="Dán link vào đây, không có thì để trống">' + esc(gc) + '</textarea></label>' +
-      '<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><button class="nut chinh" id="nutXong">' + (xong ? 'Cập nhật bài nộp' : 'Em đã làm xong') + '</button>' +
-      (xong ? '<span class="vien-tron vt-xanh">Đã báo thầy là em làm xong</span>' : '') + '</div></div>';
+      '<p style="margin:6px 0 0;font-weight:800">Bước 2. Chụp màn hình kết quả (hoặc bài làm) rồi gửi lên</p>' +
+      '<label class="nut" style="align-self:flex-start;cursor:pointer">📷 Chọn ảnh (tối đa 4)<input type="file" id="chonAnh" accept="image/*" multiple hidden></label>' +
+      '<div id="xemAnh" class="luoi-anh">' + (anhCu || []).map(function (u) { return '<a href="' + esc(u) + '" target="_blank" rel="noopener"><img src="' + esc(u) + '" alt="Ảnh đã nộp"></a>'; }).join('') + '</div>' +
+      (anhCu && anhCu.length ? '<p class="nhan-nho" style="margin:-4px 0 0">Ảnh em đã nộp. Chọn ảnh mới thì ảnh cũ được thay.</p>' : '') +
+      '<label class="nhan-o">Ghi chú hoặc link bài làm (nếu có)<textarea class="o-nhap" id="ghiChuBai" rows="2" style="min-height:56px;padding:10px;font-family:inherit" placeholder="Không có thì để trống">' + esc(gc) + '</textarea></label>' +
+      '<p style="margin:6px 0 0;font-weight:800">Bước 3. Nộp bài</p>' +
+      '<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><button class="nut chinh" id="nutXong">' + (xong ? 'Nộp lại' : 'Nộp bài') + '</button>' +
+      (xong ? '<span class="vien-tron vt-xanh">Em đã nộp bài này</span>' : '') + '</div></div>';
+    $('#chonAnh').onchange = async function () {
+      var f = [].slice.call(this.files || [], 0, 4), xem = $('#xemAnh');
+      if (!f.length) return;
+      xem.innerHTML = '<p class="nhan-nho">Đang chuẩn bị ảnh...</p>';
+      try { anhMoi = []; for (var i = 0; i < f.length; i++) anhMoi.push(await nenAnh(f[i])); }
+      catch (e) { anhMoi = []; MT.thongBao(e.message, 'xau'); }
+      xem.innerHTML = anhMoi.map(function (u) { return '<img src="' + u + '" alt="Ảnh sẽ nộp">'; }).join('');
+      if (this.files.length > 4) MT.thongBao('Chỉ lấy 4 ảnh đầu', 'xau');
+    };
     var nut = $('#nutXong');
     nut.onclick = async function () {
-      nut.disabled = true;
-      try { await MT.goi('hsDanhDauXong', { ma_giao: b.ma_giao, ghi_chu: $('#ghiChuBai').value }, VAI); duLieu = null; MT.thongBao('Giỏi lắm! Đã báo thầy là em làm xong', 'tot'); veLamBai(b.ma_giao); }
-      catch (e) { nut.disabled = false; MT.thongBao(e.message, 'xau'); }
+      if (!anhMoi.length && !(anhCu && anhCu.length) && !$('#ghiChuBai').value.trim()) { MT.thongBao('Em chụp màn hình kết quả rồi chọn ảnh trước khi nộp nhé', 'xau'); return; }
+      nut.disabled = true; nut.textContent = anhMoi.length ? 'Đang gửi ảnh...' : 'Đang nộp...';
+      try {
+        var yc = { ma_giao: b.ma_giao, ghi_chu: $('#ghiChuBai').value }; if (anhMoi.length) yc.anh = anhMoi;
+        await MT.goi('hsDanhDauXong', yc, VAI); duLieu = null; MT.thongBao('Giỏi lắm! Đã nộp bài cho thầy', 'tot'); veLamBai(b.ma_giao);
+      } catch (e) { nut.disabled = false; nut.textContent = xong ? 'Nộp lại' : 'Nộp bài'; MT.thongBao(e.message, 'xau'); }
     };
   }
 

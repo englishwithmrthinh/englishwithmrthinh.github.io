@@ -10,7 +10,7 @@
   // khi bản mới về mà khác thì báo sự kiện 'mt-moi' để trang vẽ lại.
   var KHO = 'mrthinh_kho_';
   var GHI = { gvLuuBuoi: 1, gvXoaBuoi: 1, gvLuuNhatKy: 1, gvLuuCaiDat: 1, gvLuuLop: 1, gvXoaLop: 1, gvLuuHs: 1, gvXoaHs: 1, nopKetQua: 1, hsDanhDauXong: 1, gvGiaoBai: 1, gvGiaoTrang: 1, gvBoBai: 1, gvHoanBoBai: 1, gvXoaBai: 1, gvDatMatKhau: 1, dangNhap: 1 };
-  var KHONG_LUU = { hsBai: 1, gvKiemTrung: 1 };
+  var KHONG_LUU = { hsBai: 1, gvKiemTrung: 1, gvBaiNop: 1 };
   var BO_NHO = {}, DANG_GOI = {};
   function kho(vai) {
     if (!BO_NHO[vai]) { try { BO_NHO[vai] = JSON.parse(localStorage.getItem(KHO + vai) || '{}'); } catch (e) { BO_NHO[vai] = {}; } }

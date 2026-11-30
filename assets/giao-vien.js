@@ -376,6 +376,7 @@
             (g.la_trang ? '' : '<span class="nhan-nho" style="white-space:nowrap">' + g.da_lam + '/' + g.tong + ' đã làm</span>') +
             (g.la_trang ? '<button class="nut nho den" data-cheptrang="' + esc(g.ma_giao) + '">Chép link trang</button><button class="nut nho do" data-xoatrang="' + esc(g.ma_giao) + '">Xoá trang</button></li>' :
             (g.link ? '<a class="nut nho den" href="' + esc(g.link) + '" target="_blank" rel="noopener">Mở link</a>' : '<span class="vien-tron vt-xam">Nội dung soạn</span>') +
+            (g.cach_cham === 'danh_dau' || g.so_nop ? '<button class="nut nho vang" data-xemnop="' + esc(g.ma_giao) + '">Xem bài nộp' + (g.so_nop ? ' (' + g.so_nop + ')' : '') + '</button>' : '') +
             '<button class="nut nho" data-bobai="' + esc(g.ma_giao) + '">Bỏ bài</button></li>');
         }).join('') + '</ul></li>';
     }).join('') + '</ol>';
@@ -389,9 +390,27 @@
         try { await MT.goi('gvXoaBai', { ma_giao: b.dataset.xoatrang }, VAI); MT.thongBao('Đã xoá trang', 'tot'); veKho(maLop); } catch (e) { MT.thongBao(e.message, 'xau'); }
       };
     });
+    nd.querySelectorAll('[data-xemnop]').forEach(function (b) { b.onclick = function () { moBaiNop(b.dataset.xemnop); }; });
     nd.querySelectorAll('[data-bobai]').forEach(function (b) {
       b.onclick = function () { moBoBai(ds.filter(function (g) { return g.ma_giao === b.dataset.bobai; })[0], maLop); };
     });
+  }
+  async function moBaiNop(maGiao) {
+    var hop = document.createElement('div'); hop.className = 'hop-mo';
+    hop.innerHTML = '<div class="the hop-rong" role="dialog" aria-label="Bài nộp"><p class="dang-tai">Đang tải bài nộp...</p></div>';
+    document.body.appendChild(hop);
+    hop.addEventListener('click', function (e) { if (e.target === hop || e.target.hasAttribute('data-dong')) hop.remove(); });
+    try {
+      var d = await MT.goi('gvBaiNop', { ma_giao: maGiao }, VAI), nop = d.hoc_sinh.filter(function (x) { return x.da_lam; }), chua = d.hoc_sinh.filter(function (x) { return !x.da_lam; });
+      $('.the', hop).innerHTML = '<div style="display:flex;justify-content:space-between;gap:8px;align-items:start"><div><h2 style="font-size:17px;color:var(--tim);margin:0">' + esc(d.bai.ten_bai) + '</h2><p class="nhan-nho" style="margin:2px 0 0">' + nop.length + '/' + d.hoc_sinh.length + ' em đã nộp</p></div><button class="nut nho" data-dong>Đóng</button></div>' +
+        (chua.length ? '<p style="margin:0;font-weight:700;font-size:13px">Chưa nộp: ' + chua.map(function (x) { return esc(x.ten); }).join(', ') + '</p>' : '') +
+        nop.map(function (x) {
+          return '<div class="bai-nop"><p style="margin:0;font-weight:800">' + esc(x.ten) + ' <span class="nhan-nho" style="display:inline;font-weight:700">' + esc(MT.ngayNgan(String(x.luc).slice(0, 10)) + ' ' + String(x.luc).slice(11, 16)) + (x.phan_tram != null ? ', ' + x.phan_tram + '%' : '') + '</span></p>' +
+            (x.anh.length ? '<div class="luoi-anh-gv">' + x.anh.map(function (u) { return '<a href="' + esc(u) + '" target="_blank" rel="noopener"><img src="' + esc(u) + '" alt="Bài của ' + esc(x.ten) + '" loading="lazy"></a>'; }).join('') + '</div>' : '') +
+            (x.ghi_chu ? (/^https?:\/\//.test(x.ghi_chu) ? '<a href="' + esc(x.ghi_chu) + '" target="_blank" rel="noopener" style="font-weight:800">Mở link bài làm</a>' : '<p style="margin:0;font-size:13.5px">' + esc(x.ghi_chu) + '</p>') : '') +
+            (!x.anh.length && !x.ghi_chu ? '<p class="nhan-nho" style="margin:0">Bấm làm xong, không gửi ảnh</p>' : '') + '</div>';
+        }).join('');
+    } catch (e) { $('.the', hop).innerHTML = '<div class="loi-hop">' + esc(e.message) + '</div><button class="nut" data-dong>Đóng</button>'; }
   }
   function moBoBai(g, maLop) {
     var hop = document.createElement('div'); hop.className = 'hop-mo';
