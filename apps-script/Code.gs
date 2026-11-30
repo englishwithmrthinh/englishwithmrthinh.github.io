@@ -8,6 +8,7 @@
  *   GITHUB_TOKEN  (tuỳ chọn) token GitHub chỉ quyền Contents của kho web, để giao bài bằng file.
  *   GITHUB_KHO    ví dụ englishwithmrthinh/englishwithmrthinh.github.io
  *   WEB_GOC       ví dụ https://englishwithmrthinh.github.io
+ *   SHEET_ID      (chỉ cần nếu script không gắn với Sheet) mã Google Sheet dữ liệu
  */
 
 // ======================= CẤU TRÚC CÁC TAB =======================
@@ -27,7 +28,17 @@ var HAN_TOKEN_NGAY = 60;
 
 // ======================= LỚP DỮ LIỆU =======================
 var _cache = {};
-function so_() { return SpreadsheetApp.getActiveSpreadsheet(); }
+function so_() {
+  if (_so) return _so;
+  _so = SpreadsheetApp.getActiveSpreadsheet();
+  if (!_so) { // script đứng riêng: mở Sheet theo mã trong Script Properties
+    var id = PropertiesService.getScriptProperties().getProperty('SHEET_ID');
+    if (!id) loi_('Chưa có SHEET_ID trong Thuộc tính tập lệnh');
+    _so = SpreadsheetApp.openById(id);
+  }
+  return _so;
+}
+var _so = null;
 function trang_(ten) {
   var sh = so_().getSheetByName(ten);
   if (!sh) {
