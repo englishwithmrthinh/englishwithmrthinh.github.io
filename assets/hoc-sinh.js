@@ -241,6 +241,7 @@
     var b = r.bai, luot = r.luot;
     var quay = b.thuoc_trang ? '#/trang/' + encodeURIComponent(b.thuoc_trang) : (b.rieng ? '#/lop/bo-tro' : '#/lop/' + encodeURIComponent(b.ma_lop));
     if (b.noi_dung) return veBaiNoiDung(b, luot, quay);
+    if (b.cach_cham === 'danh_dau') return veBaiLinkNgoai(b, luot, quay);
     nd.innerHTML = '<div class="thanh-lam"><div style="display:flex;align-items:center;gap:12px;min-width:0">' +
       '<a class="nut nho" href="' + quay + '" aria-label="Quay lại">←</a><div style="min-width:0"><h1 style="font-size:18px">' + esc(b.ten_bai) + '</h1>' +
       '<p class="nhan-nho">Hạn ' + esc(MT.hanChu(b.han_nop)) + (luot.length ? ', đã làm ' + luot.length + ' lần, cao nhất ' + Math.max.apply(null, luot.map(function (x) { return x.phan_tram; })) + '%' : '') + '</p></div></div>' +
@@ -293,6 +294,26 @@
     });
     var conLai = r.bai.filter(function (b) { return !daDat[b.ma_giao]; });
     if (conLai.length) $('#trangND').insertAdjacentHTML('beforeend', conLai.map(theBaiTrang).join(''));
+  }
+
+  // Bài ở trang ngoài (Google Doc, Kahoot, web khác): mở trang đó, làm xong quay lại báo thầy, có thể dán link bài làm
+  function veBaiLinkNgoai(b, luot, quay) {
+    var xong = luot.length > 0, gc = xong ? (luot[luot.length - 1].ghi_chu || '') : '';
+    nd.innerHTML = '<p style="margin:16px 0 0"><a href="' + quay + '" style="font-weight:800">← Quay lại</a></p>' +
+      '<section class="tieu-de" style="padding-top:8px"><div><h1 style="font-size:clamp(24px,4vw,34px)">' + esc(b.ten_bai) + '</h1><p>Buổi ' + esc(MT.ngayCoThu(b.ngay_buoi)) + ', hạn ' + esc(MT.hanChu(b.han_nop)) + '</p></div></section>' +
+      (b.loi_dan ? '<p class="the" style="padding:10px 14px;margin:0 0 12px;background:var(--vang-nen);border-color:#E3C879;font-weight:700">Thầy dặn: ' + esc(b.loi_dan) + '</p>' : '') +
+      '<div class="the" style="max-width:640px;display:flex;flex-direction:column;gap:12px">' +
+      '<p style="margin:0;font-weight:800">Bước 1. Mở bài và làm</p><a class="nut chinh" href="' + esc(b.link) + '" target="_blank" rel="noopener" style="align-self:flex-start">Mở bài →</a>' +
+      '<p style="margin:6px 0 0;font-weight:800">Bước 2. Nộp bài cho thầy</p>' +
+      '<label class="nhan-o">Link bài làm của em hoặc ghi chú (nếu thầy dặn nộp, ví dụ link Google Doc, link ghi âm)<textarea class="o-nhap" id="ghiChuBai" rows="2" style="min-height:60px;padding:10px;font-family:inherit" placeholder="Dán link vào đây, không có thì để trống">' + esc(gc) + '</textarea></label>' +
+      '<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><button class="nut chinh" id="nutXong">' + (xong ? 'Cập nhật bài nộp' : 'Em đã làm xong') + '</button>' +
+      (xong ? '<span class="vien-tron vt-xanh">Đã báo thầy là em làm xong</span>' : '') + '</div></div>';
+    var nut = $('#nutXong');
+    nut.onclick = async function () {
+      nut.disabled = true;
+      try { await MT.goi('hsDanhDauXong', { ma_giao: b.ma_giao, ghi_chu: $('#ghiChuBai').value }, VAI); duLieu = null; MT.thongBao('Giỏi lắm! Đã báo thầy là em làm xong', 'tot'); veLamBai(b.ma_giao); }
+      catch (e) { nut.disabled = false; MT.thongBao(e.message, 'xau'); }
+    };
   }
 
   function veBaiNoiDung(b, luot, quay) {
