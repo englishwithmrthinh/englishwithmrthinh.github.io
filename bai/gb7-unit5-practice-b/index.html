@@ -1,0 +1,965 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Unit 5: Food &amp; Drink – Luyện tập Từ vựng &amp; Ngữ pháp</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Lora:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#fbf5e6; --card:#fffdf6; --ink:#2b2a26; --muted:#6f6a5c; --line:#e3d9bd;
+  --green:#2f7d4f; --green-dark:#245f3c; --dark:#23302a;
+  --ok:#2e8b57; --ok-bg:#e3f4e9; --bad:#c0392b; --bad-bg:#fdecea;
+  --sun:#f2c14e; --sun-bg:#fff8dc; --rose:#f4a6a0; --sky:#cfe6dd; --purple:#46178f;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:'Lora',Georgia,serif;font-size:17px;line-height:1.6}
+h1,h2,h3,.btn,.chip,.tab,.pill,.word,.lbl{font-family:'Baloo 2',sans-serif}
+.wrap{max-width:900px;margin:0 auto;padding:18px 14px 60px}
+
+.banner{background:var(--green);color:#fff;border-radius:20px;padding:18px 22px;margin-bottom:16px;display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;box-shadow:0 4px 0 var(--green-dark)}
+.banner h1{margin:0;font-size:26px;line-height:1.2;font-weight:800}
+.banner p{margin:4px 0 0;font-size:14.5px;opacity:.92}
+
+.tabs{display:flex;gap:8px;margin-bottom:16px;flex-wrap:wrap}
+.tab{font-weight:700;font-size:16px;border:2px solid var(--dark);background:transparent;color:var(--dark);border-radius:12px;padding:6px 18px;cursor:pointer}
+.tab.on{background:var(--dark);color:#fff}
+.tab:disabled{opacity:.4;cursor:not-allowed}
+
+.box{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px 20px;margin-bottom:14px;box-shadow:0 3px 0 var(--line)}
+.box h3{margin:0 0 10px;font-size:20px;color:var(--green-dark);font-weight:700;padding-left:10px;border-left:6px solid var(--green)}
+.memo{background:var(--sun-bg);border:1.5px dashed #d9c77a;border-radius:12px;padding:10px 14px;color:#5b5230;font-size:15.5px;margin-top:10px}
+
+.btn{font-weight:700;font-size:17px;border-radius:999px;padding:10px 28px;cursor:pointer;border:2px solid var(--dark);transition:transform .15s,opacity .15s}
+.btn:not(:disabled):hover{transform:translateY(-2px)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn-main{background:var(--dark);color:#fff;box-shadow:0 3px 0 #0f1713}
+.btn-sun{background:var(--sun);color:var(--dark);box-shadow:0 3px 0 #b8902c}
+.btn-rose{background:var(--rose);color:var(--dark);box-shadow:0 3px 0 #c27770}
+.center{text-align:center}
+
+.prog-top{display:flex;justify-content:space-between;font-size:15px;margin-bottom:6px;flex-wrap:wrap;gap:6px}
+.bar{height:14px;background:#efe6cc;border-radius:999px;overflow:hidden;border:2px solid var(--line)}
+.bar>div{height:100%;width:0;background:var(--green);border-radius:999px;transition:width .5s}
+.note{font-size:13.5px;color:var(--muted);font-style:italic;margin-top:6px}
+
+.qcard{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:20px 22px;margin-top:16px;box-shadow:0 4px 0 var(--line);border-left-width:8px}
+.qcard.good{border-left-color:var(--ok)}
+.qcard.bad{border-left-color:var(--bad)}
+.qhead{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.pill{display:inline-block;font-weight:700;font-size:14px;padding:3px 12px;border-radius:999px;background:var(--sky);color:var(--dark)}
+.pill.re{background:var(--rose)}
+.inst{font-size:14.5px;color:var(--muted);font-style:italic;margin:0 0 10px}
+.sent{font-size:21px;font-weight:600;line-height:1.75;margin:4px 0 14px}
+.blank{font-family:'Lora',serif;font-size:19px;font-weight:600;border:none;border-bottom:3px solid var(--green);background:#f4fbf6;padding:2px 8px;width:190px;max-width:70vw;border-radius:6px 6px 0 0;color:var(--dark);text-align:center}
+.blank:focus{outline:none;background:#e3f4e9}
+.blank:disabled{background:transparent}
+.bank{display:flex;flex-wrap:wrap;gap:8px;padding:10px 12px;border:2px dashed #b9d3c3;border-radius:14px;background:#f8fcf9;margin-bottom:10px}
+.word{font-weight:600;font-size:15.5px;padding:3px 12px;border-radius:10px;background:#fff;border:2px solid #b9d3c3;cursor:pointer;color:var(--dark)}
+.word:hover{border-color:var(--green);background:var(--ok-bg)}
+.bank.lock .word{cursor:default;opacity:.6}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{display:flex;gap:10px;align-items:center;text-align:left;background:#fff;border:2px solid var(--line);border-radius:14px;padding:10px 14px;font-size:17px;font-family:'Lora',serif;cursor:pointer;color:var(--ink);transition:all .15s}
+.opt .lbl{display:inline-flex;align-items:center;justify-content:center;min-width:30px;height:30px;border-radius:9px;background:var(--dark);color:#fff;font-weight:700}
+.opt:hover:not(.locked):not(.wrong){border-color:var(--green);background:#f4fbf6}
+.opt.sel{border-color:var(--green);background:var(--ok-bg)}
+.opt.wrong{border-color:#f0b3ab;background:var(--bad-bg);color:#a8a29e;text-decoration:line-through;cursor:not-allowed}
+.opt.wrong .lbl{background:#d9a29b}
+.opt.right{border-color:var(--ok);background:var(--ok-bg);font-weight:700}
+.opt.right .lbl{background:var(--ok)}
+.opt.locked{cursor:default}
+
+.fb{margin-top:14px}
+.fb .msg{font-family:'Baloo 2',sans-serif;font-weight:700;font-size:19px;margin:0 0 8px}
+.fb .ok{color:var(--ok)} .fb .no{color:var(--bad)}
+.hint{background:var(--sun-bg);border-left:5px solid var(--sun);border-radius:12px;padding:10px 14px;margin-top:8px}
+.confirm{margin-top:12px;border:2px dashed var(--green);border-radius:14px;padding:10px 14px}
+.confirm label{display:flex;gap:10px;align-items:flex-start;cursor:pointer;margin:4px 0}
+.confirm input{margin-top:5px;width:18px;height:18px;accent-color:var(--green)}
+.actions{margin-top:18px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap}
+
+.stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;max-width:420px;margin:16px auto}
+.stat{border-radius:16px;padding:12px;border:2px solid var(--line)}
+.stat p{margin:0}.stat .n{font-family:'Baloo 2',sans-serif;font-size:34px;font-weight:800;line-height:1.1}
+
+.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(175px,1fr));gap:12px}
+.wc{background:#fff;border:2px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 3px 0 var(--line)}
+.pic{aspect-ratio:2/1;background:linear-gradient(135deg,#eef6f0,#fbf1dc);display:flex;align-items:center;justify-content:center;font-size:44px}
+.wc .wb{padding:8px 11px 10px}
+.wc .w{font-family:'Baloo 2',sans-serif;font-weight:700;font-size:18px;color:var(--dark);line-height:1.2}
+.wc .pos{font-size:12.5px;color:var(--muted);font-style:italic;margin-left:4px;font-weight:400;font-family:'Lora',serif}
+.wc .m{font-size:15px;color:var(--green-dark);font-weight:600;margin-top:2px}
+.wc .e{font-size:13.5px;color:var(--muted);font-style:italic;margin-top:4px;line-height:1.4}
+
+.dx{margin-top:12px;display:flex;flex-direction:column;gap:12px}
+.dx-sec{border-radius:16px;padding:12px 16px;border:2px solid transparent}
+.dx-h{font-family:'Baloo 2',sans-serif;font-weight:800;font-size:16px;margin-bottom:6px}
+.dx-q{background:#eef3fb;border-color:#c9d8f2}
+.dx-q .dx-h{color:#2f5aa8}
+.dx-a{background:var(--ok-bg);border-color:#9fd3b2}
+.dx-a .dx-h{color:var(--ok)}
+.dx-a .big{font-family:'Baloo 2',sans-serif;font-size:21px;font-weight:800;color:var(--green-dark);margin:0}
+.dx-o{background:#fff;border-color:var(--line)}
+.dx-row{display:flex;gap:12px;align-items:flex-start;padding:8px 12px;border-radius:12px;margin-top:6px}
+.dx-row.ok{background:var(--ok-bg)}
+.dx-row.no{background:#fdf1ef}
+.dx-row .mk{flex:0 0 26px;height:26px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;font-family:'Baloo 2',sans-serif}
+.dx-row.ok .mk{background:var(--ok)}
+.dx-row.no .mk{background:#d9665b}
+.dx-m{background:var(--sun-bg);border:2px dashed #d9c77a;color:#5b5230}
+.mini{background:var(--ok-bg);border-left:5px solid var(--ok);border-radius:12px;padding:10px 14px;margin-top:8px}
+.linkbtn{background:none;border:none;color:var(--green-dark);font-family:'Baloo 2',sans-serif;font-weight:700;font-size:15px;cursor:pointer;padding:4px 0;text-decoration:underline}
+
+@keyframes pop{from{transform:scale(.97);opacity:0}to{transform:scale(1);opacity:1}}
+.pop{animation:pop .25s ease-out}
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.shake{animation:shake .3s ease-in-out}
+.hidden{display:none}
+@media (max-width:640px){.opts{grid-template-columns:1fr}.sent{font-size:19px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="banner">
+    <div>
+      <h1>Unit 5: Food &amp; Drink</h1>
+      <p>Englishwithmrthinh · Global Success 7 · Ôn tập Từ vựng &amp; Ngữ pháp (54 câu)</p>
+    </div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab on" id="tab-btn-theory" onclick="changeTab('theory')">PHẦN 1: ÔN TỪ VỰNG &amp; NGỮ PHÁP</button>
+    <button class="tab" id="tab-btn-practice" onclick="changeTab('practice')" disabled>PHẦN 2: LUYỆN TẬP (54 CÂU)</button>
+  </div>
+
+  <section id="theory">
+    <div id="vocab"></div>
+    <div class="box">
+      <h3>Ghi nhớ nhanh Ngữ pháp (some / any / a lot of / lots of)</h3>
+      <div class="memo" style="margin-top:0">
+        • <b>some</b>: dùng trong câu <b>khẳng định</b> hoặc câu <b>mời/đề nghị</b> (<i>I'd like some..., Would you like some...</i>) với danh từ đếm được số nhiều và không đếm được.<br>
+        • <b>any</b>: dùng trong câu <b>phủ định</b> và <b>câu hỏi</b> với danh từ đếm được số nhiều và không đếm được.<br>
+        • <b>a lot of / lots of</b>: dùng trong câu khẳng định với cả danh từ đếm được số nhiều và không đếm được (lưu ý: không có <i>"lot of"</i> hay <i>"a lots of"</i>).
+      </div>
+    </div>
+    <div class="center" style="padding-top:8px">
+      <button class="btn btn-main" id="start-practice-btn">Em đã ôn xong, vào làm 54 câu!</button>
+    </div>
+  </section>
+
+  <section id="practice" class="hidden">
+    <div class="prog-top">
+      <span>Đã vượt qua: <b id="passed-count" style="color:var(--green-dark)">0</b> / <b id="total-count">0</b> câu</span>
+      <span style="color:var(--muted)">Còn lại: <b id="remaining-count">0</b> lượt</span>
+    </div>
+    <div class="bar"><div id="progress-bar"></div></div>
+    <p class="note">Câu nào chưa đúng ngay lần đầu sẽ được đẩy xuống cuối và quay lại cho đến khi em làm đúng ngay từ lần đầu.</p>
+    <div id="card-area"></div>
+  </section>
+</div>
+
+<script>
+const VOCAB = [
+  {word:"sauce", pos:"n", vi:"nước xốt", ex:"Add some tomato sauce to the spaghetti.", emo:"🥫", group:"word"},
+  {word:"soup", pos:"n", vi:"món súp, canh", ex:"a bowl of hot vegetable soup", emo:"🍲", group:"word"},
+  {word:"menu", pos:"n", vi:"thực đơn", ex:"May I have a look at the menu?", emo:"📋", group:"word"},
+  {word:"broth", pos:"n", vi:"nước dùng, nước luộc thịt/rau", ex:"The broth for pho is simmered for hours.", emo:"🥣", group:"word"},
+  {word:"stew", pos:"v/n", vi:"hầm, ninh nhừ; món hầm", ex:"to cook by simmering slowly for a long time", emo:"🥘", group:"word"},
+  {word:"boneless", pos:"adj", vi:"không xương, lọc xương", ex:"boneless fish or chicken", emo:"🍗", group:"word"},
+  {word:"boil", pos:"v", vi:"luộc, đun sôi", ex:"Wait for the water to boil.", emo:"♨️", group:"word"},
+  {word:"toast", pos:"n/v", vi:"bánh mì nướng giòn", ex:"sliced bread made crisp and brown by heat", emo:"🍞", group:"word"},
+  {word:"mealtime", pos:"n", vi:"giờ ăn, bữa ăn", ex:"Mealtimes are great for family talks.", emo:"🍽️", group:"word"},
+  {word:"teaspoon", pos:"n", vi:"thìa cà phê (thìa nhỏ)", ex:"Measure the sugar with a teaspoon.", emo:"🥄", group:"word"},
+  {word:"recipe", pos:"n", vi:"công thức nấu ăn", ex:"We don't need fish sauce for this recipe.", emo:"📖", group:"extra"},
+  {word:"cookery book", pos:"n", vi:"sách dạy nấu ăn", ex:"She bought some cookery books yesterday.", emo:"📚", group:"extra"},
+  {word:"fried tofu", pos:"n", vi:"đậu phụ rán", ex:"I'd like some fried tofu and spring rolls.", emo:"🟨", group:"extra"},
+  {word:"season", pos:"v", vi:"nêm gia vị", ex:"Season the beaten egg with salt and pepper.", emo:"🧂", group:"extra"},
+  {word:"run out of", pos:"phr v", vi:"hết, cạn kiệt", ex:"We've run out of carrots.", emo:"🥕", group:"extra"},
+  {word:"tasty", pos:"adj", vi:"ngon miệng", ex:"What a tasty dish you have cooked!", emo:"😋", group:"extra"}
+];
+
+const QUESTIONS = [
+  // --- BÀI 07: ODD ONE OUT (10 câu) ---
+  {
+    id:"07.1", sec:"Bài 07 · Từ khác loại", type:"mc",
+    inst:"Chọn từ không cùng nhóm với các từ còn lại.",
+    q:"1. Tìm từ khác nhóm:",
+    opts:["A. drink","B. lemonade","C. wine","D. milk"], ans:0,
+    vi:"drink (đồ uống - danh từ chung), lemonade (nước chanh), wine (rượu vang), milk (sữa).",
+    why:"<b>drink</b> là danh từ chỉ đồ uống nói chung, trong khi B, C, D là tên các loại đồ uống cụ thể.",
+    tip:"Phân biệt danh từ chung (loại lớn) và danh từ cụ thể (từng món)."
+  },
+  {
+    id:"07.2", sec:"Bài 07 · Từ khác loại", type:"mc",
+    inst:"Chọn từ không cùng nhóm với các từ còn lại.",
+    q:"2. Tìm từ khác nhóm:",
+    opts:["A. breakfast","B. lunch","C. meal","D. dinner"], ans:2,
+    vi:"breakfast (bữa sáng), lunch (bữa trưa), meal (bữa ăn), dinner (bữa tối).",
+    why:"<b>meal</b> nghĩa là 'bữa ăn' nói chung; ba từ còn lại là tên các bữa ăn cụ thể trong ngày.",
+    tip:"meal = bữa ăn nói chung."
+  },
+  {
+    id:"07.3", sec:"Bài 07 · Từ khác loại", type:"mc",
+    inst:"Chọn từ không cùng nhóm với các từ còn lại.",
+    q:"3. Tìm từ khác nhóm:",
+    opts:["A. litre","B. kilogram","C. measure","D. gram"], ans:2,
+    vi:"litre (lít), kilogram (ki-lô-gam), measure (đo lường), gram (gam).",
+    why:"<b>measure</b> là động từ/danh từ chỉ việc 'đo lường', còn litre, kilogram, gram là các đơn vị đo lường.",
+    tip:"Loại từ và trường nghĩa của đơn vị đo."
+  },
+  {
+    id:"07.4", sec:"Bài 07 · Từ khác loại", type:"mc",
+    inst:"Chọn từ không cùng nhóm với các từ còn lại.",
+    q:"4. Tìm từ khác nhóm:",
+    opts:["A. sugar","B. pizza","C. flour","D. salt"], ans:1,
+    vi:"sugar (đường), pizza (bánh pizza), flour (bột mì), salt (muối).",
+    why:"<b>pizza</b> là món ăn đã chế biến hoàn chỉnh; sugar, flour, salt đều là nguyên liệu/gia vị thô.",
+    tip:"Phân biệt nguyên liệu nấu ăn với món ăn thành phẩm."
+  },
+  {
+    id:"07.5", sec:"Bài 07 · Từ khác loại", type:"mc",
+    inst:"Chọn từ không cùng nhóm với các từ còn lại.",
+    q:"5. Tìm từ khác nhóm:",
+    opts:["A. serve","B. roast","C. stew","D. boil"], ans:0,
+    vi:"serve (phục vụ/dọn ăn), roast (quay/nướng), stew (hầm), boil (luộc).",
+    why:"<b>serve</b> nghĩa là phục vụ/bày đồ ăn ra bàn; roast, stew, boil đều là động từ chỉ cách nấu chín thức ăn.",
+    tip:"roast, stew, boil là các phương pháp chế biến."
+  },
+  {
+    id:"07.6", sec:"Bài 07 · Từ khác loại", type:"mc",
+    inst:"Chọn từ không cùng nhóm với các từ còn lại.",
+    q:"6. Tìm từ khác nhóm:",
+    opts:["A. starter","B. dessert","C. appetizer","D. menu"], ans:3,
+    vi:"starter (món khai vị), dessert (món tráng miệng), appetizer (món khai vị), menu (thực đơn).",
+    why:"<b>menu</b> là danh sách các món ăn (thực đơn), còn A, B, C đều chỉ các phần/món ăn trong một bữa.",
+    tip:"starter = appetizer = món khai vị."
+  },
+  {
+    id:"07.7", sec:"Bài 07 · Từ khác loại", type:"mc",
+    inst:"Chọn từ không cùng nhóm với các từ còn lại.",
+    q:"7. Tìm từ khác nhóm:",
+    opts:["A. shrimp","B. seafood","C. crab","D. squid"], ans:1,
+    vi:"shrimp (tôm), seafood (hải sản), crab (cua), squid (mực).",
+    why:"<b>seafood</b> là danh từ chung chỉ hải sản; shrimp, crab, squid là tên từng loài hải sản cụ thể.",
+    tip:"seafood bao gồm shrimp, crab, squid..."
+  },
+  {
+    id:"07.8", sec:"Bài 07 · Từ khác loại", type:"mc",
+    inst:"Chọn từ không cùng nhóm với các từ còn lại.",
+    q:"8. Tìm từ khác nhóm:",
+    opts:["A. butter","B. soup","C. noodle","D. rice"], ans:0,
+    vi:"butter (bơ), soup (súp/canh), noodle (mì/phở), rice (cơm/gạo).",
+    why:"<b>butter</b> là chế phẩm từ sữa dùng phết/nấu, còn soup, noodle, rice đều là các món ăn chính trong bữa.",
+    tip:"butter thuộc nhóm bơ sữa."
+  },
+  {
+    id:"07.9", sec:"Bài 07 · Từ khác loại", type:"mc",
+    inst:"Chọn từ không cùng nhóm với các từ còn lại.",
+    q:"9. Tìm từ khác nhóm:",
+    opts:["A. carton","B. packet","C. pepper","D. jar"], ans:2,
+    vi:"carton (hộp giấy), packet (gói), pepper (hạt tiêu), jar (lọ thủy tinh).",
+    why:"<b>pepper</b> là gia vị (hạt tiêu); carton, packet, jar đều là danh từ chỉ bao bì/vật đựng thực phẩm.",
+    tip:"carton, packet, jar là từ chỉ định lượng/đồ đựng."
+  },
+  {
+    id:"07.10", sec:"Bài 07 · Từ khác loại", type:"mc",
+    inst:"Chọn từ không cùng nhóm với các từ còn lại.",
+    q:"10. Tìm từ khác nhóm:",
+    opts:["A. order","B. burger","C. bread","D. toast"], ans:0,
+    vi:"order (gọi món), burger (bánh mì kẹp), bread (bánh mì), toast (bánh mì nướng).",
+    why:"<b>order</b> là hành động gọi món ăn; burger, bread, toast đều là các loại bánh mì.",
+    tip:"burger, bread, toast đều thuộc nhóm bánh mì."
+  },
+
+  // --- BÀI 08 (TỪ VỰNG): MATCHING (10 câu) ---
+  {
+    id:"08V.1", sec:"Bài 08 · Nối nghĩa từ vựng", type:"mc",
+    inst:"Chọn định nghĩa đúng cho từ vựng được gạch chân.",
+    q:"Nghĩa của từ <u>sauce</u> là gì?",
+    opts:["a. to cook by simmering slowly","b. to be without bones","g. a thick liquid eaten with food to add taste","j. the water in which meat has been boiled"], ans:2,
+    vi:"sauce = nước xốt (chất lỏng sánh ăn kèm thức ăn để tăng hương vị).",
+    why:"<b>sauce</b> là chất lỏng sánh (như tương cà, nước xốt) dùng ăn kèm món ăn cho đậm đà.",
+    tip:"thick liquid + add taste = sauce."
+  },
+  {
+    id:"08V.2", sec:"Bài 08 · Nối nghĩa từ vựng", type:"mc",
+    inst:"Chọn định nghĩa đúng cho từ vựng được gạch chân.",
+    q:"Nghĩa của từ <u>soup</u> là gì?",
+    opts:["c. a usually hot, liquid food made from vegetables, meat, or fish","d. to cook in boiling water","g. a thick liquid eaten with food","j. the water in which meat has been boiled"], ans:0,
+    vi:"soup = món súp/canh (món ăn dạng lỏng, thường nóng, nấu từ rau, thịt hoặc cá).",
+    why:"<b>soup</b> là món ăn dạng lỏng có cả nước và cái (rau, thịt, cá).",
+    tip:"Phân biệt soup (món ăn) và broth (nước dùng trong)."
+  },
+  {
+    id:"08V.3", sec:"Bài 08 · Nối nghĩa từ vựng", type:"mc",
+    inst:"Chọn định nghĩa đúng cho từ vựng được gạch chân.",
+    q:"Nghĩa của từ <u>menu</u> là gì?",
+    opts:["e. a small spoon for tea or coffee","f. the usual time for a meal","h. a list of dishes available in a restaurant","i. sliced bread made crisp by heat"], ans:2,
+    vi:"menu = thực đơn (danh sách các món ăn có sẵn trong nhà hàng).",
+    why:"<b>a list of dishes available in a restaurant</b> chính là thực đơn (menu).",
+    tip:"list of dishes = menu."
+  },
+  {
+    id:"08V.4", sec:"Bài 08 · Nối nghĩa từ vựng", type:"mc",
+    inst:"Chọn định nghĩa đúng cho từ vựng được gạch chân.",
+    q:"Nghĩa của từ <u>broth</u> là gì?",
+    opts:["c. a hot liquid food made from vegetables","g. a thick liquid eaten with food","i. sliced bread made crisp by heat","j. the water in which meat, fish, or vegetables have been boiled"], ans:3,
+    vi:"broth = nước dùng, nước luộc thịt/cá/rau.",
+    why:"<b>broth</b> là phần nước luộc từ thịt, cá hoặc rau củ (như nước dùng phở).",
+    tip:"water in which meat/vegetables have been boiled = broth."
+  },
+  {
+    id:"08V.5", sec:"Bài 08 · Nối nghĩa từ vựng", type:"mc",
+    inst:"Chọn định nghĩa đúng cho từ vựng được gạch chân.",
+    q:"Nghĩa của từ <u>stew</u> là gì?",
+    opts:["a. to cook by simmering or boiling slowly for a long time","b. to be without bones","d. to cook or become cooked in boiling water","f. the usual time for a meal"], ans:0,
+    vi:"stew = hầm, ninh nhừ (nấu bằng cách đun liu riu/sôi nhẹ trong thời gian dài).",
+    why:"<b>simmering or boiling slowly for a long time</b> nghĩa là hầm/ninh nhừ (stew).",
+    tip:"boiling slowly for a long time = stew (hầm)."
+  },
+  {
+    id:"08V.6", sec:"Bài 08 · Nối nghĩa từ vựng", type:"mc",
+    inst:"Chọn định nghĩa đúng cho từ vựng được gạch chân.",
+    q:"Nghĩa của từ <u>boneless</u> là gì?",
+    opts:["a. to cook by simmering slowly","b. to be without bones","d. to cook in boiling water","e. a small spoon for tea"], ans:1,
+    vi:"boneless = không xương (bone = xương, hậu tố -less = không có).",
+    why:"<b>boneless</b> có hậu tố <i>-less</i> (không có) ghép với <i>bone</i> (xương) → không xương.",
+    tip:"bone (xương) + -less (không) = boneless."
+  },
+  {
+    id:"08V.7", sec:"Bài 08 · Nối nghĩa từ vựng", type:"mc",
+    inst:"Chọn định nghĩa đúng cho từ vựng được gạch chân.",
+    q:"Nghĩa của từ <u>boil</u> là gì?",
+    opts:["a. to cook by simmering slowly","c. a hot liquid food","d. to cook or become cooked in boiling water","i. sliced bread made crisp"], ans:2,
+    vi:"boil = luộc, đun sôi (nấu chín trong nước sôi).",
+    why:"<b>to cook or become cooked in boiling water</b> là định nghĩa của động từ <b>boil</b> (luộc).",
+    tip:"boiling water → boil."
+  },
+  {
+    id:"08V.8", sec:"Bài 08 · Nối nghĩa từ vựng", type:"mc",
+    inst:"Chọn định nghĩa đúng cho từ vựng được gạch chân.",
+    q:"Nghĩa của từ <u>toast</u> là gì?",
+    opts:["e. a small spoon for tea or coffee","f. the usual time for a meal","h. a list of dishes in a restaurant","i. sliced bread made crisp, hot, and brown by heat"], ans:3,
+    vi:"toast = bánh mì nướng (bánh mì thái lát được làm giòn, nóng và vàng nâu bằng nhiệt).",
+    why:"<b>sliced bread made crisp, hot, and brown by heat</b> mô tả lát bánh mì nướng (toast).",
+    tip:"sliced bread + crisp = toast."
+  },
+  {
+    id:"08V.9", sec:"Bài 08 · Nối nghĩa từ vựng", type:"mc",
+    inst:"Chọn định nghĩa đúng cho từ vựng được gạch chân.",
+    q:"Nghĩa của từ <u>mealtime</u> là gì?",
+    opts:["e. a small spoon for tea or coffee","f. the usual time for a meal","h. a list of dishes in a restaurant","j. the water in which meat was boiled"], ans:1,
+    vi:"mealtime = giờ ăn, thời gian dùng bữa thường lệ.",
+    why:"<b>mealtime</b> = meal (bữa ăn) + time (thời gian) → giờ ăn.",
+    tip:"meal + time = the usual time for a meal."
+  },
+  {
+    id:"08V.10", sec:"Bài 08 · Nối nghĩa từ vựng", type:"mc",
+    inst:"Chọn định nghĩa đúng cho từ vựng được gạch chân.",
+    q:"Nghĩa của từ <u>teaspoon</u> là gì?",
+    opts:["e. a small spoon that can be used to stir a cup of tea or coffee","f. the usual time for a meal","g. a thick liquid eaten with food","h. a list of dishes in a restaurant"], ans:0,
+    vi:"teaspoon = thìa cà phê (chiếc thìa nhỏ dùng để khuấy tách trà hoặc cà phê).",
+    why:"<b>a small spoon that can be used to stir a cup of tea or coffee</b> là thìa nhỏ (teaspoon).",
+    tip:"tea + spoon = teaspoon."
+  },
+
+  // --- BÀI 09 (TỪ VỰNG): ĐIỀN TỪ (6 câu) ---
+  {
+    id:"09V.1", sec:"Bài 09 · Điền từ vào chỗ trống", type:"fill",
+    inst:"Điền từ thích hợp từ Bài 08 vào chỗ trống (đổi dạng từ nếu cần).",
+    bank:["boil","menu","teaspoon","boneless","sauce","mealtimes"],
+    q:"1. I waited for the water to ____ before I put the sweet potatoes into the pot.",
+    ans:["boil"],
+    vi:"Tôi đã đợi nước sôi rồi mới cho khoai lang vào nồi.",
+    why:"Sau cấu trúc <i>wait for sth to + V nguyên thể</i>, cần động từ <b>boil</b> (sôi).",
+    tip:"water + boil = nước sôi."
+  },
+  {
+    id:"09V.2", sec:"Bài 09 · Điền từ vào chỗ trống", type:"fill",
+    inst:"Điền từ thích hợp từ Bài 08 vào chỗ trống (đổi dạng từ nếu cần).",
+    bank:["boil","menu","teaspoon","boneless","sauce","mealtimes"],
+    q:"2. May I have a look at the ____, please?",
+    ans:["menu"],
+    vi:"Làm ơn cho tôi xem thực đơn được không ạ?",
+    why:"Sau mạo từ <i>the</i> cần một danh từ; ngữ cảnh gọi món nên chọn <b>menu</b> (thực đơn).",
+    tip:"have a look at the menu = xem thực đơn."
+  },
+  {
+    id:"09V.3", sec:"Bài 09 · Điền từ vào chỗ trống", type:"fill",
+    inst:"Điền từ thích hợp từ Bài 08 vào chỗ trống (đổi dạng từ nếu cần).",
+    bank:["boil","menu","teaspoon","boneless","sauce","mealtimes"],
+    q:"3. She measured the sugar with a ____.",
+    ans:["teaspoon"],
+    vi:"Cô ấy đong đường bằng một chiếc thìa cà phê.",
+    why:"Sau mạo từ <i>a</i> cần danh từ đếm được số ít chỉ dụng cụ đong đường: <b>teaspoon</b>.",
+    tip:"measure sugar with a teaspoon = đong đường bằng thìa nhỏ."
+  },
+  {
+    id:"09V.4", sec:"Bài 09 · Điền từ vào chỗ trống", type:"fill",
+    inst:"Điền từ thích hợp từ Bài 08 vào chỗ trống (đổi dạng từ nếu cần).",
+    bank:["boil","menu","teaspoon","boneless","sauce","mealtimes"],
+    q:"4. Parents should get their babies to eat ____ fish or meat after the bones are removed.",
+    ans:["boneless"],
+    vi:"Cha mẹ nên cho trẻ nhỏ ăn cá hoặc thịt không xương sau khi đã gỡ bỏ xương.",
+    why:"Trước danh từ <i>fish or meat</i> cần một tính từ bổ nghĩa: <b>boneless</b> (không xương).",
+    tip:"bones are removed → boneless."
+  },
+  {
+    id:"09V.5", sec:"Bài 09 · Điền từ vào chỗ trống", type:"fill",
+    inst:"Điền từ thích hợp từ Bài 08 vào chỗ trống (đổi dạng từ nếu cần).",
+    bank:["boil","menu","teaspoon","boneless","sauce","mealtimes"],
+    q:"5. I'd like to add some more tomato ____ to my spaghetti.",
+    ans:["sauce"],
+    vi:"Tôi muốn thêm một ít nước xốt cà chua vào món mì Ý của mình.",
+    why:"Cụm danh từ <i>tomato sauce</i> = nước xốt cà chua.",
+    tip:"tomato sauce = xốt cà chua."
+  },
+  {
+    id:"09V.6", sec:"Bài 09 · Điền từ vào chỗ trống", type:"fill",
+    inst:"Điền từ thích hợp từ Bài 08 vào chỗ trống (đổi dạng từ nếu cần).",
+    bank:["boil","menu","teaspoon","boneless","sauce","mealtimes"],
+    q:"6. ____ are a good time for parents to communicate with their children.",
+    ans:["Mealtimes","mealtimes"],
+    vi:"Giờ ăn là khoảng thời gian tốt để cha mẹ trò chuyện với con cái.",
+    why:"Động từ tobe phía sau là <i>are</i> (số nhiều) nên danh từ <i>mealtime</i> phải chia số nhiều thành <b>Mealtimes</b>.",
+    tip:"Đầu câu viết hoa và chia số nhiều theo động từ 'are'."
+  },
+
+  // --- BÀI 08 (NGỮ PHÁP): LƯỢNG TỪ (8 câu) ---
+  {
+    id:"08G.1", sec:"Bài 08 · Ngữ pháp (Lượng từ)", type:"mc",
+    inst:"Chọn đáp án đúng A, B, C hoặc D.",
+    q:"1. Do we have ____ potatoes left for dinner?",
+    opts:["A. no","B. any","C. lots of","D. a"], ans:1,
+    vi:"Chúng ta còn củ khoai tây nào cho bữa tối không?",
+    why:"Đây là câu nghi vấn (câu hỏi) và <i>potatoes</i> là danh từ đếm được số nhiều → dùng <b>any</b>.",
+    tip:"Câu hỏi + danh từ số nhiều → dùng any."
+  },
+  {
+    id:"08G.2", sec:"Bài 08 · Ngữ pháp (Lượng từ)", type:"mc",
+    inst:"Chọn đáp án đúng A, B, C hoặc D.",
+    q:"2. We need ____ ingredients for the recipe.",
+    opts:["A. any","B. a lot","C. no","D. lots of"], ans:3,
+    vi:"Chúng ta cần rất nhiều nguyên liệu cho công thức nấu ăn này.",
+    why:"Câu khẳng định nên loại <i>any</i>; <i>a lot</i> thiếu giới từ <i>of</i>; dùng <b>lots of</b> + danh từ số nhiều <i>ingredients</i>.",
+    tip:"a lot of = lots of + N (số nhiều / không đếm được)."
+  },
+  {
+    id:"08G.3", sec:"Bài 08 · Ngữ pháp (Lượng từ)", type:"mc",
+    inst:"Chọn đáp án đúng A, B, C hoặc D.",
+    q:"3. There ____ lemonade left in the glass on the table.",
+    opts:["A. is any","B. are any","C. is some","D. are some"], ans:2,
+    vi:"Còn một ít nước chanh ở trong cốc trên bàn.",
+    why:"<i>lemonade</i> (nước chanh) là danh từ không đếm được → chia số ít <i>is</i>; câu khẳng định dùng <b>some</b>.",
+    tip:"lemonade không đếm được → There is some."
+  },
+  {
+    id:"08G.4", sec:"Bài 08 · Ngữ pháp (Lượng từ)", type:"mc",
+    inst:"Chọn đáp án đúng A, B, C hoặc D.",
+    q:"4. ____ bread left for sandwiches?",
+    opts:["A. Is there lots of","B. Are there some","C. Are there any","D. Is there any"], ans:3,
+    vi:"Còn chút bánh mì nào để làm bánh kẹp không?",
+    why:"<i>bread</i> (bánh mì) là danh từ không đếm được → chia số ít <i>Is there</i>; câu hỏi dùng <b>any</b>.",
+    tip:"bread không đếm được → Is there any...?"
+  },
+  {
+    id:"08G.5", sec:"Bài 08 · Ngữ pháp (Lượng từ)", type:"mc",
+    inst:"Chọn đáp án đúng A, B, C hoặc D.",
+    q:"5. I'd like to buy ____ apples at the market.",
+    opts:["A. any","B. no","C. some","D. much"], ans:2,
+    vi:"Tôi muốn mua một ít táo ở chợ.",
+    why:"Câu khẳng định với danh từ đếm được số nhiều <i>apples</i> → dùng <b>some</b> (loại <i>much</i> vì chỉ dùng cho N không đếm được).",
+    tip:"I'd like... + some + N."
+  },
+  {
+    id:"08G.6", sec:"Bài 08 · Ngữ pháp (Lượng từ)", type:"mc",
+    inst:"Chọn đáp án đúng A, B, C hoặc D.",
+    q:"6. There ____ grapes to make the pie. Let's go to the supermarket to get some.",
+    opts:["A. aren't any","B. isn't any","C. aren't some","D. aren't lots of"], ans:0,
+    vi:"Không còn quả nho nào để làm bánh nướng cả. Hãy đi siêu thị mua một ít đi.",
+    why:"<i>grapes</i> là danh từ đếm được số nhiều → dùng <i>aren't</i>; câu phủ định dùng <b>any</b>.",
+    tip:"Phủ định số nhiều → There aren't any."
+  },
+  {
+    id:"08G.7", sec:"Bài 08 · Ngữ pháp (Lượng từ)", type:"mc",
+    inst:"Chọn đáp án đúng A, B, C hoặc D.",
+    q:"7. You put ____ sugar in the soup. It was too sweet.",
+    opts:["A. any","B. a lot of","C. lot of","D. some"], ans:1,
+    vi:"Bạn đã cho rất nhiều đường vào canh. Nó ngọt quá.",
+    why:"Vế sau nói 'quá ngọt' nên lượng đường phải nhiều → <b>a lot of</b> (<i>lot of</i> thiếu mạo từ <i>a</i>).",
+    tip:"a lot of + N không đếm được (sugar)."
+  },
+  {
+    id:"08G.8", sec:"Bài 08 · Ngữ pháp (Lượng từ)", type:"mc",
+    inst:"Chọn đáp án đúng A, B, C hoặc D.",
+    q:"8. There are ____ apples in the fridge. Not many but enough for a snack.",
+    opts:["A. some","B. lots of","C. any","D. no"], ans:0,
+    vi:"Có một vài quả táo trong tủ lạnh. Không nhiều nhưng đủ để ăn nhẹ.",
+    why:"Câu khẳng định, ngữ cảnh 'không nhiều nhưng đủ' (một vài) → dùng <b>some</b>.",
+    tip:"Not many = không nhiều → dùng some (một vài)."
+  },
+
+  // --- BÀI 09 (NGỮ PHÁP & TỪ VỰNG): 20 CÂU ---
+  {
+    id:"09G.1", sec:"Bài 09 · Trắc nghiệm tổng hợp", type:"mc",
+    inst:"Chọn đáp án đúng A, B, C hoặc D.",
+    q:"1. Cakes in Viet Nam are ____ from butter, eggs, and flour.",
+    opts:["A. makes","B. making","C. make","D. made"], ans:3,
+    vi:"Bánh ngọt ở Việt Nam được làm từ bơ, trứng và bột mì.",
+    why:"Cấu trúc câu bị động: <i>be + V3/ed (made) + from</i> (được làm từ nguyên liệu gì).",
+    tip:"are made from = được làm từ."
+  },
+  {
+    id:"09G.2", sec:"Bài 09 · Trắc nghiệm tổng hợp", type:"mc",
+    inst:"Chọn đáp án đúng A, B, C hoặc D.",
+    q:"2. There's a new restaurant around the corner. Let's ____ there for lunch.",
+    opts:["A. goes","B. go","C. going","D. went"], ans:1,
+    vi:"Có một nhà hàng mới ở góc phố. Hãy đến đó ăn trưa đi.",
+    why:"Cấu trúc đề nghị/rủ rê: <i>Let's + V nguyên thể</i> → <b>go</b>.",
+    tip:"Let's + V-inf."
+  },
+  {
+    id:"09G.3", sec:"Bài 09 · Trắc nghiệm tổng hợp", type:"mc",
+    inst:"Chọn đáp án đúng A, B, C hoặc D.",
+    q:"3. We don't need any fish sauce for this ____.",
+    opts:["A. formula","B. recipe","C. ingredient","D. way"], ans:1,
+    vi:"Chúng ta không cần nước mắm cho công thức nấu ăn này.",
+    why:"Trong nấu ăn, công thức chế biến món ăn gọi là <b>recipe</b> (<i>formula</i> là công thức toán/hóa học).",
+    tip:"recipe = công thức nấu ăn."
+  },
+  {
+    id:"09G.4", sec:"Bài 09 · Trắc nghiệm tổng hợp", type:"mc",
+    inst:"Chọn đáp án đúng A, B, C hoặc D.",
+    q:"4. Trang loves cooking, so she bought some ____ books yesterday.",
+    opts:["A. cooks","B. cooked","C. cookery","D. cook"], ans:2,
+    vi:"Trang thích nấu ăn, vì vậy hôm qua cô ấy đã mua vài cuốn sách dạy nấu ăn.",
+    why:"Cụm danh từ cố định: <b>cookery books</b> (sách dạy nấu ăn).",
+    tip:"cookery book = sách dạy nấu ăn."
+  },
+  {
+    id:"09G.5", sec:"Bài 09 · Trắc nghiệm tổng hợp", type:"mc",
+    inst:"Chọn đáp án đúng A, B, C hoặc D.",
+    q:"5. Rice is ____ as an everyday food.",
+    opts:["A. served","B. serve","C. serving","D. serves"], ans:0,
+    vi:"Cơm được dùng như một món ăn hằng ngày.",
+    why:"Câu bị động ở thì hiện tại đơn: <i>Rice is + V3/ed (served)</i>.",
+    tip:"is served = được phục vụ / được dùng."
+  },
+  {
+    id:"09G.6", sec:"Bài 09 · Trắc nghiệm tổng hợp", type:"mc",
+    inst:"Chọn đáp án đúng A, B, C hoặc D.",
+    q:"6. I'd like some ____ tofu and spring rolls.",
+    opts:["A. fry","B. fried","C. fries","D. frying"], ans:1,
+    vi:"Tôi muốn gọi một ít đậu phụ rán và nem rán.",
+    why:"Dùng quá khứ phân từ <b>fried</b> làm tính từ bổ nghĩa cho danh từ <i>tofu</i> (đậu phụ đã được rán).",
+    tip:"fried tofu = đậu phụ rán."
+  },
+  {
+    id:"09G.7", sec:"Bài 09 · Trắc nghiệm tổng hợp", type:"mc",
+    inst:"Chọn đáp án đúng A, B, C hoặc D.",
+    q:"7. I'd like a pizza with ____ cheese.",
+    opts:["A. a","B. many","C. any","D. some"], ans:3,
+    vi:"Tôi muốn một chiếc bánh pizza với một ít phô mai.",
+    why:"<i>cheese</i> là danh từ không đếm được nên loại <i>a</i> và <i>many</i>; câu khẳng định/yêu cầu lịch sự dùng <b>some</b>.",
+    tip:"I'd like... + some + N không đếm được."
+  },
+  {
+    id:"09G.8", sec:"Bài 09 · Trắc nghiệm tổng hợp", type:"mc",
+    inst:"Chọn đáp án đúng A, B, C hoặc D.",
+    q:"8. How much is a ____ of beef noodle soup?",
+    opts:["A. tin","B. glass","C. bowl","D. can"], ans:2,
+    vi:"Một bát phở bò giá bao nhiêu tiền?",
+    why:"Phở bò (<i>beef noodle soup</i>) được đựng trong bát → <b>a bowl of</b> (<i>tin/can</i>: lon/hộp thiếc; <i>glass</i>: ly/cốc).",
+    tip:"a bowl of noodle soup = một bát phở/mì."
+  },
+  {
+    id:"09G.9", sec:"Bài 09 · Trắc nghiệm tổng hợp", type:"mc",
+    inst:"Chọn đáp án đúng A, B, C hoặc D.",
+    q:"9. How much ____ a cup of green tea cost?",
+    opts:["A. is","B. does","C. are","D. do"], ans:1,
+    vi:"Một tách trà xanh có giá bao nhiêu?",
+    why:"Trong câu có động từ thường <i>cost</i> (có giá) và chủ ngữ số ít <i>a cup of green tea</i> → mượn trợ động từ <b>does</b>.",
+    tip:"How much does + S (số ít) + cost?"
+  },
+  {
+    id:"09G.10", sec:"Bài 09 · Trắc nghiệm tổng hợp", type:"mc",
+    inst:"Chọn đáp án đúng A, B, C hoặc D.",
+    q:"10. Pho is made mainly ____ rice noodles and beef or chicken.",
+    opts:["A. from","B. of","C. by","D. with"], ans:0,
+    vi:"Phở được làm chủ yếu từ bánh phở và thịt bò hoặc thịt gà.",
+    why:"Cấu trúc chỉ nguyên liệu chế biến món ăn: <b>be made from</b>.",
+    tip:"be made from + nguyên liệu."
+  },
+  {
+    id:"09G.11", sec:"Bài 09 · Trắc nghiệm tổng hợp", type:"mc",
+    inst:"Chọn đáp án đúng A, B, C hoặc D.",
+    q:"11. ____ the beaten egg well with some salt and pepper.",
+    opts:["A. Pour","B. Cut","C. Dip","D. Season"], ans:3,
+    vi:"Nêm gia vị trứng đã đánh tan với một ít muối và hạt tiêu.",
+    why:"Cấu trúc <b>season sth with salt and pepper</b> = nêm nếm cái gì với muối và tiêu (<i>pour</i>: rót; <i>cut</i>: cắt; <i>dip</i>: nhúng).",
+    tip:"season + thức ăn + with + gia vị."
+  },
+  {
+    id:"09G.12", sec:"Bài 09 · Trắc nghiệm tổng hợp", type:"mc",
+    inst:"Chọn đáp án đúng A, B, C hoặc D.",
+    q:"12. In general, there are four steps to make Viet Nam spring rolls: ____ ingredients, rolling up, deep frying and displaying the rolls.",
+    opts:["A. mix","B. mixing","C. to mix","D. mixed"], ans:1,
+    vi:"Nhìn chung có 4 bước làm nem rán Việt Nam: trộn nguyên liệu, cuốn nem, rán ngập dầu và bày ra đĩa.",
+    why:"Cấu trúc song song (liệt kê các bước bằng danh động từ V-ing): <b>mixing</b>, rolling up, deep frying and displaying.",
+    tip:"Các động từ liệt kê ngang hàng phải cùng dạng V-ing."
+  },
+  {
+    id:"09G.13", sec:"Bài 09 · Trắc nghiệm tổng hợp", type:"mc",
+    inst:"Chọn đáp án đúng A, B, C hoặc D.",
+    q:"13. We've run ____ carrots. Could you go to the market and get some?",
+    opts:["A. out","B. into","C. out of","D. up"], ans:2,
+    vi:"Chúng ta hết cà rốt rồi. Bạn ra chợ mua một ít được không?",
+    why:"Cụm động từ <b>run out of + N</b> = hết, cạn kiệt thứ gì (nếu không có danh từ phía sau mới dùng <i>run out</i>).",
+    tip:"run out of + danh từ = hết cái gì."
+  },
+  {
+    id:"09G.14", sec:"Bài 09 · Trắc nghiệm tổng hợp", type:"mc",
+    inst:"Chọn đáp án đúng A, B, C hoặc D.",
+    q:"14. If you are hungry, I will bring you ____ burger.",
+    opts:["A. a","B. an","C. some","D. many"], ans:0,
+    vi:"Nếu bạn đói, tôi sẽ mang cho bạn một chiếc bánh mì kẹp.",
+    why:"<i>burger</i> là danh từ đếm được số ít và bắt đầu bằng phụ âm /b/ → dùng mạo từ <b>a</b>.",
+    tip:"a + danh từ đếm được số ít bắt đầu bằng phụ âm."
+  },
+  {
+    id:"09G.15", sec:"Bài 09 · Trắc nghiệm tổng hợp", type:"mc",
+    inst:"Chọn đáp án đúng A, B, C hoặc D.",
+    q:"15. I've made ____ egg sandwich for my son.",
+    opts:["A. a lot of","B. some","C. a","D. an"], ans:3,
+    vi:"Tôi vừa làm một chiếc bánh mì kẹp trứng cho con trai tôi.",
+    why:"<i>egg sandwich</i> là danh từ đếm được số ít và bắt đầu bằng nguyên âm /e/ → dùng mạo từ <b>an</b>.",
+    tip:"an + danh từ số ít bắt đầu bằng nguyên âm (u, e, o, a, i)."
+  },
+  {
+    id:"09G.16", sec:"Bài 09 · Trắc nghiệm tổng hợp", type:"mc",
+    inst:"Chọn đáp án đúng A, B, C hoặc D.",
+    q:"16. What are you ____ for dinner today?",
+    opts:["A. prepare","B. preparing","C. prepared","D. to prepare"], ans:1,
+    vi:"Hôm nay bạn đang chuẩn bị món gì cho bữa tối thế?",
+    why:"Thì hiện tại tiếp diễn diễn tả hành động đang diễn ra hoặc kế hoạch trong ngày: <i>are + V-ing</i> → <b>preparing</b>.",
+    tip:"are + V-ing (hiện tại tiếp diễn)."
+  },
+  {
+    id:"09G.17", sec:"Bài 09 · Trắc nghiệm tổng hợp", type:"mc",
+    inst:"Chọn đáp án đúng A, B, C hoặc D.",
+    q:"17. How ____ flour is there in the bag?",
+    opts:["A. any","B. some","C. much","D. many"], ans:2,
+    vi:"Có bao nhiêu bột mì ở trong túi vậy?",
+    why:"<i>flour</i> (bột mì) là danh từ không đếm được → hỏi số lượng dùng <b>How much</b>.",
+    tip:"How much + N không đếm được; How many + N số nhiều."
+  },
+  {
+    id:"09G.18", sec:"Bài 09 · Trắc nghiệm tổng hợp", type:"mc",
+    inst:"Chọn đáp án đúng A, B, C hoặc D.",
+    q:"18. Have you ever ____ an apple pie?",
+    opts:["A. tried","B. ate","C. try","D. eat"], ans:0,
+    vi:"Bạn đã bao giờ ăn thử bánh táo chưa?",
+    why:"Thì hiện tại hoàn thành với <i>ever</i>: <i>Have + S + ever + V3/ed</i> → <b>tried</b> (<i>ate</i> là V2 quá khứ đơn).",
+    tip:"Have you ever + V3/ed?"
+  },
+  {
+    id:"09G.19", sec:"Bài 09 · Trắc nghiệm tổng hợp", type:"mc",
+    inst:"Chọn đáp án đúng A, B, C hoặc D.",
+    q:"19. Remember to buy ____ chocolate bars for our kids.",
+    opts:["A. a","B. any","C. some","D. a lots of"], ans:2,
+    vi:"Nhớ mua vài thanh sô-cô-la cho bọn trẻ nhé.",
+    why:"<i>chocolate bars</i> là danh từ đếm được số nhiều (loại <i>a</i>); câu mệnh lệnh khẳng định dùng <b>some</b> (<i>a lots of</i> sai ngữ pháp).",
+    tip:"Câu khẳng định + N số nhiều → some."
+  },
+  {
+    id:"09G.20", sec:"Bài 09 · Trắc nghiệm tổng hợp", type:"mc",
+    inst:"Chọn đáp án đúng A, B, C hoặc D.",
+    q:"20. What a ____ dish you have cooked!",
+    opts:["A. taste","B. tasty","C. tastes","D. tasteless"], ans:1,
+    vi:"Bạn đã nấu một món ăn thật ngon làm sao!",
+    why:"Cấu trúc câu cảm thán: <i>What + a/an + adj + N!</i> Cần tính từ khen ngợi món ăn ngon: <b>tasty</b> (<i>tasteless</i> = nhạt nhẽo).",
+    tip:"What a/an + tính từ + danh từ đếm được số ít!"
+  }
+];
+
+/* ===== RENDER PHẦN 1 ===== */
+function renderVocab(){
+  const wordItems = VOCAB.filter(v => v.group === "word");
+  const extraItems = VOCAB.filter(v => v.group === "extra");
+  const card = v => `
+    <div class="wc">
+      <div class="pic">${v.emo}</div>
+      <div class="wb">
+        <div class="w">${v.word}<span class="pos">(${v.pos})</span></div>
+        <div class="m">${v.vi}</div>
+        <div class="e">“${v.ex}”</div>
+      </div>
+    </div>`;
+  document.getElementById("vocab").innerHTML = `
+    <div class="box">
+      <h3>1. Từ vựng trọng tâm (Bài 08 &amp; 09)</h3>
+      <div class="wgrid">${wordItems.map(card).join("")}</div>
+    </div>
+    <div class="box">
+      <h3>2. Từ vựng &amp; Cụm từ mở rộng (Bài 09)</h3>
+      <div class="wgrid">${extraItems.map(card).join("")}</div>
+    </div>`;
+}
+renderVocab();
+
+/* ===== LOGIC PHẦN 2 ===== */
+let queue = [], cur = null, totalQ = 0, passedQ = 0;
+let attempts = 0, wrongOpts = new Set(), selectedOpt = null, solved = false, retryScheduled = false, openDetail = false;
+let firstTry = {}, daGuiKetQua = false; // lưu câu trả lời lần đầu của từng câu để gửi điểm
+
+function changeTab(tab){
+  document.getElementById("theory").classList.toggle("hidden", tab !== "theory");
+  document.getElementById("practice").classList.toggle("hidden", tab !== "practice");
+  document.getElementById("tab-btn-theory").classList.toggle("on", tab === "theory");
+  document.getElementById("tab-btn-practice").classList.toggle("on", tab === "practice");
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+document.getElementById("start-practice-btn").onclick = () => {
+  document.getElementById("tab-btn-practice").disabled = false;
+  queue = QUESTIONS.map(q => ({...q, isRetry:false}));
+  totalQ = queue.length;
+  passedQ = 0;
+  firstTry = {};
+  daGuiKetQua = false;
+  batDauLaiMrThinh();
+  changeTab("practice");
+  nextCard();
+};
+
+function updateProgress(){
+  document.getElementById("passed-count").textContent = passedQ;
+  document.getElementById("total-count").textContent = totalQ;
+  document.getElementById("remaining-count").textContent = queue.length + (cur && !solved ? 1 : 0);
+  document.getElementById("progress-bar").style.width = Math.round((passedQ / totalQ) * 100) + "%";
+}
+
+function nextCard(){
+  if(queue.length === 0){
+    cur = null;
+    updateProgress();
+    const kq = guiKetQuaBai();
+    document.getElementById("card-area").innerHTML = `
+      <div class="qcard good center pop">
+        <h2 style="margin:0;color:var(--green-dark);font-size:28px">🎉 Chúc mừng! Em đã hoàn thành xuất sắc!</h2>
+        <p>Tất cả <b>${totalQ} câu</b> đều đã được vượt qua ngay từ lần đầu.</p>
+        <div class="stats">
+          <div class="stat" style="background:var(--ok-bg)"><p class="n" style="color:var(--ok)">${passedQ}</p><p>Câu đạt chuẩn</p></div>
+          <div class="stat" style="background:var(--sun-bg)"><p class="n" style="color:#9a7b12">100%</p><p>Hoàn thành</p></div>
+        </div>
+        <p style="margin:0 0 14px">Điểm (đúng ngay lần đầu): <b style="color:var(--green-dark)">${kq.diem} / ${kq.diem_toi_da}</b></p>
+        <button class="btn btn-main" onclick="batDauLaiMrThinh(); location.reload()">Làm lại từ đầu</button>
+      </div>`;
+    return;
+  }
+  cur = queue.shift();
+  attempts = 0;
+  wrongOpts = new Set();
+  selectedOpt = null;
+  solved = false;
+  retryScheduled = false;
+  openDetail = false;
+  updateProgress();
+  renderCard();
+}
+
+function renderCard(){
+  const area = document.getElementById("card-area");
+  const pill = cur.isRetry
+    ? `<span class="pill re">🔁 Luyện lại · ${cur.sec}</span>`
+    : `<span class="pill">${cur.sec}</span>`;
+
+  let bodyHTML = "";
+  if(cur.type === "mc"){
+    const letters = ["A","B","C","D"];
+    bodyHTML = `<div class="sent">${cur.q}</div><div class="opts">` +
+      cur.opts.map((o, idx) => {
+        let cls = "opt";
+        if(solved && idx === cur.ans) cls += " right locked";
+        else if(wrongOpts.has(idx)) cls += " wrong";
+        else if(solved) cls += " locked";
+        else if(selectedOpt === idx) cls += " sel";
+        const cleanText = o.replace(/^[A-D]\.\s*/, "");
+        return `<button class="${cls}" ${solved || wrongOpts.has(idx) ? "disabled" : ""} onclick="pickOpt(${idx})">
+          <span class="lbl">${letters[idx]}</span><span>${cleanText}</span>
+        </button>`;
+      }).join("") + `</div>`;
+  } else {
+    const sentWithInput = cur.q.replace("____", `<input id="blank-inp" class="blank" type="text" autocomplete="off" ${solved ? "disabled" : ""} placeholder="nhập từ...">`);
+    const bankHTML = `<div class="bank ${solved ? "lock" : ""}">` +
+      cur.bank.map(w => `<span class="word" onclick="fillWord('${w}')">${w}</span>`).join("") + `</div>`;
+    bodyHTML = bankHTML + `<div class="sent">${sentWithInput}</div>`;
+  }
+
+  area.innerHTML = `
+    <div id="qbox" class="qcard pop ${solved ? "good" : (attempts > 0 ? "bad" : "")}">
+      <div class="qhead">${pill}<span style="color:var(--muted);font-size:14px">Mã câu: ${cur.id}</span></div>
+      <p class="inst">${cur.inst}</p>
+      ${bodyHTML}
+      <div id="fb-area" class="fb"></div>
+      <div class="actions">
+        ${!solved ? `<button class="btn btn-main" onclick="checkAns()">Kiểm tra đáp án</button>` : ""}
+        ${solved ? `<button class="btn btn-sun" onclick="nextCard()">Câu tiếp theo ➔</button>` : ""}
+      </div>
+    </div>`;
+
+  if(cur.type === "fill" && !solved){
+    const inp = document.getElementById("blank-inp");
+    inp.focus();
+    inp.onkeydown = e => { if(e.key === "Enter") checkAns(); };
+  }
+}
+
+function pickOpt(idx){
+  if(solved || wrongOpts.has(idx)) return;
+  selectedOpt = idx;
+  renderCard();
+}
+
+function fillWord(w){
+  if(solved) return;
+  const inp = document.getElementById("blank-inp");
+  if(inp){ inp.value = w; inp.focus(); }
+}
+
+function checkAns(){
+  if(solved) return;
+  let isRight = false;
+  let userText = "";
+
+  if(cur.type === "mc"){
+    if(selectedOpt === null){ alert("Em hãy chọn một đáp án trước nhé!"); return; }
+    isRight = (selectedOpt === cur.ans);
+    userText = cur.opts[selectedOpt];
+  } else {
+    const inp = document.getElementById("blank-inp");
+    userText = inp.value.trim();
+    if(!userText){ alert("Em hãy điền từ vào ô trống trước nhé!"); return; }
+    isRight = cur.ans.some(a => a.toLowerCase() === userText.toLowerCase());
+  }
+
+  attempts++;
+  if(!cur.isRetry && attempts === 1){
+    firstTry[cur.id] = {
+      em: cur.type === "mc" ? ["A","B","C","D"][selectedOpt] : userText,
+      dung: isRight
+    };
+  }
+  if(isRight){
+    solved = true;
+    if(attempts === 1){
+      passedQ++;
+    } else if(!retryScheduled){
+      queue.push({...cur, isRetry:true});
+      retryScheduled = true;
+    }
+    updateProgress();
+    renderCard();
+    showFeedback(true, userText);
+  } else {
+    if(cur.type === "mc") wrongOpts.add(selectedOpt);
+    selectedOpt = null;
+    if(!retryScheduled){
+      queue.push({...cur, isRetry:true});
+      retryScheduled = true;
+    }
+    updateProgress();
+    renderCard();
+    const box = document.getElementById("qbox");
+    box.classList.remove("pop"); void box.offsetWidth; box.classList.add("shake");
+    showFeedback(false, userText);
+  }
+}
+
+/* ===== GỬI KẾT QUẢ (Chuẩn bài Mr Thinh) ===== */
+function boTheHTML(s){
+  const d = document.createElement("div");
+  d.innerHTML = s;
+  return (d.textContent || "").replace(/\s+/g, " ").trim();
+}
+function guiKetQuaBai(){
+  const letters = ["A","B","C","D"];
+  const cau = QUESTIONS.map((q, i) => {
+    const lan1 = firstTry[q.id] || {em:"", dung:false};
+    const laMC = q.type === "mc";
+    return {
+      ma: "c" + (i + 1),
+      de: boTheHTML(q.q),
+      dang: laMC ? "trac_nghiem" : "dien_tu",
+      lua_chon: laMC ? q.opts.map((o, k) => letters[k] + ". " + o.replace(/^[A-D]\.\s*/, "")) : q.bank.slice(),
+      dap_an_dung: laMC ? letters[q.ans] : q.ans[0],
+      em_tra_loi: lan1.em,
+      dung: lan1.dung === true,
+      kien_thuc: boTheHTML(q.tip)
+    };
+  });
+  const diem = cau.filter(c => c.dung).length;
+  const kq = { ten_bai: "Unit 5: Food & Drink – Từ vựng & Ngữ pháp (Global Success 7)", diem: diem, diem_toi_da: cau.length, cau: cau };
+  if(!daGuiKetQua){
+    daGuiKetQua = true;
+    guiKetQua(kq);
+  }
+  return kq;
+}
+
+function showFeedback(ok, userText){
+  const fb = document.getElementById("fb-area");
+  const rightAns = cur.type === "mc" ? cur.opts[cur.ans] : cur.ans[0];
+  if(ok){
+    fb.innerHTML = `
+      <p class="msg ok">${attempts === 1 ? "✨ Chính xác ngay lần đầu!" : "👍 Đúng rồi! Câu này sẽ quay lại ở cuối để em củng cố nhé."}</p>
+      <div class="mini">
+        <p style="margin:0 0 4px;font-weight:700;color:var(--green-dark)">Đáp án: ${rightAns}</p>
+        <p style="margin:0">${cur.why}</p>
+        <p style="margin:6px 0 0;color:#2f5aa8;font-style:italic">Dịch: ${cur.vi}</p>
+        <p style="margin:6px 0 0;color:#9a7b12">💡 <b>Mẹo:</b> ${cur.tip}</p>
+      </div>`;
+  } else {
+    fb.innerHTML = `
+      <p class="msg no">❌ Chưa chính xác, em thử lại nhé!</p>
+      <div class="hint">💡 <b>Gợi ý:</b> ${cur.tip}</div>`;
+  }
+}
+</script>
+<!-- ===== CHUẨN BÀI MR THINH v1: dán nguyên đoạn này ngay trước </body>, không sửa ===== -->
+<script>
+(function () {
+  var batDau = Date.now();
+  var trongWeb = window.parent && window.parent !== window;
+  function gui(goi) { if (trongWeb) { try { window.parent.postMessage(goi, '*'); } catch (e) {} } }
+  // Báo cho web biết bài này theo chuẩn, để web nhận điểm.
+  gui({ loai: 'mrthinh-san-sang', phien_ban: 1 });
+  // Bài gọi hàm này MỖI LẦN học sinh nộp bài (làm lại thì gọi lại).
+  window.guiKetQua = function (kq) {
+    kq = kq || {};
+    var cau = Array.isArray(kq.cau) ? kq.cau : [];
+    var dung = 0;
+    for (var i = 0; i < cau.length; i++) { if (cau[i] && cau[i].dung === true) dung++; }
+    var goi = {
+      loai: 'mrthinh-ket-qua',
+      phien_ban: 1,
+      ten_bai: kq.ten_bai || document.title || '',
+      diem: typeof kq.diem === 'number' ? kq.diem : dung,
+      diem_toi_da: typeof kq.diem_toi_da === 'number' ? kq.diem_toi_da : cau.length,
+      thoi_gian_giay: typeof kq.thoi_gian_giay === 'number' ? kq.thoi_gian_giay : Math.round((Date.now() - batDau) / 1000),
+      cau: cau
+    };
+    window.__ketQuaMrThinh = goi;
+    gui(goi);
+    return goi;
+  };
+  // Làm lại: bài gọi hàm này khi học sinh bấm Làm lại, để tính lại thời gian.
+  window.batDauLaiMrThinh = function () { batDau = Date.now(); };
+})();
+</script>
+<!-- ===== HẾT CHUẨN BÀI MR THINH v1 ===== -->
+</body>
+</html>
