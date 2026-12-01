@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Luyện tập Lượng từ — Unit 4 & 5</title>
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --paper:#FBF6EC; --card:#FFFFFF; --ink:#2A211C; --muted:#7A6B60; --line:#EADFCB;
+    --red:#8E2B2B; --red-soft:#F7E6E2; --gold:#C8952C; --gold-soft:#FBF0D6;
+    --ok:#2E7D5B; --ok-soft:#E3F3EA; --bad:#C0392B; --bad-soft:#FCE9E6;
+    --v:#1F7A6E; --v-soft:#DDF2EE; --x:#C2620F; --x-soft:#FDEBD9;
+  }
+  *,*::before,*::after{box-sizing:border-box;font-family:'Lora',Georgia,serif !important}
+  html,body{margin:0}
+  body{background:var(--paper);color:var(--ink);min-height:100vh;
+    background-image:radial-gradient(circle at 8% 6%,rgba(200,149,44,.10),transparent 38%),radial-gradient(circle at 95% 92%,rgba(142,43,43,.08),transparent 42%);}
+  button{cursor:pointer;color:inherit;font-size:inherit}
+  button:disabled{cursor:default}
+  .wrap{max-width:780px;margin:0 auto;padding:18px 14px 60px}
+  .hidden{display:none !important}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:22px;box-shadow:0 10px 30px -18px rgba(90,50,20,.35)}
+
+  /* ===== Start ===== */
+  .start{padding:34px 22px;text-align:center;margin-top:6vh}
+  .seal{width:64px;height:64px;border-radius:18px;background:var(--red);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:30px;box-shadow:0 8px 18px -8px rgba(142,43,43,.6)}
+  .eyebrow{letter-spacing:.14em;text-transform:uppercase;font-size:12px;color:var(--gold);font-weight:700;margin-top:16px}
+  h1{font-size:28px;margin:6px 0 4px;color:var(--red)}
+  .sub{color:var(--muted);margin:0 0 22px}
+  .parts{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-bottom:22px}
+  .pill{font-size:13px;padding:6px 12px;border-radius:999px;background:var(--gold-soft);color:#7A5512;border:1px solid #F0DDAE}
+  .name{width:100%;max-width:340px;padding:14px 16px;font-size:17px;border-radius:14px;border:2px solid var(--line);background:#fff;outline:none}
+  .name:focus{border-color:var(--gold)}
+  .err{color:var(--bad);font-size:13px;margin:8px 0 0}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:14px;padding:13px 22px;font-weight:600;font-size:16px;transition:transform .15s,box-shadow .15s,background .15s}
+  .btn:active{transform:translateY(1px)}
+  .btn-red{background:var(--red);color:#fff;box-shadow:0 8px 18px -10px rgba(142,43,43,.8)}
+  .btn-red:hover{background:#7A2222}
+  .btn-ok{background:var(--ok);color:#fff}
+  .btn-ok:hover{background:#246649}
+  .btn-ghost{background:#fff;border:1.5px solid var(--line);color:var(--ink)}
+  .btn-ghost:hover{border-color:var(--gold)}
+  .start .btn{width:100%;max-width:340px;margin-top:12px}
+  .kbd-tip{font-size:12px;color:var(--muted);margin-top:14px}
+
+  /* ===== Top bar ===== */
+  .top{padding:14px 16px;display:flex;flex-direction:column;gap:10px;position:sticky;top:8px;z-index:5}
+  .top-row{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .who{display:flex;align-items:center;gap:10px;min-width:0}
+  .ava{width:38px;height:38px;border-radius:12px;background:var(--red);color:#fff;font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .who b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .who small{color:var(--muted);font-size:12px}
+  .score{font-weight:700;background:var(--gold-soft);border:1px solid #F0DDAE;border-radius:12px;padding:6px 12px;white-space:nowrap}
+  .score span{color:var(--ok)}
+  .bar{height:9px;background:#F1E8D8;border-radius:99px;overflow:hidden}
+  .bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--gold),var(--red));border-radius:99px;transition:width .5s ease}
+  .meta{display:flex;justify-content:space-between;font-size:12px;color:var(--muted)}
+
+  /* ===== Question card ===== */
+  .qcard{margin-top:14px;padding:22px 18px}
+  .qhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+  .tag{font-size:13px;font-weight:700;padding:4px 11px;border-radius:10px;background:var(--red-soft);color:var(--red)}
+  .tag.part{background:#F3EEE5;color:var(--muted);font-weight:600}
+  .tag.retry{background:var(--gold-soft);color:#7A5512}
+  .qtext{font-size:21px;line-height:1.65;font-weight:600;margin:0 0 6px}
+  .blank{display:inline-block;min-width:64px;border-bottom:2.5px solid var(--gold);color:var(--gold);text-align:center;margin:0 3px;line-height:1.2}
+  .opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+  .opt{display:flex;align-items:center;gap:12px;text-align:left;padding:13px 14px;border-radius:16px;border:2px solid var(--line);background:#fff;font-size:17px;font-weight:500;transition:transform .15s,border-color .15s,background .15s,box-shadow .15s}
+  .opt:not(:disabled):hover{border-color:var(--gold);transform:translateY(-2px);box-shadow:0 8px 16px -10px rgba(200,149,44,.7)}
+  .opt .k{width:32px;height:32px;border-radius:10px;background:#F6EFE2;color:var(--red);font-weight:700;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .opt.ok{border-color:var(--ok);background:var(--ok-soft)} .opt.ok .k{background:var(--ok);color:#fff}
+  .opt.bad{border-color:var(--bad);background:var(--bad-soft)} .opt.bad .k{background:var(--bad);color:#fff}
+  .opt.dim{opacity:.5}
+
+  .banner{margin-top:16px;padding:14px 16px;border-radius:16px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+  .banner.okb{background:var(--ok-soft);border:1px solid #BFE3CF}
+  .banner .msg{display:flex;align-items:center;gap:10px;font-weight:700;color:var(--ok)}
+  .tick{width:30px;height:30px;border-radius:50%;background:var(--ok);color:#fff;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .banner .vn{font-weight:500;color:var(--ink)}
+  .spk{border:1px solid var(--line);background:#fff;border-radius:10px;padding:3px 8px;font-size:14px;margin-left:4px}
+  .spk:hover{border-color:var(--gold)}
+
+  /* ===== Analysis panel ===== */
+  .panel{margin-top:18px;border-radius:18px;background:#FFFBF2;border:1.5px solid #F0DDAE;padding:14px}
+  .panel-h{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:12px}
+  .panel-h h3{margin:0;font-size:17px;display:flex;align-items:center;gap:8px}
+  .bang{width:26px;height:26px;border-radius:50%;background:var(--bad-soft);color:var(--bad);display:flex;align-items:center;justify-content:center;font-size:14px}
+  .later{font-size:12px;font-weight:700;background:var(--gold-soft);color:#7A5512;padding:4px 10px;border-radius:99px}
+  .step{background:#fff;border:1px solid var(--line);border-radius:14px;padding:13px;margin-top:10px}
+  .step-t{display:flex;justify-content:space-between;gap:8px;align-items:center;font-weight:700;font-size:15px}
+  .done{font-size:12px;background:var(--ok-soft);color:var(--ok);padding:3px 9px;border-radius:99px}
+  .helper{font-size:13px;color:var(--muted);font-style:italic;margin:4px 0 0}
+  .fb{font-size:13.5px;color:var(--bad);margin:8px 0 0;font-weight:500}
+  .chip{display:inline-block;padding:1px 7px;margin:2px 1px;border-radius:9px;border:1.5px dashed #D9CDB6;background:#fff;line-height:1.5;font-weight:600;transition:all .15s}
+  .chip:not(:disabled):hover{border-color:var(--gold);background:var(--gold-soft)}
+  .chip.wrong{border:1.5px solid var(--bad);background:var(--bad-soft);color:var(--bad)}
+  .chip.hit-v{border:1.5px solid var(--v);background:var(--v-soft);color:var(--v)}
+  .chip.hit-x{border:1.5px solid var(--x);background:var(--x-soft);color:var(--x)}
+  .chip.hit-n{border:1.5px solid var(--gold);background:var(--gold-soft);color:#7A5512}
+  .popup{display:inline-flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:10px 14px;border-radius:14px;border:2px solid;margin:6px 0 4px;font-size:15px}
+  .popup.v{border-color:#9AD4CB;background:var(--v-soft)} .popup.v .pb{background:var(--v)}
+  .popup.x{border-color:#F4C49A;background:var(--x-soft)} .popup.x .pb{background:var(--x)}
+  .popup.n{border-color:#F0DDAE;background:var(--gold-soft)} .popup.n .pb{background:var(--gold)}
+  .pb{color:#fff;font-weight:700;font-size:13px;padding:3px 10px;border-radius:9px}
+  .choices{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px}
+  .choice{text-align:left;padding:11px 13px;border-radius:12px;border:2px solid var(--line);background:#FDFAF4;font-size:15px;font-weight:500;display:flex;justify-content:space-between;gap:6px}
+  .choice:not(:disabled):hover{border-color:var(--gold)}
+  .choice.bad{border-color:var(--bad);background:var(--bad-soft)}
+  .choice.ok{border-color:var(--ok);background:var(--ok-soft);font-weight:700}
+  .choice.dim{opacity:.45}
+  .final{background:var(--ok-soft);border:2px solid #9BD2B5}
+  .final .mean{font-style:italic;color:#4A3F37;margin:0 0 8px}
+  .final .concl{font-weight:700;color:#1F5A40;margin:0;line-height:1.55}
+  .gloss{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .gl{font-size:13px;padding:4px 9px;border-radius:9px;background:#fff;border:1px solid var(--line)}
+  .gl.ok{border-color:var(--ok);color:var(--ok);font-weight:700}
+  .gl.bad{border-color:var(--bad);color:var(--bad);text-decoration:line-through}
+  .right{display:flex;justify-content:flex-end;margin-top:12px}
+
+  /* ===== Matching ===== */
+  .inst{color:var(--muted);font-size:14px;margin:0 0 12px}
+  .mgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(128px,1fr));gap:10px}
+  .mcard{position:relative;border:2.5px solid var(--line);border-radius:16px;background:#FBF7EF;padding:6px;display:flex;flex-direction:column;align-items:center;transition:transform .15s,border-color .15s,box-shadow .15s}
+  .mcard:not(.ok):hover{border-color:var(--gold);transform:translateY(-2px)}
+  .mcard img,.mcard .emo{width:100%;aspect-ratio:4/3;object-fit:contain;border-radius:11px;background:transparent;display:flex;align-items:center;justify-content:center;font-size:54px}
+  .mcard .num{position:absolute;top:8px;left:8px;background:var(--red);color:#fff;font-size:12px;font-weight:700;border-radius:8px;padding:1px 7px}
+  .mcard .lab{min-height:38px;font-size:14px;text-align:center;padding-top:5px;line-height:1.25;color:var(--muted)}
+  .mcard.sel{border-color:var(--gold);box-shadow:0 0 0 4px rgba(200,149,44,.25)}
+  .mcard.ok{border-color:var(--ok);background:var(--ok-soft);cursor:default}
+  .mcard.ok .lab{color:var(--ok);font-weight:700}
+  .mcard.badm{border-color:var(--bad)}
+  .bank{display:flex;flex-wrap:wrap;gap:9px;margin-top:16px;padding:12px;border-radius:16px;background:#F7F0E3;border:1px dashed #E2D3B6}
+  .word{padding:10px 15px;border-radius:12px;border:2px solid var(--line);background:#fff;font-weight:600;font-size:16px;transition:all .15s}
+  .word:not(:disabled):hover{border-color:var(--gold);transform:translateY(-1px)}
+  .word.sel{border-color:var(--gold);background:var(--gold-soft)}
+  .word.used{visibility:hidden}
+  .word.badw{border-color:var(--bad);background:var(--bad-soft)}
+  .mfb{min-height:20px;font-size:14px;margin-top:10px;font-weight:600}
+
+  /* ===== Complete ===== */
+  .done-card{padding:30px 20px;text-align:center;margin-top:4vh}
+  .trophy{width:74px;height:74px;border-radius:22px;background:var(--gold);display:inline-flex;align-items:center;justify-content:center;font-size:38px}
+  .stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:22px 0}
+  .stat{border-radius:16px;padding:12px 6px;border:1px solid var(--line);background:#FDFAF4}
+  .stat small{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:700}
+  .stat b{font-size:24px;color:var(--red)}
+  .review{text-align:left;margin-top:18px}
+  .review h3{font-size:17px;margin:0 0 10px;color:var(--red)}
+  .rv{border:1px solid var(--line);border-radius:14px;padding:11px 13px;margin-bottom:8px;background:#fff;font-size:15px}
+  .rv .a{color:var(--ok);font-weight:700}
+  .rv .s{color:var(--muted);font-size:13.5px;margin-top:3px}
+  .rv img{width:64px;height:48px;object-fit:contain;border-radius:8px;background:#FBF7EF;vertical-align:middle;margin-right:8px}
+  .actions{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:18px}
+  .gvlist{max-height:65vh;overflow:auto;padding-right:4px}
+
+  /* ===== Animations ===== */
+  @keyframes slideIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+  .anim{animation:slideIn .32s cubic-bezier(.22,1,.36,1)}
+  @keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(4px)}}
+  .shake{animation:shake .38s both}
+  @keyframes pop{0%{transform:scale(.8);opacity:0}60%{transform:scale(1.04);opacity:1}100%{transform:scale(1)}}
+  .pop{animation:pop .42s cubic-bezier(.34,1.56,.64,1) both}
+  #confetti{position:fixed;inset:0;width:100vw;height:100vh;pointer-events:none;z-index:60}
+
+  @media (max-width:560px){
+    .opts,.choices{grid-template-columns:1fr}
+    .qtext{font-size:18.5px}
+    .mgrid{grid-template-columns:repeat(2,1fr)}
+    h1{font-size:24px}
+    .stat b{font-size:20px}
+    .top{position:static}
+  }
+</style>
+</head>
+<body>
+<canvas id="confetti"></canvas>
+<div class="wrap">
+
+  <!-- START -->
+  <section id="start" class="card start anim">
+    <div class="seal">✦</div>
+    <div class="eyebrow" id="s-eyebrow"></div>
+    <h1 id="s-title"></h1>
+    <p class="sub" id="s-sub"></p>
+    <div class="parts" id="s-parts"></div>
+    <form id="start-form" autocomplete="off">
+      <input id="name" class="name" type="text" placeholder="Nhập tên của bạn..." />
+      <p id="name-err" class="err hidden">Vui lòng nhập tên trước khi bắt đầu nhé!</p>
+      <br /><button class="btn btn-red" type="submit">Bắt đầu làm bài →</button>
+    </form>
+    <p class="kbd-tip">Câu sai sẽ được phân tích từng bước và quay lại cuối bài để làm lại.</p>
+  </section>
+
+  <!-- QUIZ -->
+  <section id="quiz" class="hidden">
+    <div class="card top">
+      <div class="top-row">
+        <div class="who"><div class="ava" id="ava">A</div><div><b id="who-name"></b><small id="who-part"></small></div></div>
+        <div class="score"><span id="mastered">0</span> / <em id="total" style="font-style:normal"></em></div>
+      </div>
+      <div class="bar"><i id="bar"></i></div>
+      <div class="meta"><span id="left-info"></span><span id="wrong-info"></span></div>
+    </div>
+    <div class="card qcard" id="qcard"></div>
+  </section>
+
+  <!-- COMPLETE -->
+  <section id="complete" class="hidden card done-card anim">
+    <div class="trophy">🏆</div>
+    <h2 style="color:var(--red);margin:14px 0 4px">Hoàn thành rồi, <span id="c-name"></span>!</h2>
+    <p class="sub" id="c-sub" style="margin:0"></p>
+    <div class="stats">
+      <div class="stat"><small>Đúng ngay lần đầu</small><b id="c-first"></b></div>
+      <div class="stat"><small>Số lần sai</small><b id="c-wrong"></b></div>
+      <div class="stat"><small>Thời gian</small><b id="c-time"></b></div>
+    </div>
+    <div id="c-review" class="review"></div>
+    <div class="actions">
+      <button id="restart" class="btn btn-red" type="button">Làm lại từ đầu</button>
+      <button id="gv-btn" class="btn btn-ghost hidden" type="button">Xem toàn bộ câu &amp; đáp án</button>
+    </div>
+    <div id="gv-box" class="review hidden"><h3>Toàn bộ câu &amp; đáp án</h3><div id="gv-list" class="gvlist"></div></div>
+  </section>
+</div>
+
+<script>
+const CONFIG = {"unitTag": "Unit 4 & Unit 5 · Ngữ pháp", "title": "Luyện tập Lượng từ", "subtitle": "30 câu trắc nghiệm · a/an, some/any, much/many, a few/a little, a lot of", "tenBai": "Unit 4 & 5 – Lượng từ (30 câu)", "parts": [{"label": "Lượng từ", "count": 30}], "boards": [], "questions": [{"q": "My family always puts up ______ ornamental tree in the living room before Tet.", "opts": ["a", "an", "some", "any"], "ans": 1, "kt": "Lượng từ: an", "s1": {"target": "ornamental tree", "prompt": "Bước 1: Chạm vào danh từ cần xét trong câu", "helper": "(thường đứng ngay sau chỗ trống)", "badge": "Danh từ đếm được (V) — Số ít", "text": "Đếm được 1, 2 cây; không có đuôi -s.", "tone": "v"}, "s2": {"title": "Bước 2: Đây là loại câu gì?", "shuffle": false, "choices": [{"k": "affirmative", "label": "Câu khẳng định (+)"}, {"k": "negative", "label": "Câu phủ định (-)"}, {"k": "question", "label": "Câu hỏi (?)"}, {"k": "offer", "label": "Câu lời mời / đề nghị (Would you like...)"}], "ans": "affirmative", "hint": "Câu không có 'not' và kết thúc bằng dấu chấm (.)."}, "s3": {"meaning": "Gia đình tôi luôn đặt một cây cảnh trong phòng khách trước Tết.", "conclusion": "Danh từ số ít + Câu khẳng định, \"ornamental\" bắt đầu bằng nguyên âm /ɔː/ → Chọn B (an).", "gloss": null}}, {"q": "Watching ______ unicorn dance during the Mid-Autumn Festival is exciting for children.", "opts": ["a", "an", "many", "much"], "ans": 0, "kt": "Lượng từ: a", "s1": {"target": "unicorn dance", "prompt": "Bước 1: Chạm vào danh từ cần xét trong câu", "helper": "(thường đứng ngay sau chỗ trống)", "badge": "Danh từ đếm được (V) — Số ít", "text": "Đếm được 1 điệu múa; không có đuôi -s.", "tone": "v"}, "s2": {"title": "Bước 2: Đây là loại câu gì?", "shuffle": false, "choices": [{"k": "affirmative", "label": "Câu khẳng định (+)"}, {"k": "negative", "label": "Câu phủ định (-)"}, {"k": "question", "label": "Câu hỏi (?)"}, {"k": "offer", "label": "Câu lời mời / đề nghị (Would you like...)"}], "ans": "affirmative", "hint": "Câu khẳng định bình thường, không có 'not' hay dấu '?'."}, "s3": {"meaning": "Xem một điệu múa lân trong dịp Tết Trung thu rất thú vị với trẻ em.", "conclusion": "Danh từ số ít + Câu khẳng định; \"unicorn\" đọc là /ˈjuːnɪkɔːn/ (phụ âm /j/) → Chọn A (a).", "gloss": null}}, {"q": "The elders spent ______ hour preparing the offerings for the ancestor altar.", "opts": ["a", "an", "some", "any"], "ans": 1, "kt": "Lượng từ: an", "s1": {"target": "hour", "prompt": "Bước 1: Chạm vào danh từ cần xét trong câu", "helper": "(thường đứng ngay sau chỗ trống)", "badge": "Danh từ đếm được (V) — Số ít", "text": "Đếm được 1 giờ, 2 giờ; đang ở dạng số ít.", "tone": "v"}, "s2": {"title": "Bước 2: Đây là loại câu gì?", "shuffle": false, "choices": [{"k": "affirmative", "label": "Câu khẳng định (+)"}, {"k": "negative", "label": "Câu phủ định (-)"}, {"k": "question", "label": "Câu hỏi (?)"}, {"k": "offer", "label": "Câu lời mời / đề nghị (Would you like...)"}], "ans": "affirmative", "hint": "Câu kể khẳng định, không có từ phủ định."}, "s3": {"meaning": "Các bậc cao niên dành một giờ đồng hồ chuẩn bị lễ vật cho bàn thờ tổ tiên.", "conclusion": "Danh từ số ít + \"hour\" có âm \"h\" câm, đọc là /aʊə(r)/ (nguyên âm) → Chọn B (an).", "gloss": null}}, {"q": "Each ethnic group in Viet Nam has ______ unique costume with colourful patterns.", "opts": ["an", "a", "some", "many"], "ans": 1, "kt": "Lượng từ: a", "s1": {"target": "unique costume", "prompt": "Bước 1: Chạm vào danh từ cần xét trong câu", "helper": "(thường đứng ngay sau chỗ trống)", "badge": "Danh từ đếm được (V) — Số ít", "text": "Đếm được 1 bộ trang phục; không có đuôi -s.", "tone": "v"}, "s2": {"title": "Bước 2: Đây là loại câu gì?", "shuffle": false, "choices": [{"k": "affirmative", "label": "Câu khẳng định (+)"}, {"k": "negative", "label": "Câu phủ định (-)"}, {"k": "question", "label": "Câu hỏi (?)"}, {"k": "offer", "label": "Câu lời mời / đề nghị (Would you like...)"}], "ans": "affirmative", "hint": "Câu khẳng định, không có 'not' và không có dấu '?'."}, "s3": {"meaning": "Mỗi dân tộc ở Việt Nam có một bộ trang phục độc đáo với hoa văn sặc sỡ.", "conclusion": "Danh từ số ít + \"unique\" đọc là /juːˈniːk/ (bắt đầu bằng phụ âm /j/) → Chọn B (a).", "gloss": null}}, {"q": "The village head is ______ honest leader whom all the villagers deeply respect.", "opts": ["a", "some", "an", "any"], "ans": 2, "kt": "Lượng từ: an", "s1": {"target": "honest leader", "prompt": "Bước 1: Chạm vào danh từ cần xét trong câu", "helper": "(thường đứng ngay sau chỗ trống)", "badge": "Danh từ đếm được (V) — Số ít", "text": "Đếm được 1 người lãnh đạo; không có đuôi -s.", "tone": "v"}, "s2": {"title": "Bước 2: Đây là loại câu gì?", "shuffle": false, "choices": [{"k": "affirmative", "label": "Câu khẳng định (+)"}, {"k": "negative", "label": "Câu phủ định (-)"}, {"k": "question", "label": "Câu hỏi (?)"}, {"k": "offer", "label": "Câu lời mời / đề nghị (Would you like...)"}], "ans": "affirmative", "hint": "Câu khẳng định bình thường, không có 'not'."}, "s3": {"meaning": "Trưởng làng là một người lãnh đạo trung thực được dân làng kính trọng.", "conclusion": "Danh từ số ít + \"honest\" có âm \"h\" câm, đọc là /ˈɒnɪst/ (nguyên âm) → Chọn C (an).", "gloss": null}}, {"q": "During Tet, families prepare ______ food offerings such as banh chung and boiled chicken.", "opts": ["a", "an", "any", "some"], "ans": 3, "kt": "Lượng từ: some", "s1": {"target": "food offerings", "prompt": "Bước 1: Chạm vào danh từ cần xét trong câu", "helper": "(thường đứng ngay sau chỗ trống)", "badge": "Danh từ đếm được (V) — Số nhiều", "text": "Có đuôi -s, đếm được từng món đồ cúng.", "tone": "v"}, "s2": {"title": "Bước 2: Đây là loại câu gì?", "shuffle": false, "choices": [{"k": "affirmative", "label": "Câu khẳng định (+)"}, {"k": "negative", "label": "Câu phủ định (-)"}, {"k": "question", "label": "Câu hỏi (?)"}, {"k": "offer", "label": "Câu lời mời / đề nghị (Would you like...)"}], "ans": "affirmative", "hint": "Câu khẳng định, không có 'not' và không có dấu '?'."}, "s3": {"meaning": "Trong dịp Tết, các gia đình chuẩn bị một số đồ cúng như bánh chưng và gà luộc.", "conclusion": "Danh từ đếm được số nhiều + Câu khẳng định → Chọn D (some).", "gloss": null}}, {"q": "Are there ______ stilt houses left in this highland village?", "opts": ["some", "any", "a", "much"], "ans": 1, "kt": "Lượng từ: any", "s1": {"target": "stilt houses", "prompt": "Bước 1: Chạm vào danh từ cần xét trong câu", "helper": "(thường đứng ngay sau chỗ trống)", "badge": "Danh từ đếm được (V) — Số nhiều", "text": "Có đuôi -s, đếm được 1, 2 ngôi nhà sàn.", "tone": "v"}, "s2": {"title": "Bước 2: Đây là loại câu gì?", "shuffle": false, "choices": [{"k": "affirmative", "label": "Câu khẳng định (+)"}, {"k": "negative", "label": "Câu phủ định (-)"}, {"k": "question", "label": "Câu hỏi (?)"}, {"k": "offer", "label": "Câu lời mời / đề nghị (Would you like...)"}], "ans": "question", "hint": "Nhìn dấu '?' ở cuối câu và cấu trúc 'Are there...?' nhé."}, "s3": {"meaning": "Có còn ngôi nhà sàn nào ở ngôi làng vùng cao này không?", "conclusion": "Danh từ số nhiều + Câu hỏi thông thường → Chọn B (any).", "gloss": null}}, {"q": "We can't start the worshipping ceremony because we don't have ______ incense left.", "opts": ["some", "a", "any", "many"], "ans": 2, "kt": "Lượng từ: any", "s1": {"target": "incense", "prompt": "Bước 1: Chạm vào danh từ cần xét trong câu", "helper": "(thường đứng ngay sau chỗ trống)", "badge": "Danh từ không đếm được (X)", "text": "Chất liệu/đồ cúng nói chung, không có dạng số nhiều.", "tone": "x"}, "s2": {"title": "Bước 2: Đây là loại câu gì?", "shuffle": false, "choices": [{"k": "affirmative", "label": "Câu khẳng định (+)"}, {"k": "negative", "label": "Câu phủ định (-)"}, {"k": "question", "label": "Câu hỏi (?)"}, {"k": "offer", "label": "Câu lời mời / đề nghị (Would you like...)"}], "ans": "negative", "hint": "Chú ý từ phủ định 'don't have' ngay trước chỗ trống nhé."}, "s3": {"meaning": "Chúng ta không thể bắt đầu lễ cúng vì không còn chút hương nào nữa.", "conclusion": "Danh từ không đếm được + Câu phủ định (don't have) → Chọn C (any).", "gloss": null}}, {"q": "Do you have ______ information about the Kate Festival in Ninh Thuan Province?", "opts": ["some", "any", "a", "many"], "ans": 1, "kt": "Lượng từ: any", "s1": {"target": "information", "prompt": "Bước 1: Chạm vào danh từ cần xét trong câu", "helper": "(thường đứng ngay sau chỗ trống)", "badge": "Danh từ không đếm được (X)", "text": "Khái niệm trừu tượng, luôn không có đuôi -s.", "tone": "x"}, "s2": {"title": "Bước 2: Đây là loại câu gì?", "shuffle": false, "choices": [{"k": "affirmative", "label": "Câu khẳng định (+)"}, {"k": "negative", "label": "Câu phủ định (-)"}, {"k": "question", "label": "Câu hỏi (?)"}, {"k": "offer", "label": "Câu lời mời / đề nghị (Would you like...)"}], "ans": "question", "hint": "Nhìn dấu '?' ở cuối câu và trợ động từ 'Do you...?' nhé."}, "s3": {"meaning": "Bạn có thông tin nào về Lễ hội Katê ở tỉnh Ninh Thuận không?", "conclusion": "Danh từ không đếm được + Câu hỏi thông thường → Chọn B (any).", "gloss": null}}, {"q": "Would you like ______ five-coloured sticky rice? My grandmother just steamed it.", "opts": ["any", "a", "some", "many"], "ans": 2, "kt": "Lượng từ: some", "s1": {"target": "sticky rice", "prompt": "Bước 1: Chạm vào danh từ cần xét trong câu", "helper": "(thường đứng ngay sau chỗ trống)", "badge": "Danh từ không đếm được (X)", "text": "Đồ ăn dạng hạt/gạo, không đếm từng hạt.", "tone": "x"}, "s2": {"title": "Bước 2: Đây là loại câu gì?", "shuffle": false, "choices": [{"k": "affirmative", "label": "Câu khẳng định (+)"}, {"k": "negative", "label": "Câu phủ định (-)"}, {"k": "question", "label": "Câu hỏi (?)"}, {"k": "offer", "label": "Câu lời mời / đề nghị (Would you like...)"}], "ans": "offer", "hint": "Chú ý cấu trúc lời mời lịch sự 'Would you like...?' ở đầu câu nhé."}, "s3": {"meaning": "Bạn có muốn ăn một chút xôi ngũ sắc không? Bà tôi vừa mới đồ xong đấy.", "conclusion": "Danh từ không đếm được + Câu lời mời \"Would you like...?\" luôn dùng some → Chọn C (some).", "gloss": null}}, {"q": "Look! There are ______ blooming peach blossoms in the yard of the communal house.", "opts": ["some", "any", "a", "much"], "ans": 0, "kt": "Lượng từ: some", "s1": {"target": "peach blossoms", "prompt": "Bước 1: Chạm vào danh từ cần xét trong câu", "helper": "(thường đứng ngay sau chỗ trống)", "badge": "Danh từ đếm được (V) — Số nhiều", "text": "Có đuôi -s, đếm được từng bông hoa đào.", "tone": "v"}, "s2": {"title": "Bước 2: Đây là loại câu gì?", "shuffle": false, "choices": [{"k": "affirmative", "label": "Câu khẳng định (+)"}, {"k": "negative", "label": "Câu phủ định (-)"}, {"k": "question", "label": "Câu hỏi (?)"}, {"k": "offer", "label": "Câu lời mời / đề nghị (Would you like...)"}], "ans": "affirmative", "hint": "Câu khẳng định 'There are...', không có 'not' hay dấu '?'."}, "s3": {"meaning": "Nhìn kìa! Có vài bông hoa đào đang nở trong sân đình làng.", "conclusion": "Danh từ đếm được số nhiều + Câu khẳng định → Chọn A (some).", "gloss": null}}, {"q": "Could I have ______ hot tea before we begin the longevity celebration?", "opts": ["any", "some", "a", "many"], "ans": 1, "kt": "Lượng từ: some", "s1": {"target": "hot tea", "prompt": "Bước 1: Chạm vào danh từ cần xét trong câu", "helper": "(thường đứng ngay sau chỗ trống)", "badge": "Danh từ không đếm được (X)", "text": "Chất lỏng (trà), không đếm được trực tiếp.", "tone": "x"}, "s2": {"title": "Bước 2: Đây là loại câu gì?", "shuffle": false, "choices": [{"k": "affirmative", "label": "Câu khẳng định (+)"}, {"k": "negative", "label": "Câu phủ định (-)"}, {"k": "question", "label": "Câu hỏi (?)"}, {"k": "offer", "label": "Câu lời mời / đề nghị (Would you like...)"}], "ans": "offer", "hint": "Chú ý cấu trúc đề nghị lịch sự 'Could I have...?' nhé."}, "s3": {"meaning": "Cho tôi xin một chút trà nóng trước khi bắt đầu lễ mừng thọ được không?", "conclusion": "Danh từ không đếm được + Câu đề nghị lịch sự \"Could I have...?\" → Chọn B (some).", "gloss": null}}, {"q": "How ______ ethnic minority groups live in the northern mountainous regions of Viet Nam?", "opts": ["much", "many", "a little", "any"], "ans": 1, "kt": "Lượng từ: many", "s1": {"target": "ethnic minority groups", "prompt": "Bước 1: Chạm vào danh từ cần xét trong câu", "helper": "(thường đứng ngay sau chỗ trống)", "badge": "Danh từ đếm được (V) — Số nhiều", "text": "Có đuôi -s, đếm được từng nhóm dân tộc.", "tone": "v"}, "s2": {"title": "Bước 2: Đây là loại câu gì?", "shuffle": false, "choices": [{"k": "affirmative", "label": "Câu khẳng định (+)"}, {"k": "negative", "label": "Câu phủ định (-)"}, {"k": "question", "label": "Câu hỏi (?)"}, {"k": "offer", "label": "Câu lời mời / đề nghị (Would you like...)"}], "ans": "question", "hint": "Nhìn từ để hỏi 'How...' và dấu '?' ở cuối câu nhé."}, "s3": {"meaning": "Có bao nhiêu dân tộc thiểu số sinh sống ở vùng núi phía Bắc Việt Nam?", "conclusion": "Danh từ đếm được số nhiều + Câu hỏi số lượng \"How...\" → Chọn B (many).", "gloss": null}}, {"q": "How ______ luck do people believe knocking on wood can bring?", "opts": ["many", "a few", "much", "a"], "ans": 2, "kt": "Lượng từ: much", "s1": {"target": "luck", "prompt": "Bước 1: Chạm vào danh từ cần xét trong câu", "helper": "(thường đứng ngay sau chỗ trống)", "badge": "Danh từ không đếm được (X)", "text": "Khái niệm trừu tượng (may mắn), không đếm được.", "tone": "x"}, "s2": {"title": "Bước 2: Đây là loại câu gì?", "shuffle": false, "choices": [{"k": "affirmative", "label": "Câu khẳng định (+)"}, {"k": "negative", "label": "Câu phủ định (-)"}, {"k": "question", "label": "Câu hỏi (?)"}, {"k": "offer", "label": "Câu lời mời / đề nghị (Would you like...)"}], "ans": "question", "hint": "Nhìn từ để hỏi 'How...' và dấu '?' ở cuối câu nhé."}, "s3": {"meaning": "Mọi người tin rằng gõ vào gỗ có thể mang lại bao nhiêu may mắn?", "conclusion": "Danh từ không đếm được + Câu hỏi lượng \"How...\" → Chọn C (much).", "gloss": null}}, {"q": "The mountain village is peaceful, so there isn't ______ noise around the terraced fields.", "opts": ["many", "a few", "much", "some"], "ans": 2, "kt": "Lượng từ: much", "s1": {"target": "noise", "prompt": "Bước 1: Chạm vào danh từ cần xét trong câu", "helper": "(thường đứng ngay sau chỗ trống)", "badge": "Danh từ không đếm được (X)", "text": "Âm thanh nói chung (tiếng ồn), không đếm được.", "tone": "x"}, "s2": {"title": "Bước 2: Đây là loại câu gì?", "shuffle": false, "choices": [{"k": "affirmative", "label": "Câu khẳng định (+)"}, {"k": "negative", "label": "Câu phủ định (-)"}, {"k": "question", "label": "Câu hỏi (?)"}, {"k": "offer", "label": "Câu lời mời / đề nghị (Would you like...)"}], "ans": "negative", "hint": "Nhìn kỹ xem có từ phủ định 'isn't' ngay trước chỗ trống không nhé."}, "s3": {"meaning": "Ngôi làng miền núi rất yên bình nên không có nhiều tiếng ồn quanh ruộng bậc thang.", "conclusion": "Danh từ không đếm được + Câu phủ định (isn't) → Chọn C (much).", "gloss": null}}, {"q": "This small village is famous for its Rong house, but not ______ tourists visit it in winter.", "opts": ["much", "many", "a little", "some"], "ans": 1, "kt": "Lượng từ: many", "s1": {"target": "tourists", "prompt": "Bước 1: Chạm vào danh từ cần xét trong câu", "helper": "(thường đứng ngay sau chỗ trống)", "badge": "Danh từ đếm được (V) — Số nhiều", "text": "Có đuôi -s, đếm được từng du khách.", "tone": "v"}, "s2": {"title": "Bước 2: Đây là loại câu gì?", "shuffle": false, "choices": [{"k": "affirmative", "label": "Câu khẳng định (+)"}, {"k": "negative", "label": "Câu phủ định (-)"}, {"k": "question", "label": "Câu hỏi (?)"}, {"k": "offer", "label": "Câu lời mời / đề nghị (Would you like...)"}], "ans": "negative", "hint": "Chú ý từ phủ định 'not' đứng ngay trước chỗ trống nhé."}, "s3": {"meaning": "Ngôi làng nhỏ nổi tiếng với nhà Rông, nhưng không có nhiều du khách ghé thăm vào mùa đông.", "conclusion": "Danh từ đếm được số nhiều + Câu phủ định (\"not...\") → Chọn B (many).", "gloss": null}}, {"q": "My grandparents don't spend ______ money on decorative items; they prefer simple peach blossoms.", "opts": ["many", "a few", "much", "some"], "ans": 2, "kt": "Lượng từ: much", "s1": {"target": "money", "prompt": "Bước 1: Chạm vào danh từ cần xét trong câu", "helper": "(thường đứng ngay sau chỗ trống)", "badge": "Danh từ không đếm được (X)", "text": "Tiền bạc nói chung luôn là danh từ không đếm được.", "tone": "x"}, "s2": {"title": "Bước 2: Đây là loại câu gì?", "shuffle": false, "choices": [{"k": "affirmative", "label": "Câu khẳng định (+)"}, {"k": "negative", "label": "Câu phủ định (-)"}, {"k": "question", "label": "Câu hỏi (?)"}, {"k": "offer", "label": "Câu lời mời / đề nghị (Would you like...)"}], "ans": "negative", "hint": "Nhìn kỹ động từ phủ định 'don't spend' ngay trước chỗ trống nhé."}, "s3": {"meaning": "Ông bà tôi không tiêu nhiều tiền vào đồ trang trí; ông bà thích hoa đào giản dị hơn.", "conclusion": "Danh từ không đếm được + Câu phủ định (don't spend) → Chọn C (much).", "gloss": null}}, {"q": "How ______ livestock does that farmer raise in the highlands?", "opts": ["many", "much", "a few", "a"], "ans": 1, "kt": "Lượng từ: much", "s1": {"target": "livestock", "prompt": "Bước 1: Chạm vào danh từ cần xét trong câu", "helper": "(thường đứng ngay sau chỗ trống)", "badge": "Danh từ không đếm được (X)", "text": "Danh từ tập hợp (gia súc), không có dạng số nhiều.", "tone": "x"}, "s2": {"title": "Bước 2: Đây là loại câu gì?", "shuffle": false, "choices": [{"k": "affirmative", "label": "Câu khẳng định (+)"}, {"k": "negative", "label": "Câu phủ định (-)"}, {"k": "question", "label": "Câu hỏi (?)"}, {"k": "offer", "label": "Câu lời mời / đề nghị (Would you like...)"}], "ans": "question", "hint": "Nhìn từ để hỏi 'How...' và dấu '?' ở cuối câu nhé."}, "s3": {"meaning": "Người nông dân đó nuôi bao nhiêu gia súc ở vùng cao?", "conclusion": "Danh từ không đếm được (\"livestock\") + Câu hỏi \"How...\" → Chọn B (much).", "gloss": null}}, {"q": "We only have ______ time left before the lantern parade starts. Let's hurry!", "opts": ["a few", "many", "a little", "any"], "ans": 2, "kt": "Lượng từ: a little", "s1": {"target": "time", "prompt": "Bước 1: Chạm vào danh từ cần xét trong câu", "helper": "(thường đứng ngay sau chỗ trống)", "badge": "Danh từ không đếm được (X)", "text": "Thời gian nói chung là danh từ không đếm được.", "tone": "x"}, "s2": {"title": "Bước 2: Đây là loại câu gì?", "shuffle": false, "choices": [{"k": "affirmative", "label": "Câu khẳng định (+)"}, {"k": "negative", "label": "Câu phủ định (-)"}, {"k": "question", "label": "Câu hỏi (?)"}, {"k": "offer", "label": "Câu lời mời / đề nghị (Would you like...)"}], "ans": "affirmative", "hint": "Câu khẳng định có 'only' nhấn mạnh lượng ít, không có 'not'."}, "s3": {"meaning": "Chúng ta chỉ còn lại một chút thời gian trước khi rước đèn bắt đầu. Nhanh lên!", "conclusion": "Danh từ không đếm được + Câu khẳng định mang nghĩa \"một chút\" → Chọn C (a little).", "gloss": null}}, {"q": "If you visit the open-air market, you can buy ______ handcrafted scarves as gifts.", "opts": ["a little", "much", "a few", "an"], "ans": 2, "kt": "Lượng từ: a few", "s1": {"target": "handcrafted scarves", "prompt": "Bước 1: Chạm vào danh từ cần xét trong câu", "helper": "(thường đứng ngay sau chỗ trống)", "badge": "Danh từ đếm được (V) — Số nhiều", "text": "Dạng số nhiều của \"scarf\", đếm được từng chiếc khăn.", "tone": "v"}, "s2": {"title": "Bước 2: Đây là loại câu gì?", "shuffle": false, "choices": [{"k": "affirmative", "label": "Câu khẳng định (+)"}, {"k": "negative", "label": "Câu phủ định (-)"}, {"k": "question", "label": "Câu hỏi (?)"}, {"k": "offer", "label": "Câu lời mời / đề nghị (Would you like...)"}], "ans": "affirmative", "hint": "Câu khẳng định bình thường, không có 'not' hay dấu '?'."}, "s3": {"meaning": "Nếu ghé chợ phiên ngoài trời, bạn có thể mua một vài chiếc khăn thủ công làm quà.", "conclusion": "Danh từ đếm được số nhiều + Câu khẳng định mang nghĩa \"một vài\" → Chọn C (a few).", "gloss": null}}, {"q": "There are ______ festival goers gathering at the Hung King Temple every spring.", "opts": ["a lot of", "much", "a little", "any"], "ans": 0, "kt": "Lượng từ: a lot of", "s1": {"target": "festival goers", "prompt": "Bước 1: Chạm vào danh từ cần xét trong câu", "helper": "(thường đứng ngay sau chỗ trống)", "badge": "Danh từ đếm được (V) — Số nhiều", "text": "Có đuôi -s, đếm được từng người đi trẩy hội.", "tone": "v"}, "s2": {"title": "Bước 2: Đây là loại câu gì?", "shuffle": false, "choices": [{"k": "affirmative", "label": "Câu khẳng định (+)"}, {"k": "negative", "label": "Câu phủ định (-)"}, {"k": "question", "label": "Câu hỏi (?)"}, {"k": "offer", "label": "Câu lời mời / đề nghị (Would you like...)"}], "ans": "affirmative", "hint": "Câu khẳng định 'There are...', không có 'not' hay dấu '?'."}, "s3": {"meaning": "Có rất nhiều người đi trẩy hội tụ tập tại Đền Hùng vào mỗi mùa xuân.", "conclusion": "Danh từ đếm được số nhiều + Câu khẳng định (loại much/a little/any) → Chọn A (a lot of).", "gloss": null}}, {"q": "I just need ______ advice on Vietnamese table manners before dining with my friend's family.", "opts": ["a few", "many", "a little", "an"], "ans": 2, "kt": "Lượng từ: a little", "s1": {"target": "advice", "prompt": "Bước 1: Chạm vào danh từ cần xét trong câu", "helper": "(thường đứng ngay sau chỗ trống)", "badge": "Danh từ không đếm được (X)", "text": "Lời khuyên luôn không đếm được, không có đuôi -s.", "tone": "x"}, "s2": {"title": "Bước 2: Đây là loại câu gì?", "shuffle": false, "choices": [{"k": "affirmative", "label": "Câu khẳng định (+)"}, {"k": "negative", "label": "Câu phủ định (-)"}, {"k": "question", "label": "Câu hỏi (?)"}, {"k": "offer", "label": "Câu lời mời / đề nghị (Would you like...)"}], "ans": "affirmative", "hint": "Câu khẳng định 'I just need...', không có 'not'."}, "s3": {"meaning": "Tôi chỉ cần một chút lời khuyên về phép tắc ăn uống của người Việt.", "conclusion": "Danh từ không đếm được (\"advice\") + Câu khẳng định → Chọn C (a little).", "gloss": null}}, {"q": "Only ______ elders in the village still know how to play this traditional bamboo flute.", "opts": ["a little", "much", "a few", "any"], "ans": 2, "kt": "Lượng từ: a few", "s1": {"target": "elders", "prompt": "Bước 1: Chạm vào danh từ cần xét trong câu", "helper": "(thường đứng ngay sau chỗ trống)", "badge": "Danh từ đếm được (V) — Số nhiều", "text": "Có đuôi -s, đếm được từng bậc cao niên.", "tone": "v"}, "s2": {"title": "Bước 2: Đây là loại câu gì?", "shuffle": false, "choices": [{"k": "affirmative", "label": "Câu khẳng định (+)"}, {"k": "negative", "label": "Câu phủ định (-)"}, {"k": "question", "label": "Câu hỏi (?)"}, {"k": "offer", "label": "Câu lời mời / đề nghị (Would you like...)"}], "ans": "affirmative", "hint": "Câu khẳng định có 'Only', không có 'not' hay dấu '?'."}, "s3": {"meaning": "Chỉ có một vài bậc cao niên trong làng vẫn biết thổi chiếc sáo trúc truyền thống này.", "conclusion": "Danh từ đếm được số nhiều + Câu khẳng định (\"chỉ một vài\") → Chọn C (a few).", "gloss": null}}, {"q": "In the Kitchen Gods ritual, families release ______ golden carps into the river.", "opts": ["a little", "a few", "much", "an"], "ans": 1, "kt": "Lượng từ: a few", "s1": {"target": "golden carps", "prompt": "Bước 1: Chạm vào danh từ cần xét trong câu", "helper": "(thường đứng ngay sau chỗ trống)", "badge": "Danh từ đếm được (V) — Số nhiều", "text": "Có đuôi -s, đếm được từng con cá chép vàng.", "tone": "v"}, "s2": {"title": "Bước 2: Đây là loại câu gì?", "shuffle": false, "choices": [{"k": "affirmative", "label": "Câu khẳng định (+)"}, {"k": "negative", "label": "Câu phủ định (-)"}, {"k": "question", "label": "Câu hỏi (?)"}, {"k": "offer", "label": "Câu lời mời / đề nghị (Would you like...)"}], "ans": "affirmative", "hint": "Câu khẳng định bình thường, không có 'not' hay dấu '?'."}, "s3": {"meaning": "Trong lễ cúng ông Công ông Táo, các gia đình thả một vài con cá chép vàng ra sông.", "conclusion": "Danh từ đếm được số nhiều + Câu khẳng định → Chọn B (a few).", "gloss": null}}, {"q": "A: \"How ______ contestants joined the martial arts competition?\" – B: \"Only ______.\"", "opts": ["many / a few", "much / a little", "many / a little", "much / a few"], "ans": 0, "kt": "Lượng từ: many / a few", "s1": {"target": "contestants", "prompt": "Bước 1: Chạm vào danh từ ở chỗ trống (1)", "helper": "(thường đứng ngay sau chỗ trống)", "badge": "Danh từ đếm được (V) — Số nhiều", "text": "Có đuôi -s, đếm được từng thí sinh.", "tone": "v"}, "s2": {"title": "Bước 2: Đây là loại câu gì?", "shuffle": false, "choices": [{"k": "affirmative", "label": "Câu khẳng định (+)"}, {"k": "negative", "label": "Câu phủ định (-)"}, {"k": "question", "label": "Câu hỏi (?)"}, {"k": "offer", "label": "Câu lời mời / đề nghị (Would you like...)"}], "ans": "question", "hint": "Xét vế đầu có 'How...' và dấu '?' là câu hỏi số lượng nhé."}, "s3": {"meaning": "A: \"Có bao nhiêu thí sinh tham gia cuộc thi võ thuật?\" – B: \"Chỉ một vài người thôi.\"", "conclusion": "Danh từ số nhiều: Câu hỏi dùng many, trả lời 'chỉ một vài' dùng a few → Chọn A (many / a few).", "gloss": null}}, {"q": "A: \"Do you have ______ experience weaving traditional cloth?\" – B: \"Yes, I have ______ experience from learning with my aunt.\"", "opts": ["some / a few", "any / a few", "any / a little", "some / a little"], "ans": 2, "kt": "Lượng từ: any / a little", "s1": {"target": "experience", "prompt": "Bước 1: Chạm vào danh từ ở chỗ trống (1)", "helper": "(thường đứng ngay sau chỗ trống)", "badge": "Danh từ không đếm được (X)", "text": "Kinh nghiệm tích lũy nói chung không đếm được.", "tone": "x"}, "s2": {"title": "Bước 2: Đây là loại câu gì?", "shuffle": false, "choices": [{"k": "affirmative", "label": "Câu khẳng định (+)"}, {"k": "negative", "label": "Câu phủ định (-)"}, {"k": "question", "label": "Câu hỏi (?)"}, {"k": "offer", "label": "Câu lời mời / đề nghị (Would you like...)"}], "ans": "question", "hint": "Xét vế đầu 'Do you have...?' là câu hỏi thông thường nhé."}, "s3": {"meaning": "A: \"Bạn có kinh nghiệm dệt vải truyền thống không?\" – B: \"Có, mình có một chút kinh nghiệm.\"", "conclusion": "Danh từ không đếm được: Vế hỏi dùng any, vế khẳng định dùng a little → Chọn C (any / a little).", "gloss": null}}, {"q": "Our village has ______ ancient customs, but we don't have ______ special festivals in autumn.", "opts": ["any / some", "some / any", "some / much", "many / a little"], "ans": 1, "kt": "Lượng từ: some / any", "s1": {"target": "ancient customs", "prompt": "Bước 1: Chạm vào danh từ ở chỗ trống (1)", "helper": "(thường đứng ngay sau chỗ trống)", "badge": "Danh từ đếm được (V) — Số nhiều", "text": "Có đuôi -s, đếm được từng phong tục cổ.", "tone": "v"}, "s2": {"title": "Bước 2: Đây là loại câu gì?", "shuffle": false, "choices": [{"k": "affirmative", "label": "Câu khẳng định (+)"}, {"k": "negative", "label": "Câu phủ định (-)"}, {"k": "question", "label": "Câu hỏi (?)"}, {"k": "offer", "label": "Câu lời mời / đề nghị (Would you like...)"}], "ans": "affirmative", "hint": "Xét vế đầu 'Our village has...' là câu khẳng định nhé."}, "s3": {"meaning": "Làng chúng tôi có một số phong tục cổ, nhưng không có lễ hội đặc biệt nào vào mùa thu.", "conclusion": "Danh từ số nhiều: Vế 1 khẳng định dùng some, vế 2 phủ định (don't have) dùng any → Chọn B (some / any).", "gloss": null}}, {"q": "There isn't ______ wooden furniture in this stilt house, so we only saw ______ low tables inside.", "opts": ["many / a little", "much / a little", "much / a few", "many / a few"], "ans": 2, "kt": "Lượng từ: much / a few", "s1": {"target": "wooden furniture", "prompt": "Bước 1: Chạm vào danh từ ở chỗ trống (1)", "helper": "(thường đứng ngay sau chỗ trống)", "badge": "Danh từ không đếm được (X)", "text": "Đồ nội thất (furniture) luôn là danh từ không đếm được.", "tone": "x"}, "s2": {"title": "Bước 2: Đây là loại câu gì?", "shuffle": false, "choices": [{"k": "affirmative", "label": "Câu khẳng định (+)"}, {"k": "negative", "label": "Câu phủ định (-)"}, {"k": "question", "label": "Câu hỏi (?)"}, {"k": "offer", "label": "Câu lời mời / đề nghị (Would you like...)"}], "ans": "negative", "hint": "Xét vế đầu có từ phủ định 'isn't' nhé."}, "s3": {"meaning": "Không có nhiều đồ nội thất gỗ trong nhà sàn này, nên chúng tôi chỉ thấy vài chiếc bàn thấp.", "conclusion": "Vế 1 không đếm được + phủ định dùng much; Vế 2 'tables' số nhiều dùng a few → Chọn C (much / a few).", "gloss": null}}, {"q": "We don't have ______ gongs for the performance, but we have ______ of bamboo flutes.", "opts": ["much / a lot", "many / a lot", "many / a little", "much / a few"], "ans": 1, "kt": "Lượng từ: many / a lot", "s1": {"target": "gongs", "prompt": "Bước 1: Chạm vào danh từ ở chỗ trống (1)", "helper": "(thường đứng ngay sau chỗ trống)", "badge": "Danh từ đếm được (V) — Số nhiều", "text": "Có đuôi -s, đếm được từng chiếc cồng chiêng.", "tone": "v"}, "s2": {"title": "Bước 2: Đây là loại câu gì?", "shuffle": false, "choices": [{"k": "affirmative", "label": "Câu khẳng định (+)"}, {"k": "negative", "label": "Câu phủ định (-)"}, {"k": "question", "label": "Câu hỏi (?)"}, {"k": "offer", "label": "Câu lời mời / đề nghị (Would you like...)"}], "ans": "negative", "hint": "Xét vế đầu có động từ phủ định 'don't have' nhé."}, "s3": {"meaning": "Chúng tôi không có nhiều cồng chiêng cho buổi diễn, nhưng có rất nhiều sáo trúc.", "conclusion": "Vế 1 số nhiều + phủ định dùng many; Vế 2 có sẵn 'of' tạo thành 'a lot of' → Chọn B (many / a lot).", "gloss": null}}, {"q": "A: \"Are there ______ red envelopes left for the children?\" – B: \"No, there aren't ______.\"", "opts": ["some / any", "any / some", "any / any", "some / some"], "ans": 2, "kt": "Lượng từ: any / any", "s1": {"target": "red envelopes", "prompt": "Bước 1: Chạm vào danh từ ở chỗ trống (1)", "helper": "(thường đứng ngay sau chỗ trống)", "badge": "Danh từ đếm được (V) — Số nhiều", "text": "Có đuôi -s, đếm được từng phong bao lì xì.", "tone": "v"}, "s2": {"title": "Bước 2: Đây là loại câu gì?", "shuffle": false, "choices": [{"k": "affirmative", "label": "Câu khẳng định (+)"}, {"k": "negative", "label": "Câu phủ định (-)"}, {"k": "question", "label": "Câu hỏi (?)"}, {"k": "offer", "label": "Câu lời mời / đề nghị (Would you like...)"}], "ans": "question", "hint": "Xét vế đầu 'Are there...?' và dấu '?' ở cuối câu nhé."}, "s3": {"meaning": "A: \"Còn phong bao lì xì đỏ nào cho bọn trẻ không?\" – B: \"Không, không còn cái nào đâu.\"", "conclusion": "Danh từ số nhiều: Cả câu hỏi (vế 1) và câu phủ định (vế 2) đều dùng any → Chọn C (any / any).", "gloss": null}}]};
+
+// ================= Helpers =================
+const $ = (id) => document.getElementById(id);
+const esc = (s) => String(s).replace(/[&<>"]/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]));
+const LET = ["A", "B", "C", "D"];
+function shuffle(a) { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; }
+function blanks(s) { return esc(s).replace(/_{4,}/g, '<span class="blank">&nbsp;?&nbsp;</span>'); }
+function speak(w) {
+  try { if (!window.speechSynthesis) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(w); u.lang = "en-GB"; u.rate = 0.9; speechSynthesis.speak(u); } catch (e) {}
+}
+function spkBtn(w) { return `<button type="button" class="spk" data-say="${esc(w)}" title="Nghe phát âm">🔊</button>`; }
+document.addEventListener("click", (e) => { const b = e.target.closest("[data-say]"); if (b) { e.stopPropagation(); speak(b.dataset.say); } });
+
+// ================= Build item list =================
+// Mỗi "item" = 1 câu tính điểm. Ảnh nối: type 'm'; trắc nghiệm: type 'q'.
+const ITEMS = [];
+(CONFIG.boards || []).forEach((b, bi) => b.items.forEach((it) => ITEMS.push({ type: "m", board: bi, ...it })));
+CONFIG.questions.forEach((q) => ITEMS.push({ type: "q", ...q }));
+ITEMS.forEach((it, i) => { it.no = i + 1; it.ma = "c" + (i + 1); });
+const TOTAL = ITEMS.length;
+const BOARD_ITEMS = (CONFIG.boards || []).map((b, bi) => ITEMS.filter((it) => it.type === "m" && it.board === bi));
+
+// ================= State =================
+let student = "", teacher = false, queue = [], mastered = 0, wrongs = 0, startAt = 0, cur = null;
+let rec = {}; // ma -> {ans, ok}
+let locked = false;
+
+function firstRecord(it, ansText, ok) { if (!rec[it.ma]) rec[it.ma] = { ans: ansText, ok }; }
+
+// ================= Start =================
+$("s-eyebrow").textContent = CONFIG.unitTag;
+$("s-title").textContent = CONFIG.title;
+$("s-sub").textContent = CONFIG.subtitle;
+$("s-parts").innerHTML = CONFIG.parts.map((p) => `<span class="pill">${esc(p.label)} · ${p.count} câu</span>`).join("");
+$("total").textContent = TOTAL;
+
+$("start-form").addEventListener("submit", (e) => {
+  e.preventDefault();
+  const n = $("name").value.trim();
+  if (!n) { $("name-err").classList.remove("hidden"); $("name").classList.add("shake"); setTimeout(() => $("name").classList.remove("shake"), 400); $("name").focus(); return; }
+  $("name-err").classList.add("hidden");
+  student = n;
+  if (n.toUpperCase() === "GV") { teacher = true; $("start").classList.add("hidden"); showComplete(); return; }
+  teacher = false; initQuiz();
+});
+
+function initQuiz() {
+  queue = [];
+  BOARD_ITEMS.forEach((arr) => queue.push({ t: "m", ids: arr.map((it) => it.no), retry: false }));
+  ITEMS.filter((it) => it.type === "q").forEach((it) => queue.push({ t: "q", id: it.no, retry: false }));
+  mastered = 0; wrongs = 0; rec = {}; startAt = Date.now();
+  $("who-name").textContent = student;
+  $("ava").textContent = student.charAt(0).toUpperCase();
+  $("start").classList.add("hidden"); $("complete").classList.add("hidden"); $("quiz").classList.remove("hidden");
+  updateTop(); next();
+}
+
+function updateTop() {
+  $("mastered").textContent = mastered;
+  $("bar").style.width = Math.round((mastered / TOTAL) * 100) + "%";
+  const left = queue.length + (cur ? 1 : 0);
+  $("left-info").textContent = `Còn ${TOTAL - mastered} câu`;
+  $("wrong-info").textContent = wrongs ? `Sai ${wrongs} lần` : "";
+}
+
+function partLabel(it) {
+  if (it.type === "m") return CONFIG.parts[0].label;
+  return CONFIG.parts[CONFIG.parts.length - 1].label;
+}
+
+function next() {
+  locked = false;
+  if (!queue.length) { cur = null; $("quiz").classList.add("hidden"); showComplete(); return; }
+  cur = queue.shift();
+  const card = $("qcard");
+  card.classList.remove("anim"); void card.offsetWidth; card.classList.add("anim");
+  if (cur.t === "m") renderBoard(cur); else renderQ(cur);
+  updateTop();
+  window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+// ================= Matching board =================
+function renderBoard(entry) {
+  const items = entry.ids.map((no) => ITEMS[no - 1]);
+  const board = CONFIG.boards[items[0].board];
+  $("who-part").textContent = partLabel(items[0]);
+  // từ gây nhiễu khi bảng làm lại còn ít ảnh
+  let words = items.map((it) => it.w);
+  if (words.length < 4) {
+    const pool = shuffle(ITEMS.filter((it) => it.type === "m" && !words.includes(it.w)).map((it) => it.w));
+    words = words.concat(pool.slice(0, 4 - words.length));
+  }
+  const imgs = shuffle(items);
+  words = shuffle(words);
+  const nums = items.map((it) => it.no);
+  const range = nums.length > 1 ? `Câu ${Math.min(...nums)}–${Math.max(...nums)}` : `Câu ${nums[0]}`;
+  const flagged = new Set();
+  let selImg = null, selWord = null, left = items.length;
+
+  $("qcard").innerHTML = `
+    <div class="qhead"><span class="tag">${entry.retry ? "Làm lại" : range}</span><span class="tag part">${esc(board.title)}</span>${entry.retry ? '<span class="tag retry">Ôn lại ảnh đã sai</span>' : ""}</div>
+    <p class="inst">Chạm vào <b>một ảnh</b>, rồi chạm vào <b>từ đúng</b> bên dưới (chọn từ trước cũng được).</p>
+    <div class="mgrid">${imgs.map((it, i) => `
+      <button type="button" class="mcard" data-no="${it.no}">
+        <span class="num">${i + 1}</span>
+        ${it.img ? `<img src="${it.img}" alt="">` : `<span class="emo">${it.emoji || "❓"}</span>`}
+        <span class="lab">?</span>
+      </button>`).join("")}</div>
+    <div class="bank">${words.map((w) => `<button type="button" class="word" data-w="${esc(w)}">${esc(w)}</button>`).join("")}</div>
+    <div class="mfb" id="mfb"></div>
+    <div id="board-done"></div>`;
+
+  const card = $("qcard");
+  const tryMatch = () => {
+    if (!selImg || !selWord) return;
+    const it = ITEMS[+selImg.dataset.no - 1];
+    const w = selWord.dataset.w;
+    const imgEl = selImg, wEl = selWord;
+    selImg.classList.remove("sel"); selWord.classList.remove("sel");
+    selImg = null; selWord = null;
+    if (w === it.w) {
+      firstRecord(it, w, true);
+      imgEl.classList.add("ok", "pop"); imgEl.disabled = true;
+      imgEl.querySelector(".lab").innerHTML = `${esc(it.w)}<br><span style="font-weight:500;font-size:12px;color:var(--ink)">${esc(it.vn)}</span>`;
+      wEl.classList.add("used"); wEl.disabled = true;
+      speak(it.w);
+      if (!flagged.has(it.no)) { mastered++; }
+      $("mfb").innerHTML = `<span style="color:var(--ok)">✓ ${esc(it.w)} = ${esc(it.vn)}</span>`;
+      left--; updateTop();
+      if (left === 0) boardDone();
+    } else {
+      firstRecord(it, w, false);
+      wrongs++; flagged.add(it.no); updateTop();
+      [imgEl, wEl].forEach((el) => { el.classList.remove("shake"); void el.offsetWidth; el.classList.add("shake", el === imgEl ? "badm" : "badw"); });
+      setTimeout(() => { imgEl.classList.remove("badm", "shake"); wEl.classList.remove("badw", "shake"); }, 650);
+      $("mfb").innerHTML = `<span style="color:var(--bad)">Chưa khớp, thử từ khác nhé! (Ảnh này sẽ được ôn lại ở cuối bài)</span>`;
+    }
+  };
+  card.querySelectorAll(".mcard").forEach((b) => b.addEventListener("click", () => {
+    if (b.classList.contains("ok")) return;
+    card.querySelectorAll(".mcard").forEach((x) => x.classList.remove("sel"));
+    selImg = b; b.classList.add("sel"); tryMatch();
+  }));
+  card.querySelectorAll(".word").forEach((b) => b.addEventListener("click", () => {
+    card.querySelectorAll(".word").forEach((x) => x.classList.remove("sel"));
+    selWord = b; b.classList.add("sel"); speak(b.dataset.w); tryMatch();
+  }));
+
+  function boardDone() {
+    const miss = [...flagged];
+    if (miss.length) queue.push({ t: "m", ids: miss, retry: true });
+    launchConfetti(miss.length ? 20 : 40);
+    $("board-done").innerHTML = `
+      <div class="banner okb anim">
+        <div class="msg"><span class="tick">✓</span><span>${miss.length ? `Xong bảng! ${miss.length} ảnh sẽ được ôn lại sau.` : "Tuyệt vời! Nối đúng hết ngay lần đầu."}</span></div>
+        <button type="button" class="btn btn-ok" id="nx">Tiếp tục →</button>
+      </div>`;
+    locked = true;
+    $("nx").addEventListener("click", next); $("nx").focus();
+  }
+}
+
+// ================= Multiple choice =================
+let qState = null;
+function renderQ(entry) {
+  const it = ITEMS[entry.id - 1];
+  $("who-part").textContent = partLabel(it);
+  // lần đầu: thứ tự gốc; làm lại: trộn
+  const order = entry.retry ? shuffle([0, 1, 2, 3]) : [0, 1, 2, 3];
+  qState = { it, entry, order, answered: false, s1: false, s2: false };
+  $("qcard").innerHTML = `
+    <div class="qhead"><span class="tag">Câu ${it.no}</span><span class="tag part">${esc(partLabel(it))}</span>${entry.retry ? '<span class="tag retry">Làm lại</span>' : ""}</div>
+    <p class="qtext" id="qtext">${blanks(it.q)}</p>
+    <div id="popup-slot"></div>
+    <div class="opts" id="opts">${order.map((oi, i) => `
+      <button type="button" class="opt" data-oi="${oi}"><span class="k">${LET[i]}</span><span>${esc(it.opts[oi])}</span></button>`).join("")}</div>
+    <div id="after"></div>`;
+  $("opts").querySelectorAll(".opt").forEach((b) => b.addEventListener("click", () => answer(+b.dataset.oi)));
+}
+
+function answer(oi) {
+  const s = qState; if (!s || s.answered) return;
+  s.answered = true;
+  const it = s.it, ok = oi === it.ans;
+  firstRecord(it, LET[oi], ok);
+  $("opts").querySelectorAll(".opt").forEach((b) => {
+    b.disabled = true;
+    const k = +b.dataset.oi;
+    if (ok && k === it.ans) b.classList.add("ok", "pop");
+    else if (!ok && k === oi) b.classList.add("bad", "shake");
+    else b.classList.add("dim");
+  });
+  if (ok) {
+    mastered++; updateTop(); launchConfetti(26); locked = true;
+    const extra = it.ansVn ? `<span class="vn">${esc(it.opts[it.ans])} = ${esc(it.ansVn)} ${spkBtn(it.opts[it.ans])}</span>` : "";
+    $("after").innerHTML = `
+      <div class="banner okb anim">
+        <div class="msg"><span class="tick">✓</span><span>Chính xác!</span> ${extra}</div>
+        <button type="button" class="btn btn-ok" id="nx">Câu tiếp theo →</button>
+      </div>`;
+    if (it.ansVn) speak(it.opts[it.ans]);
+    $("nx").addEventListener("click", next); $("nx").focus();
+  } else {
+    wrongs++; updateTop();
+    queue.push({ t: "q", id: it.no, retry: true });
+    s.picked = oi;
+    openAnalysis();
+  }
+}
+
+function openAnalysis() {
+  const it = qState.it;
+  $("after").innerHTML = `
+    <div class="panel anim">
+      <div class="panel-h"><h3><span class="bang">!</span>Cùng phân tích nhé</h3><span class="later">Sẽ làm lại sau</span></div>
+      <div class="step" id="st1">
+        <div class="step-t"><span>${esc(it.s1.prompt)}</span><span class="done hidden" id="d1">✓ Xong</span></div>
+        ${it.s1.helper ? `<p class="helper">${esc(it.s1.helper)}</p>` : ""}
+        <p class="fb hidden" id="f1"></p>
+      </div>
+      <div id="st2slot"></div>
+      <div id="st3slot"></div>
+    </div>`;
+  renderTappable();
+  $("st1").scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+function renderTappable() {
+  const it = qState.it, el = $("qtext");
+  const text = it.q, target = it.s1.target;
+  const idx = text.toLowerCase().indexOf(target.toLowerCase());
+  const segs = idx < 0 ? [{ t: text, hit: false }] : [
+    { t: text.slice(0, idx), hit: false }, { t: text.slice(idx, idx + target.length), hit: true }, { t: text.slice(idx + target.length), hit: false }];
+  el.innerHTML = "";
+  segs.forEach((sg) => {
+    if (!sg.t) return;
+    if (sg.hit) { el.appendChild(mkChip(sg.t, true)); return; }
+    sg.t.split(/(\s+)/).forEach((tok) => {
+      if (!tok) return;
+      if (/^\s+$/.test(tok)) { el.appendChild(document.createTextNode(" ")); return; }
+      if (/_{4,}/.test(tok)) { const sp = document.createElement("span"); sp.innerHTML = blanks(tok); el.appendChild(sp); return; }
+      el.appendChild(mkChip(tok, false));
+    });
+  });
+}
+function mkChip(t, hit) {
+  const b = document.createElement("button"); b.type = "button"; b.className = "chip"; b.textContent = t;
+  b.addEventListener("click", () => tapChip(hit, b)); return b;
+}
+function tapChip(hit, b) {
+  const s = qState; if (s.s1) return;
+  if (!hit) {
+    b.classList.remove("shake"); void b.offsetWidth; b.classList.add("wrong", "shake");
+    $("f1").textContent = "Chưa phải, thử chạm từ khác nhé!"; $("f1").classList.remove("hidden");
+    setTimeout(() => b.classList.remove("wrong", "shake"), 650); return;
+  }
+  s.s1 = true;
+  const it = s.it, tone = it.s1.tone || "n";
+  b.classList.add("hit-" + tone);
+  $("qtext").querySelectorAll(".chip").forEach((c) => (c.disabled = true));
+  $("f1").classList.add("hidden"); $("d1").classList.remove("hidden");
+  $("popup-slot").innerHTML = `<div class="popup ${tone} pop"><span class="pb">${esc(it.s1.badge)}</span><span>${esc(it.s1.text)}</span></div>`;
+  openStep2();
+}
+
+function openStep2() {
+  const it = qState.it;
+  const choices = it.s2.shuffle ? shuffle(it.s2.choices) : it.s2.choices;
+  $("st2slot").innerHTML = `
+    <div class="step anim" id="st2">
+      <div class="step-t"><span>${esc(it.s2.title)}</span><span class="done hidden" id="d2">✓ Xong</span></div>
+      <div class="choices" id="ch">${choices.map((c) => `<button type="button" class="choice" data-k="${esc(c.k)}"><span>${esc(c.label)}</span><span class="t hidden">✓</span></button>`).join("")}</div>
+      <p class="fb hidden" id="f2"></p>
+    </div>`;
+  $("ch").querySelectorAll(".choice").forEach((b) => b.addEventListener("click", () => pickChoice(b)));
+  $("st2").scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+function pickChoice(b) {
+  const s = qState; if (s.s2) return;
+  const it = s.it;
+  if (b.dataset.k !== it.s2.ans) {
+    b.classList.remove("shake"); void b.offsetWidth; b.classList.add("bad", "shake");
+    $("f2").textContent = it.s2.hint; $("f2").classList.remove("hidden");
+    setTimeout(() => b.classList.remove("bad", "shake"), 650); return;
+  }
+  s.s2 = true;
+  $("f2").classList.add("hidden"); $("d2").classList.remove("hidden");
+  $("ch").querySelectorAll(".choice").forEach((c) => { c.disabled = true; if (c !== b) c.classList.add("dim"); });
+  b.classList.add("ok", "pop"); b.querySelector(".t").classList.remove("hidden");
+  openStep3();
+}
+
+function openStep3() {
+  const s = qState, it = s.it;
+  let letterOfAns = "";
+  $("opts").querySelectorAll(".opt").forEach((b, i) => {
+    if (+b.dataset.oi === it.ans) { b.classList.remove("dim"); b.classList.add("ok", "pop"); letterOfAns = LET[i]; }
+  });
+  const concl = it.s3.conclusion.replace(/Chọn [A-D] \(/g, `Chọn ${letterOfAns} (`);
+  const gloss = it.s3.gloss ? `<div class="gloss">${s.order.map((oi) => {
+      const w = it.opts[oi]; const cls = oi === it.ans ? "ok" : oi === s.picked ? "bad" : "";
+      return `<span class="gl ${cls}">${esc(w)} = ${esc(it.s3.gloss[oi])}</span>`; }).join("")}</div>` : "";
+  $("st3slot").innerHTML = `
+    <div class="step final anim" id="st3">
+      <p class="mean">Nghĩa: ${esc(it.s3.meaning)}</p>
+      <p class="concl">${esc(concl)} ${it.ansVn ? spkBtn(it.opts[it.ans]) : ""}</p>
+      ${gloss}
+      <div class="right"><button type="button" class="btn btn-ok" id="nx">Đã hiểu — Câu tiếp theo →</button></div>
+    </div>`;
+  locked = true;
+  $("nx").addEventListener("click", next);
+  $("st3").scrollIntoView({ behavior: "smooth", block: "nearest" });
+}
+
+// Phím tắt: 1–4 hoặc A–D để chọn; Enter để sang câu
+document.addEventListener("keydown", (e) => {
+  if ($("quiz").classList.contains("hidden")) return;
+  if (e.key === "Enter" && $("nx")) { e.preventDefault(); $("nx").click(); return; }
+  if (!qState || qState.answered || !cur || cur.t !== "q") return;
+  const m = { "1": 0, "2": 1, "3": 2, "4": 3, a: 0, b: 1, c: 2, d: 3 }[e.key.toLowerCase()];
+  if (m === undefined) return;
+  const btn = $("opts").querySelectorAll(".opt")[m]; if (btn) btn.click();
+});
+
+// ================= Complete =================
+function fmtTime(sec) { const m = Math.floor(sec / 60), s = sec % 60; return `${m}:${String(s).padStart(2, "0")}`; }
+function itemTitle(it) { return it.type === "m" ? `Ảnh: ${it.vn}` : it.q; }
+function itemAnswer(it) { return it.type === "m" ? it.w : it.opts[it.ans]; }
+
+function showComplete() {
+  const sec = teacher ? 0 : Math.round((Date.now() - startAt) / 1000);
+  const first = ITEMS.filter((it) => rec[it.ma] && rec[it.ma].ok).length;
+  $("c-name").textContent = teacher ? "Giáo viên" : student;
+  $("c-sub").textContent = CONFIG.title;
+  $("c-first").textContent = teacher ? "—" : `${first}/${TOTAL}`;
+  $("c-wrong").textContent = teacher ? "—" : wrongs;
+  $("c-time").textContent = teacher ? "—" : fmtTime(sec);
+  $("gv-box").classList.add("hidden");
+  $("gv-btn").classList.toggle("hidden", !teacher);
+
+  const missed = ITEMS.filter((it) => rec[it.ma] && !rec[it.ma].ok);
+  $("c-review").innerHTML = teacher ? "" : missed.length ? `
+    <h3>Các câu cần ôn lại (${missed.length})</h3>
+    ${missed.map((it) => `<div class="rv">${it.type === "m" && it.img ? `<img src="${it.img}" alt="">` : ""}
+      <b>Câu ${it.no}.</b> ${it.type === "m" ? "" : blanks(it.q)}
+      <div><span class="a">${esc(itemAnswer(it))}</span>${it.vn || it.ansVn ? ` — ${esc(it.vn || it.ansVn)}` : ""} ${it.type === "m" || it.ansVn ? spkBtn(itemAnswer(it)) : ""}</div>
+      ${it.type === "q" ? `<div class="s">${esc(it.s3.conclusion.replace(/→ Chọn [A-D] /, "→ "))}</div>` : ""}</div>`).join("")}`
+    : `<h3 style="text-align:center">Xuất sắc! Không sai câu nào 🎉</h3>`;
+
+  $("complete").classList.remove("hidden");
+  launchConfetti(90);
+
+  if (!teacher) {
+    const cau = ITEMS.map((it) => {
+      const r = rec[it.ma] || { ans: "", ok: false };
+      if (it.type === "m") {
+        return { ma: it.ma, de: `Nối ảnh với từ đúng (${CONFIG.boards[it.board].title}) — ảnh: ${it.vn}`, dang: "noi",
+          lua_chon: BOARD_ITEMS[it.board].map((x) => x.w), dap_an_dung: it.w, em_tra_loi: r.ans, dung: r.ok === true,
+          kien_thuc: `Từ vựng: ${it.w}` };
+      }
+      return { ma: it.ma, de: it.q, dang: "trac_nghiem", lua_chon: it.opts.map((o, i) => `${LET[i]}. ${o}`),
+        dap_an_dung: LET[it.ans], em_tra_loi: r.ans, dung: r.ok === true, kien_thuc: it.kt };
+    });
+    if (typeof guiKetQua === "function") {
+      guiKetQua({ ten_bai: CONFIG.tenBai, diem: first, diem_toi_da: TOTAL, cau: cau });
+    }
+  }
+}
+
+$("gv-btn").addEventListener("click", () => {
+  const list = $("gv-list");
+  if (!list.innerHTML) {
+    list.innerHTML = ITEMS.map((it) => it.type === "m"
+      ? `<div class="rv">${it.img ? `<img src="${it.img}" alt="">` : ""}<b>Câu ${it.no}</b> · Nối ảnh — <span class="a">${esc(it.w)}</span> = ${esc(it.vn)}</div>`
+      : `<div class="rv"><b>Câu ${it.no}.</b> ${blanks(it.q)}
+          <div class="s">${it.opts.map((o, i) => `${LET[i]}. ${esc(o)}`).join(" &nbsp; ")}</div>
+          <div>Đáp án: <span class="a">${LET[it.ans]} (${esc(it.opts[it.ans])})</span></div>
+          <div class="s">${esc(it.s3.meaning)}</div>
+          <div class="s" style="color:#1F5A40;font-weight:600">${esc(it.s3.conclusion)}</div></div>`).join("");
+  }
+  $("gv-box").classList.remove("hidden");
+  $("gv-box").scrollIntoView({ behavior: "smooth", block: "start" });
+});
+
+$("restart").addEventListener("click", () => {
+  if (typeof batDauLaiMrThinh === "function") batDauLaiMrThinh();
+  $("complete").classList.add("hidden");
+  if (teacher) { $("name").value = ""; $("start").classList.remove("hidden"); $("name").focus(); return; }
+  initQuiz();
+});
+
+// ================= Confetti =================
+const cv = $("confetti"), cx = cv.getContext("2d");
+let parts = [], raf = null;
+function rs() { cv.width = innerWidth; cv.height = innerHeight; } addEventListener("resize", rs); rs();
+function launchConfetti(n) {
+  const col = ["#8E2B2B", "#C8952C", "#2E7D5B", "#E8B04B", "#D9594C", "#1F7A6E"];
+  for (let i = 0; i < n; i++) parts.push({ x: innerWidth * (0.25 + Math.random() * 0.5), y: innerHeight * 0.35, vx: (Math.random() - 0.5) * 11, vy: -Math.random() * 9 - 3, s: Math.random() * 7 + 4, c: col[(Math.random() * col.length) | 0], r: Math.random() * 360, vr: (Math.random() - 0.5) * 12, l: 1 });
+  if (!raf) tick();
+}
+function tick() {
+  cx.clearRect(0, 0, cv.width, cv.height);
+  parts.forEach((p) => { p.x += p.vx; p.y += p.vy; p.vy += 0.28; p.r += p.vr; p.l -= 0.014;
+    cx.save(); cx.globalAlpha = Math.max(0, p.l); cx.translate(p.x, p.y); cx.rotate(p.r * Math.PI / 180); cx.fillStyle = p.c; cx.fillRect(-p.s / 2, -p.s / 2, p.s, p.s * 0.65); cx.restore(); });
+  parts = parts.filter((p) => p.l > 0 && p.y < cv.height + 20);
+  if (parts.length) raf = requestAnimationFrame(tick); else { cx.clearRect(0, 0, cv.width, cv.height); raf = null; }
+}
+</script>
+
+<!-- ===== CHUẨN BÀI MR THINH v1: dán nguyên đoạn này ngay trước </body>, không sửa ===== -->
+<script>
+(function () {
+  var batDau = Date.now();
+  var trongWeb = window.parent && window.parent !== window;
+  function gui(goi) { if (trongWeb) { try { window.parent.postMessage(goi, '*'); } catch (e) {} } }
+  // Báo cho web biết bài này theo chuẩn, để web nhận điểm.
+  gui({ loai: 'mrthinh-san-sang', phien_ban: 1 });
+  // Bài gọi hàm này MỖI LẦN học sinh nộp bài (làm lại thì gọi lại).
+  window.guiKetQua = function (kq) {
+    kq = kq || {};
+    var cau = Array.isArray(kq.cau) ? kq.cau : [];
+    var dung = 0;
+    for (var i = 0; i < cau.length; i++) { if (cau[i] && cau[i].dung === true) dung++; }
+    var goi = {
+      loai: 'mrthinh-ket-qua',
+      phien_ban: 1,
+      ten_bai: kq.ten_bai || document.title || '',
+      diem: typeof kq.diem === 'number' ? kq.diem : dung,
+      diem_toi_da: typeof kq.diem_toi_da === 'number' ? kq.diem_toi_da : cau.length,
+      thoi_gian_giay: typeof kq.thoi_gian_giay === 'number' ? kq.thoi_gian_giay : Math.round((Date.now() - batDau) / 1000),
+      cau: cau
+    };
+    window.__ketQuaMrThinh = goi;
+    gui(goi);
+    return goi;
+  };
+  // Làm lại: bài gọi hàm này khi học sinh bấm Làm lại, để tính lại thời gian.
+  window.batDauLaiMrThinh = function () { batDau = Date.now(); };
+})();
+</script>
+<!-- ===== HẾT CHUẨN BÀI MR THINH v1 ===== -->
+</body>
+</html>
