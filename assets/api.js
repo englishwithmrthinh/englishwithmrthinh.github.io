@@ -9,8 +9,8 @@
   // Máy chủ Google mất khoảng 2 đến 3 giây mỗi lần gọi, nên trang hiện bản đã lưu trước,
   // khi bản mới về mà khác thì báo sự kiện 'mt-moi' để trang vẽ lại.
   var KHO = 'mrthinh_kho_';
-  var GHI = { gvLuuKiemTra: 1, gvXoaKiemTra: 1, gvLuuDiem: 1, gvLuuBaoCao: 1, gvLuuBuoi: 1, gvXoaBuoi: 1, gvLuuNhatKy: 1, gvLuuCaiDat: 1, gvLuuLop: 1, gvXoaLop: 1, gvLuuHs: 1, gvXoaHs: 1, nopKetQua: 1, hsDanhDauXong: 1, gvGiaoBai: 1, gvGiaoTrang: 1, gvBoBai: 1, gvHoanBoBai: 1, gvXoaBai: 1, gvDatMatKhau: 1, dangNhap: 1 };
-  var KHONG_LUU = { hsBai: 1, gvKiemTrung: 1, gvBaiNop: 1 };
+  var GHI = { gvLuuKiemTra: 1, gvXoaKiemTra: 1, gvLuuDiem: 1, gvLuuBaoCao: 1, gvLuuBuoi: 1, gvXoaBuoi: 1, gvLuuNhatKy: 1, gvLuuCaiDat: 1, gvLuuLop: 1, gvXoaLop: 1, gvLuuHs: 1, gvXoaHs: 1, nopKetQua: 1, hsDanhDauXong: 1, gvGiaoBai: 1, gvGiaoTrang: 1, gvSuaBai: 1, gvNhapDiem: 1, gvTaiTep: 1, gvBoBai: 1, gvHoanBoBai: 1, gvXoaBai: 1, gvDatMatKhau: 1, dangNhap: 1 };
+  var KHONG_LUU = { hsBai: 1, gvKiemTrung: 1, gvBaiNop: 1, gvChiTietBai: 1 };
   var BO_NHO = {}, DANG_GOI = {};
   function kho(vai) {
     if (!BO_NHO[vai]) { try { BO_NHO[vai] = JSON.parse(localStorage.getItem(KHO + vai) || '{}'); } catch (e) { BO_NHO[vai] = {}; } }
@@ -92,8 +92,50 @@
     var loi = [];
     if (html.indexOf('mrthinh-ket-qua') < 0 || html.indexOf('CHUẨN BÀI MR THINH v1') < 0) loi.push('Chưa có đoạn Chuẩn bài Mr Thinh, web sẽ không nhận điểm');
     if (!/guiKetQua\s*\(/.test(html.replace(/window\.guiKetQua\s*=/, ''))) loi.push('Chưa gọi guiKetQua khi nộp bài');
-    if (html.length > 900000) loi.push('File quá lớn');
+    var nho = tachTep(html).html.length;
+    if (nho > 2500000) loi.push('File quá lớn (phần chữ và mã của bài hơn 2,5 MB)');
     return loi;
+  }
+
+  // Video, âm thanh, ảnh lớn nhúng thẳng trong file (data:...;base64) được tách ra thành tệp riêng
+  // trong thư mục tep/ của bài, file bài chỉ còn đường dẫn. Bài nhẹ đi, tải nhanh, không bị chặn vì quá lớn.
+  var DUOI = { 'video/mp4': 'mp4', 'video/webm': 'webm', 'video/quicktime': 'mov', 'audio/mpeg': 'mp3', 'audio/mp3': 'mp3', 'audio/mp4': 'm4a', 'audio/x-m4a': 'm4a', 'audio/wav': 'wav', 'audio/x-wav': 'wav', 'audio/ogg': 'ogg', 'audio/webm': 'webm',
+    'image/jpeg': 'jpg', 'image/jpg': 'jpg', 'image/png': 'png', 'image/gif': 'gif', 'image/webp': 'webp' };
+  function bam(s) { var h = 5381; for (var i = 0; i < s.length; i += 97) h = ((h * 33) ^ s.charCodeAt(i)) >>> 0; return (h ^ s.length).toString(36).slice(-6); }
+  // Bài tự giải mã (atob) chuỗi data: thì giữ dạng data:...;base64,tep/... và gắn đoạn mã nhỏ để atob tải tệp thật.
+  var MA_TEP = "<script>/*mrthinh-tep*/(function(){var a=window.atob;window.atob=function(s){s=String(s);if(!/^tep\\/[A-Za-z0-9.-]+$/.test(s))return a.call(window,s);" +
+    "var x=new XMLHttpRequest();x.open('GET',s,false);x.overrideMimeType('text/plain; charset=x-user-defined');x.send();if(x.status!==200)throw new Error('Không tải được '+s);" +
+    "var t=x.responseText,o=[];for(var i=0;i<t.length;i+=8192){var c=t.slice(i,i+8192),r='';for(var j=0;j<c.length;j++)r+=String.fromCharCode(c.charCodeAt(j)&255);o.push(r);}return o.join('');};" +
+    "function sua(v){return typeof v==='string'?v.replace(/^data:[^,]*;base64,(tep\\/[A-Za-z0-9.-]+)$/,'$1'):v}" +
+    "[window.HTMLMediaElement,window.HTMLImageElement,window.HTMLSourceElement].forEach(function(C){if(!C)return;var d=Object.getOwnPropertyDescriptor(C.prototype,'src');if(d&&d.set)Object.defineProperty(C.prototype,'src',{get:d.get,set:function(v){d.set.call(this,sua(v))},configurable:true});});" +
+    "var sa=Element.prototype.setAttribute;Element.prototype.setAttribute=function(n,v){return sa.call(this,n,(n==='src'||n==='href'||n==='poster')?sua(v):v)};})();<\/script>";
+  function tachTep(html) {
+    html = String(html || '');
+    var tep = [], daCo = {}, giaiMa = html.indexOf('atob(') >= 0, canMa = false;
+    var moi = html.replace(/data:((?:video|audio|image)\/[a-z0-9.+-]+);base64,([A-Za-z0-9+\/=]{30000,})/g, function (all, loai, b64, viTri) {
+      var duoi = DUOI[loai.toLowerCase()]; if (!duoi) return all;
+      var k = bam(b64), ten = daCo[k];
+      if (!ten) { ten = (tep.length + 1) + '-' + k + '.' + duoi; tep.push({ ten: ten, b64: b64, loai: loai }); daCo[k] = ten; }
+      var truoc = html.slice(Math.max(0, viTri - 12), viTri);
+      if (!giaiMa || /(src|href|poster)\s*=\s*["']?$|url\(\s*["']?$/i.test(truoc)) return 'tep/' + ten;
+      canMa = true;
+      return 'data:' + loai + ';base64,tep/' + ten;
+    });
+    if (canMa && moi.indexOf('/*mrthinh-tep*/') < 0) {
+      var m = moi.match(/<head[^>]*>/i);
+      moi = m ? moi.replace(m[0], m[0] + MA_TEP) : MA_TEP + moi;
+    }
+    return { html: moi, tep: tep };
+  }
+  // Đưa các tệp tách được lên trước, trả về file bài đã thay đường dẫn
+  async function chuanBiFile(maBai, html, tienDo, ghiDe) {
+    var t = tachTep(html);
+    for (var i = 0; i < t.tep.length; i++) {
+      if (t.tep[i].b64.length > 20000000) throw new Error('Tệp thứ ' + (i + 1) + ' trong bài quá lớn (trên 15 MB). Nén video nhỏ lại rồi thử lại.');
+      if (tienDo) tienDo(i + 1, t.tep.length);
+      await goi('gvTaiTep', { ma_bai: maBai, ten: t.tep[i].ten, b64: t.tep[i].b64, dau: i === 0, ghi_de: !!ghiDe }, 'gv');
+    }
+    return t.html;
   }
 
   // Làm sạch nội dung thầy soạn: chỉ giữ chữ đậm, nghiêng, gạch chân, màu, tô nổi bật, cỡ chữ, căn lề, danh sách, link.
@@ -156,5 +198,5 @@
     });
     return box.innerHTML;
   }
-  window.MT = { goi: goi, moiKho: moiKho, luu: luu, phien: phien, thoat: thoat, esc: esc, homNay: homNay, ngayNgan: ngayNgan, ngayCoThu: ngayCoThu, hanChu: hanChu, thongBao: thongBao, chep: chep, kiemChuan: kiemChuan, THU: THU, lamSach: lamSach, veNoiDung: veNoiDung };
+  window.MT = { goi: goi, moiKho: moiKho, luu: luu, phien: phien, thoat: thoat, esc: esc, homNay: homNay, ngayNgan: ngayNgan, ngayCoThu: ngayCoThu, hanChu: hanChu, thongBao: thongBao, chep: chep, kiemChuan: kiemChuan, tachTep: tachTep, chuanBiFile: chuanBiFile, THU: THU, lamSach: lamSach, veNoiDung: veNoiDung };
 })();

@@ -15,7 +15,7 @@ var BANG = {
   PhuHuynh: ['ma_ph', 'ho_ten', 'sdt', 'mat_khau', 'lan_vao_cuoi', 'ghi_chu'],
   BaiGiao: ['ma_giao', 'ma_bai', 'ten_bai', 'link', 'nhan', 'ma_lop', 'hoc_sinh', 'ngay_buoi', 'han_nop', 'cach_cham', 'loi_dan', 'ngay_tao', 'trang_thai', 'noi_dung', 'thuoc_trang'],
   BoBai: ['ma_giao', 'ma_hs', 'ngay'],
-  KetQua: ['thoi_diem', 'ma_giao', 'ma_hs', 'luot', 'diem', 'diem_toi_da', 'phan_tram', 'thoi_gian_giay', 'so_cau', 'ghi_chu', 'anh'],
+  KetQua: ['thoi_diem', 'ma_giao', 'ma_hs', 'luot', 'diem', 'diem_toi_da', 'phan_tram', 'thoi_gian_giay', 'so_cau', 'ghi_chu', 'anh', 'nguon'],
   KetQuaCau: ['thoi_diem', 'ma_giao', 'ma_hs', 'luot', 'ma_cau', 'de', 'dang', 'dap_an_dung', 'em_tra_loi', 'dung', 'kien_thuc', 'lua_chon'],
   HocPhi: ['ma_hs', 'thang', 'so_tien', 'so_buoi', 'han', 'trang_thai', 'noi_dung_ck'],
   Buoi: ['ma_buoi', 'ma_lop', 'so_buoi', 'ngay', 'noi_dung', 'ghi_chu'],
@@ -99,7 +99,10 @@ function loi_(m) { var e = new Error(m); e.nguoiDung = true; throw e; }
 function chuan_(s) { return String(s || '').trim().toLowerCase(); }
 function khopMa_(luu, nhap) { luu = String(luu == null ? '' : luu).trim(); nhap = String(nhap || '').trim(); return !!luu && (luu === nhap || (/^\d+$/.test(luu) && /^0+\d+$/.test(nhap) && Number(nhap) === Number(luu))); }
 function pt_(r) { return (r.phan_tram === '' || r.phan_tram == null) ? null : Number(r.phan_tram); }
-function maxPt_(ds) { var v = ds.map(pt_).filter(function (x) { return x !== null; }); return v.length ? Math.max.apply(null, v) : null; }
+function laThay_(r) { return r.nguon === 'gv'; } // dòng điểm thầy nhập tay
+function maxPt_(ds) { // điểm thầy nhập (dòng cuối) được ưu tiên hơn điểm em tự làm
+  var gv = ds.filter(laThay_); if (gv.length) return pt_(gv[gv.length - 1]);
+  var v = ds.map(pt_).filter(function (x) { return x !== null; }); return v.length ? Math.max.apply(null, v) : null; }
 
 // ======================= TOKEN =======================
 function ky_(s) {
@@ -569,12 +572,14 @@ var API = {
   hsBai: async function (yc) {
     var me = docToken_(yc.token, 'hs');
     var g = baiCuaEm_(me.id, yc.ma_giao);
-    var kq = doc_('KetQua').filter(function (r) { return r.ma_giao === g.ma_giao && r.ma_hs === me.id; })
+    var tatKq = doc_('KetQua').filter(function (r) { return r.ma_giao === g.ma_giao && r.ma_hs === me.id; });
+    var thay = tatKq.filter(laThay_).pop();
+    var kq = tatKq.filter(function (r) { return !laThay_(r); })
       .map(function (r) { return { luot: Number(r.luot), diem: Number(r.diem), diem_toi_da: Number(r.diem_toi_da), phan_tram: pt_(r), thoi_gian_giay: Number(r.thoi_gian_giay), luc: String(r.thoi_diem), ghi_chu: r.ghi_chu || '' }; });
     var mt = moTaBai_(g); mt.noi_dung = String(g.noi_dung || '');
-    var cuoi = doc_('KetQua').filter(function (r) { return r.ma_giao === g.ma_giao && r.ma_hs === me.id; }).pop();
+    var cuoi = tatKq.filter(function (r) { return !laThay_(r); }).pop();
     var anh = cuoi && cuoi.anh ? await nen.linkAnh(ds_(cuoi.anh)) : [];
-    return { bai: mt, luot: kq, anh: anh };
+    return { bai: mt, luot: kq, anh: anh, diem_thay: thay ? { phan_tram: pt_(thay), ghi_chu: thay.ghi_chu || '' } : null };
   },
   nopKetQua: function (yc) {
     var me = docToken_(yc.token, 'hs');
@@ -583,7 +588,7 @@ var API = {
     var diem = Number(k.diem), toiDa = Number(k.diem_toi_da);
     if (!(toiDa > 0) || isNaN(diem)) loi_('Kết quả bài không hợp lệ');
     var cau = Array.isArray(k.cau) ? k.cau.slice(0, 300) : [];
-    var luot = doc_('KetQua').filter(function (r) { return r.ma_giao === g.ma_giao && r.ma_hs === me.id; }).length + 1;
+    var luot = doc_('KetQua').filter(function (r) { return r.ma_giao === g.ma_giao && r.ma_hs === me.id && !laThay_(r); }).length + 1;
     var luc = bayGio_();
     them_('KetQua', { thoi_diem: luc, ma_giao: g.ma_giao, ma_hs: me.id, luot: luot, diem: diem, diem_toi_da: toiDa,
       phan_tram: Math.round(diem / toiDa * 100), thoi_gian_giay: Number(k.thoi_gian_giay) || '', so_cau: cau.length });
@@ -611,10 +616,10 @@ var API = {
     var me = docToken_(yc.token, 'hs');
     var g = baiCuaEm_(me.id, yc.ma_giao);
     if (g.cach_cham !== 'danh_dau') loi_('Bài này tự chấm điểm, em làm bài rồi bấm Nộp bài nhé');
-    var cu = doc_('KetQua').filter(function (r) { return r.ma_giao === g.ma_giao && r.ma_hs === me.id; });
+    var cu = doc_('KetQua').filter(function (r) { return r.ma_giao === g.ma_giao && r.ma_hs === me.id && !laThay_(r); });
     var gc = String(yc.ghi_chu || '').trim().slice(0, 1000);
-    // Ảnh chụp bài làm: gửi ảnh mới thì thay toàn bộ ảnh cũ (tối đa 4 ảnh, mỗi ảnh dưới khoảng 2 MB)
-    var anhMoi = Array.isArray(yc.anh) ? yc.anh.slice(0, 4) : null, duong = null;
+    // Ảnh chụp bài làm: gửi ảnh mới thì thay toàn bộ ảnh cũ (tối đa 20 ảnh, mỗi ảnh dưới khoảng 2 MB)
+    var anhMoi = Array.isArray(yc.anh) ? yc.anh.slice(0, 20) : null, duong = null;
     if (anhMoi && anhMoi.length) {
       duong = [];
       for (var i = 0; i < anhMoi.length; i++) {
@@ -725,7 +730,10 @@ var API = {
           if (daBo_(g.ma_giao, h.ma_hs)) return { trang_thai: 'da_bo' };
           var kq = doc_('KetQua').filter(function (r) { return r.ma_giao === g.ma_giao && r.ma_hs === h.ma_hs; });
           if (!kq.length) return { trang_thai: (ngay_(g.han_nop) && ngay_(g.han_nop) < hom) ? 'qua_han' : 'chua_lam' };
-          return { trang_thai: 'da_lam', luot: kq.length, phan_tram_dau: pt_(kq[0]), phan_tram_cao: maxPt_(kq), thoi_gian_giay: Number(kq[0].thoi_gian_giay) || 0, ghi_chu: kq[kq.length - 1].ghi_chu || '', luc: kq[kq.length - 1].thoi_diem, so_anh: ds_(kq[kq.length - 1].anh).length };
+          var tu = kq.filter(function (r) { return !laThay_(r); }), th = kq.filter(laThay_).pop();
+          if (!tu.length) return { trang_thai: 'da_lam', thay_nhap: true, ghi_chu_thay: th.ghi_chu || '', luot: 0, phan_tram_dau: null, phan_tram_cao: pt_(th), thoi_gian_giay: 0, ghi_chu: '', luc: th.thoi_diem, so_anh: 0 };
+          kq = tu.concat(th ? [th] : []);
+          return { trang_thai: 'da_lam', thay_nhap: !!th, ghi_chu_thay: th ? th.ghi_chu || '' : '', luot: tu.length, phan_tram_dau: pt_(tu[0]), phan_tram_cao: maxPt_(kq), thoi_gian_giay: Number(tu[0].thoi_gian_giay) || 0, ghi_chu: tu[tu.length - 1].ghi_chu || '', luc: tu[tu.length - 1].thoi_diem, so_anh: ds_(tu[tu.length - 1].anh).length };
         }) };
       })
     };
@@ -833,11 +841,129 @@ var API = {
     var hs = hocSinhLop_(g.ma_lop).filter(function (h) { return apDung_(g, h.ma_hs) && !daBo_(g.ma_giao, h.ma_hs); });
     var ds = [];
     for (var i = 0; i < hs.length; i++) {
-      var h = hs[i], kq = doc_('KetQua').filter(function (r) { return r.ma_giao === g.ma_giao && r.ma_hs === h.ma_hs; }), cuoi = kq[kq.length - 1];
+      var h = hs[i], kq = doc_('KetQua').filter(function (r) { return r.ma_giao === g.ma_giao && r.ma_hs === h.ma_hs; }), tu = kq.filter(function (r) { return !laThay_(r); }), cuoi = tu[tu.length - 1] || kq[kq.length - 1];
       ds.push({ ma_hs: h.ma_hs, ten: h.ten_goi || h.ho_ten, da_lam: !!cuoi, luc: cuoi ? cuoi.thoi_diem : '', ghi_chu: cuoi ? cuoi.ghi_chu : '', phan_tram: cuoi ? maxPt_(kq) : null,
         anh: cuoi && cuoi.anh ? await nen.linkAnh(ds_(cuoi.anh)) : [] });
     }
     return { bai: moTaBai_(g), hoc_sinh: ds };
+  },
+  // ---------- Sửa bài đã giao ----------
+  gvChiTietBai: function (yc) {
+    docToken_(yc.token, 'gv');
+    var g = doc_('BaiGiao').filter(function (x) { return x.ma_giao === yc.ma_giao && x.trang_thai !== 'xoa'; })[0];
+    if (!g) loi_('Không thấy bài');
+    var o = moTaBai_(g); o.noi_dung = String(g.noi_dung || ''); o.hoc_sinh = ds_(g.hoc_sinh);
+    o.bai_web = laBaiWeb_(g.link) && !laTrang_(g);
+    if (laTrang_(g)) o.bai = doc_('BaiGiao').filter(function (x) { return x.thuoc_trang === g.ma_giao && x.trang_thai !== 'xoa'; }).map(function (x) {
+      var m = moTaBai_(x); m.so_kq = doc_('KetQua').filter(function (r) { return r.ma_giao === x.ma_giao; }).length; return m;
+    });
+    return o;
+  },
+  gvSuaBai: async function (yc) {
+    docToken_(yc.token, 'gv');
+    var g = doc_('BaiGiao').filter(function (x) { return x.ma_giao === yc.ma_giao && x.trang_thai !== 'xoa'; })[0];
+    if (!g) loi_('Không thấy bài');
+    var lop = lopTheoMa_(g.ma_lop) || {};
+    var ten = String(yc.ten_bai == null ? g.ten_bai : yc.ten_bai).trim();
+    if (!ten) loi_('Chưa có tên bài');
+    var ngayBuoi = yc.ngay_buoi || ngay_(g.ngay_buoi) || homNay_();
+    var taiLieu = laTrang_(g) && !doc_('BaiGiao').some(function (x) { return x.thuoc_trang === g.ma_giao && x.trang_thai !== 'xoa'; }) && !(yc.bai || []).length;
+    var han = yc.han_nop === undefined ? ngay_(g.han_nop) : (yc.han_nop || (taiLieu ? '' : hanMacDinh_(lop, ngayBuoi)));
+    var doi = { ten_bai: ten, ngay_buoi: ngayBuoi, han_nop: han };
+    if (yc.nhan !== undefined && !laTrang_(g)) doi.nhan = String(yc.nhan || '');
+    if (yc.loi_dan !== undefined) doi.loi_dan = String(yc.loi_dan || '');
+    var noiDung = yc.noi_dung === undefined ? null : String(yc.noi_dung || '');
+    if (noiDung !== null && noiDung.length > 45000) loi_('Nội dung quá dài (tối đa khoảng 45.000 ký tự)');
+    if (yc.file_html) { // thay file bài: ghi đè đúng link cũ
+      if (!laBaiWeb_(g.link)) loi_('Bài này không phải file trên web, không thay file được');
+      kiemChuanBai_(yc.file_html);
+      var ma = String(g.link).replace(/\/+$/, '').split('/bai/').pop().split('/')[0];
+      await dayLenGithub_(ma, yc.file_html, true);
+    } else if (yc.link !== undefined && !laTrang_(g)) {
+      var link = String(yc.link || '').trim();
+      if (link && !/^https?:\/\//.test(link)) loi_('Link phải bắt đầu bằng https://');
+      if (link !== g.link) {
+        doi.link = link; doi.ma_bai = chuanLink_(link) || g.ma_bai;
+        if (!String(g.noi_dung || '') && link) doi.cach_cham = laBaiWeb_(link) ? 'web' : 'danh_dau';
+      }
+    }
+    var themMoi = [], boDi = [];
+    if (laTrang_(g)) {
+      var con = doc_('BaiGiao').filter(function (x) { return x.thuoc_trang === g.ma_giao && x.trang_thai !== 'xoa'; });
+      var ds = Array.isArray(yc.bai) ? yc.bai : [];
+      if (con.length + ds.length > 15) loi_('Một trang tối đa 15 bài');
+      ds.forEach(function (b, i) {
+        if (!String(b.ten_bai || '').trim()) loi_('Bài mới thứ ' + (i + 1) + ' chưa có tên');
+        if (b.file_html) { try { kiemChuanBai_(b.file_html); } catch (e) { loi_('Bài "' + b.ten_bai + '": ' + e.message); } }
+        else if (!/^https?:\/\//.test(String(b.link || '').trim())) loi_('Bài "' + b.ten_bai + '" chưa có link hoặc file');
+      });
+      if (noiDung !== null) { // khối bài con bị xoá khỏi nội dung thì bỏ bài con đó
+        con.forEach(function (x) { if (noiDung.indexOf('data-bai="' + x.ma_giao + '"') < 0) boDi.push(x); });
+      }
+      for (var k = 0; k < ds.length; k++) {
+        var b0 = ds[k], link0 = String(b0.link || '').trim(), mb0 = '';
+        if (b0.file_html) {
+          mb0 = String(b0.ma_bai || '').toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '');
+          if (!mb0) loi_('Bài "' + b0.ten_bai + '" chưa có phần cuối của link');
+          link0 = await dayLenGithub_(mb0, b0.file_html, b0.ghi_de === true);
+        }
+        var c = { ma_giao: maMoi_('g'), ma_bai: mb0 || chuanLink_(link0), ten_bai: String(b0.ten_bai).trim(), link: link0, nhan: b0.nhan || '', ma_lop: g.ma_lop, hoc_sinh: g.hoc_sinh,
+          ngay_buoi: ngayBuoi, han_nop: han, cach_cham: (b0.file_html || laBaiWeb_(link0)) ? 'web' : 'danh_dau', loi_dan: '', ngay_tao: bayGio_(), trang_thai: 'dang_giao', noi_dung: '', thuoc_trang: g.ma_giao };
+        if (noiDung !== null) noiDung = noiDung.split('data-bai="' + String(b0.tam || '').replace(/[^a-z0-9]/gi, '') + '"').join('data-bai="' + c.ma_giao + '"');
+        themMoi.push(c);
+      }
+      boDi.forEach(function (x) { sua_('BaiGiao', x._dong, { trang_thai: 'xoa' }); });
+      con.filter(function (x) { return boDi.indexOf(x) < 0; }).forEach(function (x) { // bài con theo ngày, hạn của trang
+        if (ngay_(x.ngay_buoi) !== ngayBuoi || ngay_(x.han_nop) !== han) sua_('BaiGiao', x._dong, { ngay_buoi: ngayBuoi, han_nop: han });
+      });
+      themNhieu_('BaiGiao', themMoi);
+      if (!taiLieu && !con.length && !themMoi.length) { /* trang tài liệu */ }
+    }
+    if (noiDung !== null && (laTrang_(g) || String(g.noi_dung || ''))) {
+      if (!laTrang_(g) && !noiDung.replace(/<[^>]*>/g, '').trim()) loi_('Chưa có nội dung');
+      doi.noi_dung = noiDung;
+    }
+    sua_('BaiGiao', g._dong, doi);
+    var r = moTaBai_(g); r.them = themMoi.length; r.bo = boDi.length;
+    return r;
+  },
+
+  // ---------- Thầy nhập điểm cho em (làm ngoài, link lỗi...) ----------
+  gvNhapDiem: function (yc) {
+    docToken_(yc.token, 'gv');
+    var g = doc_('BaiGiao').filter(function (x) { return x.ma_giao === yc.ma_giao && x.trang_thai !== 'xoa' && !laTrang_(x); })[0];
+    if (!g) loi_('Không thấy bài');
+    if (!doc_('HocSinh').some(function (h) { return h.ma_hs === yc.ma_hs; })) loi_('Không thấy học sinh');
+    var cu = doc_('KetQua').filter(function (r) { return r.ma_giao === g.ma_giao && r.ma_hs === yc.ma_hs && laThay_(r); });
+    cu.forEach(function (r) { xoa_('KetQua', r._dong); });
+    if (yc.xoa) return { ok: true };
+    var gc = String(yc.ghi_chu || '').trim().slice(0, 300), o = { thoi_diem: bayGio_(), ma_giao: g.ma_giao, ma_hs: yc.ma_hs, luot: '', so_cau: 0, thoi_gian_giay: '', ghi_chu: gc, anh: '', nguon: 'gv' };
+    if (yc.phan_tram === '' || yc.phan_tram == null) { o.diem = ''; o.diem_toi_da = ''; o.phan_tram = ''; }
+    else {
+      var diem = Number(String(yc.diem == null ? yc.phan_tram : yc.diem).replace(',', '.')), toiDa = Number(String(yc.diem_toi_da || 100).replace(',', '.'));
+      if (isNaN(diem) || !(toiDa > 0) || diem < 0 || diem > toiDa) loi_('Điểm không hợp lệ');
+      o.diem = diem; o.diem_toi_da = toiDa; o.phan_tram = Math.round(diem / toiDa * 100);
+    }
+    them_('KetQua', o);
+    return { ok: true, phan_tram: o.phan_tram === '' ? null : o.phan_tram };
+  },
+
+  // ---------- Tải tệp đi kèm bài (video, âm thanh, ảnh tách khỏi file bài) ----------
+  gvTaiTep: async function (yc) {
+    docToken_(yc.token, 'gv');
+    var ma = String(yc.ma_bai || '').toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/^-+|-+$/g, '');
+    if (!ma) loi_('Chưa có phần cuối của link bài');
+    var ten = String(yc.ten || '');
+    if (!/^[a-z0-9-]{1,40}\.(mp4|webm|mov|m4a|mp3|wav|ogg|jpg|jpeg|png|gif|webp|svg)$/.test(ten)) loi_('Tên tệp không hợp lệ');
+    var b64 = String(yc.b64 || '');
+    if (!b64 || !/^[A-Za-z0-9+/=]+$/.test(b64.slice(0, 2000))) loi_('Tệp không đọc được');
+    if (b64.length > 34000000) loi_('Tệp ' + ten + ' quá lớn (tối đa khoảng 25 MB một tệp)');
+    if (yc.dau && !yc.ghi_de) { // tệp đầu tiên: kiểm tra link bài đã có chưa
+      var cu = await nen.fetch(ghUrl_('bai/' + ma + '/index.html'), { headers: ghDau_() });
+      if (cu.status === 200) loi_('Đã có bài với link /bai/' + ma + '/. Đổi phần cuối của link, hoặc chọn ghi đè.');
+    }
+    await ghGhi_('bai/' + ma + '/tep/' + ten, b64, 'Thêm tệp ' + ten + ' cho bài ' + ma);
+    return { duong: 'tep/' + ten };
   },
   gvKho: function (yc) {
     docToken_(yc.token, 'gv');
@@ -946,7 +1072,7 @@ function ketQuaThang_(maHs, thang) {
     var bai = giao.map(function (g) {
       var kq = doc_('KetQua').filter(function (r) { return r.ma_giao === g.ma_giao && r.ma_hs === maHs; });
       return { ma_giao: g.ma_giao, ten_bai: g.ten_bai, ngay_buoi: ngay_(g.ngay_buoi), da_lam: kq.length > 0,
-        dau: kq.length ? pt_(kq[0]) : null, cao: maxPt_(kq), so_luot: kq.length };
+        dau: kq.length ? pt_(kq[0]) : null, cao: maxPt_(kq), so_luot: kq.filter(function (r) { return !laThay_(r); }).length, thay_nhap: kq.some(laThay_) };
     });
     var lam = bai.filter(function (b) { return b.da_lam; });
     var coDiem = lam.filter(function (b) { return b.cao !== null; });
@@ -1016,8 +1142,9 @@ function trungBinhLop_(maLop, thang) {
   var giao = doc_('BaiGiao').filter(function (g) { return !laTrang_(g) && g.ma_lop === maLop && g.trang_thai !== 'xoa' && ngay_(g.ngay_buoi).slice(0, 7) === thang; });
   var tong = 0, n = 0;
   giao.forEach(function (g) {
-    var cao = {};
-    doc_('KetQua').forEach(function (r) { var p = pt_(r); if (r.ma_giao === g.ma_giao && p !== null) cao[r.ma_hs] = Math.max(cao[r.ma_hs] == null ? -1 : cao[r.ma_hs], p); });
+    var cao = {}, theoEm = {};
+    doc_('KetQua').forEach(function (r) { if (r.ma_giao === g.ma_giao) (theoEm[r.ma_hs] = theoEm[r.ma_hs] || []).push(r); });
+    Object.keys(theoEm).forEach(function (k) { var p = maxPt_(theoEm[k]); if (p !== null) cao[k] = p; });
     Object.keys(cao).forEach(function (k) { tong += cao[k]; n++; });
   });
   return n ? Math.round(tong / n) : null;
@@ -1026,9 +1153,24 @@ function trungBinhLop_(maLop, thang) {
 // ======================= BÀI CHUẨN & GITHUB =======================
 function kiemChuanBai_(html) {
   html = String(html || '');
-  if (html.length > 900000) loi_('File bài quá lớn (tối đa khoảng 900 KB)');
+  if (html.length > 2500000) loi_('File bài quá lớn (tối đa khoảng 2,5 MB sau khi tách video, ảnh, âm thanh ra file riêng)');
   if (html.indexOf('mrthinh-ket-qua') < 0 || html.indexOf('CHUẨN BÀI MR THINH v1') < 0) loi_('File chưa có đoạn Chuẩn bài Mr Thinh, web sẽ không nhận điểm. Hãy thêm theo lời dặn rồi tải lại.');
   if (!/guiKetQua\s*\(/.test(html.replace(/window\.guiKetQua\s*=/, ''))) loi_('File chưa gọi guiKetQua khi nộp bài');
+}
+function ghUrl_(duong) {
+  var kho = prop_('GITHUB_KHO'); if (!prop_('GITHUB_TOKEN') || !kho || !prop_('WEB_GOC')) loi_('Chưa nối GitHub (thiếu GITHUB_TOKEN, GITHUB_KHO hoặc WEB_GOC). Tạm thời dùng cách Dán link.');
+  return 'https://api.github.com/repos/' + kho + '/contents/' + duong;
+}
+function ghDau_() { return { Authorization: 'Bearer ' + prop_('GITHUB_TOKEN'), Accept: 'application/vnd.github+json', 'User-Agent': 'mrthinh-web' }; }
+// Ghi một tệp (nội dung base64) lên kho, có rồi thì ghi đè
+async function ghGhi_(duong, b64, loiNhan) {
+  var url = ghUrl_(duong), dau = ghDau_();
+  var cu = await nen.fetch(url, { headers: Object.assign({}, dau, { Accept: 'application/vnd.github.object' }) }), sha = null; // kiểu object: tệp trên 1 MB vẫn lấy được sha
+  if (cu.status === 200) sha = (await cu.json()).sha;
+  var than = { message: loiNhan, content: b64 }; if (sha) than.sha = sha;
+  dau['Content-Type'] = 'application/json';
+  var r = await nen.fetch(url, { method: 'PUT', headers: dau, body: JSON.stringify(than) });
+  if (r.status >= 300) loi_('GitHub từ chối (' + r.status + '): ' + (await r.text()).slice(0, 200));
 }
 async function dayLenGithub_(maBai, html, ghiDe) {
   var token = prop_('GITHUB_TOKEN'), kho = prop_('GITHUB_KHO'), web = prop_('WEB_GOC');
@@ -1037,7 +1179,7 @@ async function dayLenGithub_(maBai, html, ghiDe) {
   var url = 'https://api.github.com/repos/' + kho + '/contents/' + duong;
   var dauDe = { Authorization: 'Bearer ' + token, Accept: 'application/vnd.github+json' };
   dauDe['User-Agent'] = 'mrthinh-web';
-  var cu = await nen.fetch(url, { headers: dauDe });
+  var cu = await nen.fetch(url, { headers: Object.assign({}, dauDe, { Accept: 'application/vnd.github.object' }) });
   var sha = null;
   if (cu.status === 200) {
     if (!ghiDe) loi_('Đã có bài với link /bai/' + maBai + '/. Đổi phần cuối của link, hoặc chọn ghi đè.');

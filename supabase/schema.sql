@@ -81,7 +81,8 @@ create table if not exists "KetQua" (
   diem_toi_da text not null default '',
   phan_tram text not null default '',
   thoi_gian_giay text not null default '',
-  so_cau text not null default ''
+  so_cau text not null default '',
+  nguon text not null default ''
 );
 alter table "KetQua" enable row level security;
 create table if not exists "KetQuaCau" (

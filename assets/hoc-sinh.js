@@ -297,24 +297,39 @@
     if (conLai.length) $('#trangND').insertAdjacentHTML('beforeend', conLai.map(theBaiTrang).join(''));
   }
 
-  // Thu nhỏ ảnh trước khi gửi (cạnh dài tối đa 1400px, JPEG), để gửi nhanh và đỡ tốn chỗ
-  function nenAnh(file) {
+  // Thu nhỏ ảnh trước khi gửi (cạnh dài tối đa 1400px, JPEG), để gửi nhanh và đỡ tốn chỗ.
+  // Ảnh HEIC/HEIF (một số máy Samsung, iPhone lưu kiểu này, trình duyệt không mở được) thì đổi sang JPEG trước.
+  var SO_ANH_TOI_DA = 20;
+  function moAnh(blob) {
     return new Promise(function (ok, hong) {
-      var fr = new FileReader();
-      fr.onerror = function () { hong(new Error('Không đọc được ảnh')); };
-      fr.onload = function () {
-        var img = new Image();
-        img.onerror = function () { hong(new Error('File này không phải ảnh')); };
-        img.onload = function () {
-          var k = Math.min(1, 1400 / Math.max(img.width, img.height)), c = document.createElement('canvas');
-          c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
-          var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
-          ok(c.toDataURL('image/jpeg', 0.72));
-        };
-        img.src = fr.result;
-      };
-      fr.readAsDataURL(file);
+      var url = URL.createObjectURL(blob), img = new Image();
+      img.onload = function () { ok({ img: img, url: url }); };
+      img.onerror = function () { URL.revokeObjectURL(url); hong(new Error('khong-mo')); };
+      img.src = url;
     });
+  }
+  var napHeic = null;
+  function heicSangJpeg(file) {
+    if (!napHeic) napHeic = new Promise(function (ok, hong) {
+      var sc = document.createElement('script'); sc.src = 'https://cdn.jsdelivr.net/npm/heic2any@0.0.4/dist/heic2any.min.js';
+      sc.onload = function () { ok(window.heic2any); }; sc.onerror = function () { napHeic = null; hong(new Error('Không tải được bộ đổi ảnh, kiểm tra mạng rồi thử lại')); };
+      document.head.appendChild(sc);
+    });
+    return napHeic.then(function (h) { return h({ blob: file, toType: 'image/jpeg', quality: 0.8 }); }).then(function (r) { return Array.isArray(r) ? r[0] : r; });
+  }
+  async function nenAnh(file) {
+    var mo;
+    try { mo = await moAnh(file); }
+    catch (e) {
+      try { mo = await moAnh(await heicSangJpeg(file)); }
+      catch (e2) { throw new Error('Không mở được ảnh "' + (file.name || '') + '". Em mở ảnh đó lên, chụp màn hình lại rồi gửi ảnh chụp màn hình nhé.'); }
+    }
+    var img = mo.img, w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+    var k = Math.min(1, 1400 / Math.max(w, h)), c = document.createElement('canvas');
+    c.width = Math.max(1, Math.round(w * k)); c.height = Math.max(1, Math.round(h * k));
+    var x = c.getContext('2d'); x.fillStyle = '#fff'; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
+    URL.revokeObjectURL(mo.url);
+    return c.toDataURL('image/jpeg', 0.72);
   }
   // Bài ở trang ngoài (Google Doc, Kahoot, web khác): mở trang đó, làm xong chụp màn hình gửi lên, bấm Nộp bài
   function veBaiLinkNgoai(b, luot, quay, anhCu) {
@@ -326,21 +341,30 @@
       '<div class="the" style="max-width:640px;display:flex;flex-direction:column;gap:12px">' +
       (b.link ? '<p style="margin:0;font-weight:800">Bước 1. Mở bài và làm</p><a class="nut chinh" href="' + esc(b.link) + '" target="_blank" rel="noopener" style="align-self:flex-start">Mở bài →</a>' : '<p style="margin:0;font-weight:800">Bước 1. Làm bài theo lời thầy ở trên</p>') +
       '<p style="margin:6px 0 0;font-weight:800">Bước 2. Chụp ảnh bài làm (vở, bài chép) hoặc màn hình kết quả rồi gửi lên' + (b.link ? '' : ' (nếu thầy yêu cầu)') + '</p>' +
-      '<label class="nut" style="align-self:flex-start;cursor:pointer">📷 Chọn ảnh (tối đa 4)<input type="file" id="chonAnh" accept="image/*" multiple hidden></label>' +
+      '<label class="nut" style="align-self:flex-start;cursor:pointer">📷 Chọn ảnh<input type="file" id="chonAnh" accept="image/*,.heic,.heif" multiple hidden></label>' +
+      '<p class="nhan-nho" style="margin:-4px 0 0">Chọn được nhiều lần, tối đa ' + SO_ANH_TOI_DA + ' ảnh. Bấm × trên ảnh để bỏ.</p>' +
+      '<div id="anhSeNop" class="luoi-anh"></div>' +
       '<div id="xemAnh" class="luoi-anh">' + (anhCu || []).map(function (u) { return '<a href="' + esc(u) + '" target="_blank" rel="noopener"><img src="' + esc(u) + '" alt="Ảnh đã nộp"></a>'; }).join('') + '</div>' +
-      (anhCu && anhCu.length ? '<p class="nhan-nho" style="margin:-4px 0 0">Ảnh em đã nộp. Chọn ảnh mới thì ảnh cũ được thay.</p>' : '') +
+      (anhCu && anhCu.length ? '<p class="nhan-nho" style="margin:-4px 0 0">Trên là ảnh em đã nộp. Nộp lại có ảnh mới thì các ảnh cũ được thay bằng ảnh mới.</p>' : '') +
       '<label class="nhan-o">Ghi chú hoặc link bài làm (nếu có)<textarea class="o-nhap" id="ghiChuBai" rows="2" style="min-height:56px;padding:10px;font-family:inherit" placeholder="Không có thì để trống">' + esc(gc) + '</textarea></label>' +
       '<p style="margin:6px 0 0;font-weight:800">Bước 3. Nộp bài</p>' +
       '<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><button class="nut chinh" id="nutXong">' + (xong ? 'Nộp lại' : 'Nộp bài') + '</button>' +
       (xong ? '<span class="vien-tron vt-xanh">Em đã nộp bài này</span>' : '') + '</div></div>';
+    function veAnhMoi() {
+      $('#anhSeNop').innerHTML = anhMoi.map(function (u, i) { return '<span class="anh-chon"><img src="' + u + '" alt="Ảnh sẽ nộp ' + (i + 1) + '"><button type="button" data-boanh="' + i + '" aria-label="Bỏ ảnh ' + (i + 1) + '">×</button></span>'; }).join('');
+    }
+    $('#anhSeNop').addEventListener('click', function (e) { var b2 = e.target.closest('[data-boanh]'); if (!b2) return; anhMoi.splice(Number(b2.dataset.boanh), 1); veAnhMoi(); });
     $('#chonAnh').onchange = async function () {
-      var f = [].slice.call(this.files || [], 0, 4), xem = $('#xemAnh');
+      var inp = this, f = [].slice.call(inp.files || []);
       if (!f.length) return;
-      xem.innerHTML = '<p class="nhan-nho">Đang chuẩn bị ảnh...</p>';
-      try { anhMoi = []; for (var i = 0; i < f.length; i++) anhMoi.push(await nenAnh(f[i])); }
-      catch (e) { anhMoi = []; MT.thongBao(e.message, 'xau'); }
-      xem.innerHTML = anhMoi.map(function (u) { return '<img src="' + u + '" alt="Ảnh sẽ nộp">'; }).join('');
-      if (this.files.length > 4) MT.thongBao('Chỉ lấy 4 ảnh đầu', 'xau');
+      var cho = SO_ANH_TOI_DA - anhMoi.length;
+      if (f.length > cho) { MT.thongBao(cho > 0 ? 'Chỉ lấy thêm ' + cho + ' ảnh (tối đa ' + SO_ANH_TOI_DA + ')' : 'Đã đủ ' + SO_ANH_TOI_DA + ' ảnh', 'xau'); f = f.slice(0, Math.max(0, cho)); }
+      $('#anhSeNop').insertAdjacentHTML('beforeend', '<p class="nhan-nho" id="dangAnh">Đang chuẩn bị ảnh...</p>');
+      var loi = 0;
+      for (var i = 0; i < f.length; i++) {
+        try { anhMoi.push(await nenAnh(f[i])); } catch (e) { loi++; MT.thongBao(e.message, 'xau'); }
+      }
+      inp.value = ''; veAnhMoi();
     };
     var nut = $('#nutXong');
     nut.onclick = async function () {

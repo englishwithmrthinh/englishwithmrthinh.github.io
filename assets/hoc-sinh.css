@@ -139,3 +139,5 @@
 
 .luoi-anh{display:flex;flex-wrap:wrap;gap:8px}
 .luoi-anh img{width:96px;height:96px;object-fit:cover;border-radius:12px;border:2px solid var(--vien);background:#fff}
+.anh-chon{position:relative;display:inline-block}
+.anh-chon button{position:absolute;top:-6px;right:-6px;width:26px;height:26px;border-radius:50%;border:2px solid var(--vien);background:#fff;font-weight:900;font-size:15px;line-height:1;cursor:pointer;padding:0}

@@ -9,7 +9,7 @@ function taoMoiTruong(opts = {}) {
   const tao = new Function('nen', src + '\nreturn { xuLy: xuLy, chay: function (c) { napBang_(nen.nap(Object.keys(BANG))); var k = eval(c); var g = _ghi; _ghi = []; nen.ghi(g.map(function (x) { if (x.loai !== "them") return x; var h = Object.assign({}, x.hang); delete h._dong; return { loai: "them", ten: x.ten, hang: h }; })); return k; }, BANG: BANG };');
   const db = {}, soId = {};
   const props = Object.assign({ KHOA_BI_MAT: 'khoa-thu-' + Math.random() }, opts.props || {});
-  const github = {}, fetches = [], anh = {};
+  const github = {}, githubTho = {}, fetches = [], anh = {};
   const nen = {
     nap: (ds) => Object.fromEntries(ds.map(t => [t, (db[t] || []).map(r => Object.assign({}, r))])),
     ghi: (thayDoi) => {
@@ -33,7 +33,8 @@ function taoMoiTruong(opts = {}) {
       fetches.push({ url, o });
       const path = url.split('/contents/')[1];
       if ((o.method || 'GET') === 'GET') return { status: github[path] ? 200 : 404, json: () => ({ sha: 'abc' }), text: () => '' };
-      github[path] = Buffer.from(JSON.parse(o.body).content, 'base64').toString('utf8');
+      githubTho[path] = Buffer.from(JSON.parse(o.body).content, 'base64');
+      github[path] = githubTho[path].toString('utf8');
       return { status: 201, json: () => ({}), text: () => '{}' };
     }
   };
@@ -41,7 +42,7 @@ function taoMoiTruong(opts = {}) {
   // env.sheets.X._data: [tiêu đề, ...dòng] như Sheet, để bài kiểm tra cũ đếm dòng
   const sheets = new Proxy({}, { get: (_, t) => ({ get _data() { return [BANG[t]].concat((db[t] || []).map(r => BANG[t].map(c => r[c]))); } }) });
   return {
-    db, props, github, fetches, sheets, anh,
+    db, props, github, githubTho, fetches, sheets, anh,
     goi: (hanh_dong, du) => tao(nen).xuLy(Object.assign({ hanh_dong }, du || {})),
     chay: (code) => tao(nen).chay(code)
   };
