@@ -246,25 +246,83 @@
     nd.innerHTML = '<div class="thanh-lam"><div style="display:flex;align-items:center;gap:12px;min-width:0">' +
       '<a class="nut nho" href="' + quay + '" aria-label="Quay lại">←</a><div style="min-width:0"><h1 style="font-size:18px">' + esc(b.ten_bai) + '</h1>' +
       '<p class="nhan-nho">Hạn ' + esc(MT.hanChu(b.han_nop)) + (luot.length ? ', đã làm ' + luot.length + ' lần, cao nhất ' + Math.max.apply(null, luot.map(function (x) { return x.phan_tram; })) + '%' : '') + '</p></div></div>' +
-      '<span style="display:flex;flex-wrap:wrap;align-items:center;gap:8px"><span class="trang-thai-bai vt-xam" id="ttBai">Đang mở bài...</span><a class="nut nho" href="' + esc(b.link) + '" target="_blank" rel="noopener">Mở ở tab mới</a></span></div>' +
+      '<span style="display:flex;flex-wrap:wrap;align-items:center;gap:8px"><span class="trang-thai-bai vt-xam" id="ttBai">Đang mở bài...</span>' +
+      '<button type="button" class="nut nho vang an" id="nutDung">⏸ Tạm dừng</button>' +
+      '<a class="nut nho" href="' + esc(b.link) + '" target="_blank" rel="noopener">Mở ở tab mới</a></span></div>' +
       (b.loi_dan ? '<p class="the" style="padding:10px 14px;margin:0 0 10px;background:var(--vang-nen);border-color:#E3C879;font-weight:700">Thầy dặn: ' + esc(b.loi_dan) + '</p>' : '') +
-      '<iframe class="khung-bai" id="khungBai" title="' + esc(b.ten_bai) + '" src="' + esc(b.link) + '" sandbox="allow-scripts allow-forms allow-popups allow-modals allow-downloads" allow="autoplay; microphone"></iframe>';
-    var khung = $('#khungBai'), tt = $('#ttBai'), chuan = false;
-    function datTT(chu, kieu) { tt.textContent = chu; tt.className = 'trang-thai-bai ' + kieu; }
+      '<div class="boc-khung"><iframe class="khung-bai" id="khungBai" title="' + esc(b.ten_bai) + '" src="' + esc(b.link) + '" sandbox="allow-scripts allow-forms allow-popups allow-modals allow-downloads" allow="autoplay; microphone"></iframe><div class="lop-phu an" id="lopPhu"></div></div>';
+    var khung = $('#khungBai'), cuaSo = khung.contentWindow, tt = $('#ttBai'), chuan = false, kieu = 'luyen_tap', daHoi = false;
+    var tienDo = r.tien_do, dangLuu = null, choLuu = null, choDung = false;
+    function datTT(chu, kieuTT) { tt.textContent = chu; tt.className = 'trang-thai-bai ' + kieuTT; }
+    function guiBai(m) { try { cuaSo.postMessage(m, '*'); } catch (e) {} }
+    function phu(html) { var l = $('#lopPhu'); if (!l) return; l.innerHTML = html ? '<div class="the hop-phu">' + html + '</div>' : ''; l.classList.toggle('an', !html); }
     // Chỉ báo "chưa tự lưu điểm" khi bài đã tải xong hẳn mà vẫn không báo sẵn sàng (bài nặng tải lâu thì không báo nhầm)
     khung.addEventListener('load', function () { setTimeout(function () { if (!chuan && $('#khungBai') === khung) datTT('Bài này chưa tự lưu điểm: làm xong em chụp màn hình gửi thầy', 'vt-vang'); }, 4000); });
+    // Lưu bài làm dở lên máy chủ: mỗi lúc một yêu cầu, bản mới nhất thắng
+    function luuTienDo(m) {
+      choLuu = m; if (dangLuu) return dangLuu;
+      dangLuu = (async function () {
+        while (choLuu) {
+          var x = choLuu; choLuu = null;
+          try { await MT.goi('hsLuuTienDo', { ma_giao: maGiao, du_lieu: x.du_lieu, bat_dau: x.bat_dau, da_lam_giay: x.da_lam_giay, roi_tab: x.roi_tab }, VAI); tienDo = x; } catch (e) {}
+        }
+        dangLuu = null;
+      })();
+      return dangLuu;
+    }
+    function napLai() { guiBai({ loai: 'mrthinh-nap-tien-do', du_lieu: tienDo.du_lieu, bat_dau: tienDo.bat_dau, da_lam_giay: tienDo.da_lam_giay, roi_tab: tienDo.roi_tab }); }
+    function hoiLamTiep() {
+      var luc = String(tienDo.luc || '');
+      phu('<h2 style="font-size:18px;color:var(--tim);margin:0">Em đang làm dở bài này</h2>' +
+        '<p style="margin:0;font-weight:700">Lưu lúc ' + esc(luc.slice(11, 16)) + ' ngày ' + esc(MT.ngayNgan(luc.slice(0, 10))) + '. Em muốn làm tiếp hay làm lại từ đầu?</p>' +
+        '<div style="display:flex;flex-wrap:wrap;gap:8px"><button type="button" class="nut chinh" id="lamTiep">Làm tiếp chỗ cũ</button><button type="button" class="nut" id="lamLai">Làm lại từ đầu</button></div>');
+      $('#lamTiep').onclick = function () { phu(''); napLai(); };
+      $('#lamLai').onclick = function () { phu(''); tienDo = null; MT.goi('hsXoaTienDo', { ma_giao: maGiao }, VAI).catch(function () {}); };
+    }
+    $('#nutDung').onclick = function () { choDung = true; this.disabled = true; this.textContent = 'Đang lưu...'; guiBai({ loai: 'mrthinh-tam-dung' }); };
     if (ngheBai) window.removeEventListener('message', ngheBai);
     ngheBai = async function (e) {
-      if (!khung.isConnected || e.source !== khung.contentWindow) return;
+      if (e.source !== cuaSo) return;
       var g = e.data || {};
-      if (g.loai === 'mrthinh-san-sang') { chuan = true; datTT('Làm xong bấm Nộp bài, web tự lưu điểm', 'vt-xanh'); }
+      if (g.loai === 'mrthinh-san-sang') {
+        chuan = true; kieu = g.kieu === 'kiem_tra' ? 'kiem_tra' : 'luyen_tap';
+        datTT(kieu === 'kiem_tra' ? 'Bài kiểm tra: làm xong bấm Nộp bài, web tự lưu điểm' : 'Làm xong bấm Nộp bài, web tự lưu điểm', 'vt-xanh');
+        var nutDung = $('#nutDung');
+        if (nutDung) { nutDung.classList.toggle('an', !(g.co_tien_do && kieu === 'luyen_tap')); nutDung.disabled = false; nutDung.textContent = '⏸ Tạm dừng'; }
+        if (g.co_tien_do && tienDo && !daHoi) {
+          daHoi = true;
+          if (kieu === 'kiem_tra') { napLai(); MT.thongBao('Bài kiểm tra: mở lại chỗ em đang làm, thời gian vẫn tính tiếp', 'tot'); }
+          else hoiLamTiep();
+        }
+      }
+      if (g.loai === 'mrthinh-tien-do' && typeof g.du_lieu === 'string') {
+        await luuTienDo(g);
+      }
+      if (g.loai === 'mrthinh-da-nap') MT.thongBao('Đã mở lại chỗ em đang làm', 'tot');
+      if (g.loai === 'mrthinh-tien-do-loi') {
+        tienDo = null; MT.goi('hsXoaTienDo', { ma_giao: maGiao }, VAI).catch(function () {});
+        MT.thongBao('Không mở lại được chỗ cũ, em làm lại từ đầu nhé', 'xau');
+      }
+      if (g.loai === 'mrthinh-da-tam-dung' && choDung) {
+        choDung = false;
+        if (dangLuu) await dangLuu;
+        var nd2 = $('#nutDung'); if (nd2) { nd2.disabled = false; nd2.textContent = '⏸ Tạm dừng'; }
+        phu('<h2 style="font-size:18px;color:var(--tim);margin:0">' + (tienDo ? 'Đã lưu chỗ em đang làm' : 'Em chưa làm câu nào để lưu') + '</h2>' +
+          (tienDo ? '<p style="margin:0;font-weight:700">Lần sau mở bài này (máy nào cũng được), em làm tiếp từ chỗ này.</p>' : '') +
+          '<div style="display:flex;flex-wrap:wrap;gap:8px"><a class="nut chinh" href="' + quay + '">Thoát</a><button type="button" class="nut" id="tiepTuc">Làm tiếp bây giờ</button></div>');
+        $('#tiepTuc').onclick = function () { phu(''); };
+      }
       if (g.loai === 'mrthinh-ket-qua') {
         chuan = true; datTT('Đang lưu điểm...', 'vt-xam');
         try {
           var kq = await MT.goi('nopKetQua', { ma_giao: maGiao, ket_qua: g }, VAI);
+          tienDo = null; choLuu = null;
           datTT('Đã lưu lần ' + kq.luot + ': ' + kq.phan_tram + '%', 'vt-xanh');
-          MT.thongBao('Đã lưu điểm lần ' + kq.luot + ': ' + kq.phan_tram + '%', 'tot');
           duLieu = null;
+          phu('<p class="nhan-nho" style="margin:0">Đã lưu điểm lần ' + kq.luot + '</p><p class="so-to" style="margin:0;color:var(--tim)">' + kq.phan_tram + '%</p>' +
+            '<p style="margin:0;font-weight:800">Thầy đã nhận được điểm. Em không cần chụp màn hình gửi thầy nữa.</p>' +
+            '<div style="display:flex;flex-wrap:wrap;gap:8px"><a class="nut chinh" href="' + quay + '">Xong, quay lại</a><button type="button" class="nut" id="xemLai">Xem lại bài</button></div>');
+          $('#xemLai').onclick = function () { phu(''); };
         } catch (err) { datTT('Chưa lưu được điểm: ' + err.message, 'vt-do'); MT.thongBao('Chưa lưu được điểm, em chụp màn hình gửi thầy nhé', 'xau'); }
       }
     };
@@ -332,49 +390,65 @@
     URL.revokeObjectURL(mo.url);
     return c.toDataURL('image/jpeg', 0.72);
   }
-  // Bài ở trang ngoài (Google Doc, Kahoot, web khác): mở trang đó, làm xong chụp màn hình gửi lên, bấm Nộp bài
+  // Trang ngoài không cho nhúng vào web khác: mở ở tab mới
+  function khongNhung(link) {
+    var u; try { u = new URL(link); } catch (e) { return true; }
+    var h = u.hostname.replace(/^www\./, '');
+    if (h === 'docs.google.com') return !/^\/forms\//.test(u.pathname);
+    return /(^|\.)(drive\.google\.com|claude\.ai|facebook\.com|zalo\.me|chat\.zalo\.me|tiktok\.com|instagram\.com|github\.com)$/.test(h);
+  }
+  function linkNhung(link) { // YouTube: đổi sang dạng nhúng được
+    var m = String(link).match(/(?:youtube\.com\/watch\?v=|youtu\.be\/)([\w-]{6,})/);
+    return m ? 'https://www.youtube.com/embed/' + m[1] : link;
+  }
+  // Bài ở trang ngoài hoặc nội dung thầy soạn: làm ngay trong web, ô nộp bài ở bên cạnh
   function veBaiLinkNgoai(b, luot, quay, anhCu) {
     var xong = luot.length > 0, gc = xong ? (luot[luot.length - 1].ghi_chu || '') : '', anhMoi = [];
-    nd.innerHTML = '<p style="margin:16px 0 0"><a href="' + quay + '" style="font-weight:800">← Quay lại</a></p>' +
-      '<section class="tieu-de" style="padding-top:8px"><div><h1 style="font-size:clamp(24px,4vw,34px)">' + esc(b.ten_bai) + '</h1><p>Buổi ' + esc(MT.ngayCoThu(b.ngay_buoi)) + ', hạn ' + esc(MT.hanChu(b.han_nop)) + '</p></div></section>' +
-      (b.loi_dan ? '<p class="the" style="padding:10px 14px;margin:0 0 12px;background:var(--vang-nen);border-color:#E3C879;font-weight:700">Thầy dặn: ' + esc(b.loi_dan) + '</p>' : '') +
-      (b.noi_dung ? '<article class="the noi-dung-bai" style="max-width:820px;margin-bottom:12px">' + MT.veNoiDung(b.noi_dung) + '</article>' : '') +
-      '<div class="the" style="max-width:640px;display:flex;flex-direction:column;gap:12px">' +
-      (b.link ? '<p style="margin:0;font-weight:800">Bước 1. Mở bài và làm</p><a class="nut chinh" href="' + esc(b.link) + '" target="_blank" rel="noopener" style="align-self:flex-start">Mở bài →</a>' : '<p style="margin:0;font-weight:800">Bước 1. Làm bài theo lời thầy ở trên</p>') +
-      '<p style="margin:6px 0 0;font-weight:800">Bước 2. Chụp ảnh bài làm (vở, bài chép) hoặc màn hình kết quả rồi gửi lên' + (b.link ? '' : ' (nếu thầy yêu cầu)') + '</p>' +
-      '<label class="nut" style="align-self:flex-start;cursor:pointer">📷 Chọn ảnh<input type="file" id="chonAnh" accept="image/*,.heic,.heif" multiple hidden></label>' +
-      '<p class="nhan-nho" style="margin:-4px 0 0">Chọn được nhiều lần, tối đa ' + SO_ANH_TOI_DA + ' ảnh. Bấm × trên ảnh để bỏ.</p>' +
-      '<div id="anhSeNop" class="luoi-anh"></div>' +
-      '<div id="xemAnh" class="luoi-anh">' + (anhCu || []).map(function (u) { return '<a href="' + esc(u) + '" target="_blank" rel="noopener"><img src="' + esc(u) + '" alt="Ảnh đã nộp"></a>'; }).join('') + '</div>' +
-      (anhCu && anhCu.length ? '<p class="nhan-nho" style="margin:-4px 0 0">Trên là ảnh em đã nộp. Nộp lại có ảnh mới thì các ảnh cũ được thay bằng ảnh mới.</p>' : '') +
-      '<label class="nhan-o">Ghi chú hoặc link bài làm (nếu có)<textarea class="o-nhap" id="ghiChuBai" rows="2" style="min-height:56px;padding:10px;font-family:inherit" placeholder="Không có thì để trống">' + esc(gc) + '</textarea></label>' +
-      '<p style="margin:6px 0 0;font-weight:800">Bước 3. Nộp bài</p>' +
-      '<div style="display:flex;flex-wrap:wrap;gap:10px;align-items:center"><button class="nut chinh" id="nutXong">' + (xong ? 'Nộp lại' : 'Nộp bài') + '</button>' +
-      (xong ? '<span class="vien-tron vt-xanh">Em đã nộp bài này</span>' : '') + '</div></div>';
+    var canAnh = b.nop_anh !== 'khong', nhung = b.link && !khongNhung(b.link);
+    var panel = '<aside class="o-nop" id="oNop"><button type="button" class="nut-mo-nop" id="moNop" aria-expanded="false">' + (xong ? '✓ Em đã nộp bài này' : (canAnh ? 'Nộp bài (gửi ảnh) ▲' : 'Em làm xong rồi ▲')) + '</button>' +
+      '<div class="o-nop-trong">' +
+      (canAnh ? '<p style="margin:0;font-weight:800">Gửi ảnh bài làm</p><p class="nhan-nho" style="margin:0">Chụp vở hoặc màn hình kết quả. Tối đa ' + SO_ANH_TOI_DA + ' ảnh, chọn nhiều lần được.</p>' +
+        '<label class="nut" style="align-self:flex-start;cursor:pointer">📷 Chọn ảnh<input type="file" id="chonAnh" accept="image/*,.heic,.heif" multiple hidden></label>' +
+        '<div id="anhSeNop" class="luoi-anh"></div>' +
+        ((anhCu || []).length ? '<p class="nhan-nho" style="margin:0">Ảnh em đã nộp (nộp lại có ảnh mới thì thay):</p><div class="luoi-anh">' + anhCu.map(function (u) { return '<a href="' + esc(u) + '" target="_blank" rel="noopener"><img src="' + esc(u) + '" alt="Ảnh đã nộp"></a>'; }).join('') + '</div>' : '')
+        : '<p style="margin:0;font-weight:800">Làm xong bài thì bấm nút dưới đây.</p>') +
+      '<label class="nhan-o">Ghi chú cho thầy (không bắt buộc)<textarea class="o-nhap" id="ghiChuBai" rows="2" style="min-height:52px;padding:10px;font-family:inherit">' + esc(gc) + '</textarea></label>' +
+      '<button class="nut chinh" id="nutXong">' + (xong ? (canAnh ? 'Nộp lại' : 'Báo lại đã làm xong') : (canAnh ? 'Nộp bài' : 'Em làm xong rồi')) + '</button>' +
+      (xong ? '<span class="vien-tron vt-xanh" style="align-self:flex-start">Em đã nộp bài này</span>' : '') + '</div></aside>';
+    var chinh = (b.noi_dung ? '<article class="the noi-dung-bai" style="margin-bottom:10px">' + MT.veNoiDung(b.noi_dung) + '</article>' : '') +
+      (b.link ? (nhung ? '<iframe class="khung-bai khung-ngoai" title="' + esc(b.ten_bai) + '" src="' + esc(linkNhung(b.link)) + '" sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-modals allow-downloads" allow="autoplay; microphone; fullscreen" referrerpolicy="no-referrer-when-downgrade"></iframe>' +
+          '<p class="nhan-nho" style="margin:6px 0 0">Bài không hiện? <a href="' + esc(b.link) + '" target="_blank" rel="noopener" style="font-weight:800">Mở ở tab mới</a>, làm xong quay lại đây nộp bài.</p>'
+        : '<div class="the" style="display:flex;flex-direction:column;gap:10px;align-items:flex-start"><p style="margin:0;font-weight:800">Trang bài này không mở được ngay trong web.</p><a class="nut chinh" href="' + esc(b.link) + '" target="_blank" rel="noopener">Mở bài ở tab mới →</a><p class="nhan-nho" style="margin:0">Làm xong quay lại đây nộp bài.</p></div>') : '');
+    nd.innerHTML = '<div class="thanh-lam"><div style="display:flex;align-items:center;gap:12px;min-width:0">' +
+      '<a class="nut nho" href="' + quay + '" aria-label="Quay lại">←</a><div style="min-width:0"><h1 style="font-size:18px">' + esc(b.ten_bai) + '</h1>' +
+      '<p class="nhan-nho">Hạn ' + esc(MT.hanChu(b.han_nop)) + (xong ? ', em đã nộp' : '') + '</p></div></div>' +
+      (b.link && nhung ? '<a class="nut nho" href="' + esc(b.link) + '" target="_blank" rel="noopener">Mở ở tab mới</a>' : '') + '</div>' +
+      (b.loi_dan ? '<p class="the" style="padding:10px 14px;margin:0 0 10px;background:var(--vang-nen);border-color:#E3C879;font-weight:700">Thầy dặn: ' + esc(b.loi_dan) + '</p>' : '') +
+      '<div class="lam-ngoai' + (b.link && nhung ? ' co-khung' : '') + '"><div class="lam-ngoai-chinh">' + chinh + '</div>' + panel + '</div>';
+    $('#moNop').onclick = function () { var o = $('#oNop'), mo = !o.classList.contains('mo'); o.classList.toggle('mo', mo); this.setAttribute('aria-expanded', mo); };
     function veAnhMoi() {
       $('#anhSeNop').innerHTML = anhMoi.map(function (u, i) { return '<span class="anh-chon"><img src="' + u + '" alt="Ảnh sẽ nộp ' + (i + 1) + '"><button type="button" data-boanh="' + i + '" aria-label="Bỏ ảnh ' + (i + 1) + '">×</button></span>'; }).join('');
     }
-    $('#anhSeNop').addEventListener('click', function (e) { var b2 = e.target.closest('[data-boanh]'); if (!b2) return; anhMoi.splice(Number(b2.dataset.boanh), 1); veAnhMoi(); });
-    $('#chonAnh').onchange = async function () {
-      var inp = this, f = [].slice.call(inp.files || []);
-      if (!f.length) return;
-      var cho = SO_ANH_TOI_DA - anhMoi.length;
-      if (f.length > cho) { MT.thongBao(cho > 0 ? 'Chỉ lấy thêm ' + cho + ' ảnh (tối đa ' + SO_ANH_TOI_DA + ')' : 'Đã đủ ' + SO_ANH_TOI_DA + ' ảnh', 'xau'); f = f.slice(0, Math.max(0, cho)); }
-      $('#anhSeNop').insertAdjacentHTML('beforeend', '<p class="nhan-nho" id="dangAnh">Đang chuẩn bị ảnh...</p>');
-      var loi = 0;
-      for (var i = 0; i < f.length; i++) {
-        try { anhMoi.push(await nenAnh(f[i])); } catch (e) { loi++; MT.thongBao(e.message, 'xau'); }
-      }
-      inp.value = ''; veAnhMoi();
-    };
+    if (canAnh) {
+      $('#anhSeNop').addEventListener('click', function (e) { var b2 = e.target.closest('[data-boanh]'); if (!b2) return; anhMoi.splice(Number(b2.dataset.boanh), 1); veAnhMoi(); });
+      $('#chonAnh').onchange = async function () {
+        var inp = this, f = [].slice.call(inp.files || []);
+        if (!f.length) return;
+        var cho = SO_ANH_TOI_DA - anhMoi.length;
+        if (f.length > cho) { MT.thongBao(cho > 0 ? 'Chỉ lấy thêm ' + cho + ' ảnh (tối đa ' + SO_ANH_TOI_DA + ')' : 'Đã đủ ' + SO_ANH_TOI_DA + ' ảnh', 'xau'); f = f.slice(0, Math.max(0, cho)); }
+        $('#anhSeNop').insertAdjacentHTML('beforeend', '<p class="nhan-nho">Đang chuẩn bị ảnh...</p>');
+        for (var i = 0; i < f.length; i++) { try { anhMoi.push(await nenAnh(f[i])); } catch (e) { MT.thongBao(e.message, 'xau'); } }
+        inp.value = ''; veAnhMoi();
+      };
+    }
     var nut = $('#nutXong');
     nut.onclick = async function () {
-      if (b.link && !anhMoi.length && !(anhCu && anhCu.length) && !$('#ghiChuBai').value.trim()) { MT.thongBao('Em chụp màn hình kết quả rồi chọn ảnh trước khi nộp nhé', 'xau'); return; }
-      nut.disabled = true; nut.textContent = anhMoi.length ? 'Đang gửi ảnh...' : 'Đang nộp...';
+      if (canAnh && !anhMoi.length && !(anhCu && anhCu.length) && !$('#ghiChuBai').value.trim()) { MT.thongBao('Em chọn ảnh bài làm trước khi nộp nhé', 'xau'); return; }
+      var cu = nut.textContent; nut.disabled = true; nut.textContent = anhMoi.length ? 'Đang gửi ảnh...' : 'Đang nộp...';
       try {
         var yc = { ma_giao: b.ma_giao, ghi_chu: $('#ghiChuBai').value }; if (anhMoi.length) yc.anh = anhMoi;
         await MT.goi('hsDanhDauXong', yc, VAI); duLieu = null; MT.thongBao('Giỏi lắm! Đã nộp bài cho thầy', 'tot'); veLamBai(b.ma_giao);
-      } catch (e) { nut.disabled = false; nut.textContent = xong ? 'Nộp lại' : 'Nộp bài'; MT.thongBao(e.message, 'xau'); }
+      } catch (e) { nut.disabled = false; nut.textContent = cu; MT.thongBao(e.message, 'xau'); }
     };
   }
 

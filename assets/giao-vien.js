@@ -122,7 +122,7 @@
         if (o.trang_thai === 'khong_giao') return '<td style="color:var(--phu)">Không giao</td>';
         if (o.trang_thai === 'da_bo') return '<td><b style="color:var(--phu)">Đã bỏ qua</b><br><button class="nut-chu chi-sua" data-hoan="' + k + '">Hoàn tác</button></td>';
         if (o.trang_thai === 'da_lam' && o.phan_tram_cao == null) return '<td><b style="color:#1F7A55">Đã làm xong</b>' + nhanThay + (o.luc ? '<br><span class="nhan-nho" style="display:inline">' + esc(MT.ngayNgan(String(o.luc).slice(0, 10)) + ' ' + String(o.luc).slice(11, 16)) + '</span>' : '') + (o.ghi_chu ? '<br>' + (/^https?:\/\//.test(o.ghi_chu) ? '<a href="' + esc(o.ghi_chu) + '" target="_blank" rel="noopener" style="font-weight:800">Xem bài nộp</a>' : '<span style="font-size:12px">' + esc(o.ghi_chu) + '</span>') : '') + (o.so_anh ? '<br><button class="nut nho vang" style="min-height:28px;margin-top:3px;font-size:11.5px" data-xemnop="' + esc(b.ma_giao) + '">Xem ' + o.so_anh + ' ảnh</button>' : '') + nutDiem + '</td>';
-        if (o.trang_thai === 'da_lam') return '<td><b style="color:' + (o.phan_tram_cao >= 80 ? '#1F7A55' : o.phan_tram_cao >= 50 ? '#8A5A00' : '#B42318') + '">' + o.phan_tram_cao + '%</b>' + (o.luot > 1 || (o.thay_nhap && o.luot) ? ' <span class="nhan-nho" style="display:inline">lần đầu ' + o.phan_tram_dau + '%</span>' : '') + (o.luot ? '<br><span class="nhan-nho" style="display:inline">' + (o.thoi_gian_giay ? Math.round(o.thoi_gian_giay / 60) + ' phút, ' : '') + o.luot + ' lần</span>' : '') + nhanThay + nutDiem + '</td>';
+        if (o.trang_thai === 'da_lam') return '<td><b style="color:' + (o.phan_tram_cao >= 80 ? '#1F7A55' : o.phan_tram_cao >= 50 ? '#8A5A00' : '#B42318') + '">' + o.phan_tram_cao + '%</b>' + (o.luot > 1 || (o.thay_nhap && o.luot) ? ' <span class="nhan-nho" style="display:inline">lần đầu ' + o.phan_tram_dau + '%</span>' : '') + (o.luot ? '<br><span class="nhan-nho" style="display:inline">' + (o.thoi_gian_giay ? Math.round(o.thoi_gian_giay / 60) + ' phút, ' : '') + o.luot + ' lần</span>' : '') + (o.roi_tab != null ? '<br><span class="nhan-nho" style="display:inline;color:' + (o.roi_tab ? '#B42318' : '#1F7A55') + '">' + (o.roi_tab ? 'Rời trang ' + o.roi_tab + ' lần' : 'Không rời trang') + '</span>' : '') + nhanThay + nutDiem + '</td>';
         return '<td class="o-mau"><b style="color:#B42318">' + (o.trang_thai === 'qua_han' ? 'Chưa làm, quá hạn' : 'Chưa làm') + '</b>' + nutDiem + '</td>';
       }).join('') + '</tr>';
     });
@@ -166,6 +166,7 @@
       '<div id="phanNoiDung" class="an">' + THANH_CONG_CU + '<div class="soan" id="soan" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Nội dung bài" data-goi-y="Viết dặn dò, nội dung bài... Nút Link chèn link tài liệu (học sinh thấy nút Mở). Nút + Bài tập chèn bài phải làm."></div>' +
       '<p class="nhan-nho" style="margin-top:6px">Bấm <b>+ Bài tập</b> để chèn từng bài tập về nhà vào trang (mỗi bài có điểm riêng, chỉ các bài này được tính). Link chèn bằng nút Link là tài liệu đọc thêm, không tính.</p></div>' +
       '<div id="phanLink" class="an"><label class="nhan-o">Link bài<input class="o-nhap" id="gLink" placeholder="https://..."></label><div id="trungLink" style="margin-top:8px"></div></div>' +
+'<label id="phanAnh" class="an" style="display:flex;align-items:center;gap:8px;font-weight:700"><input type="checkbox" id="gCanAnh" checked style="width:18px;height:18px;accent-color:var(--tim)"> Học sinh phải gửi ảnh bài làm khi nộp<span class="nhan-nho" style="font-weight:600">(bỏ tích thì em chỉ bấm "Em làm xong rồi")</span></label>' +
       '<label class="nhan-o">Lời dặn học sinh (không bắt buộc)<textarea class="o-nhap" id="gDan" rows="2"></textarea></label>' +
       '<div id="gLoi" class="loi-hop an"></div>' +
       '<button class="nut chinh" id="gNut" style="align-self:flex-start">Giao bài</button></div>' +
@@ -192,6 +193,7 @@
       $('#dsEm').classList.toggle('an', tt.choAi !== 'tung_em');
       $('#phanLop').classList.toggle('an', tt.choAi === 'tung_em');
       $('#phanFile').classList.toggle('an', tt.cach !== 'file'); $('#phanLink').classList.toggle('an', tt.cach !== 'link'); $('#phanNoiDung').classList.toggle('an', tt.cach !== 'noi_dung');
+      $('#phanAnh').classList.toggle('an', tt.cach === 'file' || coBlock || tt.loai !== 'bai');
       $('#nhanTenBai').textContent = tt.cach === 'noi_dung' ? 'Tên trang (ví dụ: Bài tập về nhà buổi 30/11)' : 'Tên bài';
     }
     function nhomEm() { // { ma_lop: [ma_hs] } theo các em đã chọn
@@ -263,14 +265,14 @@
           yc.bai = cacTam.map(function (k) { return Object.assign({ tam: k, nhan: tt.nhan }, baiTrong[k]); });
         } else if (!tt.loai) return bao('Chọn: đây là Bài tập hay Tài liệu ôn tập, mở rộng');
         else if (tt.loai === 'tai_lieu') { yc.laTrang = true; yc.tai_lieu = true; yc.noi_dung = html; yc.bai = []; }
-        else { yc.cach = 'noi_dung'; yc.noi_dung = html; yc.cach_cham = 'danh_dau'; }
+        else { yc.cach = 'noi_dung'; yc.noi_dung = html; yc.cach_cham = 'danh_dau'; yc.nop_anh = $('#gCanAnh').checked ? '' : 'khong'; }
       } else {
         if (!/^https?:\/\//.test($('#gLink').value.trim())) return bao('Link bài phải bắt đầu bằng https://');
         if (!tt.loai) return bao('Chọn: đây là Bài tập hay Tài liệu ôn tập, mở rộng');
         if (tt.loai === 'tai_lieu') { // tài liệu: thành trang chỉ để xem, có nút Mở link
           yc.laTrang = true; yc.tai_lieu = true; yc.bai = [];
           yc.noi_dung = '<p><a href="' + esc($('#gLink').value.trim()) + '">' + esc(yc.ten_bai) + '</a></p>' + (yc.loi_dan ? '<p>' + esc(yc.loi_dan) + '</p>' : '');
-        } else yc.link = $('#gLink').value.trim();
+        } else { yc.link = $('#gLink').value.trim(); yc.nop_anh = $('#gCanAnh').checked ? '' : 'khong'; }
       }
       if (yc.tai_lieu) { yc.han_nop = ''; yc.noi_dung = yc.noi_dung + (tt.cach === 'noi_dung' && yc.loi_dan ? '<p>' + esc(yc.loi_dan) + '</p>' : ''); }
       var nhom = tt.choAi === 'tung_em' ? nhomEm() : {}; if (tt.choAi !== 'tung_em') nhom[tt.lop] = [];
@@ -300,7 +302,7 @@
           '<div style="display:flex;gap:6px;flex-wrap:wrap">' + (g.link ? '<button type="button" class="nut nho" id="chepLink">' + (laTrang ? 'Chép link trang gửi Zalo' : 'Chép link') + '</button>' : '') + '<a class="nut nho" href="#/lop/' + encodeURIComponent(g.ma_lop) + '">Xem lớp</a></div></div>';
         if ($('#chepLink')) $('#chepLink').onclick = function () { MT.chep(laTrang && kq.length > 1 ? kq.map(function (x) { return tenLop(x.ma_lop) + ': ' + x.link; }).join('\n') : g.link); };
         MT.thongBao('Đã giao bài', 'tot');
-        $('#gTen').value = ''; $('#gLink').value = ''; $('#gMa').value = ''; $('#gDan').value = ''; $('#soan').innerHTML = ''; baiTrong = {}; tt.file = null; tt.loai = ''; tt.em = []; veChon(); $('#tenFile').textContent = 'Kéo file index.html vào đây, hoặc bấm để chọn'; $('#kiemFile').innerHTML = '';
+        $('#gTen').value = ''; $('#gLink').value = ''; $('#gMa').value = ''; $('#gDan').value = ''; $('#soan').innerHTML = ''; baiTrong = {}; tt.file = null; tt.loai = ''; tt.em = []; $('#gCanAnh').checked = true; veChon(); $('#tenFile').textContent = 'Kéo file index.html vào đây, hoặc bấm để chọn'; $('#kiemFile').innerHTML = '';
       } catch (e) { bao(e.message); }
       nut.disabled = false; nut.textContent = 'Giao bài';
     };
@@ -347,7 +349,7 @@
     '<span class="hop-nut"><button type="button" data-mo="hopBai" class="nut-them-bai" title="Chèn bài tập về nhà (có điểm)">+ Bài tập</button>' +
     '<span class="bang-link an" id="hopBai" style="width:300px"><label class="nhan-o">Tên bài<input class="o-nhap" id="btTen" placeholder="Ví dụ: Practice Nouns part 1"></label>' +
     '<span style="display:flex;gap:6px"><button type="button" class="chip" data-btcach="link" aria-pressed="true">Dán link</button><button type="button" class="chip" data-btcach="file" aria-pressed="false">Tải file</button></span>' +
-    '<label class="nhan-o" id="btLinkO">Link bài<input class="o-nhap" id="btLink" placeholder="https://..."></label>' +
+    '<span id="btLinkO" style="display:flex;flex-direction:column;gap:6px"><label class="nhan-o">Link bài<input class="o-nhap" id="btLink" placeholder="https://..."></label><label style="display:flex;align-items:center;gap:6px;font-weight:700;font-size:13px"><input type="checkbox" id="btCanAnh" checked> Phải gửi ảnh khi nộp (bài trang ngoài)</label></span>' +
     '<span id="btFileO" class="an" style="display:flex;flex-direction:column;gap:6px"><input type="file" id="btFile" accept=".html,.htm,text/html" style="font-size:12px"><span class="nhan-nho" id="btKiem"></span><label class="nhan-o">Phần cuối của link<input class="o-nhap" id="btMa" placeholder="gs9-nouns-part1"></label></span>' +
     '<span style="display:flex;gap:6px;justify-content:flex-end"><button type="button" class="nut nho" data-huy-link>Huỷ</button><button type="button" class="nut nho chinh" data-chen-bai>Chèn bài</button></span></span></span>' +
     '<button type="button" data-lenh="removeFormat" title="Xoá định dạng" aria-label="Xoá định dạng">' + ICON('<path d="M4 7V5h11v2M9 5l-3 14M13 19H5M16 14l5 5M21 14l-5 5"/>') + '</button>' +
@@ -369,7 +371,7 @@
       else if (b.dataset.mo) {
         var hop = thanh.querySelector('#' + b.dataset.mo), dangAn = hop.classList.contains('an');
         dongHop(); if (dangAn) hop.classList.remove('an');
-        if (b.dataset.mo === 'hopBai' && dangAn) { ['btTen', 'btLink', 'btMa'].forEach(function (i) { $('#' + i).value = ''; }); $('#btFile').value = ''; btFile = null; $('#btKiem').textContent = ''; setTimeout(function () { $('#btTen').focus(); }, 0); }
+        if (b.dataset.mo === 'hopBai' && dangAn) { ['btTen', 'btLink', 'btMa'].forEach(function (i) { $('#' + i).value = ''; }); $('#btCanAnh').checked = true; $('#btFile').value = ''; btFile = null; $('#btKiem').textContent = ''; setTimeout(function () { $('#btTen').focus(); }, 0); }
         if (b.dataset.mo === 'hopLink' && dangAn) { $('#lkChu').value = vung ? vung.toString().trim() : ''; $('#lkUrl').value = ''; setTimeout(function () { ($('#lkChu').value ? $('#lkUrl') : $('#lkChu')).focus(); }, 0); }
       }
       else if (b.dataset.mau) { dongHop(); lenh('foreColor', b.dataset.mau); $('#vachMau').style.background = b.dataset.mau; }
@@ -385,7 +387,7 @@
         if (!ten) { $('#btTen').focus(); MT.thongBao('Chưa có tên bài', 'xau'); return; }
         var info = { ten_bai: ten };
         if (btCach === 'link') {
-          info.link = $('#btLink').value.trim();
+          info.link = $('#btLink').value.trim(); info.nop_anh = $('#btCanAnh').checked ? '' : 'khong';
           if (!/^https?:\/\//i.test(info.link)) { $('#btLink').focus(); MT.thongBao('Link phải bắt đầu bằng https://', 'xau'); return; }
         } else {
           if (!btFile) { MT.thongBao('Chưa chọn file bài', 'xau'); return; }
@@ -531,6 +533,7 @@
       (!laTrang && !g.bai_web && !g.co_noi_dung ? '<label class="nhan-o">Link bài<input class="o-nhap" id="sLink" value="' + esc(g.link) + '" placeholder="https://..."></label>' : '') +
       (coSoan ? '<div>' + THANH_CONG_CU + '<div class="soan" id="soan" contenteditable="true" role="textbox" aria-multiline="true" aria-label="Nội dung"></div>' +
         '<p class="nhan-nho" style="margin-top:6px">' + (laTrang ? 'Bấm <b>+ Bài tập</b> để thêm bài. Xoá khối bài tập màu vàng khỏi nội dung là bỏ bài đó khỏi trang.' : 'Sửa nội dung rồi bấm Lưu.') + '</p></div>' : '') +
+      (g.cach_cham === 'danh_dau' ? '<label style="display:flex;align-items:center;gap:8px;font-weight:700"><input type="checkbox" id="sCanAnh"' + (g.nop_anh === 'khong' ? '' : ' checked') + ' style="width:18px;height:18px;accent-color:var(--tim)"> Học sinh phải gửi ảnh bài làm khi nộp</label>' : '') +
       (laTrang ? '' : '<label class="nhan-o">Lời dặn học sinh<textarea class="o-nhap" id="sDan" rows="2">' + esc(g.loi_dan || '') + '</textarea></label>') +
       '<div id="sLoi" class="loi-hop an"></div>' +
       '<div style="display:flex;justify-content:flex-end;gap:6px"><button type="button" class="nut" data-dong>Huỷ</button><button type="button" class="nut chinh" id="sLuu">Lưu thay đổi</button></div>';
@@ -557,6 +560,7 @@
       if (!yc.ten_bai) return bao('Chưa có tên');
       if ($('#sHan', hop)) yc.han_nop = $('#sHan', hop).value;
       if (!laTrang) { yc.nhan = nhan; yc.loi_dan = $('#sDan', hop).value.trim(); }
+      if ($('#sCanAnh', hop)) yc.nop_anh = $('#sCanAnh', hop).checked ? '' : 'khong';
       if ($('#sLink', hop)) { yc.link = $('#sLink', hop).value.trim(); if (yc.link && !/^https?:\/\//.test(yc.link)) return bao('Link phải bắt đầu bằng https://'); }
       if (coSoan) {
         var html = MT.lamSach($('#soan', hop).innerHTML), tam = document.createElement('div'); tam.innerHTML = html;

@@ -113,15 +113,78 @@ document.getElementById('lamLai').onclick = function () {
   document.getElementById('lamLai').style.display = 'none';
 };
 veBai();
+// Chuẩn bài v2: ghi nhớ chỗ đang làm (web cất hộ, lần sau mở làm tiếp được)
+function layDapAn() {
+  var d = {};
+  CAU.forEach(function (c) {
+    if (c.lua_chon) { var ch = form.querySelector('input[name="' + c.ma + '"]:checked'); if (ch) d[c.ma] = ch.value; }
+    else { var v = form.querySelector('input[name="' + c.ma + '"]').value; if (v) d[c.ma] = v; }
+  });
+  return d;
+}
+window.MRTHINH_BAI = {
+  loai: 'luyen_tap',
+  layTienDo: function () { var d = layDapAn(); return Object.keys(d).length ? { dap_an: d } : null; },
+  napTienDo: function (t) {
+    var d = (t && t.dap_an) || {};
+    CAU.forEach(function (c) {
+      if (d[c.ma] == null) return;
+      if (c.lua_chon) { var r = form.querySelector('input[name="' + c.ma + '"][value="' + d[c.ma] + '"]'); if (r) r.checked = true; }
+      else form.querySelector('input[name="' + c.ma + '"]').value = d[c.ma];
+    });
+  }
+};
+form.addEventListener('change', function () { if (window.luuTienDoMrThinh) luuTienDoMrThinh(); });
+form.addEventListener('input', function () { if (window.luuTienDoMrThinh) luuTienDoMrThinh(); });
 </script>
-<!-- ===== CHUẨN BÀI MR THINH v1: dán nguyên đoạn này ngay trước </body>, không sửa ===== -->
+<!-- ===== CHUẨN BÀI MR THINH v2: dán nguyên đoạn này ngay trước </body>, không sửa ===== -->
 <script>
 (function () {
-  var batDau = Date.now();
+  var batDau = Date.now(), daNop = false, roiTab = 0, henLuu = null;
   var trongWeb = window.parent && window.parent !== window;
+  var bai = {}, kieu = 'luyen_tap', coTienDo = false;
+  function docCauHinh() {
+    bai = window.MRTHINH_BAI || {};
+    kieu = bai.loai === 'kiem_tra' ? 'kiem_tra' : 'luyen_tap';
+    coTienDo = typeof bai.layTienDo === 'function' && typeof bai.napTienDo === 'function';
+  }
   function gui(goi) { if (trongWeb) { try { window.parent.postMessage(goi, '*'); } catch (e) {} } }
-  // Báo cho web biết bài này theo chuẩn, để web nhận điểm.
-  gui({ loai: 'mrthinh-san-sang', phien_ban: 1 });
+  // Báo cho web: bài theo chuẩn, loại bài, có ghi nhớ chỗ đang làm hay không (đợi bài chạy xong phần khai báo).
+  function baoSanSang() { docCauHinh(); gui({ loai: 'mrthinh-san-sang', phien_ban: 2, kieu: kieu, co_tien_do: coTienDo }); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', baoSanSang); else setTimeout(baoSanSang, 0);
+  function luuNgay(lyDo) {
+    if (!coTienDo || daNop) return;
+    try {
+      var d = bai.layTienDo(); if (d == null) return;
+      gui({ loai: 'mrthinh-tien-do', ly_do: lyDo, kieu: kieu, bat_dau: batDau, da_lam_giay: Math.round((Date.now() - batDau) / 1000), roi_tab: roiTab, du_lieu: JSON.stringify(d) });
+    } catch (e) {}
+  }
+  // Bài gọi hàm này sau mỗi lần học sinh trả lời (web tự lưu chỗ đang làm).
+  window.luuTienDoMrThinh = function () { clearTimeout(henLuu); henLuu = setTimeout(function () { luuNgay('tu_dong'); }, 600); };
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState !== 'hidden') return;
+    if (kieu === 'kiem_tra' && !daNop) roiTab++;
+    luuNgay('roi_trang');
+  });
+  window.addEventListener('pagehide', function () { luuNgay('roi_trang'); });
+  window.addEventListener('message', function (e) {
+    if (!trongWeb || e.source !== window.parent) return;
+    var m = e.data || {};
+    if (m.loai === 'mrthinh-nap-tien-do' && coTienDo) {
+      try {
+        var d = JSON.parse(m.du_lieu);
+        batDau = kieu === 'kiem_tra' && m.bat_dau ? Number(m.bat_dau) : Date.now() - (Number(m.da_lam_giay) || 0) * 1000;
+        roiTab = Number(m.roi_tab) || 0;
+        bai.napTienDo(d);
+        gui({ loai: 'mrthinh-da-nap' });
+      } catch (err) { gui({ loai: 'mrthinh-tien-do-loi', loi: String(err && err.message || err) }); }
+    }
+    if (m.loai === 'mrthinh-tam-dung' && kieu === 'luyen_tap') {
+      try { if (typeof bai.khiTamDung === 'function') bai.khiTamDung(); } catch (err) {}
+      luuNgay('tam_dung');
+      gui({ loai: 'mrthinh-da-tam-dung' });
+    }
+  });
   // Bài gọi hàm này MỖI LẦN học sinh nộp bài (làm lại thì gọi lại).
   window.guiKetQua = function (kq) {
     kq = kq || {};
@@ -130,21 +193,24 @@ veBai();
     for (var i = 0; i < cau.length; i++) { if (cau[i] && cau[i].dung === true) dung++; }
     var goi = {
       loai: 'mrthinh-ket-qua',
-      phien_ban: 1,
+      phien_ban: 2,
+      kieu: kieu,
       ten_bai: kq.ten_bai || document.title || '',
       diem: typeof kq.diem === 'number' ? kq.diem : dung,
       diem_toi_da: typeof kq.diem_toi_da === 'number' ? kq.diem_toi_da : cau.length,
       thoi_gian_giay: typeof kq.thoi_gian_giay === 'number' ? kq.thoi_gian_giay : Math.round((Date.now() - batDau) / 1000),
+      roi_tab: roiTab,
       cau: cau
     };
+    daNop = true; clearTimeout(henLuu);
     window.__ketQuaMrThinh = goi;
     gui(goi);
     return goi;
   };
-  // Làm lại: bài gọi hàm này khi học sinh bấm Làm lại, để tính lại thời gian.
-  window.batDauLaiMrThinh = function () { batDau = Date.now(); };
+  // Làm lại: bài gọi hàm này khi học sinh bấm Làm lại.
+  window.batDauLaiMrThinh = function () { batDau = Date.now(); daNop = false; roiTab = 0; };
 })();
 </script>
-<!-- ===== HẾT CHUẨN BÀI MR THINH v1 ===== -->
+<!-- ===== HẾT CHUẨN BÀI MR THINH v2 ===== -->
 </body>
 </html>

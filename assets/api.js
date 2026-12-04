@@ -10,7 +10,7 @@
   // khi bản mới về mà khác thì báo sự kiện 'mt-moi' để trang vẽ lại.
   var KHO = 'mrthinh_kho_';
   var GHI = { gvLuuKiemTra: 1, gvXoaKiemTra: 1, gvLuuDiem: 1, gvLuuBaoCao: 1, gvLuuBuoi: 1, gvXoaBuoi: 1, gvLuuNhatKy: 1, gvLuuCaiDat: 1, gvLuuLop: 1, gvXoaLop: 1, gvLuuHs: 1, gvXoaHs: 1, nopKetQua: 1, hsDanhDauXong: 1, gvGiaoBai: 1, gvGiaoTrang: 1, gvSuaBai: 1, gvNhapDiem: 1, gvTaiTep: 1, gvBoBai: 1, gvHoanBoBai: 1, gvXoaBai: 1, gvDatMatKhau: 1, dangNhap: 1 };
-  var KHONG_LUU = { hsBai: 1, gvKiemTrung: 1, gvBaiNop: 1, gvChiTietBai: 1 };
+  var KHONG_LUU = { hsBai: 1, gvKiemTrung: 1, gvBaiNop: 1, gvChiTietBai: 1, hsLuuTienDo: 1, hsXoaTienDo: 1 };
   var BO_NHO = {}, DANG_GOI = {};
   function kho(vai) {
     if (!BO_NHO[vai]) { try { BO_NHO[vai] = JSON.parse(localStorage.getItem(KHO + vai) || '{}'); } catch (e) { BO_NHO[vai] = {}; } }
@@ -54,7 +54,9 @@
     var r;
     try {
       // text/plain để trình duyệt không hỏi trước (Apps Script không trả lời OPTIONS)
-      r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(than), redirect: 'follow' });
+      var thanChu = JSON.stringify(than);
+      // Lưu bài làm dở lúc em thoát trang: keepalive để yêu cầu vẫn đi tiếp khi trang đóng
+      r = await fetch(url, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: thanChu, redirect: 'follow', keepalive: hanhDong === 'hsLuuTienDo' && thanChu.length < 60000 });
     } catch (e) { throw new Error('Không kết nối được, kiểm tra mạng rồi thử lại'); }
     var kq;
     try { kq = await r.json(); } catch (e) { throw new Error('Máy chủ trả lời không đúng, thử lại sau ít phút'); }
@@ -90,7 +92,7 @@
   // Kiểm tra một file bài có theo Chuẩn bài Mr Thinh v1 không (cùng quy tắc với máy chủ).
   function kiemChuan(html) {
     var loi = [];
-    if (html.indexOf('mrthinh-ket-qua') < 0 || html.indexOf('CHUẨN BÀI MR THINH v1') < 0) loi.push('Chưa có đoạn Chuẩn bài Mr Thinh, web sẽ không nhận điểm');
+    if (html.indexOf('mrthinh-ket-qua') < 0 || !/CHUẨN BÀI MR THINH v[12]/.test(html)) loi.push('Chưa có đoạn Chuẩn bài Mr Thinh, web sẽ không nhận điểm');
     if (!/guiKetQua\s*\(/.test(html.replace(/window\.guiKetQua\s*=/, ''))) loi.push('Chưa gọi guiKetQua khi nộp bài');
     var nho = tachTep(html).html.length;
     if (nho > 2500000) loi.push('File quá lớn (phần chữ và mã của bài hơn 2,5 MB)');

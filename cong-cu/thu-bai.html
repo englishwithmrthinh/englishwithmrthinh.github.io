@@ -104,7 +104,7 @@ function napFile(f) {
   var r = new FileReader();
   r.onload = function () {
     var text = String(r.result);
-    trangThai = { daNap: true, coMa: text.indexOf('mrthinh-ket-qua') >= 0 && text.indexOf('CHUẨN BÀI MR THINH v1') >= 0, coGoi: /guiKetQua\s*\(/.test(text.replace(/window\.guiKetQua\s*=/, '')) };
+    trangThai = { daNap: true, coMa: text.indexOf('mrthinh-ket-qua') >= 0 && /CHUẨN BÀI MR THINH v[12]/.test(text), coGoi: /guiKetQua\s*\(/.test(text.replace(/window\.guiKetQua\s*=/, '')) };
     document.getElementById('tenFile').textContent = f.name;
     kqBox.innerHTML = '<p class="muted" style="margin:0">Làm thử và bấm Nộp bài trong khung bên trái.</p>';
     veCk();

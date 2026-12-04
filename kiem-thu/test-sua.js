@@ -54,4 +54,23 @@ r = env.goi('gvTaiTep', { token: t, ma_bai: 'Bai Moi', ten: '1-abc.mp4', b64: Bu
 kt('tep ten sai', !env.goi('gvTaiTep', { token: t, ma_bai: 'x', ten: '../a.mp4', b64: 'AAAA' }).ok);
 kt('tep trung bai', !env.goi('gvTaiTep', { token: t, ma_bai: 'bai-mau', ten: '1-a.mp4', b64: 'AAAA', dau: true }).ok);
 kt('tep ghi de', env.goi('gvTaiTep', { token: t, ma_bai: 'bai-mau', ten: '1-a.mp4', b64: 'AAAA', dau: true, ghi_de: true }).ok);
+// --- tiến độ làm dở (Chuẩn bài v2) ---
+r = env.goi('hsLuuTienDo', { token: tAn, ma_giao: 'mau-g1', du_lieu: '{"dap_an":{"c1":"A"}}', bat_dau: 123, da_lam_giay: 40, roi_tab: 0 }); kt('luu tien do', r.ok, r);
+env.goi('hsLuuTienDo', { token: tAn, ma_giao: 'mau-g1', du_lieu: '{"dap_an":{"c1":"B"}}', da_lam_giay: 50 });
+kt('1 dong tien do', env.db.TienDo.filter(x => x.ma_hs === 'mau-an').length === 1);
+r = env.goi('hsBai', { token: tAn, ma_giao: 'mau-g1' }).du_lieu; kt('hsBai co tien do', r.tien_do && r.tien_do.du_lieu.includes('"B"') && r.tien_do.da_lam_giay === 50, r.tien_do);
+kt('tien do qua lon', !env.goi('hsLuuTienDo', { token: tAn, ma_giao: 'mau-g1', du_lieu: 'x'.repeat(150001) }).ok);
+kt('tien do bai la', !env.goi('hsLuuTienDo', { token: tAn, ma_giao: 'khong-co', du_lieu: '{}' }).ok);
+env.goi('nopKetQua', { token: tAn, ma_giao: 'mau-g1', ket_qua: { diem: 5, diem_toi_da: 10, kieu: 'kiem_tra', roi_tab: 3 } });
+kt('nop xoa tien do', !env.db.TienDo.some(x => x.ma_hs === 'mau-an' && x.ma_giao === 'mau-g1'));
+bl = env.goi('gvBangLop', { token: t, ma_lop: 'mau-builder' }).du_lieu; oAn = bl.hang.find(h => h.ma_hs === 'mau-an').o[bl.bai.findIndex(b => b.ma_giao === 'mau-g1')];
+kt('roi tab', oAn.roi_tab === 3, oAn);
+env.goi('hsLuuTienDo', { token: tAn, ma_giao: 'mau-g1', du_lieu: '{}' });
+env.goi('hsXoaTienDo', { token: tAn, ma_giao: 'mau-g1' }); kt('xoa tien do', !env.db.TienDo.some(x => x.ma_hs === 'mau-an'));
+// --- cờ gửi ảnh ---
+r = env.goi('gvGiaoBai', { token: t, ma_lop: 'mau-builder', ten_bai: 'Không cần ảnh', link: 'https://x.test/k', nop_anh: 'khong' }).du_lieu;
+kt('nop_anh khong', r.nop_anh === 'khong', r);
+env.goi('gvSuaBai', { token: t, ma_giao: r.ma_giao, nop_anh: '' });
+kt('sua nop_anh', env.goi('gvChiTietBai', { token: t, ma_giao: r.ma_giao }).du_lieu.nop_anh === '');
+kt('chuan v2 qua kiem', env.goi('gvGiaoBai', { token: t, ma_lop: 'mau-builder', ten_bai: 'v2', file_html: require('fs').readFileSync(__dirname + '/../bai/bai-mau/index.html', 'utf8'), ma_bai: 'bai-v2' }).ok);
 console.log('Đúng ' + ok + ', sai ' + fail);

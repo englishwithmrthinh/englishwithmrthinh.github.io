@@ -13,15 +13,16 @@ var BANG = {
   Lop: ['ma_lop', 'ten_lop', 'lich', 'thu', 'gio', 'ngay_bat_dau', 'mau', 'ghi_chu', 'dang_hoc', 'sheet_nhat_ky', 'lan_dong_bo'],
   HocSinh: ['ma_hs', 'ho_ten', 'ten_goi', 'ten_dang_nhap', 'mat_khau', 'lop', 'ma_ph', 'lan_vao_cuoi', 'ghi_chu'],
   PhuHuynh: ['ma_ph', 'ho_ten', 'sdt', 'mat_khau', 'lan_vao_cuoi', 'ghi_chu'],
-  BaiGiao: ['ma_giao', 'ma_bai', 'ten_bai', 'link', 'nhan', 'ma_lop', 'hoc_sinh', 'ngay_buoi', 'han_nop', 'cach_cham', 'loi_dan', 'ngay_tao', 'trang_thai', 'noi_dung', 'thuoc_trang'],
+  BaiGiao: ['ma_giao', 'ma_bai', 'ten_bai', 'link', 'nhan', 'ma_lop', 'hoc_sinh', 'ngay_buoi', 'han_nop', 'cach_cham', 'loi_dan', 'ngay_tao', 'trang_thai', 'noi_dung', 'thuoc_trang', 'nop_anh'],
   BoBai: ['ma_giao', 'ma_hs', 'ngay'],
-  KetQua: ['thoi_diem', 'ma_giao', 'ma_hs', 'luot', 'diem', 'diem_toi_da', 'phan_tram', 'thoi_gian_giay', 'so_cau', 'ghi_chu', 'anh', 'nguon'],
+  KetQua: ['thoi_diem', 'ma_giao', 'ma_hs', 'luot', 'diem', 'diem_toi_da', 'phan_tram', 'thoi_gian_giay', 'so_cau', 'ghi_chu', 'anh', 'nguon', 'roi_tab'],
   KetQuaCau: ['thoi_diem', 'ma_giao', 'ma_hs', 'luot', 'ma_cau', 'de', 'dang', 'dap_an_dung', 'em_tra_loi', 'dung', 'kien_thuc', 'lua_chon'],
   HocPhi: ['ma_hs', 'thang', 'so_tien', 'so_buoi', 'han', 'trang_thai', 'noi_dung_ck'],
   Buoi: ['ma_buoi', 'ma_lop', 'so_buoi', 'ngay', 'noi_dung', 'ghi_chu'],
   KiemTra: ['ma_kt', 'ma_lop', 'ten', 'ngay', 'diem_toi_da', 'ghi_chu'],
   DiemKT: ['ma_kt', 'ma_hs', 'diem', 'nhan_xet'],
   BaoCao: ['ma_hs', 'ma_lop', 'thang', 'diem_sang', 'can_co', 'loi_nhan', 'trang_thai', 'ngay_gui'],
+  TienDo: ['ma_giao', 'ma_hs', 'du_lieu', 'bat_dau', 'da_lam_giay', 'roi_tab', 'luc'],
   NhatKy: ['ma_buoi', 'ma_hs', 'ten', 'diem_danh', 'muon_phut', 'btvn1', 'btvn2', 'btvn3', 'btvn4', 'ngay_nop_bu', 'kt_dau_gio', 'y_thuc', 'nhan_xet', 'da_bao_ph']
 };
 var TZ = 'Asia/Ho_Chi_Minh';
@@ -129,12 +130,14 @@ function docToken_(t, canVai) {
 
 // ======================= CỔNG API =======================
 // Bảng nào chỉ thêm, không đọc (KetQuaCau) thì không nạp, cho nhanh.
-var BANG_NAP = Object.keys(BANG).filter(function (t) { return t !== 'KetQuaCau'; });
+// TienDo (bài làm dở, có thể nặng) chỉ nạp cho các việc cần đến.
+var BANG_NAP = Object.keys(BANG).filter(function (t) { return t !== 'KetQuaCau' && t !== 'TienDo'; });
+var CAN_TIEN_DO = { hsBai: 1, hsLuuTienDo: 1, hsXoaTienDo: 1, nopKetQua: 1, gvSuaBai: 1 };
 async function xuLy(yc) {
   try {
     var ham = API[yc && yc.hanh_dong];
     if (!ham) loi_('Không có hành động ' + (yc && yc.hanh_dong));
-    napBang_(await nen.nap(yc.hanh_dong === 'gvCauSai' ? Object.keys(BANG) : BANG_NAP));
+    napBang_(await nen.nap(yc.hanh_dong === 'gvCauSai' ? BANG_NAP.concat(['KetQuaCau']) : CAN_TIEN_DO[yc.hanh_dong] ? BANG_NAP.concat(['TienDo']) : BANG_NAP));
     var kq = await ham(yc);
     if (_ghi.length) await nen.ghi(_ghi.map(function (g) {
       if (g.loai !== 'them') return g;
@@ -579,7 +582,27 @@ var API = {
     var mt = moTaBai_(g); mt.noi_dung = String(g.noi_dung || '');
     var cuoi = tatKq.filter(function (r) { return !laThay_(r); }).pop();
     var anh = cuoi && cuoi.anh ? await nen.linkAnh(ds_(cuoi.anh)) : [];
-    return { bai: mt, luot: kq, anh: anh, diem_thay: thay ? { phan_tram: pt_(thay), ghi_chu: thay.ghi_chu || '' } : null };
+    var td = doc_('TienDo').filter(function (r) { return r.ma_giao === g.ma_giao && r.ma_hs === me.id; }).pop();
+    return { bai: mt, luot: kq, anh: anh, diem_thay: thay ? { phan_tram: pt_(thay), ghi_chu: thay.ghi_chu || '' } : null,
+      tien_do: td ? { du_lieu: td.du_lieu, bat_dau: Number(td.bat_dau) || 0, da_lam_giay: Number(td.da_lam_giay) || 0, roi_tab: Number(td.roi_tab) || 0, luc: td.luc } : null };
+  },
+  // Bài làm dở: web cất hộ bài (bài theo Chuẩn bài v2), mỗi em mỗi bài một bản
+  hsLuuTienDo: function (yc) {
+    var me = docToken_(yc.token, 'hs');
+    var g = baiCuaEm_(me.id, yc.ma_giao);
+    var d = String(yc.du_lieu || '');
+    if (!d) loi_('Không có dữ liệu');
+    if (d.length > 150000) loi_('Phần làm dở quá lớn, không lưu được');
+    var o = { ma_giao: g.ma_giao, ma_hs: me.id, du_lieu: d, bat_dau: Number(yc.bat_dau) || '', da_lam_giay: Number(yc.da_lam_giay) || 0, roi_tab: Number(yc.roi_tab) || 0, luc: bayGio_() };
+    var cu = doc_('TienDo').filter(function (r) { return r.ma_giao === g.ma_giao && r.ma_hs === me.id; });
+    if (cu.length) { sua_('TienDo', cu[0]._dong, o); cu.slice(1).forEach(function (r) { xoa_('TienDo', r._dong); }); }
+    else them_('TienDo', o);
+    return { luc: o.luc };
+  },
+  hsXoaTienDo: function (yc) {
+    var me = docToken_(yc.token, 'hs');
+    doc_('TienDo').filter(function (r) { return r.ma_giao === yc.ma_giao && r.ma_hs === me.id; }).forEach(function (r) { xoa_('TienDo', r._dong); });
+    return { ok: true };
   },
   nopKetQua: function (yc) {
     var me = docToken_(yc.token, 'hs');
@@ -591,7 +614,8 @@ var API = {
     var luot = doc_('KetQua').filter(function (r) { return r.ma_giao === g.ma_giao && r.ma_hs === me.id && !laThay_(r); }).length + 1;
     var luc = bayGio_();
     them_('KetQua', { thoi_diem: luc, ma_giao: g.ma_giao, ma_hs: me.id, luot: luot, diem: diem, diem_toi_da: toiDa,
-      phan_tram: Math.round(diem / toiDa * 100), thoi_gian_giay: Number(k.thoi_gian_giay) || '', so_cau: cau.length });
+      phan_tram: Math.round(diem / toiDa * 100), thoi_gian_giay: Number(k.thoi_gian_giay) || '', so_cau: cau.length, roi_tab: k.kieu === 'kiem_tra' ? (Number(k.roi_tab) || 0) : '' });
+    doc_('TienDo').filter(function (r) { return r.ma_giao === g.ma_giao && r.ma_hs === me.id; }).forEach(function (r) { xoa_('TienDo', r._dong); });
     themNhieu_('KetQuaCau', cau.map(function (c) {
       c = c || {};
       return { thoi_diem: luc, ma_giao: g.ma_giao, ma_hs: me.id, luot: luot, ma_cau: String(c.ma || '').slice(0, 40),
@@ -733,7 +757,8 @@ var API = {
           var tu = kq.filter(function (r) { return !laThay_(r); }), th = kq.filter(laThay_).pop();
           if (!tu.length) return { trang_thai: 'da_lam', thay_nhap: true, ghi_chu_thay: th.ghi_chu || '', luot: 0, phan_tram_dau: null, phan_tram_cao: pt_(th), thoi_gian_giay: 0, ghi_chu: '', luc: th.thoi_diem, so_anh: 0 };
           kq = tu.concat(th ? [th] : []);
-          return { trang_thai: 'da_lam', thay_nhap: !!th, ghi_chu_thay: th ? th.ghi_chu || '' : '', luot: tu.length, phan_tram_dau: pt_(tu[0]), phan_tram_cao: maxPt_(kq), thoi_gian_giay: Number(tu[0].thoi_gian_giay) || 0, ghi_chu: tu[tu.length - 1].ghi_chu || '', luc: tu[tu.length - 1].thoi_diem, so_anh: ds_(tu[tu.length - 1].anh).length };
+          var roi = tu.filter(function (r) { return r.roi_tab !== ''; }).map(function (r) { return Number(r.roi_tab) || 0; });
+          return { trang_thai: 'da_lam', roi_tab: roi.length ? roi[roi.length - 1] : null, thay_nhap: !!th, ghi_chu_thay: th ? th.ghi_chu || '' : '', luot: tu.length, phan_tram_dau: pt_(tu[0]), phan_tram_cao: maxPt_(kq), thoi_gian_giay: Number(tu[0].thoi_gian_giay) || 0, ghi_chu: tu[tu.length - 1].ghi_chu || '', luc: tu[tu.length - 1].thoi_diem, so_anh: ds_(tu[tu.length - 1].anh).length };
         }) };
       })
     };
@@ -758,7 +783,7 @@ var API = {
     var g = { ma_giao: maMoi_('g'), ma_bai: maBai || (link ? chuanLink_(link) : 'noi-dung'), ten_bai: String(yc.ten_bai).trim(), link: link,
       nhan: yc.nhan || '', ma_lop: lop.ma_lop, hoc_sinh: (yc.hoc_sinh || []).join(','), ngay_buoi: ngayBuoi,
       han_nop: yc.han_nop || hanMacDinh_(lop, ngayBuoi), cach_cham: yc.cach_cham || (noiDung ? 'danh_dau' : (yc.file_html || laBaiWeb_(link) ? 'web' : 'danh_dau')), loi_dan: yc.loi_dan || '',
-      ngay_tao: bayGio_(), trang_thai: 'dang_giao', noi_dung: noiDung };
+      ngay_tao: bayGio_(), trang_thai: 'dang_giao', noi_dung: noiDung, nop_anh: yc.nop_anh === 'khong' ? 'khong' : '' };
     them_('BaiGiao', g);
     return moTaBai_(g);
   },
@@ -795,7 +820,7 @@ var API = {
     var hang = ds.map(function (b, i) {
       var link = links[i], maBai = maBais[i];
       var g = { ma_giao: maMoi_('g'), ma_bai: maBai || chuanLink_(link), ten_bai: String(b.ten_bai).trim(), link: link, nhan: b.nhan || '',
-        ma_lop: lop.ma_lop, hoc_sinh: hs, ngay_buoi: ngayBuoi, han_nop: han, cach_cham: (b.file_html || laBaiWeb_(link)) ? 'web' : 'danh_dau', loi_dan: '', ngay_tao: luc, trang_thai: 'dang_giao', noi_dung: '', thuoc_trang: maTrang };
+        ma_lop: lop.ma_lop, hoc_sinh: hs, ngay_buoi: ngayBuoi, han_nop: han, cach_cham: (b.file_html || laBaiWeb_(link)) ? 'web' : 'danh_dau', loi_dan: '', ngay_tao: luc, trang_thai: 'dang_giao', noi_dung: '', thuoc_trang: maTrang, nop_anh: b.nop_anh === 'khong' ? 'khong' : '' };
       noiDung = noiDung.split('data-bai="' + String(b.tam || '').replace(/[^a-z0-9]/gi, '') + '"').join('data-bai="' + g.ma_giao + '"');
       return g;
     });
@@ -872,6 +897,7 @@ var API = {
     var doi = { ten_bai: ten, ngay_buoi: ngayBuoi, han_nop: han };
     if (yc.nhan !== undefined && !laTrang_(g)) doi.nhan = String(yc.nhan || '');
     if (yc.loi_dan !== undefined) doi.loi_dan = String(yc.loi_dan || '');
+    if (yc.nop_anh !== undefined) doi.nop_anh = yc.nop_anh === 'khong' ? 'khong' : '';
     var noiDung = yc.noi_dung === undefined ? null : String(yc.noi_dung || '');
     if (noiDung !== null && noiDung.length > 45000) loi_('Nội dung quá dài (tối đa khoảng 45.000 ký tự)');
     if (yc.file_html) { // thay file bài: ghi đè đúng link cũ
@@ -879,6 +905,7 @@ var API = {
       kiemChuanBai_(yc.file_html);
       var ma = String(g.link).replace(/\/+$/, '').split('/bai/').pop().split('/')[0];
       await dayLenGithub_(ma, yc.file_html, true);
+      doc_('TienDo').filter(function (r) { return r.ma_giao === g.ma_giao; }).forEach(function (r) { xoa_('TienDo', r._dong); }); // bài mới: bỏ phần làm dở của bài cũ
     } else if (yc.link !== undefined && !laTrang_(g)) {
       var link = String(yc.link || '').trim();
       if (link && !/^https?:\/\//.test(link)) loi_('Link phải bắt đầu bằng https://');
@@ -908,7 +935,7 @@ var API = {
           link0 = await dayLenGithub_(mb0, b0.file_html, b0.ghi_de === true);
         }
         var c = { ma_giao: maMoi_('g'), ma_bai: mb0 || chuanLink_(link0), ten_bai: String(b0.ten_bai).trim(), link: link0, nhan: b0.nhan || '', ma_lop: g.ma_lop, hoc_sinh: g.hoc_sinh,
-          ngay_buoi: ngayBuoi, han_nop: han, cach_cham: (b0.file_html || laBaiWeb_(link0)) ? 'web' : 'danh_dau', loi_dan: '', ngay_tao: bayGio_(), trang_thai: 'dang_giao', noi_dung: '', thuoc_trang: g.ma_giao };
+          ngay_buoi: ngayBuoi, han_nop: han, cach_cham: (b0.file_html || laBaiWeb_(link0)) ? 'web' : 'danh_dau', loi_dan: '', ngay_tao: bayGio_(), trang_thai: 'dang_giao', noi_dung: '', thuoc_trang: g.ma_giao, nop_anh: b0.nop_anh === 'khong' ? 'khong' : '' };
         if (noiDung !== null) noiDung = noiDung.split('data-bai="' + String(b0.tam || '').replace(/[^a-z0-9]/gi, '') + '"').join('data-bai="' + c.ma_giao + '"');
         themMoi.push(c);
       }
@@ -1009,7 +1036,7 @@ function trangCuaEm_(maHs, maGiao) {
 }
 function moTaBai_(g) {
   return { ma_giao: g.ma_giao, ma_bai: g.ma_bai, ten_bai: g.ten_bai, link: g.link, nhan: g.nhan, ma_lop: g.ma_lop,
-    rieng: ds_(g.hoc_sinh).length > 0, ngay_buoi: ngay_(g.ngay_buoi), han_nop: ngay_(g.han_nop), cach_cham: g.cach_cham, loi_dan: g.loi_dan, co_noi_dung: !!String(g.noi_dung || ''), thuoc_trang: g.thuoc_trang || '', la_trang: laTrang_(g) };
+    rieng: ds_(g.hoc_sinh).length > 0, ngay_buoi: ngay_(g.ngay_buoi), han_nop: ngay_(g.han_nop), cach_cham: g.cach_cham, loi_dan: g.loi_dan, co_noi_dung: !!String(g.noi_dung || ''), thuoc_trang: g.thuoc_trang || '', la_trang: laTrang_(g), nop_anh: g.nop_anh === 'khong' ? 'khong' : '' };
 }
 function hanMacDinh_(lop, ngayBuoi) {
   // Trước buổi học tiếp theo: tìm thứ học kế tiếp sau ngày buổi.
@@ -1154,7 +1181,7 @@ function trungBinhLop_(maLop, thang) {
 function kiemChuanBai_(html) {
   html = String(html || '');
   if (html.length > 2500000) loi_('File bài quá lớn (tối đa khoảng 2,5 MB sau khi tách video, ảnh, âm thanh ra file riêng)');
-  if (html.indexOf('mrthinh-ket-qua') < 0 || html.indexOf('CHUẨN BÀI MR THINH v1') < 0) loi_('File chưa có đoạn Chuẩn bài Mr Thinh, web sẽ không nhận điểm. Hãy thêm theo lời dặn rồi tải lại.');
+  if (html.indexOf('mrthinh-ket-qua') < 0 || !/CHUẨN BÀI MR THINH v[12]/.test(html)) loi_('File chưa có đoạn Chuẩn bài Mr Thinh, web sẽ không nhận điểm. Hãy thêm theo lời dặn rồi tải lại.');
   if (!/guiKetQua\s*\(/.test(html.replace(/window\.guiKetQua\s*=/, ''))) loi_('File chưa gọi guiKetQua khi nộp bài');
 }
 function ghUrl_(duong) {

@@ -82,7 +82,8 @@ create table if not exists "KetQua" (
   phan_tram text not null default '',
   thoi_gian_giay text not null default '',
   so_cau text not null default '',
-  nguon text not null default ''
+  nguon text not null default '',
+  roi_tab text not null default ''
 );
 alter table "KetQua" enable row level security;
 create table if not exists "KetQuaCau" (
@@ -124,3 +125,17 @@ create index if not exists ketqua_ma_hs on "KetQua"(ma_hs);
 create index if not exists ketquacau_ma_giao on "KetQuaCau"(ma_giao);
 create unique index if not exists caidat_khoa on "CaiDat"(khoa);
 create unique index if not exists hocsinh_ten on "HocSinh"(lower(ten_dang_nhap)) where ten_dang_nhap <> '';
+
+-- Bài làm dở (Chuẩn bài v2), 4/12/2026
+create table if not exists "TienDo" (
+  id bigint generated always as identity primary key,
+  ma_giao text not null default '',
+  ma_hs text not null default '',
+  du_lieu text not null default '',
+  bat_dau text not null default '',
+  da_lam_giay text not null default '',
+  roi_tab text not null default '',
+  luc text not null default ''
+);
+alter table "TienDo" enable row level security;
+alter table "BaiGiao" add column if not exists nop_anh text not null default '';
