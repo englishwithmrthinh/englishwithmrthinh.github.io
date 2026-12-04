@@ -1,0 +1,323 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GB7 – Review Unit 4 and 5</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#eef4ff,#0f1a33);--card:light-dark(#ffffff,#18264a);--ink:light-dark(#14213d,#eef2ff);
+--muted:light-dark(#5b6785,#a9b4d6);--blue:light-dark(#2350d8,#7fa2ff);--yellow:light-dark(#ffd84d,#ffd84d);
+--ok:light-dark(#1f9d55,#4ade80);--okbg:light-dark(#e6f7ee,#123a28);--bad:light-dark(#e0453a,#ff8a80);--badbg:light-dark(#fdeceb,#40191a);
+--line:light-dark(#d6def0,#2c3d6b);--note:light-dark(#fff7d1,#3a3217);--soft:light-dark(#f4f7ff,#1f2f58)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Nunito,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:720px;margin:0 auto;padding:20px max(4vw,14px) 48px}
+h1{font:800 clamp(26px,6vw,38px)/1.05 "Baloo 2",Nunito,sans-serif;margin:0 0 4px}
+.sub{color:var(--muted);margin:0 0 18px;font-size:15px}
+.bar{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:14px;font-weight:700;font-size:15px}
+.track{flex:1 1 200px;height:12px;background:var(--line);border-radius:99px;overflow:hidden}
+.fill{height:100%;width:0;background:var(--ok);transition:width .4s}
+.chip{background:var(--card);border:1px solid var(--line);border-radius:99px;padding:4px 12px;white-space:nowrap}
+.card{background:var(--card);border-radius:22px;padding:clamp(18px,4vw,30px);box-shadow:0 10px 0 var(--line),0 18px 40px rgba(20,33,61,.12)}
+.tag{display:inline-block;background:var(--yellow);color:#14213d;font-weight:800;font-size:13px;border-radius:8px;padding:2px 10px;margin-bottom:10px}
+.tag.u{background:var(--blue);color:#fff}
+.retry{background:var(--badbg);color:var(--bad)}
+.inst{color:var(--muted);font-size:15px;margin:0 0 6px;font-weight:700}
+.q{font-size:clamp(19px,3.6vw,23px);font-weight:800;margin:0 0 18px}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.opt{font:inherit;text-align:left;min-height:54px;padding:10px 14px;border:2px solid var(--line);border-radius:14px;background:transparent;color:var(--ink);cursor:pointer;display:flex;gap:10px;align-items:center}
+.opt b{flex:none;width:28px;height:28px;border-radius:50%;background:var(--bg);display:grid;place-items:center;font-size:14px}
+.opt:hover:not(:disabled){border-color:var(--blue)}
+.opt:focus-visible,.btn:focus-visible,.tok:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.opt:disabled{cursor:default}
+.opt.right{border-color:var(--ok);background:var(--okbg)}
+.opt.wrong{border-color:var(--bad);background:var(--badbg)}
+.long .opts{grid-template-columns:minmax(0,1fr)}
+/* reorder */
+.zone{min-height:64px;border:2px dashed var(--blue);border-radius:14px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--soft);margin-bottom:12px}
+.zone:empty::before{content:"Chạm (hoặc kéo) các từ bên dưới vào đây";color:var(--muted);font-size:14px;padding:0 6px}
+.zone.ok{border:2px solid var(--ok);background:var(--okbg)}.zone.no{border:2px solid var(--bad);background:var(--badbg)}
+.bank{display:flex;flex-wrap:wrap;gap:8px;min-height:44px}
+.tok{font:800 17px Nunito,sans-serif;padding:8px 14px;min-height:44px;border-radius:12px;border:2px solid var(--line);background:var(--card);color:var(--ink);cursor:grab;box-shadow:0 3px 0 var(--line);touch-action:manipulation}
+.zone .tok{border-color:var(--blue)}
+.tok.used{visibility:hidden}
+.tok:disabled{cursor:default}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+/* feedback */
+.fb{margin-top:18px;display:none}
+.fb.show{display:block;animation:up .3s ease}
+@keyframes up{from{opacity:0;transform:translateY(8px)}}
+@media (prefers-reduced-motion:reduce){.fb.show{animation:none}.fill{transition:none}}
+.verdict{font-weight:800;font-size:20px;margin:0 0 12px}
+.verdict.ok{color:var(--ok)}.verdict.no{color:var(--bad)}
+.blk{border-radius:12px;padding:12px 16px;margin-bottom:10px;background:var(--soft)}
+.blk h3{margin:0 0 4px;font:800 15px "Baloo 2",Nunito,sans-serif;color:var(--blue);letter-spacing:.3px;text-transform:uppercase}
+.blk p{margin:0}
+.blk .en{font-weight:800}
+.blk .vi{color:var(--muted);font-style:italic}
+.blk.key{border-left:6px solid var(--ok)}
+.note{background:var(--note);border-left:6px solid var(--yellow);border-radius:12px;padding:12px 16px}
+.note h3{margin:0 0 4px;font:800 16px "Baloo 2",Nunito,sans-serif}
+.note p{margin:0;font-weight:700}
+.btn{font:800 17px Nunito,sans-serif;min-height:48px;padding:10px 22px;border-radius:14px;border:0;background:var(--blue);color:#fff;cursor:pointer;margin-top:16px}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.ghost{background:transparent;color:var(--blue);border:2px solid var(--blue)}
+.end h2{font:800 clamp(24px,5vw,34px)/1.1 "Baloo 2",sans-serif;margin:0 0 8px}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:16px 0}
+.stat{background:var(--bg);border-radius:14px;padding:12px;text-align:center}
+.stat strong{display:block;font:800 30px "Baloo 2",sans-serif;color:var(--blue)}
+.stat span{font-size:13px;color:var(--muted)}
+.list{list-style:none;padding:0;margin:8px 0 0}
+.list li{border-bottom:1px solid var(--line);padding:10px 0}
+.list .n{font-weight:800;color:var(--blue)}
+.list .w{color:var(--bad);font-size:14px;font-weight:700}
+@media(max-width:560px){.opts{grid-template-columns:minmax(0,1fr)}.stats{gap:6px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>GB7 – Review Unit 4 and 5</h1>
+  <p class="sub">Unit 4 Music &amp; Arts (40 câu trắc nghiệm) · Unit 5 Food &amp; Drink (15 câu sắp xếp). Làm sai thì thẻ quay lại cuối hàng, đến khi làm đúng mới qua.</p>
+  <div class="bar">
+    <div class="track"><div class="fill" id="fill"></div></div>
+    <span class="chip" id="passed">Đã qua 0</span>
+    <span class="chip" id="left">Còn 0 thẻ</span>
+  </div>
+  <div class="card" id="card"></div>
+</div>
+<script>
+{
+const MC_I="Choose the correct answer A, B, C or D.",MC_V="Chọn đáp án đúng A, B, C hoặc D.";
+const RO_I="Reorder the words and phrases to make meaningful sentences.",RO_V="Sắp xếp từ/cụm từ thành câu hoàn chỉnh.";
+const M=(t,q,o,a,vi,e,n)=>({u:"Unit 4",t,q,o,a,vi,e,n});
+const R=(r,ans,vi,e,n)=>({u:"Unit 5",t:"Sắp xếp câu",r:r.split(" / "),ans,vi,e,n});
+const D=[
+M("So sánh","Is writing a book ______ writing a poem?",["likely","dislike","alike","like"],3,"Viết một cuốn sách có <b>giống</b> viết một bài thơ không?","Sau chỗ trống có tân ngữ (writing a poem) → dùng giới từ <b>like</b>. <i>alike</i> đứng cuối câu, không có tân ngữ phía sau; <i>likely</i> = có khả năng; <i>dislike</i> = không thích.","A + be + like + B: A giống B · A and B are alike."),
+M("So sánh","I think Jazz music is ______ from classical music.",["same","similar","different","the same"],2,"Tôi nghĩ nhạc Jazz <b>khác với</b> nhạc cổ điển.","Có giới từ <b>from</b> phía sau → <b>different from</b>. (the same đi với <i>as</i>, similar đi với <i>to</i>.)","different from · the same as · similar to"),
+M("So sánh","I can paint ______ my brother.",["as well as","as good as","so well as","so good as"],0,"Tôi có thể vẽ <b>giỏi như</b> anh trai tôi.","<b>paint</b> là động từ → cần trạng từ <b>well</b>. Câu khẳng định dùng <b>as … as</b> (so … as chỉ dùng trong câu phủ định).","V + as + adv + as (paint as well as) · be + as + adj + as (be as good as)"),
+M("So sánh","Learning to play the piano is ______ I thought.",["as easy as","as easily as","so easy as","so easily as"],0,"Học chơi piano <b>dễ như</b> tôi đã nghĩ.","Sau động từ <b>be</b> → dùng tính từ <b>easy</b>. Câu khẳng định → <b>as easy as</b>.","be + as + adj + as: … như …"),
+M("So sánh","This music contest isn't ______ it was last year.",["same interesting as","as interestingly as","so interesting as","more interesting as"],2,"Cuộc thi âm nhạc này <b>không thú vị bằng</b> năm ngoái.","Câu phủ định có thể dùng <b>not so/as + adj + as</b>. B sai vì <i>interestingly</i> là trạng từ; A thiếu <i>the</i>; D sai (more … than).","isn't so / as + adj + as: không … bằng"),
+M("So sánh","Their house is really big. It looks ______ a palace.",["unlike","dislike","alike","like"],3,"Nhà họ rất to. Trông nó <b>giống</b> một cung điện.","Có danh từ (a palace) phía sau → <b>look like</b> + N.","look like + N: trông giống …"),
+M("So sánh","This village is not as ______ as mine.",["peaceful","peacefuler","more peaceful","most peaceful"],0,"Ngôi làng này <b>không yên bình bằng</b> làng của tôi.","Giữa <b>as … as</b> luôn là tính từ nguyên mẫu → <b>peaceful</b>.","not as + adj nguyên mẫu + as"),
+M("So sánh","Paintings and drawings are not the ______ thing.",["different","same","as","from"],1,"Tranh màu và tranh vẽ phác <b>không phải là cùng một</b> thứ.","Có <b>the … thing</b> → <b>the same thing</b> (cùng một thứ).","the same + N: cùng một … · A and B are not the same."),
+M("Từ vựng","My grandfather likes folk music ______.",["as well as","as good as","as good","much"],3,"Ông tôi <b>rất</b> thích nhạc dân gian.","Câu kết thúc sau chỗ trống, không có vế so sánh → không dùng as … as. <b>like … (very) much</b> = rất thích.","like + N + (very) much: rất thích …"),
+M("So sánh","Music can help students achieve ______ results in Maths and reading.",["more high","higher","as high as","the same high"],1,"Âm nhạc có thể giúp học sinh đạt kết quả <b>cao hơn</b> ở môn Toán và Đọc.","<b>high</b> là tính từ ngắn → so sánh hơn thêm -er: <b>higher</b>. (không nói more high)","adj ngắn + -er: high → higher · help + sb + V"),
+M("So sánh","Paintings and drawings are not the ______ thing.",["similar","as","like","same"],3,"Tranh màu và tranh vẽ phác <b>không phải là cùng một</b> thứ.","<b>the … thing</b> → <b>the same</b>. <i>similar</i> không đi với <i>the</i> trong cấu trúc này.","the same thing ≈ A and B are alike."),
+M("Từ loại","The puppet shows present ______ themes of Vietnamese villages.",["city","urban","village","rural"],3,"Các buổi múa rối thể hiện những chủ đề <b>nông thôn</b> của làng quê Việt Nam.","Trước danh từ <b>themes</b> cần tính từ. Nói về làng quê → <b>rural</b> (thuộc nông thôn). <i>urban</i> = thành thị.","rural (adj): nông thôn ≠ urban (adj): thành thị"),
+M("Từ vựng","Water ______ originated in the 11th century in the villages of the Red River Delta of North Viet Nam.",["sports","polo","puppetry","puppet"],2,"<b>Múa rối nước</b> bắt nguồn từ thế kỷ 11 ở các làng quê đồng bằng sông Hồng, miền Bắc Việt Nam.","<b>water puppetry</b> = nghệ thuật múa rối nước. <i>puppet</i> = con rối (đồ vật), cần danh từ chỉ loại hình nghệ thuật.","water puppetry: múa rối nước · originate in: bắt nguồn từ"),
+M("Từ vựng","Music ______ creativity, social development, and personality.",["helps","promotes","rises","raises"],1,"Âm nhạc <b>thúc đẩy</b> sự sáng tạo, phát triển xã hội và tính cách.","<b>promote</b> + N = thúc đẩy. <i>help</i> cần help sb (to) V; <i>rise</i> không có tân ngữ; <i>raise</i> = nâng lên, gây quỹ.","promote (v) + N: thúc đẩy, phát triển"),
+M("So sánh","The T'rung is ______ from the Flute.",["same","as","different","like"],2,"Đàn T'rưng <b>khác với</b> cây sáo.","Có <b>from</b> phía sau → <b>different from</b>.","be different from: khác với"),
+M("Từ vựng","Vincent van Gogh is among the most famous ______.",["actors","musicians","composers","artists"],3,"Vincent van Gogh là một trong những <b>họa sĩ</b> nổi tiếng nhất.","Van Gogh là họa sĩ → <b>artists</b> (nghệ sĩ, họa sĩ). Sau <i>among the most famous</i> dùng danh từ số nhiều.","among the most + adj + N số nhiều: một trong những … nhất"),
+M("Từ loại","Vietnamese ______ has had a significant development which is strongly influenced by three traditional religions: Buddhism, Confucianism, and Taoism.",["Sculpture","Sculpturing","Sculptural","Sculptures"],0,"<b>Điêu khắc</b> Việt Nam đã có sự phát triển đáng kể, chịu ảnh hưởng mạnh của ba tôn giáo truyền thống: Phật giáo, Nho giáo và Đạo giáo.","Chủ ngữ cần danh từ, động từ <b>has had</b> → danh từ số ít: <b>Sculpture</b>.","sculpture (n): điêu khắc · sculptor (n): nhà điêu khắc · be influenced by: chịu ảnh hưởng bởi"),
+M("So sánh","City life is not the ______ as country life.",["different","like","same","similar"],2,"Cuộc sống thành phố <b>không giống</b> cuộc sống nông thôn.","<b>the … as</b> → <b>the same as</b>.","A is (not) the same as B"),
+M("Từ vựng","______ music is traditional melodies, words, and songs of the common people that are often handed down through generations.",["Country","Rock","Modern","Folk"],3,"<b>Nhạc dân gian</b> là những giai điệu, lời ca và bài hát truyền thống của người dân, thường được truyền qua nhiều thế hệ.","Truyền thống, của người dân, truyền qua nhiều thế hệ → <b>folk music</b>.","folk music: nhạc dân gian · hand down: truyền lại (cho đời sau)"),
+M("Từ vựng","Who is the ______ of The Tale of Kieu?",["writer","artist","composer","poet"],3,"Ai là <b>tác giả (nhà thơ)</b> của Truyện Kiều?","Truyện Kiều là truyện thơ của Nguyễn Du → <b>poet</b> (nhà thơ). composer = nhạc sĩ; artist = họa sĩ.","poet (n): nhà thơ · poem (n): bài thơ · poetry (n): thơ ca"),
+M("Từ vựng","We have bought two tickets for the ______ next week, and we can't wait to enjoy our idol's new art collection.",["hall","exhibition","concert","theatre"],1,"Chúng tôi đã mua hai vé xem <b>triển lãm</b> tuần sau và rất nóng lòng được thưởng thức bộ sưu tập nghệ thuật mới của thần tượng.","Xem <b>art collection</b> (bộ sưu tập nghệ thuật) → <b>exhibition</b> (triển lãm). concert là buổi hòa nhạc.","exhibition (n): triển lãm · can't wait to V: rất nóng lòng"),
+M("Từ vựng","His father gave him a ______ so that he can take beautiful pictures.",["cello","camera","puppet","piano"],1,"Bố cậu ấy tặng cậu một chiếc <b>máy ảnh</b> để cậu có thể chụp những bức ảnh đẹp.","<b>take pictures</b> = chụp ảnh → cần <b>camera</b>.","take pictures / photos: chụp ảnh · so that + mệnh đề: để"),
+M("Từ vựng","My favourite music ______ is country music.",["genres","general","genre","gene"],2,"<b>Thể loại</b> nhạc yêu thích của tôi là nhạc đồng quê.","Động từ <b>is</b> → danh từ số ít <b>genre</b> (thể loại). genres là số nhiều.","music genre (n): thể loại nhạc"),
+M("Từ loại","Music and Arts are especially important in ______.",["educate","educator","educating","education"],3,"Âm nhạc và Nghệ thuật đặc biệt quan trọng trong <b>giáo dục</b>.","Sau giới từ <b>in</b> cần danh từ chỉ lĩnh vực → <b>education</b>.","be important in + N · educate (v) → education (n) → educator (n)"),
+M("Từ loại","Cai Luong is a ______ of modern folk opera, particularly famous in Southern Viet Nam.",["formed","forming","form","formal"],2,"Cải lương là một <b>loại hình</b> ca kịch dân gian hiện đại, đặc biệt nổi tiếng ở miền Nam Việt Nam.","Sau <b>a</b> và trước <b>of</b> cần danh từ → <b>form</b> (hình thức, loại hình).","a form of + N: một loại hình …"),
+M("Từ vựng","Some students are ______ the play because it is held this Sunday.",["rehearsing","performing","practicing","playing"],0,"Một số học sinh đang <b>tập dượt</b> vở kịch vì nó được diễn vào Chủ nhật này.","Vở kịch diễn Chủ nhật → bây giờ đang <b>rehearse</b> (tập dượt trước khi diễn).","rehearse a play: tập dượt vở kịch · be held: được tổ chức"),
+M("Từ loại","The Dan Bau (the monochord) is a Vietnamese traditional ______ instrument.",["music","musician","musical","musically"],2,"Đàn bầu là một <b>nhạc cụ</b> truyền thống Việt Nam.","Trước danh từ <b>instrument</b> cần tính từ → <b>musical</b>.","musical instrument: nhạc cụ"),
+M("Từ loại","The ______ he gave last night was marvellous.",["perform","performance","performer","performing"],1,"<b>Buổi biểu diễn</b> anh ấy trình diễn tối qua thật tuyệt vời.","Sau <b>The</b> cần danh từ; vật được <i>give</i> → <b>performance</b>.","give a performance: biểu diễn · performer (n): người biểu diễn"),
+M("Từ vựng","______ describes objects formed from wood, sometimes leather, paper, or basketry.",["Clay","Lacquerware","Statue","Pottery"],1,"<b>Đồ sơn mài</b> chỉ những đồ vật làm từ gỗ, đôi khi từ da, giấy hoặc mây tre đan.","Làm từ gỗ, giấy, mây tre rồi phủ sơn → <b>lacquerware</b>. Pottery/Clay là đồ gốm, đất sét.","lacquerware (n): đồ sơn mài · pottery (n): đồ gốm"),
+M("Từ loại","We can see many interesting portraits in this ______ gallery.",["artisan","artistic","artist","art"],3,"Chúng ta có thể xem nhiều bức chân dung thú vị trong <b>phòng trưng bày nghệ thuật</b> này.","Cụm cố định: <b>art gallery</b>. artisan = thợ thủ công.","art gallery: phòng trưng bày nghệ thuật · portrait (n): chân dung"),
+M("Giao tiếp","A: “______”<br>B: “I prefer modern art.”",["Do you like art?","Which one do you like better, modern art or folk art?","Can you tell me something about art?","What is your favourite form of art?"],1,"A: “<b>Bạn thích cái nào hơn, nghệ thuật hiện đại hay dân gian?</b>” B: “Mình thích nghệ thuật hiện đại hơn.”","B dùng <b>prefer</b> (thích hơn) → A phải hỏi lựa chọn giữa hai thứ: <b>Which … better, A or B?</b>","Which do you like better, A or B? → I prefer A (to B)."),
+M("So sánh","This room is ______ a beautiful painting.",["different","similar","like","as"],2,"Căn phòng này <b>giống như</b> một bức tranh đẹp.","Không có <i>from/to</i> phía sau → <b>be like</b> + N.","be like + N: giống như"),
+M("So sánh","Cai Luong opera is ______ from Vi Dam singing.",["different","similar","like","as"],0,"Cải lương <b>khác với</b> hát ví dặm.","Có <b>from</b> → <b>different from</b>.","be different from: khác với"),
+M("Từ vựng","Tran Dang Khoa is a famous ______ in Viet Nam.",["musician","painter","composer","poet"],3,"Trần Đăng Khoa là một <b>nhà thơ</b> nổi tiếng ở Việt Nam.","Trần Đăng Khoa – thần đồng thơ → <b>poet</b>.","poet (n): nhà thơ · painter (n): họa sĩ · composer (n): nhạc sĩ"),
+M("Từ vựng","He painted a ______ of me.",["decision","sculpture","portrait","show"],2,"Anh ấy đã vẽ một <b>bức chân dung</b> của tôi.","Vẽ (paint) một người → <b>portrait</b>. sculpture là tượng, không vẽ được.","paint a portrait of sb: vẽ chân dung ai"),
+M("So sánh","The colourful work of art in the museum is as bright ______ a rainbow.",["different","similar","like","as"],3,"Tác phẩm nghệ thuật đầy màu sắc trong bảo tàng <b>rực rỡ như</b> cầu vồng.","Đã có <b>as bright</b> → hoàn thành cấu trúc <b>as … as</b>.","as + adj + as: … như …"),
+M("Từ vựng","We sing our national ______ every Monday at school.",["gallery","anthem","instrument","song"],1,"Chúng tôi hát <b>quốc ca</b> vào mỗi thứ Hai ở trường.","Cụm cố định: <b>national anthem</b> (quốc ca).","national anthem (n): quốc ca"),
+M("Từ vựng","He is a ______ musician. He writes many songs for children.",["peaceful","talented","optional","modern"],1,"Anh ấy là một nhạc sĩ <b>tài năng</b>. Anh ấy viết nhiều bài hát cho thiếu nhi.","Khen nhạc sĩ viết nhiều bài → <b>talented</b> (tài năng).","talented (adj): tài năng · talent (n): tài năng"),
+M("Từ vựng","The dancers will ______ a show on the stage.",["perform","display","originate","control"],0,"Các vũ công sẽ <b>biểu diễn</b> một tiết mục trên sân khấu.","Cụm: <b>perform a show</b> (biểu diễn). display = trưng bày.","perform (v): biểu diễn · on the stage: trên sân khấu"),
+M("Từ vựng","Quan Ho singing is a kind of Vietnamese ______ music.",["pop","rock","folk","action"],2,"Quan họ là một loại nhạc <b>dân gian</b> Việt Nam.","Quan họ là dân ca → <b>folk music</b>.","a kind of + N: một loại … · folk music: nhạc dân gian"),
+R("recipe / a / trying out / We / new / are / tonight.","We are trying out a new recipe tonight.","Tối nay chúng tôi sẽ thử một công thức nấu ăn mới.","Thì hiện tại tiếp diễn chỉ kế hoạch: <b>S + am/is/are + V-ing</b>. Tính từ <i>new</i> đứng trước danh từ <i>recipe</i>.","try out + N: thử (món mới, công thức mới) · recipe (n): công thức nấu ăn"),
+R("the / spring / rolls / need / papers / to / be / rice / oil / in / boiling / golden / until / deeply / turn / The / brown. / fried","The spring rolls need to be deeply fried in boiling oil until the rice papers turn golden brown.","Nem rán cần được chiên ngập trong dầu sôi cho đến khi bánh đa nem chuyển sang màu vàng nâu.","<b>need to be + V3</b> (bị động: cần được làm). <i>The</i> viết hoa đứng đầu; <i>until</i> nối hai vế.","need to be + V3: cần được … · deep-fry: chiên ngập dầu · turn golden brown: chuyển vàng nâu"),
+R("morning. / a / mother / has / My / glass / of / usually / warm / water / in / the","My mother usually has a glass of warm water in the morning.","Mẹ tôi thường uống một cốc nước ấm vào buổi sáng.","Trạng từ tần suất <b>usually</b> đứng trước động từ thường <b>has</b>.","have a glass of + N: uống một cốc … · in the morning"),
+R("onion. / we / beat / the / eggs / with / salt, / and / Firstly, / pepper,","Firstly, we beat the eggs with salt, pepper, and onion.","Đầu tiên, chúng ta đánh trứng với muối, hạt tiêu và hành.","<b>Firstly,</b> (có dấu phẩy) mở đầu các bước nấu ăn. Liệt kê: A, B, and C.","beat the eggs: đánh trứng · Firstly / Then / Finally: các bước"),
+R("We / time / the / in / for / a / bones / stewing / Pho / or / have / beef / for / after / long / chicken / broth / a / big / pot.","We have the broth for Pho after stewing beef or chicken bones for a long time in a big pot.","Chúng ta có nước dùng phở sau khi hầm xương bò hoặc xương gà trong một thời gian dài trong nồi lớn.","Sau <b>after</b> dùng V-ing (stewing). <b>for a long time</b> chỉ khoảng thời gian.","after + V-ing · stew (v): hầm · broth (n): nước dùng · for a long time"),
+R("that / We / pork / is / like / cooked / with / vegetables.","We like pork that is cooked with vegetables.","Chúng tôi thích thịt lợn được nấu với rau.","<b>that</b> là đại từ quan hệ thay cho <i>pork</i>; <b>is cooked</b> là bị động.","N + that + is + V3: … mà được … · cook with: nấu với"),
+R("over / the / oil / frying / medium / heat / in / a / Heat / pan.","Heat the frying oil over medium heat in a pan.","Đun nóng dầu ăn trong chảo ở lửa vừa.","Câu mệnh lệnh mở đầu bằng động từ <b>Heat</b> (viết hoa). <i>frying</i> đứng trước <i>oil</i>.","over medium / high / low heat: ở lửa vừa / to / nhỏ"),
+R("would / burgers / many / you / like / to / buy? / How","How many burgers would you like to buy?","Bạn muốn mua bao nhiêu chiếc bánh burger?","<b>How many + N đếm được số nhiều</b>; <b>would you like to + V</b>.","How many + N số nhiều? · Would you like to + V?"),
+R("table. / Please / me / lay / the / help","Please help me lay the table.","Làm ơn giúp tôi dọn bàn ăn.","<b>help + sb + V</b> nguyên mẫu.","lay the table: bày bàn ăn · help sb (to) V"),
+R("When / the / oil / pour / the / pan. / the / mixture / into / is / hot,","When the oil is hot, pour the mixture into the pan.","Khi dầu nóng, đổ hỗn hợp vào chảo.","Vế <b>When + S + V,</b> đứng trước (có dấu phẩy), vế sau là câu mệnh lệnh <b>pour …</b>.","pour + N + into + N: đổ … vào … · mixture (n): hỗn hợp"),
+R("much / add / salt / should / How / I / the / soup? / to","How much salt should I add to the soup?","Tôi nên thêm bao nhiêu muối vào canh?","<b>How much + N không đếm được</b> (salt); câu hỏi: <b>should + S + V</b>.","How much + N không đếm được? · add A to B: thêm A vào B"),
+R("for / cook / some / Let's / tonight. / dinner / seafood","Let's cook some seafood for dinner tonight.","Tối nay mình nấu ít hải sản cho bữa tối nhé.","<b>Let's + V</b> nguyên mẫu: rủ rê.","Let's + V · for dinner: cho bữa tối · seafood (n): hải sản"),
+R("you / Can / pass / milk, / of / glass / please? / me / a","Can you pass me a glass of milk, please?","Bạn có thể đưa giúp tôi một cốc sữa được không?","Lời nhờ: <b>Can you + V + sb + sth, please?</b>","pass sb sth: đưa cho ai cái gì · a glass of milk"),
+R("we / Do / have / biscuits / the / for / tea? / any","Do we have any biscuits for the tea?","Chúng ta có bánh quy nào để ăn kèm trà không?","Câu hỏi dùng <b>any</b> + N số nhiều.","any + N (câu hỏi, phủ định) · some + N (khẳng định, mời)"),
+R("a / of / fish / sauce / this / There's / in / lot / recipe.","There's a lot of fish sauce in this recipe.","Có rất nhiều nước mắm trong công thức này.","<b>There's (There is) + a lot of + N không đếm được</b> (fish sauce).","a lot of + N: nhiều · fish sauce (n): nước mắm")
+];
+const N=D.length,card=document.getElementById('card');
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const strip=s=>s.replace(/<[^>]+>/g,'');
+let restoring=false,queue=null,passed=0,wrongs,attempts=0,cur,first,firstAns,name='',gv=false,placed=[],bankOrder=[],locked=false;
+const save=()=>{if(!restoring&&window.luuTienDoMrThinh)luuTienDoMrThinh()};
+const login=()=>{queue=null;document.getElementById('fill').style.width='0';
+card.innerHTML=`<span class="tag">Bắt đầu</span><p class="q">Nhập tên của em để bắt đầu nhé</p>
+<form id="lf"><input id="nm" autocomplete="off" placeholder="Họ và tên" style="font:inherit;font-size:18px;width:100%;min-height:50px;padding:10px 14px;border:2px solid var(--line);border-radius:14px;background:transparent;color:var(--ink)">
+<p class="inst" id="err" style="color:var(--bad);min-height:1.5em;margin:6px 0 0"></p>
+<button class="btn" type="submit">Bắt đầu →</button></form>`;
+const nm=document.getElementById('nm');nm.focus();
+document.getElementById('lf').addEventListener('submit',e=>{e.preventDefault();const v=nm.value.trim();
+if(!v){document.getElementById('err').textContent='Em chưa nhập tên.';return}
+name=v;gv=v.toUpperCase()==='GV';start()})};
+const start=()=>{const mc=[],ro=[];D.forEach((d,i)=>(d.r?ro:mc).push(i));queue=[...shuf(mc),...shuf(ro)];passed=0;wrongs=Array(N).fill(0);first=Array(N).fill(null);firstAns=Array(N).fill('');attempts=0;show();save()};
+const upd=()=>{document.getElementById('fill').style.width=(passed/N*100)+'%';document.getElementById('passed').textContent='Đã qua '+passed+'/'+N;document.getElementById('left').textContent='Còn '+(queue?queue.length:N)+' thẻ'};
+const head=d=>`<span class="tag u">${d.u}</span> <span class="tag">${d.t}</span>${wrongs[cur]?' <span class="tag retry">Làm lại · sai '+wrongs[cur]+' lần</span>':''}`;
+const gvBtn=()=>gv?'<button class="btn ghost" id="skip">Bỏ qua (GV) →</button>':'';
+const bindSkip=()=>{const s=document.getElementById('skip');if(s)s.addEventListener('click',()=>{if(first[cur]===null)first[cur]=false;queue.shift();passed++;save();show()})};
+const show=()=>{upd();if(!queue.length)return finish();cur=queue[0];locked=false;const d=D[cur];
+if(d.r)return showRO(d);
+const order=shuf([0,1,2,3]),long=d.o.some(x=>x.length>28);
+card.innerHTML=`${head(d)}<p class="inst">${MC_I}</p><p class="q">${d.q}</p>
+<div class="${long?'long':''}"><div class="opts">${order.map((k,p)=>`<button class="opt" data-k="${k}"><b>${'ABCD'[p]}</b><span>${d.o[k]}</span></button>`).join('')}</div></div>
+<div class="fb" id="fb"></div>${gvBtn()}`;
+card.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>pickMC(b)));bindSkip()};
+const pickMC=b=>{const d=D[cur],k=+b.dataset.k,ok=k===d.a;
+card.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(+x.dataset.k===d.a)x.classList.add('right')});
+if(!ok)b.classList.add('wrong');
+after(ok,'ABCD'[k],`${'ABCD'[d.a]}. ${d.o[d.a]}`,MC_V)};
+/* ---- reorder ---- */
+const showRO=d=>{placed=[];bankOrder=shuf(d.r.map((_,i)=>i));
+card.innerHTML=`${head(d)}<p class="inst">${RO_I}</p><p class="inst" style="font-weight:400">Chạm vào từ để xếp vào câu · chạm lại để bỏ ra · máy tính có thể kéo thả.</p>
+<div class="zone" id="zone"></div><div class="bank" id="bank"></div>
+<div class="row"><button class="btn" id="chk" disabled>Kiểm tra</button><button class="btn ghost" id="clr">Xếp lại</button></div>
+<div class="fb" id="fb"></div>${gvBtn()}`;
+drawRO();
+const zone=document.getElementById('zone'),bank=document.getElementById('bank');
+zone.addEventListener('dragover',e=>e.preventDefault());bank.addEventListener('dragover',e=>e.preventDefault());
+zone.addEventListener('drop',e=>{e.preventDefault();if(locked)return;const i=+e.dataTransfer.getData('text');const t=e.target.closest('.tok');
+placed=placed.filter(x=>x!==i);let pos=placed.length;if(t&&t.parentNode===zone){const j=+t.dataset.i;if(j!==i)pos=placed.indexOf(j)}placed.splice(pos,0,i);drawRO()});
+bank.addEventListener('drop',e=>{e.preventDefault();if(locked)return;const i=+e.dataTransfer.getData('text');placed=placed.filter(x=>x!==i);drawRO()});
+document.getElementById('chk').addEventListener('click',checkRO);
+document.getElementById('clr').addEventListener('click',()=>{if(locked)return;placed=[];drawRO()});bindSkip()};
+const tokBtn=(i,where)=>`<button class="tok${where==='bank'&&placed.includes(i)?' used':''}" draggable="${!locked}" data-i="${i}" data-w="${where}" ${locked?'disabled':''}>${esc(D[cur].r[i])}</button>`;
+const drawRO=()=>{const zone=document.getElementById('zone'),bank=document.getElementById('bank');
+zone.innerHTML=placed.map(i=>tokBtn(i,'zone')).join('');bank.innerHTML=bankOrder.map(i=>tokBtn(i,'bank')).join('');
+card.querySelectorAll('.tok').forEach(t=>{t.addEventListener('click',()=>{if(locked)return;const i=+t.dataset.i;if(t.dataset.w==='zone')placed=placed.filter(x=>x!==i);else if(!placed.includes(i))placed.push(i);drawRO()});
+t.addEventListener('dragstart',e=>e.dataTransfer.setData('text',t.dataset.i))});
+const c=document.getElementById('chk');if(c)c.disabled=locked||placed.length!==D[cur].r.length};
+const checkRO=()=>{const d=D[cur],s=placed.map(i=>d.r[i]).join(' '),ok=s===d.ans;locked=true;drawRO();
+document.getElementById('zone').classList.add(ok?'ok':'no');document.getElementById('chk').remove();document.getElementById('clr').remove();
+after(ok,s,d.ans,RO_V)};
+/* ---- feedback ---- */
+const after=(ok,ansTxt,keyTxt,deVi)=>{const d=D[cur];attempts++;
+if(first[cur]===null){first[cur]=ok;firstAns[cur]=ansTxt}
+const sk=document.getElementById('skip');if(sk)sk.remove();
+queue.shift();if(ok||gv)passed++;else{wrongs[cur]++;queue.push(cur)}
+const fb=document.getElementById('fb'),en=d.r?d.ans:d.q.replace(/______/,`<u><b>${d.o[d.a]}</b></u>`);
+fb.innerHTML=`<p class="verdict ${ok?'ok':'no'}">${ok?'✅ Chính xác!':gv?'❌ Chưa đúng (chế độ GV: vẫn cho qua).':'❌ Chưa đúng – thẻ này sẽ quay lại cuối hàng.'}</p>
+<div class="blk key"><h3>Đáp án đúng</h3><p class="en">${keyTxt}</p></div>
+<div class="blk"><h3>Dịch đề</h3><p class="vi">${deVi}</p></div>
+<div class="blk"><h3>Dịch câu</h3><p class="en">${en}</p><p class="vi">→ ${d.vi}</p></div>
+<div class="blk"><h3>💡 Vì sao?</h3><p>${d.e}</p></div>
+<div class="note"><h3>📝 Take note</h3><p>${d.n}</p></div>
+<button class="btn" id="next">${queue.length?'Câu tiếp →':'Xem kết quả'}</button>`;
+fb.classList.add('show');upd();save();const nx=document.getElementById('next');nx.addEventListener('click',show);nx.focus({preventScroll:true});fb.scrollIntoView({behavior:'smooth',block:'nearest'})};
+const finish=()=>{const right=first.filter(x=>x===true).length,score=Math.round(right/N*100)/10;
+const hard=[...Array(N).keys()].filter(i=>first[i]!==true).sort((a,b)=>wrongs[b]-wrongs[a]);
+guiKetQua({ten_bai:"GB7 – Review Unit 4 and 5",diem:right,diem_toi_da:N,cau:D.map((d,i)=>({
+ma:"c"+(i+1),de:d.r?"Reorder: "+d.r.join(" / "):strip(d.q.replace('<br>',' ')),dang:d.r?"sap_xep":"trac_nghiem",
+lua_chon:d.r?[]:d.o.map((x,k)=>'ABCD'[k]+'. '+x),dap_an_dung:d.r?d.ans:'ABCD'[d.a],em_tra_loi:firstAns[i]||"",dung:first[i]===true,kien_thuc:strip(d.n)}))});
+card.innerHTML=`<div class="end"><h2>${esc(name)} đã hoàn thành cả ${N} thẻ!</h2>
+<p class="sub" style="margin:0">Điểm tính theo lần làm đầu tiên của mỗi câu${gv?' · chế độ GV':''}.</p>
+<div style="text-align:center;margin:14px 0 4px"><span style="font:800 clamp(56px,14vw,84px)/1 'Baloo 2',sans-serif;color:var(--blue)">${String(score).replace('.',',')}</span><span style="font:800 28px 'Baloo 2',sans-serif;color:var(--muted)"> / 10</span></div>
+<div class="stats"><div class="stat"><strong>${right}/${N}</strong><span>đúng lần đầu</span></div>
+<div class="stat"><strong>${hard.length}</strong><span>câu sai lần đầu</span></div>
+<div class="stat"><strong>${attempts}</strong><span>lượt trả lời</span></div></div>
+${hard.length?`<h3>Câu cần xem lại</h3><ul class="list">${hard.map(i=>`<li><span class="w">${wrongs[i]?'Sai '+wrongs[i]+' lần':'Sai lần đầu / bỏ qua'}</span> · ${D[i].r?D[i].ans:D[i].q}<br><span class="n">${D[i].n}</span></li>`).join('')}</ul>`:''}
+<h3 style="margin-top:22px">📒 Sổ take note cả bài</h3><ul class="list">${D.map(d=>`<li class="n">${d.n}</li>`).join('')}</ul>
+<button class="btn" id="again">Làm lại từ đầu</button> <button class="btn ghost" id="other">Đổi tên</button></div>`;
+document.getElementById('again').addEventListener('click',()=>{batDauLaiMrThinh();start()});
+document.getElementById('other').addEventListener('click',()=>{batDauLaiMrThinh();login()})};
+window.MRTHINH_BAI={loai:"luyen_tap",
+layTienDo:function(){if(!queue)return null;return{name,gv,queue,passed,wrongs,first,firstAns,attempts}},
+napTienDo:function(d){if(!d||!Array.isArray(d.queue))return;const ok=x=>Array.isArray(x)&&x.length===N;
+name=d.name||'';gv=!!d.gv;queue=d.queue.filter(i=>Number.isInteger(i)&&i>=0&&i<N);passed=Math.min(N,+d.passed||0);
+wrongs=ok(d.wrongs)?d.wrongs:Array(N).fill(0);first=ok(d.first)?d.first:Array(N).fill(null);firstAns=ok(d.firstAns)?d.firstAns:Array(N).fill('');attempts=+d.attempts||0;restoring=true;try{show()}finally{restoring=false}},
+khiTamDung:function(){}};
+login();
+}
+</script>
+<!-- ===== CHUẨN BÀI MR THINH v2: dán nguyên đoạn này ngay trước </body>, không sửa ===== -->
+<script>
+(function () {
+  var batDau = Date.now(), daNop = false, roiTab = 0, henLuu = null;
+  var trongWeb = window.parent && window.parent !== window;
+  var bai = {}, kieu = 'luyen_tap', coTienDo = false;
+  function docCauHinh() {
+    bai = window.MRTHINH_BAI || {};
+    kieu = bai.loai === 'kiem_tra' ? 'kiem_tra' : 'luyen_tap';
+    coTienDo = typeof bai.layTienDo === 'function' && typeof bai.napTienDo === 'function';
+  }
+  function gui(goi) { if (trongWeb) { try { window.parent.postMessage(goi, '*'); } catch (e) {} } }
+  // Báo cho web: bài theo chuẩn, loại bài, có ghi nhớ chỗ đang làm hay không (đợi bài chạy xong phần khai báo).
+  function baoSanSang() { docCauHinh(); gui({ loai: 'mrthinh-san-sang', phien_ban: 2, kieu: kieu, co_tien_do: coTienDo }); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', baoSanSang); else setTimeout(baoSanSang, 0);
+  function luuNgay(lyDo) {
+    if (!coTienDo || daNop) return;
+    try {
+      var d = bai.layTienDo(); if (d == null) return;
+      gui({ loai: 'mrthinh-tien-do', ly_do: lyDo, kieu: kieu, bat_dau: batDau, da_lam_giay: Math.round((Date.now() - batDau) / 1000), roi_tab: roiTab, du_lieu: JSON.stringify(d) });
+    } catch (e) {}
+  }
+  // Bài gọi hàm này sau mỗi lần học sinh trả lời (web tự lưu chỗ đang làm).
+  window.luuTienDoMrThinh = function () { clearTimeout(henLuu); henLuu = setTimeout(function () { luuNgay('tu_dong'); }, 600); };
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState !== 'hidden') return;
+    if (kieu === 'kiem_tra' && !daNop) roiTab++;
+    luuNgay('roi_trang');
+  });
+  window.addEventListener('pagehide', function () { luuNgay('roi_trang'); });
+  window.addEventListener('message', function (e) {
+    if (!trongWeb || e.source !== window.parent) return;
+    var m = e.data || {};
+    if (m.loai === 'mrthinh-nap-tien-do' && coTienDo) {
+      try {
+        var d = JSON.parse(m.du_lieu);
+        batDau = kieu === 'kiem_tra' && m.bat_dau ? Number(m.bat_dau) : Date.now() - (Number(m.da_lam_giay) || 0) * 1000;
+        roiTab = Number(m.roi_tab) || 0;
+        bai.napTienDo(d);
+        gui({ loai: 'mrthinh-da-nap' });
+      } catch (err) { gui({ loai: 'mrthinh-tien-do-loi', loi: String(err && err.message || err) }); }
+    }
+    if (m.loai === 'mrthinh-tam-dung' && kieu === 'luyen_tap') {
+      try { if (typeof bai.khiTamDung === 'function') bai.khiTamDung(); } catch (err) {}
+      luuNgay('tam_dung');
+      gui({ loai: 'mrthinh-da-tam-dung' });
+    }
+  });
+  // Bài gọi hàm này MỖI LẦN học sinh nộp bài (làm lại thì gọi lại).
+  window.guiKetQua = function (kq) {
+    kq = kq || {};
+    var cau = Array.isArray(kq.cau) ? kq.cau : [];
+    var dung = 0;
+    for (var i = 0; i < cau.length; i++) { if (cau[i] && cau[i].dung === true) dung++; }
+    var goi = {
+      loai: 'mrthinh-ket-qua',
+      phien_ban: 2,
+      kieu: kieu,
+      ten_bai: kq.ten_bai || document.title || '',
+      diem: typeof kq.diem === 'number' ? kq.diem : dung,
+      diem_toi_da: typeof kq.diem_toi_da === 'number' ? kq.diem_toi_da : cau.length,
+      thoi_gian_giay: typeof kq.thoi_gian_giay === 'number' ? kq.thoi_gian_giay : Math.round((Date.now() - batDau) / 1000),
+      roi_tab: roiTab,
+      cau: cau
+    };
+    daNop = true; clearTimeout(henLuu);
+    window.__ketQuaMrThinh = goi;
+    gui(goi);
+    return goi;
+  };
+  // Làm lại: bài gọi hàm này khi học sinh bấm Làm lại.
+  window.batDauLaiMrThinh = function () { batDau = Date.now(); daNop = false; roiTab = 0; };
+})();
+</script>
+<!-- ===== HẾT CHUẨN BÀI MR THINH v2 ===== -->
+</body>
+</html>
