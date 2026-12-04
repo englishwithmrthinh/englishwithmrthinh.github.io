@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Builder Topic 2 – Brainstorm Fast Food</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#1f2433; --muted:#6b7280; --line:#e6e2d8; --paper:#fffaf2; --card:#ffffff;
+  --ok:#1e9e5a; --ok-bg:#e7f6ee; --bad:#d93838; --bad-bg:#fdecec;
+  --dark:#22283a; --acc:#e8742a;
+}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--paper);color:var(--ink);font-family:'Nunito',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;font-size:16px;line-height:1.55}
+h1,h2,h3{font-family:'Baloo 2','Nunito',system-ui,sans-serif;line-height:1.2;margin:0}
+button{font-family:inherit;font-size:inherit;color:inherit}
+#bar{position:fixed;top:0;left:0;right:0;height:5px;background:#efe9dc;z-index:50}
+#bar i{display:block;height:100%;width:0;background:linear-gradient(90deg,#e8742a,#7b4fd0,#0e8fa8);transition:width .4s}
+.wrap{max-width:820px;margin:0 auto;padding:26px 16px 80px}
+.hidden{display:none!important}
+
+/* start */
+.start{min-height:86vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;gap:18px}
+.brand{font-weight:800;letter-spacing:.08em;font-size:13px;color:var(--muted);text-transform:uppercase}
+.start h1{font-size:clamp(30px,6vw,46px);color:var(--dark)}
+.start h1 span{color:#e8742a}
+.tower-mini{display:flex;gap:6px;justify-content:center;flex-wrap:wrap}
+.tower-mini b{font-family:'Baloo 2';font-size:14px;padding:4px 10px;border-radius:999px;color:#fff}
+.start input{width:min(340px,90vw);padding:14px 16px;border:2px solid var(--line);border-radius:14px;font-size:17px;font-family:inherit;text-align:center;background:#fff}
+.start input:focus{outline:none;border-color:#e8742a}
+
+.btn{min-height:46px;padding:11px 22px;border-radius:13px;border:2px solid var(--dark);background:var(--dark);color:#fff;font-weight:800;cursor:pointer;transition:transform .08s,opacity .2s}
+.btn:active{transform:scale(.97)}
+.btn[disabled]{opacity:.35;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--dark)}
+.btn.small{min-height:40px;padding:7px 14px;font-size:14px}
+
+/* gv nav */
+#gvnav{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:16px;padding:10px;border:2px dashed #c9c2b3;border-radius:14px;background:#fff}
+#gvnav .lbl{font-weight:800;font-size:13px;color:var(--muted);align-self:center;margin-right:4px}
+
+/* section */
+.sec-head{display:flex;align-items:center;gap:12px;margin:6px 0 4px}
+.sec-tag{font-family:'Baloo 2';font-weight:800;color:#fff;background:var(--acc);padding:4px 14px;border-radius:12px;font-size:20px}
+.sec-sub{font-family:'Baloo 2';font-weight:700;font-size:20px;color:var(--acc)}
+.instr{margin:6px 0 16px;font-weight:700;color:#3b4152}
+
+.words{background:#fff;border:2px solid var(--line);border-left:6px solid var(--acc);border-radius:16px;padding:12px 14px 14px;margin-bottom:18px}
+.words .wt{font-family:'Baloo 2';font-weight:700;font-size:16px;color:var(--acc);margin-bottom:8px}
+.wgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:8px}
+.w{display:flex;align-items:center;gap:8px;padding:6px 8px;border-radius:12px;background:#faf7f1}
+.w .en{font-weight:800}
+.w .vn{font-size:14px;color:var(--muted)}
+.spk{flex:0 0 auto;width:38px;height:38px;border-radius:50%;border:2px solid var(--line);background:#fff;cursor:pointer;font-size:17px;display:grid;place-items:center}
+.spk:active{transform:scale(.94)}
+
+.tower{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-bottom:16px}
+.tower div{border-radius:12px;padding:6px 4px;text-align:center;color:#fff;font-size:13px;line-height:1.25}
+.tower div b{display:block;font-family:'Baloo 2';font-size:18px}
+.tower div i{font-style:normal;opacity:.9;font-size:12px}
+
+.q{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:14px;margin-bottom:12px}
+.q .num{display:inline-grid;place-items:center;min-width:28px;height:28px;border-radius:9px;background:var(--acc);color:#fff;font-weight:800;font-size:14px;margin-right:8px;padding:0 6px}
+.q .txt{font-weight:700;font-size:17px}
+.ctx{font-size:14px;font-weight:700;color:var(--muted);margin-bottom:6px}
+.ctx em{font-style:normal;color:#3b4152;background:#f3efe6;border-radius:8px;padding:2px 8px;display:inline-block;margin-top:3px}
+.down{font-family:'Baloo 2';font-weight:700;color:var(--acc);margin:6px 0 2px}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.opt{min-height:44px;padding:9px 14px;border-radius:12px;border:2px solid var(--line);background:#fff;cursor:pointer;font-weight:700;text-align:left;flex:1 1 auto}
+.opts.tiers .opt{flex:1 1 calc(33% - 8px);text-align:center;padding:7px 6px;font-size:14px}
+.opt:hover{border-color:#bdb6a6}
+.opt.sel{border-color:var(--acc);background:var(--acc);color:#fff}
+.opts.col{flex-direction:column}
+.opts.col .opt{width:100%}
+.locked .opt{pointer-events:none}
+
+/* match */
+.mlabel{font-family:'Baloo 2';font-weight:700;font-size:16px;color:var(--acc);margin:6px 0 8px}
+.mitem{display:flex;align-items:flex-start;gap:10px;width:100%;min-height:48px;padding:10px 12px;border-radius:13px;border:2px solid var(--line);background:#fff;cursor:pointer;font-weight:700;text-align:left;margin-bottom:8px}
+.mitem .badge{flex:0 0 auto;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;background:#efe9dc;color:#7a7364;font-weight:800;font-size:14px}
+.mitem.active{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 25%,transparent)}
+.mitem.paired .badge{background:var(--acc);color:#fff}
+.mitem.lockok{border-color:var(--ok);background:var(--ok-bg);cursor:default}
+.mitem.lockok .badge{background:var(--ok);color:#fff}
+.mhint{font-size:14px;color:var(--muted);margin:-4px 0 12px}
+
+/* cloze */
+.passage{background:#fff;border:2px solid var(--line);border-radius:16px;padding:16px;font-size:17px;line-height:2.2;text-align:justify}
+.blank{display:inline-block;min-width:120px;min-height:38px;line-height:1.3;padding:6px 10px;margin:0 3px;border-radius:10px;border:2px dashed #b9b1a1;background:#faf7f1;cursor:pointer;font-weight:800;vertical-align:middle;text-align:center}
+.blank.active{border-color:var(--acc);border-style:solid;background:#fff}
+.blank.filled{border-style:solid;border-color:var(--acc);color:var(--acc);background:#fff}
+.blank.lockok{border-style:solid;border-color:var(--ok);background:var(--ok-bg);color:var(--ok);cursor:default}
+.tag{font-size:12px;font-weight:800;color:#fff;background:#8a8475;border-radius:7px;padding:1px 6px;vertical-align:middle;white-space:nowrap}
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0;position:sticky;bottom:0;z-index:5;background:var(--paper);padding:10px 0;border-top:2px solid var(--line)}
+.chip{white-space:nowrap}
+.chip{min-height:44px;padding:8px 14px;border-radius:999px;border:2px solid var(--acc);background:#fff;color:var(--acc);font-weight:800;cursor:pointer}
+.chip.used{opacity:.35}
+
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:16px 0}
+.note{font-size:14px;color:var(--muted)}
+
+/* explain box */
+.explain{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:18px}
+.ex-col{background:#fff;border:2px solid var(--line);border-radius:16px;padding:12px 14px}
+.ex-col.chan{border-top:6px solid #c98a00}
+.ex-col.goc{border-top:6px solid #2f6fd6}
+.ex-h{font-family:'Baloo 2';font-weight:800;font-size:20px}
+.ex-col.chan .ex-h{color:#a87300} .ex-col.goc .ex-h{color:#2f6fd6}
+.eg{margin-top:8px;padding:7px 10px;border-radius:10px;background:#faf7f1;font-weight:700;font-size:15px}
+.ex-test{grid-column:1/-1;background:#fff7e8;border:2px solid #f2dcae;border-radius:14px;padding:10px 14px;font-weight:700}
+@media (max-width:600px){.explain{grid-template-columns:1fr}}
+
+/* feedback */
+.fb-title{font-family:'Baloo 2';font-size:22px;margin:22px 0 10px}
+.fb{border-radius:14px;border:2px solid var(--line);background:#fff;margin-bottom:10px;overflow:hidden}
+.fb .st{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 12px;cursor:pointer}
+.fb .ic{width:28px;height:28px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;flex:0 0 auto}
+.fb.ok .ic{background:var(--ok)} .fb.bad .ic{background:var(--bad)}
+.fb.ok{border-color:#bfe6cf} .fb.bad{border-color:#f3c2c2}
+.fb .qn{font-weight:800;color:var(--muted);font-size:14px}
+.fb .ans{font-weight:800;padding:3px 10px;border-radius:9px;background:var(--ok-bg);color:#14713f}
+.fb .given{text-decoration:line-through;color:var(--bad);font-weight:700;font-size:14px}
+.fb .body{padding:0 12px 12px 48px}
+.fb.collapsed .body{display:none}
+.fb .qtext{font-size:14px;color:#3b4152;margin-bottom:6px}
+.fb .key{display:inline-block;font-weight:800;font-size:14px;padding:3px 10px;border-radius:9px;background:#f1ecff;color:#5b3bb0;margin-bottom:6px}
+.fb .why{margin:2px 0 6px}
+.fb .vi{font-size:13px;color:#8a8f99}
+.copy{margin-top:14px;padding:14px;border-radius:14px;background:#fff7e8;border:2px solid #f2dcae;display:flex;flex-direction:column;gap:10px}
+.copy label{display:flex;gap:10px;align-items:center;font-weight:800;cursor:pointer;min-height:44px}
+.copy input{width:24px;height:24px;accent-color:var(--dark)}
+
+/* retry */
+.rmark{font-weight:800;margin-left:6px}
+.rmark.ok{color:var(--ok)} .rmark.bad{color:var(--bad)}
+.q.rok{border-color:#bfe6cf;background:#f6fcf8}
+.q.rbad{border-color:#f3c2c2}
+
+/* summary */
+.sum{max-width:420px;margin:10px auto;background:#fff;border-radius:22px;border:3px solid var(--dark);overflow:hidden}
+.sum .top{background:var(--dark);color:#fff;padding:16px 18px}
+.sum .top .brand{color:#c9cede}
+.sum .top h2{font-size:22px;margin-top:2px}
+.sum .who{padding:12px 18px;border-bottom:2px solid var(--line);font-size:15px}
+.sum .who b{font-size:18px}
+.sum table{width:100%;border-collapse:collapse}
+.sum td{padding:8px 18px;border-bottom:1px solid var(--line);font-weight:700}
+.sum td:last-child{text-align:right;font-family:'Baloo 2';font-size:18px}
+.sum .dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:8px}
+.sum .total{display:flex;justify-content:space-between;align-items:center;padding:14px 18px;background:#fff7e8}
+.sum .total .big{font-family:'Baloo 2';font-weight:800;font-size:44px;color:var(--dark);line-height:1}
+.sum .foot{padding:10px 18px;font-size:13px;color:var(--muted);text-align:center}
+
+@media (max-width:600px){
+  .wrap{padding:20px 12px 70px}
+  .tower{grid-template-columns:repeat(3,1fr)}
+  .q .txt{font-size:16px}
+  .passage{font-size:16px;line-height:2.3;padding:12px;text-align:left}
+  .bank{flex-wrap:nowrap;overflow-x:auto;-webkit-overflow-scrolling:touch}
+  .blank{min-width:96px}
+  .fb .body{padding:0 12px 12px 12px}
+  .opts.tiers .opt{flex:1 1 calc(50% - 8px)}
+}
+</style>
+</head>
+<body>
+<div id="bar"><i></i></div>
+<div class="wrap">
+  <div id="start" class="start">
+    <div class="brand">Englishwithmrthinh</div>
+    <h1>Builder Topic 2 –<br><span>Brainstorm Fast Food</span></h1>
+    <div class="tower-mini" id="towerMini"></div>
+    <input id="nameIn" placeholder="Nhập tên của em" autocomplete="off">
+    <button class="btn" id="startBtn" disabled>Bắt đầu</button>
+  </div>
+  <div id="app" class="hidden">
+    <div id="gvnav" class="hidden"></div>
+    <div id="view"></div>
+  </div>
+</div>
+
+<script>
+/* ================= DATA ================= */
+const TIERS = [
+  {n:1, vn:'Bản thân', en:'students, people', c:'#e8742a'},
+  {n:2, vn:'Gia đình', en:'parents, families', c:'#d2458c'},
+  {n:3, vn:'Nhà trường', en:'schools', c:'#7b4fd0'},
+  {n:4, vn:'Thị trường', en:'companies, apps', c:'#2f6fd6'},
+  {n:5, vn:'Xã hội', en:'lifestyle, trends', c:'#0e8fa8'},
+  {n:6, vn:'Nhà nước', en:'the government', c:'#3a3f55'}
+];
+const TIER_OPTS = TIERS.map(t => `${t.n} ${t.vn}`);
+
+const SECTIONS = [
+{
+  id:'m1', color:'#e8742a', sub:'Ai gây ra?', type:'choice', tiers:true,
+  instr:'Đọc từng nguyên nhân, chọn tầng của người hoặc thứ gây ra nó.',
+  words:[
+    ['crave fast food','thèm đồ ăn nhanh'],
+    ['be used to the taste','quen vị, quen miệng'],
+    ['work long hours','làm việc nhiều giờ'],
+    ['too tired to cook','quá mệt để nấu ăn'],
+    ['fried food and sugary drinks','đồ chiên và nước ngọt'],
+    ['cheap / affordable','rẻ / vừa túi tiền'],
+    ['order food on delivery apps','đặt đồ ăn qua app giao hàng'],
+    ['adverts aimed at children','quảng cáo nhắm vào trẻ em'],
+    ['lead a busy lifestyle','sống bận rộn']
+  ],
+  items:[
+    {t:'Fast food is tasty, and many teenagers crave it after school.', a:0, key:'crave + N = thèm', why:'Người thèm là chính người ăn, nên đây là tầng Bản thân. Đây là nguyên nhân nông nhất, cần hỏi tiếp “Vì sao?”.', vi:'Đồ ăn nhanh ngon, và nhiều bạn tuổi teen thèm nó sau giờ học.'},
+    {t:'Many people are used to the taste of burgers and fried chicken.', a:0, key:'be used to + N = đã quen với', why:'Quen miệng là thói quen của chính người ăn, nên thuộc tầng 1.', vi:'Nhiều người đã quen vị bánh burger và gà rán.'},
+    {t:'Many parents work long hours.', a:1, key:'work long hours', why:'Người làm nhiều giờ là bố mẹ, và việc này ảnh hưởng tới bữa ăn trong nhà, nên thuộc tầng Gia đình.', vi:'Nhiều phụ huynh làm việc nhiều giờ.'},
+    {t:'After work, parents are too tired to cook.', a:1, key:'too + adj + to V', why:'Bữa tối trong nhà do bố mẹ lo. Bố mẹ quá mệt nên đây là tầng 2.', vi:'Sau giờ làm, bố mẹ quá mệt để nấu ăn.'},
+    {t:'School canteens sell fried food and sugary drinks every day.', a:2, key:'fried food / sugary drinks', why:'Căng tin bán món gì là do nhà trường quyết định, nên thuộc tầng 3.', vi:'Căng tin trường bán đồ chiên và nước ngọt mỗi ngày.'},
+    {t:'Fast food is cheap, and people can order food on delivery apps in minutes.', a:3, key:'order food on delivery apps', why:'Giá rẻ và app giao nhanh là do các công ty, các app tạo ra, nên thuộc tầng Thị trường.', vi:'Đồ ăn nhanh rẻ, và mọi người đặt được đồ ăn qua app trong vài phút.'},
+    {t:'Adverts aimed at children are everywhere on TV and phones.', a:3, key:'adverts aimed at + N', why:'Người làm ra quảng cáo là các công ty đồ ăn nhanh, nên thuộc tầng 4. Câu này chưa nói gì về luật, nên chưa phải tầng 6.', vi:'Quảng cáo nhắm vào trẻ em có ở khắp nơi trên TV và điện thoại.'},
+    {t:'Many people lead a busy lifestyle and have little time to shop for fresh food.', a:4, key:'lead a busy lifestyle', why:'Sống bận rộn là xu hướng của cả xã hội, không riêng một nhà nào, nên thuộc tầng 5.', vi:'Nhiều người sống bận rộn và có ít thời gian đi mua đồ tươi.'},
+    {t:'There is no law that limits junk food adverts for children.', a:5, key:'a law that limits … = luật giới hạn …', why:'Làm luật là việc của nhà nước, nên thuộc tầng 6.', vi:'Chưa có luật nào giới hạn quảng cáo đồ ăn vặt cho trẻ em.'}
+  ]
+},
+{
+  id:'m2', color:'#2f6fd6', sub:'Hỏi “Vì sao?”', type:'choice',
+  instr:'Chọn câu trả lời “Vì sao?” đưa ý ra một tầng sâu hơn.',
+  words:[
+    ['lack cooking skills','thiếu kỹ năng nấu ăn'],
+    ['earn money from','kiếm tiền từ']
+  ],
+  items:[
+    {ctx:'Tầng 1', t:'Teenagers eat fast food almost every day.', opts:['Their parents work long hours and are too tired to cook.','Fast food makes them put on weight.','They eat fast food very often.'], a:0, key:'Hỏi “Vì sao?” → ra tầng ngoài (1 → 2)', why:'Đáp án đúng đưa ý ra tầng Gia đình. “Put on weight” là KẾT QUẢ, không phải nguyên nhân. Câu còn lại chỉ nói lại ý cũ bằng chữ khác.', vi:'Vì bố mẹ các em làm nhiều giờ và quá mệt để nấu ăn.'},
+    {ctx:'Tầng 1', t:'Children often ask their parents for burgers.', opts:['Adverts aimed at children are everywhere on TV and phones.','Children really like burgers.','Burgers are not good for children\'s health.'], a:0, key:'1 → 4: ai khiến trẻ đòi ăn?', why:'Quảng cáo của các công ty (tầng 4) khiến trẻ đòi ăn burger. “Really like burgers” chỉ nói lại ý cũ. Câu về sức khoẻ là nhận xét, không trả lời được vì sao.', vi:'Quảng cáo nhắm vào trẻ em có ở khắp nơi trên TV và điện thoại.'},
+    {ctx:'Tầng 1', t:'Many young people order food on delivery apps.', opts:['They lead a busy lifestyle and have no time to cook.','Delivery apps are on their phones.','They spend too much money on food.'], a:0, key:'1 → 5: lối sống bận rộn', why:'Lối sống bận rộn của xã hội (tầng 5) là lý do sâu hơn. “Apps are on their phones” vẫn quá nông. “Spend too much money” là hậu quả.', vi:'Họ sống bận rộn và không có thời gian nấu ăn.'},
+    {ctx:'Tầng 4', t:'Fast food companies do not stop making adverts aimed at children.', opts:['They earn money from these adverts.','Children watch a lot of TV.','The adverts are very colourful.'], a:0, key:'earn money from + N → công ty KHÔNG MUỐN bỏ', why:'Đây là câu hỏi “Muốn?”. Công ty có quyền và có sức, nhưng không muốn bỏ vì đang kiếm tiền, nên phải leo lên tầng 6. Hai câu còn lại không giải thích vì sao công ty không dừng.', vi:'Họ kiếm tiền từ những quảng cáo này.'},
+    {ctx:'Tầng 1', t:'Many young adults buy fast food instead of cooking.', opts:['They lack cooking skills because nobody taught them at home or at school.','They feel full after eating fast food.','Fast food is fast.'], a:0, key:'lack + N (lack cooking skills, không có “of”)', why:'Thiếu kỹ năng nấu là vì chưa ai dạy, ở nhà (tầng 2) hay ở trường (tầng 3), nên ý đi sâu hơn. “Feel full” là cảm giác sau khi ăn. “Fast food is fast” không thêm được thông tin gì.', vi:'Họ thiếu kỹ năng nấu ăn vì không ai dạy họ ở nhà hay ở trường.'}
+  ]
+},
+{
+  id:'m3', color:'#7b4fd0', sub:'Quyền? Sức? Muốn?', type:'choice', col:true,
+  instr:'Chọn người làm B ở đúng tầng: có quyền, có sức và có lý do để làm.',
+  words:[
+    ['cook simple meals together','cùng nhau nấu món đơn giản'],
+    ['sell fresh, healthy food in canteens','bán đồ ăn tươi, lành mạnh ở căng tin'],
+    ['limit junk food adverts','giới hạn quảng cáo đồ ăn vặt']
+  ],
+  items:[
+    {ctx:'Vấn đề: School canteens sell fried food and sugary drinks every day.', t:'_____ can sell fresh, healthy food in their canteens.', opts:['Schools','Students','The government'], a:0, key:'Schools + sell fresh, healthy food in canteens', why:'Trường có quyền quyết định căng tin, có sức làm và có lý do muốn làm, nên dừng ở tầng 3. Học sinh không có quyền với căng tin (quá sức). Gọi nhà nước là quá tay.', vi:'Nhà trường có thể bán đồ ăn tươi, lành mạnh ở căng tin.'},
+    {ctx:'Vấn đề: Parents are too tired to cook on weekdays.', t:'_____ can cook simple meals together at the weekend and keep some for busy weekdays.', opts:['Families','Schools','Fast food companies'], a:0, key:'Families + cook simple meals together', why:'Bữa ăn trong nhà thuộc quyền gia đình, cuối tuần lại có thời gian, nên dừng ở tầng 2.', vi:'Các gia đình có thể cùng nấu món đơn giản vào cuối tuần và để dành cho những ngày bận.'},
+    {ctx:'Vấn đề: Adverts aimed at children are everywhere.', t:'_____ should limit junk food adverts aimed at children.', opts:['Governments','Fast food companies','Children'], a:0, key:'Tầng 4 không MUỐN → leo lên tầng 6', why:'Thử tầng 4 trước: công ty có quyền, có sức, nhưng không muốn bỏ vì kiếm tiền từ quảng cáo, nên phải leo lên nhà nước. Trẻ em không có quyền gì với quảng cáo (quá sức).', vi:'Nhà nước nên giới hạn quảng cáo đồ ăn vặt nhắm vào trẻ em.'},
+    {ctx:'Vấn đề: Many children eat snacks just before dinner.', t:'_____ can keep snacks away until after dinner.', opts:['Parents','The government','Supermarkets'], a:0, key:'Chuyện nhỏ trong nhà → tầng 2', why:'Bố mẹ có đủ quyền, sức và lý do để làm, nên dừng ở tầng 2. Gọi nhà nước cho chuyện ăn vặt trước bữa tối là quá tay.', vi:'Bố mẹ có thể cất đồ ăn vặt đi cho tới sau bữa tối.'},
+    {ctx:'Vấn đề: Many teenagers lack cooking skills.', t:'_____ can cook simple meals together with their teenagers at the weekend.', opts:['Parents','The government','Delivery apps'], a:0, key:'Không cần “a law about cooking”', why:'Gia đình đủ quyền, sức và lý do để dạy con nấu. Bắt nhà nước làm luật về nấu ăn là quá tay. App giao đồ ăn thì không muốn khách tự nấu.', vi:'Bố mẹ có thể cùng con nấu món đơn giản vào cuối tuần.'},
+    {ctx:'Vấn đề: Fast food adverts are everywhere on TV and phones.', t:'Chọn câu giải pháp đặt B ĐÚNG TẦNG.', opts:['Governments can limit junk food adverts aimed at children.','Children should try not to watch fast food adverts.','Parents should never let their children watch TV.'], a:0, key:'Lỗi quá sức: giao chuyện lớn cho một người', why:'Một em nhỏ không có quyền gì với quảng cáo (quá sức). Bắt cả nhà bỏ TV thì không thực tế. Tầng 4 không muốn bỏ vì có lãi, nên giao cho tầng 6.', vi:'Nhà nước có thể giới hạn quảng cáo đồ ăn vặt nhắm vào trẻ em.'},
+    {ctx:'Vấn đề: Some children drink sugary drinks at school.', t:'Chọn câu giải pháp đặt B ĐÚNG TẦNG.', opts:['Schools can stop selling sugary drinks in their canteens.','The government should check every child\'s lunchbox.','Students should try harder not to buy them.'], a:0, key:'Lỗi quá tay: chuyện nhỏ gọi nhà nước', why:'Căng tin thuộc quyền nhà trường, nên dừng ở tầng 3. Nhà nước kiểm tra hộp cơm từng em là quá tay. Bảo học sinh tự cố gắng là quá sức.', vi:'Nhà trường có thể ngừng bán nước ngọt ở căng tin.'}
+  ]
+},
+{
+  id:'m4', color:'#d2458c', sub:'Nối đúng gốc', type:'match',
+  instr:'Chạm vào một nguyên nhân, rồi chạm vào giải pháp sửa ĐÚNG nguyên nhân đó. Có 1 giải pháp thừa.',
+  left:[
+    {t:'Parents are too tired to cook after work.', a:'r1', key:'Tầng 2 → người sửa ở tầng 2', why:'Bố mẹ mệt vào ngày thường, nên gia đình nấu sẵn vào cuối tuần. Giải pháp trả lời đúng nguyên nhân.', vi:'Bố mẹ quá mệt để nấu sau giờ làm.'},
+    {t:'School canteens sell fried food and sugary drinks.', a:'r2', key:'Căng tin → Schools', why:'Căng tin bán đồ chiên thì chính nhà trường đổi món.', vi:'Căng tin trường bán đồ chiên và nước ngọt.'},
+    {t:'Fast food companies earn money from adverts aimed at children.', a:'r3', key:'Công ty không muốn → Governments', why:'Công ty có lãi nên không tự bỏ quảng cáo, vì vậy cần nhà nước giới hạn.', vi:'Các công ty đồ ăn nhanh kiếm tiền từ quảng cáo nhắm vào trẻ em.'},
+    {t:'Children crave snacks right before dinner.', a:'r4', key:'Chuyện nhỏ trong nhà → Parents', why:'Bố mẹ cất đồ ăn vặt đi là đủ, không cần tầng cao hơn.', vi:'Trẻ thèm đồ ăn vặt ngay trước bữa tối.'},
+    {t:'Many teenagers lack cooking skills.', a:'r5', key:'Thiếu kỹ năng → dạy kỹ năng', why:'Thiếu kỹ năng nấu thì cần được dạy nấu. Câu “stand up and walk around” lấy từ bài Exercise, lệch hẳn nguyên nhân.', vi:'Nhiều bạn tuổi teen thiếu kỹ năng nấu ăn.'}
+  ],
+  right:[
+    {id:'r1', t:'Families cook simple meals together at the weekend and keep some for weekdays.'},
+    {id:'r2', t:'Schools sell fresh, healthy food in their canteens.'},
+    {id:'r3', t:'Governments limit junk food adverts aimed at children.'},
+    {id:'r4', t:'Parents keep snacks away until after dinner.'},
+    {id:'r5', t:'Schools add simple cooking lessons.'},
+    {id:'rx', t:'Students stand up and walk around for 5 minutes every hour.'}
+  ]
+},
+{
+  id:'m5', color:'#c98a00', sub:'Chặn hay chữa gốc?', type:'choice', fixed:true,
+  instr:'Đọc ví dụ trước, rồi cho biết mỗi giải pháp là Chặn hay Chữa gốc.',
+  intro:`<div class="explain">
+    <div class="ex-col chan"><div class="ex-h">CHẶN</div><div>Có tác dụng <b>ngay</b>, nhưng nguyên nhân <b>vẫn còn</b>.</div>
+      <div class="eg">🏠 Mái nhà dột → đặt cái xô hứng nước.</div>
+      <div class="eg">🥤 Căng tin chỉ bán nước ngọt → học sinh mang bình nước từ nhà.</div></div>
+    <div class="ex-col goc"><div class="ex-h">CHỮA GỐC</div><div>Chậm hơn, nhưng <b>xoá được</b> nguyên nhân.</div>
+      <div class="eg">🏠 Mái nhà dột → sửa lại mái.</div>
+      <div class="eg">🥤 Căng tin chỉ bán nước ngọt → nhà trường đặt máy nước lọc miễn phí.</div></div>
+    <div class="ex-test">Mẹo: làm xong giải pháp, hỏi <b>“Nguyên nhân còn không?”</b> Còn → <b>Chặn</b>. Hết → <b>Chữa gốc</b>.</div>
+  </div>`,
+  items:[
+    {ctx:'Gốc: Companies earn money from adverts aimed at children.', t:'Parents switch off the TV when fast food adverts come on.', opts:['Chặn','Chữa gốc'], a:0, key:'Chặn: tác dụng ngay, gốc còn', why:'Trong nhà thì đỡ ngay, nhưng quảng cáo vẫn còn ở khắp nơi, trên điện thoại, ngoài đường. Gốc chưa mất.', vi:'Bố mẹ tắt TV khi quảng cáo đồ ăn nhanh xuất hiện.'},
+    {ctx:'Gốc: Companies earn money from adverts aimed at children.', t:'Governments limit junk food adverts aimed at children.', opts:['Chặn','Chữa gốc'], a:1, key:'Chữa gốc: xoá được nguyên nhân', why:'Quảng cáo bị giới hạn thì trẻ thấy ít quảng cáo hơn ở mọi nơi. Đây là xoá đúng nguyên nhân.', vi:'Nhà nước giới hạn quảng cáo đồ ăn vặt nhắm vào trẻ em.'},
+    {ctx:'Gốc: Parents work long hours and are too tired to cook.', t:'Families cook simple meals together at the weekend and keep some for busy weekdays.', opts:['Chặn','Chữa gốc'], a:0, key:'Chặn → viết thêm “In the long term, …”', why:'Con được ăn cơm nhà ngay, nhưng bố mẹ vẫn làm nhiều giờ, nên gốc còn. Bài mạnh sẽ viết thêm một câu “In the long term, …”.', vi:'Các gia đình cùng nấu món đơn giản vào cuối tuần và để dành cho ngày bận.'},
+    {ctx:'Gốc: School canteens sell fried food and sugary drinks.', t:'Schools sell fresh, healthy food in their canteens.', opts:['Chặn','Chữa gốc'], a:1, key:'Tầng có quyền với gốc → chữa gốc', why:'Trường có quyền với căng tin. Đổi món là xoá luôn nguyên nhân cho cả trường.', vi:'Nhà trường bán đồ ăn tươi, lành mạnh ở căng tin.'},
+    {ctx:'Gốc: School canteens sell fried food and sugary drinks.', t:'Students bring their own lunch from home.', opts:['Chặn','Chữa gốc'], a:0, key:'Chặn: chỉ đỡ cho một người', why:'Em đó được ăn lành mạnh ngay, nhưng căng tin vẫn bán đồ chiên cho các bạn khác. Gốc còn nguyên.', vi:'Học sinh mang cơm từ nhà đi.'}
+  ]
+},
+{
+  id:'m6', color:'#0e8fa8', sub:'Ráp ý thành đoạn', type:'cloze',
+  instr:'Chạm vào một ô trống, rồi chạm vào cụm từ đúng. Có 2 cụm thừa.',
+  bank:['crave fast food','used to the taste','work long hours','too tired to cook','order food on delivery apps','adverts aimed at children','earn money from','cook simple meals together','sell fresh, healthy food','fried food and sugary drinks','limit junk food adverts','cheap','a busy lifestyle'],
+  passage:[
+    '<b>Causes.</b> There are several reasons why more and more people are eating fast food. Firstly, many people ', {b:1,a:'crave fast food',key:'people + crave fast food',why:'Sau chủ ngữ “many people” cần một cụm động từ. “Because it is tasty” cho biết đây là chuyện thèm ăn của bản thân (tầng 1).',vi:'Trước hết, nhiều người thèm đồ ăn nhanh vì nó ngon.'},
+    ' because it is tasty, and they are ', {b:2,a:'used to the taste',key:'be used to + N',why:'Sau “they are” và trước “of fried chicken” cần cụm “used to the taste”: quen vị. Vẫn là tầng 1.',vi:'…và họ đã quen vị gà rán và bánh burger.'},
+    ' of fried chicken and burgers <span class="tag">TẦNG 1</span>. But why does this happen? One reason is that many parents ', {b:3,a:'work long hours',key:'parents + work long hours',why:'Hỏi “Vì sao?” thì ý ra tầng Gia đình. Chủ ngữ “many parents” cần một cụm động từ.',vi:'Một lý do là nhiều phụ huynh làm việc nhiều giờ.'},
+    ' <span class="tag">TẦNG 2</span>. As a result, they are ', {b:4,a:'too tired to cook',key:'be + too tired to cook',why:'Sau “they are” cần tính từ. “Too tired to cook” là kết quả của việc làm nhiều giờ.',vi:'Vì thế, họ quá mệt để nấu ăn vào buổi tối…'},
+    ' in the evening, so they ', {b:5,a:'order food on delivery apps',key:'order food on delivery apps',why:'Sau “so they” cần cụm động từ. App giao đồ ăn nhanh và tiện là do các công ty làm ra (tầng 4).',vi:'…nên họ đặt đồ ăn qua app giao hàng.'},
+    ' instead <span class="tag">TẦNG 4</span>. Another reason is that ', {b:6,a:'adverts aimed at children',key:'adverts aimed at children + are',why:'Cần một cụm danh từ số nhiều làm chủ ngữ cho “are everywhere”.',vi:'Một lý do khác là quảng cáo nhắm vào trẻ em có ở khắp nơi trên TV và điện thoại.'},
+    ' are everywhere on TV and phones <span class="tag">TẦNG 4</span>. Fast food companies ', {b:7,a:'earn money from',key:'earn money from + N',why:'Câu này giải thích vì sao công ty không tự dừng: họ không MUỐN, vì có lãi.',vi:'Các công ty đồ ăn nhanh kiếm tiền từ những quảng cáo này, nên họ sẽ không tự dừng.'},
+    ' these adverts, so they will not stop by themselves.<br><br><b>Solutions.</b> However, this problem can be solved. First, families can ', {b:8,a:'cook simple meals together',key:'Families + cook simple meals together',why:'Bữa ăn trong nhà thuộc quyền gia đình (tầng 2). Cách này sửa đúng nguyên nhân “bố mẹ quá mệt để nấu”.',vi:'Trước hết, các gia đình có thể cùng nấu món đơn giản vào cuối tuần và để dành cho những ngày bận.'},
+    ' at the weekend and keep some for busy weekdays <span class="tag">TẦNG 2</span>. As a result, children eat home-cooked food more often. Second, schools should ', {b:9,a:'sell fresh, healthy food',key:'Schools + sell fresh, healthy food',why:'Căng tin thuộc quyền nhà trường (tầng 3), nên trường có thể đổi món.',vi:'Thứ hai, nhà trường nên bán đồ ăn tươi, lành mạnh ở căng tin…'},
+    ' in their canteens instead of ', {b:10,a:'fried food and sugary drinks',key:'instead of + N',why:'Sau “instead of” cần cụm danh từ: thứ trường KHÔNG nên bán nữa.',vi:'…thay vì đồ chiên và nước ngọt.'},
+    ' <span class="tag">TẦNG 3</span>. Finally, governments should ', {b:11,a:'limit junk food adverts',key:'Governments + limit junk food adverts',why:'Tầng 4 không muốn tự bỏ quảng cáo vì có lãi, nên phải leo lên tầng 6. Lý do leo tầng nằm ngay ở câu “because…”.',vi:'Cuối cùng, nhà nước nên giới hạn quảng cáo đồ ăn vặt nhắm vào trẻ em, vì các công ty sẽ không tự làm.'},
+    ' aimed at children <span class="tag">TẦNG 6</span>, because companies will not do it by themselves. Then children will ask for fast food less often.'
+  ]
+}
+];
+
+/* ================= STATE ================= */
+const S = {};
+function resetState(){
+  Object.assign(S, {name:'', gv:false, cur:0, unlocked:0, view:'start',
+    elapsed:0, runStart:null, finalSec:null, sent:false,
+    ans:{}, submitted:{}, first:{}, copied:{}, order:{}, done:{},
+    retry:{list:[], ans:{}, fixed:{}, checked:false, results:{}}, retryDone:false});
+  SECTIONS.forEach(s => { S.ans[s.id] = {}; });
+}
+resetState();
+const elapsedMs = () => S.elapsed + (S.runStart ? Date.now() - S.runStart : 0);
+const save = () => { if (typeof window.luuTienDoMrThinh === 'function' && S.name) window.luuTienDoMrThinh(); };
+
+const shuffle = a => { const b=a.slice(); for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];} return b; };
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+
+// precompute shuffled orders
+function makeOrders(){ SECTIONS.forEach(s => {
+  if (s.type === 'choice') {
+    s.items.forEach((it, i) => {
+      it.id = 'q' + (i+1);
+      if (!s.tiers) S.order[s.id+':'+it.id] = s.fixed ? it.opts.map((_,k)=>k) : shuffle(it.opts.map((_,k)=>k));
+    });
+  } else if (s.type === 'match') {
+    s.left.forEach((l,i) => l.id = 'L' + (i+1));
+    S.order[s.id] = shuffle(s.right.map(r => r.id));
+  } else if (s.type === 'cloze') {
+    S.order[s.id] = shuffle(s.bank);
+  }
+}); }
+makeOrders();
+
+function itemsOf(s){
+  if (s.type==='choice') return s.items;
+  if (s.type==='match') return s.left;
+  return s.passage.filter(p => typeof p === 'object').map(p => { p.id = 'b'+p.b; return p; });
+}
+const TOTAL = SECTIONS.reduce((n,s)=>n+itemsOf(s).length,0);
+
+/* ================= SPEECH ================= */
+let voice = null;
+function pickVoice(){ const vs = speechSynthesis.getVoices(); voice = vs.find(v=>/en-GB/i.test(v.lang)) || vs.find(v=>/^en/i.test(v.lang)) || null; }
+if ('speechSynthesis' in window){ pickVoice(); speechSynthesis.onvoiceschanged = pickVoice; }
+function speak(t){ if(!('speechSynthesis' in window)) return; speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(t.replace('/', ',')); u.lang='en-GB'; if(voice) u.voice=voice; u.rate=.9; speechSynthesis.speak(u); }
+
+/* ================= START ================= */
+const $ = s => document.querySelector(s);
+$('#towerMini').innerHTML = TIERS.map(t=>`<b style="background:${t.c}">${t.n} ${t.vn}</b>`).join('');
+$('#nameIn').addEventListener('input', e => $('#startBtn').disabled = !e.target.value.trim());
+$('#nameIn').addEventListener('keydown', e => { if(e.key==='Enter' && e.target.value.trim()) begin(); });
+$('#startBtn').addEventListener('click', begin);
+function begin(){
+  S.name = $('#nameIn').value.trim();
+  S.gv = /^gv/i.test(S.name);
+  S.elapsed = 0; S.runStart = Date.now();
+  showApp();
+  go(0);
+}
+function showApp(){
+  $('#start').classList.add('hidden'); $('#app').classList.remove('hidden');
+  if (S.gv){ S.unlocked = SECTIONS.length; renderGvNav(); } else $('#gvnav').classList.add('hidden');
+}
+function renderGvNav(){
+  const nav = $('#gvnav'); nav.classList.remove('hidden');
+  nav.innerHTML = '<span class="lbl">GV:</span>' + SECTIONS.map((s,i)=>`<button class="btn small ghost" data-go="${i}">Mục ${i+1}</button>`).join('') +
+    `<button class="btn small ghost" data-go="retry">Làm lại</button><button class="btn small ghost" data-go="sum">Tổng kết</button>`;
+  nav.onclick = e => { const b = e.target.closest('[data-go]'); if(!b) return; const g=b.dataset.go; if(g==='retry') openRetry(); else if(g==='sum') openSummary(); else go(+g); };
+}
+function progress(){
+  const n = Object.keys(S.done).length + (S.retryDone?1:0);
+  $('#bar i').style.width = (n/(SECTIONS.length+1)*100)+'%';
+}
+
+/* ================= SECTION RENDER ================= */
+function go(i){ S.cur = i; S.view = 'sec'; renderSection(); window.scrollTo({top:0,behavior:'smooth'}); save(); }
+
+function wordsHtml(s){
+  if(!s.words) return '';
+  return `<div class="words"><div class="wt">Từ mới: đọc to, chép vào vở</div><div class="wgrid">${
+    s.words.map(w=>`<div class="w"><button class="spk" data-say="${esc(w[0])}" aria-label="Nghe">🔊</button><div><div class="en">${esc(w[0])}</div><div class="vn">${esc(w[1])}</div></div></div>`).join('')
+  }</div></div>`;
+}
+function towerHtml(){
+  return `<div class="tower">${TIERS.map(t=>`<div style="background:${t.c}"><b>${t.n}</b>${t.vn}<br><i>${t.en}</i></div>`).join('')}</div>`;
+}
+
+function renderSection(){
+  const s = SECTIONS[S.cur], idx = S.cur;
+  const sub = S.submitted[s.id];
+  document.documentElement.style.setProperty('--acc', s.color);
+  let h = `<div class="sec-head"><span class="sec-tag">Mục ${idx+1}</span><span class="sec-sub">${s.sub}</span></div>
+    <div class="instr">${s.instr}</div>${s.intro||''}${wordsHtml(s)}`;
+  if (s.tiers) h += towerHtml();
+  h += `<div id="body" class="${sub?'locked':''}">${bodyHtml(s)}</div>`;
+  h += `<div class="actions">`;
+  if (!sub){
+    h += `<button class="btn" id="submitBtn" ${(complete(s)||S.gv)?'':'disabled'}>Nộp bài</button>`;
+    if (S.gv) h += `<button class="btn ghost small" id="fillBtn">Điền đáp án (GV)</button>`;
+    h += `<span class="note" id="leftNote">${leftNote(s)}</span>`;
+  }
+  h += `</div>`;
+  if (sub) h += feedbackHtml(s);
+  $('#view').innerHTML = h;
+  bindSection(s);
+  progress();
+}
+function leftNote(s){ const n = itemsOf(s).length - Object.keys(S.ans[s.id]).length; return n>0 ? `Còn ${n} câu chưa làm` : ''; }
+function complete(s){ return itemsOf(s).every(it => S.ans[s.id][it.id] !== undefined); }
+
+function bodyHtml(s){
+  const A = S.ans[s.id];
+  if (s.type==='choice'){
+    return s.items.map((it,i)=>{
+      const opts = s.tiers ? TIER_OPTS.map((t,k)=>({k,t})) : S.order[s.id+':'+it.id].map(k=>({k,t:it.opts[k]}));
+      const isM2 = s.id==='m2';
+      return `<div class="q">${ctxHtml(it.ctx)}
+        <div><span class="num">${i+1}</span><span class="txt">${esc(it.t)}</span></div>
+        ${isM2?'<div class="down">↓ Vì sao?</div>':''}
+        <div class="opts ${s.tiers?'tiers':''} ${s.col||isM2?'col':''}">${opts.map(o=>`<button class="opt ${A[it.id]===o.k?'sel':''}" data-it="${it.id}" data-k="${o.k}">${esc(o.t)}</button>`).join('')}</div></div>`;
+    }).join('');
+  }
+  if (s.type==='match') return matchHtml(s, A, {}, null);
+  if (s.type==='cloze') return clozeHtml(s, A, {});
+}
+
+let activeLeft = null, activeBlank = null;
+function ctxHtml(c){
+  if(!c) return '';
+  const m = c.match(/^(Vấn đề|Gốc):\s*(.*)$/);
+  if (m) return `<div class="ctx">${m[1]}<br><em>${esc(m[2])}</em></div>`;
+  return `<div class="ctx">${esc(c)}</div>`;
+}
+function matchHtml(s, A, locked, onlyOpen){
+  const used = {}; Object.entries(A).forEach(([l,r])=>used[r]=l);
+  Object.entries(locked).forEach(([l,r])=>used[r]=l);
+  const leftIdx = {}; s.left.forEach((l,i)=>leftIdx[l.id]=i+1);
+  let h = `<div class="mlabel">Nguyên nhân</div>`;
+  h += s.left.map((l,i)=>{
+    if (locked[l.id]) return `<div class="mitem lockok"><span class="badge">${i+1}</span><span>${esc(l.t)}</span></div>`;
+    return `<button class="mitem ${A[l.id]?'paired':''} ${activeLeft===l.id?'active':''}" data-left="${l.id}"><span class="badge">${i+1}</span><span>${esc(l.t)}</span></button>`;
+  }).join('');
+  h += `<div class="mlabel" style="margin-top:14px">Giải pháp</div><div class="mhint">Chạm lại vào nguyên nhân đã nối để bỏ nối.</div>`;
+  h += S.order[s.id].map(rid=>{
+    const r = s.right.find(x=>x.id===rid); const who = used[rid];
+    const isLocked = who && locked[who]===rid;
+    if (isLocked) return `<div class="mitem lockok"><span class="badge">${leftIdx[who]}</span><span>${esc(r.t)}</span></div>`;
+    return `<button class="mitem ${who?'paired':''}" data-right="${rid}"><span class="badge">${who?leftIdx[who]:'·'}</span><span>${esc(r.t)}</span></button>`;
+  }).join('');
+  return h;
+}
+function clozeHtml(s, A, locked){
+  const usedWords = Object.values(A);
+  let h = `<div class="passage">` + s.passage.map(p=>{
+    if (typeof p==='string') return p;
+    if (locked[p.id]) return `<span class="blank lockok">${esc(p.a)}</span>`;
+    const v = A[p.id];
+    return `<span class="blank ${v?'filled':''} ${activeBlank===p.id?'active':''}" data-blank="${p.id}">(${p.b}) ${v?esc(v):''}</span>`;
+  }).join('') + `</div>`;
+  h += `<div class="bank">${S.order[s.id].map(w=>`<button class="chip ${usedWords.includes(w)?'used':''}" data-word="${esc(w)}">${esc(w)}</button>`).join('')}</div>`;
+  return h;
+}
+
+function bindSection(s){
+  const view = $('#view');
+  view.querySelectorAll('[data-say]').forEach(b=>b.onclick=()=>speak(b.dataset.say));
+  if (S.submitted[s.id]){ bindFeedback(s); return; }
+  const A = S.ans[s.id];
+  const refresh = () => { $('#body').innerHTML = bodyHtml(s); const sb=$('#submitBtn'); if(sb) sb.disabled = !(complete(s)||S.gv); const ln=$('#leftNote'); if(ln) ln.textContent=leftNote(s); save(); };
+  $('#body').onclick = e => {
+    const o = e.target.closest('.opt');
+    if (o){ A[o.dataset.it] = +o.dataset.k; refresh(); return; }
+    const l = e.target.closest('[data-left]');
+    if (l){ const id=l.dataset.left; if (A[id]){ delete A[id]; activeLeft=null; } else activeLeft = (activeLeft===id?null:id); refresh(); return; }
+    const r = e.target.closest('[data-right]');
+    if (r && activeLeft){ const rid=r.dataset.right; Object.keys(A).forEach(k=>{ if(A[k]===rid) delete A[k]; }); A[activeLeft]=rid; activeLeft=null; refresh(); return; }
+    const b = e.target.closest('[data-blank]');
+    if (b){ const id=b.dataset.blank; if (A[id]){ delete A[id]; activeBlank=id; } else activeBlank = (activeBlank===id?null:id); refresh(); return; }
+    const c = e.target.closest('[data-word]');
+    if (c){ const w=c.dataset.word;
+      let target = activeBlank;
+      if (!target){ const firstEmpty = itemsOf(s).find(p=>!A[p.id]); target = firstEmpty && firstEmpty.id; }
+      if (target){ Object.keys(A).forEach(k=>{ if(A[k]===w) delete A[k]; }); A[target]=w; activeBlank=null; refresh(); }
+    }
+  };
+  $('#submitBtn').onclick = () => submitSection(s);
+  const fb = $('#fillBtn');
+  if (fb) fb.onclick = () => { itemsOf(s).forEach(it=>{ A[it.id] = (s.type==='choice') ? it.a : it.a; }); refresh(); };
+}
+
+/* ================= GRADING / FEEDBACK ================= */
+function answerText(s, it, v){
+  if (v===undefined) return '(bỏ trống)';
+  if (s.type==='choice') return s.tiers ? TIER_OPTS[v] : it.opts[v];
+  if (s.type==='match') { const r = s.right.find(x=>x.id===v); return r? r.t : ''; }
+  return v;
+}
+function isOk(s,it,v){ return v === it.a; }
+function itemLabel(s,it,i){
+  if (s.type==='cloze') return `Ô (${it.b})`;
+  return `Câu ${i+1}`;
+}
+function questionText(s,it){
+  if (s.type==='choice') return (it.ctx? it.ctx+' — ':'') + it.t;
+  if (s.type==='match') return it.t;
+  return '';
+}
+function submitSection(s){
+  activeLeft = null; activeBlank = null;
+  S.submitted[s.id] = true;
+  itemsOf(s).forEach(it=>{
+    const v = S.ans[s.id][it.id];
+    S.first[s.id+':'+it.id] = {ok:isOk(s,it,v), v};
+  });
+  renderSection();
+  save();
+  if (!S.sent && SECTIONS.every(x=>S.submitted[x.id])) sendResult();
+  setTimeout(()=>{ const f=document.querySelector('.fb-title'); if(f) f.scrollIntoView({behavior:'smooth',block:'start'}); }, 60);
+}
+function fbCard(s,it,i,v,forceOpen){
+  const ok = isOk(s,it,v);
+  const ansT = s.type==='choice' ? answerText(s,it,it.a) : (s.type==='match' ? answerText(s,it,it.a) : it.a);
+  return `<div class="fb ${ok?'ok':'bad'}">
+    <div class="st"><span class="ic">${ok?'✓':'✗'}</span><span class="qn">${itemLabel(s,it,i)}</span><span class="ans">Đáp án: ${esc(ansT)}</span>${ok?'':`<span class="given">${esc(answerText(s,it,v))}</span>`}</div>
+    <div class="body">${questionText(s,it)?`<div class="qtext">${esc(questionText(s,it))}</div>`:''}
+      <span class="key">${esc(it.key)}</span><div class="why">${esc(it.why)}</div><div class="vi">${esc(it.vi)}</div></div></div>`;
+}
+function feedbackHtml(s){
+  const its = itemsOf(s);
+  const score = its.filter(it=>S.first[s.id+':'+it.id].ok).length;
+  let h = `<div class="fb-title">Chữa bài: ${score}/${its.length} câu đúng</div>`;
+  h += its.map((it,i)=>fbCard(s,it,i,S.first[s.id+':'+it.id].v)).join('');
+  const last = S.cur === SECTIONS.length-1;
+  h += `<div class="copy"><div>Chép các câu sai hoặc câu chưa chắc vào vở nhé.</div>
+    <label><input type="checkbox" id="copied" ${S.copied[s.id]?'checked':''}> Mình đã chép xong</label>
+    <div><button class="btn" id="nextBtn" ${S.copied[s.id]||S.gv?'':'disabled'}>${last?'Làm lại câu sai':'Mục tiếp theo'}</button></div></div>`;
+  return h;
+}
+function bindFeedback(s){
+  document.querySelectorAll('.fb .st').forEach(st=>st.onclick=()=>st.parentElement.classList.toggle('collapsed'));
+  $('#copied').onchange = e => { S.copied[s.id]=e.target.checked; $('#nextBtn').disabled = !(e.target.checked||S.gv); save(); };
+  $('#nextBtn').onclick = () => {
+    S.done[s.id] = true;
+    if (S.cur < SECTIONS.length-1){ S.unlocked = Math.max(S.unlocked, S.cur+1); go(S.cur+1); }
+    else openRetry();
+  };
+}
+
+/* ================= RETRY ================= */
+function openRetry(){
+  // collect wrong items (first attempt)
+  const list = [];
+  SECTIONS.forEach(s=>{ if(!S.submitted[s.id]) return; itemsOf(s).forEach(it=>{ const f=S.first[s.id+':'+it.id]; if(f && !f.ok) list.push(s.id+':'+it.id); }); });
+  S.retry = {list, ans:{}, fixed:{}, checked:false, results:{}};
+  SECTIONS.forEach(s=>S.retry.ans[s.id]={});
+  S.view = 'retry';
+  renderRetry(); save();
+}
+const secById = id => SECTIONS.find(s=>s.id===id);
+const itById = (s,id) => itemsOf(s).find(it=>it.id===id);
+
+function renderRetry(){
+  document.documentElement.style.setProperty('--acc', '#22283a');
+  const R = S.retry;
+  const open = R.list.filter(k=>!R.fixed[k]);
+  let h = `<div class="sec-head"><span class="sec-tag" style="background:#22283a">Làm lại</span><span class="sec-sub" style="color:#22283a">Câu sai</span></div>`;
+  if (!R.list.length || !open.length){
+    h += `<div class="instr">${R.list.length? 'Em đã sửa đúng hết rồi!' : 'Em không sai câu nào ở lần đầu. Giỏi quá!'}</div>
+      <div class="actions"><button class="btn" id="toSum">Xem bảng tổng kết</button></div>`;
+    $('#view').innerHTML = h; $('#toSum').onclick = ()=>{ S.retryDone=true; openSummary(); }; progress(); return;
+  }
+  h += `<div class="instr">Làm lại các câu sai cho tới khi đúng hết. Phần này không đổi điểm.</div><div id="rbody">`;
+  // group by section in order
+  SECTIONS.forEach(s=>{
+    const keys = R.list.filter(k=>k.startsWith(s.id+':'));
+    if (!keys.length) return;
+    h += `<div class="mlabel" style="color:${s.color}">Mục ${SECTIONS.indexOf(s)+1} · ${s.sub}</div>`;
+    if (s.type==='choice'){
+      keys.forEach(k=>{
+        const it = itById(s, k.split(':')[1]); const i = s.items.indexOf(it);
+        const fixed = R.fixed[k]; const res = R.results[k];
+        const opts = s.tiers ? TIER_OPTS.map((t,j)=>({k:j,t})) : S.order[k].map(j=>({k:j,t:it.opts[j]}));
+        const cur = fixed ? it.a : R.ans[s.id][it.id];
+        h += `<div class="q ${fixed?'rok':(res===false?'rbad':'')} ${fixed?'locked':''}" style="--acc:${s.color}">
+          ${ctxHtml(it.ctx)}
+          <div><span class="num">${i+1}</span><span class="txt">${esc(it.t)}</span>${fixed?'<span class="rmark ok">✓</span>':(res===false?'<span class="rmark bad">✗</span>':'')}</div>
+          <div class="opts ${s.tiers?'tiers':''} ${(s.col||s.id==='m2')?'col':''}">${opts.map(o=>`<button class="opt ${cur===o.k?'sel':''}" data-rs="${s.id}" data-it="${it.id}" data-k="${o.k}">${esc(o.t)}</button>`).join('')}</div>
+          ${res===false?`<div style="margin-top:8px"><button class="btn ghost small" data-card="${k}">Xem lại thẻ chữa</button><div class="cardbox" id="cb-${k.replace(':','-')}"></div></div>`:''}
+        </div>`;
+      });
+    } else {
+      // whole set with locked correct ones
+      const locked = {};
+      itemsOf(s).forEach(it=>{ const k=s.id+':'+it.id; const f=S.first[k]; if ((f && f.ok) || R.fixed[k]) locked[it.id]=it.a; });
+      h += `<div class="rgroup" data-rgroup="${s.id}" style="--acc:${s.color}">${s.type==='match'? matchHtml(s, R.ans[s.id], locked) : clozeHtml(s, R.ans[s.id], locked)}</div>`;
+      const wrongNow = keys.filter(k=>R.results[k]===false);
+      if (wrongNow.length) h += `<div style="margin:6px 0 14px">${wrongNow.map(k=>`<button class="btn ghost small" data-card="${k}" style="margin:0 6px 6px 0">Thẻ chữa ${s.type==='cloze'?'ô ('+itById(s,k.split(':')[1]).b+')':'câu '+(s.left.findIndex(l=>l.id===k.split(':')[1])+1)}</button>`).join('')}${wrongNow.map(k=>`<div class="cardbox" id="cb-${k.replace(':','-')}"></div>`).join('')}</div>`;
+    }
+  });
+  h += `</div><div class="actions"><button class="btn" id="rCheck">Kiểm tra</button><span class="note" id="rNote"></span></div>`;
+  $('#view').innerHTML = h;
+  bindRetry();
+  progress();
+}
+function retryComplete(){
+  const R = S.retry;
+  return R.list.filter(k=>!R.fixed[k]).every(k=>{ const [sid,iid]=k.split(':'); return R.ans[sid][iid]!==undefined; });
+}
+function bindRetry(){
+  const R = S.retry;
+  const upd = () => { $('#rCheck').disabled = !retryComplete(); };
+  upd();
+  $('#rbody').onclick = e => {
+    const card = e.target.closest('[data-card]');
+    if (card){ const k=card.dataset.card; const [sid,iid]=k.split(':'); const s=secById(sid); const it=itById(s,iid); const box=$('#cb-'+k.replace(':','-'));
+      const idx = itemsOf(s).indexOf(it);
+      box.innerHTML = box.innerHTML ? '' : fbCard(s,it,idx,S.first[k].v,true); return; }
+    const o = e.target.closest('.opt[data-rs]');
+    if (o){ R.ans[o.dataset.rs][o.dataset.it] = +o.dataset.k; delete R.results[o.dataset.rs+':'+o.dataset.it]; renderRetryKeepScroll(); return; }
+    const g = e.target.closest('[data-rgroup]'); if (!g) return;
+    const s = secById(g.dataset.rgroup); const A = R.ans[s.id];
+    const l = e.target.closest('[data-left]');
+    if (l){ const id=l.dataset.left; if (A[id]){ delete A[id]; activeLeft=null; } else activeLeft=(activeLeft===id?null:id); renderRetryKeepScroll(); return; }
+    const r = e.target.closest('[data-right]');
+    if (r && activeLeft){ const rid=r.dataset.right; Object.keys(A).forEach(k=>{ if(A[k]===rid) delete A[k]; }); A[activeLeft]=rid; activeLeft=null; renderRetryKeepScroll(); return; }
+    const b = e.target.closest('[data-blank]');
+    if (b){ const id=b.dataset.blank; if (A[id]){ delete A[id]; activeBlank=id; } else activeBlank=(activeBlank===id?null:id); renderRetryKeepScroll(); return; }
+    const c = e.target.closest('[data-word]');
+    if (c){ const w=c.dataset.word; let target=activeBlank;
+      if (!target){ const open = R.list.filter(k=>k.startsWith(s.id+':') && !R.fixed[k]).map(k=>k.split(':')[1]).find(id=>!A[id]); target=open; }
+      if (target){ Object.keys(A).forEach(k=>{ if(A[k]===w) delete A[k]; }); A[target]=w; activeBlank=null; renderRetryKeepScroll(); } }
+  };
+  $('#rCheck').onclick = () => {
+    if (!retryComplete()){ $('#rNote').textContent='Em làm hết các câu trước nhé.'; return; }
+    R.list.filter(k=>!R.fixed[k]).forEach(k=>{
+      const [sid,iid]=k.split(':'); const s=secById(sid); const it=itById(s,iid);
+      const v = R.ans[sid][iid];
+      if (v===it.a){ R.fixed[k]=true; R.results[k]=true; }
+      else { R.results[k]=false; delete R.ans[sid][iid]; }
+    });
+    R.checked = true; save();
+    const left = R.list.filter(k=>!R.fixed[k]).length;
+    if (!left){ renderRetry(); return; }
+    renderRetry();
+    $('#rNote').textContent = `Còn ${left} câu sai. Xem thẻ chữa rồi làm lại vòng tiếp theo.`;
+    window.scrollTo({top:0,behavior:'smooth'});
+  };
+}
+function renderRetryKeepScroll(){ const y = window.scrollY; renderRetry(); window.scrollTo(0,y); save(); }
+
+/* ================= SUMMARY ================= */
+function openSummary(){
+  if (S.finalSec == null) S.finalSec = Math.round(elapsedMs()/1000);
+  S.view = 'sum'; S.retryDone = true; progress(); save();
+  if (!S.sent) sendResult();
+  document.documentElement.style.setProperty('--acc', '#22283a');
+  const secs = S.finalSec;
+  const mm = Math.floor(secs/60), ss = secs%60;
+  let correct = 0;
+  const rows = SECTIONS.map((s,i)=>{
+    const its = itemsOf(s);
+    const c = its.filter(it=>{ const f=S.first[s.id+':'+it.id]; return f && f.ok; }).length;
+    correct += c;
+    return `<tr><td><span class="dot" style="background:${s.color}"></span>Mục ${i+1} · ${s.sub}</td><td>${c}/${its.length}</td></tr>`;
+  }).join('');
+  const d = new Date();
+  const pad = n => String(n).padStart(2,'0');
+  const when = `${pad(d.getDate())}/${pad(d.getMonth()+1)}/${d.getFullYear()} · ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  const score10 = (Math.round(correct/TOTAL*100)/10).toFixed(1);
+  $('#view').innerHTML = `<div class="sum">
+    <div class="top"><div class="brand">Englishwithmrthinh</div><h2>Builder Topic 2 – Brainstorm Fast Food</h2></div>
+    <div class="who"><b>${esc(S.name)}</b><br>${when} · Thời gian làm: ${mm} phút ${pad(ss)} giây</div>
+    <table>${rows}</table>
+    <div class="total"><div><b>Tổng điểm</b><br><span class="note">${correct}/${TOTAL} câu đúng lần đầu</span></div><div class="big">${score10}<span style="font-size:20px">/10</span></div></div>
+    <div class="foot">Chụp màn hình này gửi thầy nhé!</div></div>
+    <div class="actions" style="justify-content:center"><button class="btn ghost" id="restartBtn">Làm lại từ đầu</button></div>`;
+  $('#restartBtn').onclick = restartAll;
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ================= RESTART ================= */
+function restartAll(){
+  if (typeof window.batDauLaiMrThinh === 'function') window.batDauLaiMrThinh();
+  resetState(); makeOrders(); activeLeft = null; activeBlank = null;
+  $('#view').innerHTML = ''; $('#app').classList.add('hidden'); $('#start').classList.remove('hidden');
+  $('#nameIn').value = ''; $('#startBtn').disabled = true; progress(); window.scrollTo(0,0);
+}
+// sau khi web tạm dừng, lần chạm tiếp theo cho đồng hồ chạy lại
+document.addEventListener('click', () => { if (S.name && S.runStart == null && S.view !== 'sum') S.runStart = Date.now(); }, true);
+
+/* ================= GỬI KẾT QUẢ ================= */
+const strip = h => String(h).replace(/<span class="tag">[^<]*<\/span>/g,'').replace(/<br\s*\/?>/g,' ').replace(/<[^>]+>/g,'').replace(/\s+/g,' ').trim();
+function clozeSentence(s, it){
+  const i = s.passage.indexOf(it);
+  let prev = strip(s.passage[i-1] || ''), next = strip(s.passage[i+1] || '');
+  const cut = Math.max(prev.lastIndexOf('. '), prev.lastIndexOf('? '));
+  if (cut >= 0) prev = prev.slice(cut+2);
+  const dot = next.search(/[.?]/); if (dot >= 0) next = next.slice(0, dot+1);
+  return `(${it.b}) ${prev} ____ ${next}`.replace(/\s+/g,' ').trim();
+}
+function sendResult(){
+  const L = 'ABCDEFGH'; const cau = []; let n = 0, correct = 0;
+  SECTIONS.forEach(s => itemsOf(s).forEach(it => {
+    n++; const f = S.first[s.id+':'+it.id] || {}; const v = f.v; const ok = !!f.ok; if (ok) correct++;
+    if (s.type === 'choice'){
+      const opts = s.tiers ? TIER_OPTS : it.opts;
+      cau.push({ma:'c'+n, de:(it.ctx ? it.ctx+' | ' : '') + it.t, dang:'trac_nghiem',
+        lua_chon:opts.map((o,k)=>L[k]+'. '+o), dap_an_dung:L[it.a], em_tra_loi:(v===undefined?'':L[v]), dung:ok, kien_thuc:it.key});
+    } else if (s.type === 'match'){
+      const rt = id => { const r = s.right.find(x=>x.id===id); return r ? r.t : ''; };
+      cau.push({ma:'c'+n, de:it.t, dang:'noi', lua_chon:s.right.map(r=>r.t), dap_an_dung:rt(it.a), em_tra_loi:(v?rt(v):''), dung:ok, kien_thuc:it.key});
+    } else {
+      cau.push({ma:'c'+n, de:clozeSentence(s,it), dang:'dien_tu', lua_chon:s.bank.slice(), dap_an_dung:it.a, em_tra_loi:(v||''), dung:ok, kien_thuc:it.key});
+    }
+  }));
+  S.sent = true;
+  if (typeof window.guiKetQua === 'function')
+    window.guiKetQua({ ten_bai:'Builder Topic 2 – Brainstorm Fast Food', diem:correct, diem_toi_da:TOTAL, thoi_gian_giay:Math.round(elapsedMs()/1000), cau });
+}
+
+/* ================= GHI NHỚ CHỖ ĐANG LÀM ================= */
+window.MRTHINH_BAI = {
+  loai: 'luyen_tap',
+  layTienDo: function () {
+    if (!S.name) return null;
+    return { v:2, name:S.name, gv:S.gv, cur:S.cur, unlocked:S.unlocked, view:S.view,
+      ans:S.ans, submitted:S.submitted, first:S.first, copied:S.copied, done:S.done, order:S.order,
+      retry:S.retry, retryDone:S.retryDone, elapsed:elapsedMs(), finalSec:S.finalSec, sent:S.sent };
+  },
+  napTienDo: function (d) {
+    if (!d || typeof d !== 'object' || !d.name) return;
+    const obj = x => (x && typeof x === 'object' && !Array.isArray(x)) ? x : {};
+    S.name = String(d.name); S.gv = !!d.gv || /^gv/i.test(S.name);
+    S.cur = Math.min(Math.max(parseInt(d.cur,10)||0, 0), SECTIONS.length-1);
+    S.unlocked = parseInt(d.unlocked,10)||0;
+    SECTIONS.forEach(s => { S.ans[s.id] = obj(obj(d.ans)[s.id]); });
+    S.submitted = obj(d.submitted); S.first = obj(d.first); S.copied = obj(d.copied); S.done = obj(d.done);
+    Object.entries(obj(d.order)).forEach(([k,arr]) => { if (Array.isArray(arr) && S.order[k] && arr.length === S.order[k].length) S.order[k] = arr; });
+    const r = obj(d.retry);
+    S.retry = { list: Array.isArray(r.list) ? r.list.filter(k => { const [sid,iid] = String(k).split(':'); const sc = secById(sid); return sc && itById(sc,iid); }) : [],
+      ans: obj(r.ans), fixed: obj(r.fixed), checked: !!r.checked, results: obj(r.results) };
+    SECTIONS.forEach(s => { S.retry.ans[s.id] = obj(S.retry.ans[s.id]); });
+    S.retryDone = !!d.retryDone; S.sent = !!d.sent;
+    S.elapsed = Number(d.elapsed) || 0; S.runStart = Date.now();
+    S.finalSec = (d.finalSec == null) ? null : Number(d.finalSec);
+    // mục chưa nộp thì không giữ kết quả chấm
+    SECTIONS.forEach(s => { if (!S.submitted[s.id]) itemsOf(s).forEach(it => delete S.first[s.id+':'+it.id]); });
+    activeLeft = null; activeBlank = null;
+    showApp();
+    const view = d.view;
+    if (view === 'sum') openSummary();
+    else if (view === 'retry') { S.view = 'retry'; renderRetry(); }
+    else go(S.cur);
+  },
+  khiTamDung: function () {
+    S.elapsed = elapsedMs(); S.runStart = null;
+    if ('speechSynthesis' in window) speechSynthesis.cancel();
+  }
+};
+</script>
+<!-- ===== CHUẨN BÀI MR THINH v2: dán nguyên đoạn này ngay trước </body>, không sửa ===== -->
+<script>
+(function () {
+  var batDau = Date.now(), daNop = false, roiTab = 0, henLuu = null;
+  var trongWeb = window.parent && window.parent !== window;
+  var bai = {}, kieu = 'luyen_tap', coTienDo = false;
+  function docCauHinh() {
+    bai = window.MRTHINH_BAI || {};
+    kieu = bai.loai === 'kiem_tra' ? 'kiem_tra' : 'luyen_tap';
+    coTienDo = typeof bai.layTienDo === 'function' && typeof bai.napTienDo === 'function';
+  }
+  function gui(goi) { if (trongWeb) { try { window.parent.postMessage(goi, '*'); } catch (e) {} } }
+  // Báo cho web: bài theo chuẩn, loại bài, có ghi nhớ chỗ đang làm hay không (đợi bài chạy xong phần khai báo).
+  function baoSanSang() { docCauHinh(); gui({ loai: 'mrthinh-san-sang', phien_ban: 2, kieu: kieu, co_tien_do: coTienDo }); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', baoSanSang); else setTimeout(baoSanSang, 0);
+  function luuNgay(lyDo) {
+    if (!coTienDo || daNop) return;
+    try {
+      var d = bai.layTienDo(); if (d == null) return;
+      gui({ loai: 'mrthinh-tien-do', ly_do: lyDo, kieu: kieu, bat_dau: batDau, da_lam_giay: Math.round((Date.now() - batDau) / 1000), roi_tab: roiTab, du_lieu: JSON.stringify(d) });
+    } catch (e) {}
+  }
+  // Bài gọi hàm này sau mỗi lần học sinh trả lời (web tự lưu chỗ đang làm).
+  window.luuTienDoMrThinh = function () { clearTimeout(henLuu); henLuu = setTimeout(function () { luuNgay('tu_dong'); }, 600); };
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState !== 'hidden') return;
+    if (kieu === 'kiem_tra' && !daNop) roiTab++;
+    luuNgay('roi_trang');
+  });
+  window.addEventListener('pagehide', function () { luuNgay('roi_trang'); });
+  window.addEventListener('message', function (e) {
+    if (!trongWeb || e.source !== window.parent) return;
+    var m = e.data || {};
+    if (m.loai === 'mrthinh-nap-tien-do' && coTienDo) {
+      try {
+        var d = JSON.parse(m.du_lieu);
+        batDau = kieu === 'kiem_tra' && m.bat_dau ? Number(m.bat_dau) : Date.now() - (Number(m.da_lam_giay) || 0) * 1000;
+        roiTab = Number(m.roi_tab) || 0;
+        bai.napTienDo(d);
+        gui({ loai: 'mrthinh-da-nap' });
+      } catch (err) { gui({ loai: 'mrthinh-tien-do-loi', loi: String(err && err.message || err) }); }
+    }
+    if (m.loai === 'mrthinh-tam-dung' && kieu === 'luyen_tap') {
+      try { if (typeof bai.khiTamDung === 'function') bai.khiTamDung(); } catch (err) {}
+      luuNgay('tam_dung');
+      gui({ loai: 'mrthinh-da-tam-dung' });
+    }
+  });
+  // Bài gọi hàm này MỖI LẦN học sinh nộp bài (làm lại thì gọi lại).
+  window.guiKetQua = function (kq) {
+    kq = kq || {};
+    var cau = Array.isArray(kq.cau) ? kq.cau : [];
+    var dung = 0;
+    for (var i = 0; i < cau.length; i++) { if (cau[i] && cau[i].dung === true) dung++; }
+    var goi = {
+      loai: 'mrthinh-ket-qua',
+      phien_ban: 2,
+      kieu: kieu,
+      ten_bai: kq.ten_bai || document.title || '',
+      diem: typeof kq.diem === 'number' ? kq.diem : dung,
+      diem_toi_da: typeof kq.diem_toi_da === 'number' ? kq.diem_toi_da : cau.length,
+      thoi_gian_giay: typeof kq.thoi_gian_giay === 'number' ? kq.thoi_gian_giay : Math.round((Date.now() - batDau) / 1000),
+      roi_tab: roiTab,
+      cau: cau
+    };
+    daNop = true; clearTimeout(henLuu);
+    window.__ketQuaMrThinh = goi;
+    gui(goi);
+    return goi;
+  };
+  // Làm lại: bài gọi hàm này khi học sinh bấm Làm lại.
+  window.batDauLaiMrThinh = function () { batDau = Date.now(); daNop = false; roiTab = 0; };
+})();
+</script>
+<!-- ===== HẾT CHUẨN BÀI MR THINH v2 ===== -->
+</body>
+</html>
