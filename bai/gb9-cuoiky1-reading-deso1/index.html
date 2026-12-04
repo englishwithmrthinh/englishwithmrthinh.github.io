@@ -1,0 +1,826 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Reading Practice · My Past Life & Shopping | Englishwithmrthinh</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#fdf6e6; --ink:#2b2a26; --muted:#7b746a; --card:#ffffff; --line:#eadfc2;
+  --ok:#1f9d55; --ok-l:#e3f6ea; --bad:#dc3545; --bad-l:#fde8ea; --note:#fff4d6; --note-line:#f1dc9b;
+  --kw:#ffe28a; --ac:#2563eb; --r:20px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-family:"Lora",Georgia,"Times New Roman",serif;font-size:17px;line-height:1.55;
+  background:var(--paper);background-image:radial-gradient(#efe3c3 1.2px,transparent 1.2px);background-size:22px 22px}
+button,input{font-family:inherit;font-size:inherit;color:inherit}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px 70px}
+/* top bar */
+.top{display:flex;align-items:center;gap:10px;padding:14px 0 10px}
+.brand{font-weight:700;font-size:14px;color:var(--muted);letter-spacing:.02em;flex:0 0 auto}
+.dots{flex:1;display:flex;gap:6px;justify-content:center}
+.dot{width:12px;height:12px;border-radius:50%;background:#e3d8bb}
+.dot.done{background:var(--c)}
+.dot.now{background:#fff;border:3px solid var(--c);box-shadow:0 0 0 3px #fff6}
+.mini{border:0;background:transparent;color:var(--muted);cursor:pointer;font-size:13px;padding:6px 8px;border-radius:8px}
+.mini:hover{background:#0000000d}
+/* home */
+.hero{text-align:center;padding:18px 0 8px}
+.hero h1{margin:0 0 6px;font-size:32px;line-height:1.2}
+.hero p{margin:0;color:var(--muted)}
+.choose{display:grid;gap:14px;margin-top:22px}
+.pick{display:flex;align-items:center;gap:16px;text-align:left;border:0;cursor:pointer;color:#fff;border-radius:22px;padding:22px;background:var(--c);box-shadow:0 8px 0 var(--d);transition:transform .15s}
+.pick:hover{transform:translateY(-3px)}
+.pick:active{transform:translateY(4px);box-shadow:0 3px 0 var(--d)}
+.pick .em{font-size:42px}
+.pick b{display:block;font-size:21px}
+.pick span{font-size:14px;opacity:.92}
+/* section banner */
+.banner{display:flex;align-items:center;gap:14px;background:var(--ac);color:#fff;border-radius:var(--r) var(--r) 0 0;padding:14px 18px}
+.num{flex:0 0 40px;height:40px;border-radius:50%;background:#fff;color:var(--ac);font-weight:700;font-size:20px;display:flex;align-items:center;justify-content:center}
+.bt{flex:1;min-width:0}
+.bn{font-weight:700;font-size:19px;line-height:1.25}
+.bi{font-size:14px;opacity:.95}
+.pill{flex:0 0 auto;background:#ffffff2e;border-radius:999px;padding:3px 12px;font-weight:700;font-size:14px}
+.card{background:var(--card);border:2px solid var(--line);border-top:0;border-radius:0 0 var(--r) var(--r);padding:20px 18px;box-shadow:0 8px 18px #0000000d}
+.fade{animation:fadein .3s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* buttons */
+.btn{border:0;background:var(--ink);color:#fff;font-weight:700;border-radius:14px;padding:12px 22px;cursor:pointer}
+.btn:hover{background:#000}
+.btn.out{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+.btn.out:hover{background:#f3eee2}
+.btn[disabled]{opacity:.35;cursor:default}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.nav.end{justify-content:flex-end}
+/* vocab */
+.vrow{display:flex;gap:14px;align-items:flex-start}
+.vmain{flex:1;min-width:0}
+.vimg{margin-bottom:12px}
+.vimg img{display:block;width:100%;max-width:260px;height:auto;border-radius:16px;border:2px solid var(--line);margin:0 auto}
+.vw{font-size:30px;font-weight:700;color:var(--ac);line-height:1.2}
+.pos{display:inline-block;font-size:13px;font-weight:700;background:var(--ac);color:#fff;border-radius:8px;padding:0 9px;margin-left:8px;vertical-align:middle;font-style:italic}
+.vm{font-size:19px;margin:6px 0 12px;font-weight:600}
+.vex{background:#fbf7ea;border-left:5px solid var(--ac);border-radius:0 12px 12px 0;padding:10px 14px}
+.vex b{background:var(--kw);border-radius:4px;padding:0 3px}
+.vex .vn{color:var(--muted);font-style:italic;margin-top:4px}
+.tick{flex:0 0 74px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;text-align:center;color:var(--muted);cursor:pointer;user-select:none}
+.tick input{width:34px;height:34px;accent-color:var(--ok);cursor:pointer}
+/* question */
+.qt{font-size:19px;font-weight:600;margin:0 0 14px}
+.qt.sent{background:#fbf7ea;border-left:5px solid var(--ac);border-radius:0 12px 12px 0;padding:10px 14px;font-weight:500}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;background:#fff;border:2px solid var(--line);border-radius:14px;padding:11px 14px;cursor:pointer;transition:.12s}
+.opt:hover:not(:disabled){border-color:var(--ac);background:#fffdf6}
+.opt .l{flex:0 0 24px;font-weight:700;color:var(--ac)}
+.opt.ok{border-color:var(--ok);background:var(--ok-l)}
+.opt.bad{border-color:var(--bad);background:var(--bad-l)}
+.opt:disabled{cursor:default}
+.exp{margin-top:14px;border-radius:14px;padding:12px 14px;font-size:15.5px;background:var(--note);border:1px solid var(--note-line)}
+.exp .tag{font-weight:700;margin-right:6px}
+.exp.good{background:var(--ok-l);border-color:#a9dfbb}.exp.good .tag{color:var(--ok)}
+.exp.wrong .tag{color:var(--bad)}
+/* passage */
+.passage{background:#fffaf0;border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:6px}
+.passage p{margin:0 0 10px;text-align:justify}
+.passage p:last-child{margin:0}
+.passage mark{background:var(--kw);border-radius:4px;padding:0 3px;color:inherit}
+details.rev{margin-bottom:14px}
+details.rev summary{cursor:pointer;font-weight:700;color:var(--ac);padding:6px 0}
+/* colloc */
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px}
+.col{display:grid;gap:10px;align-content:start}
+.cb{border:2px solid var(--line);background:#fff;border-radius:14px;padding:12px 8px;font-weight:700;cursor:pointer;text-align:center}
+.cb:hover:not(.done){border-color:var(--ac)}
+.cb.sel{border-color:var(--ac);background:#fffaf0;box-shadow:0 0 0 3px #0000000f}
+.cb.done{border-color:var(--ok);background:var(--ok-l);color:var(--ok);cursor:default}
+.cb.shake{animation:sh .35s;border-color:var(--bad);background:var(--bad-l)}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.hint{min-height:24px;margin:12px 0 0;font-size:15px;font-weight:600;color:var(--bad)}
+.cres .row{background:var(--ok-l);border:1px solid #a9dfbb;border-radius:12px;padding:8px 12px;margin-top:8px;font-size:15.5px}
+.cres .row span{color:var(--muted)}
+/* order */
+.ovn{font-weight:700;font-size:19px;margin:0 0 14px;background:#fbf7ea;border-left:5px solid var(--ac);border-radius:0 12px 12px 0;padding:10px 14px}
+.ans{min-height:58px;border:2px dashed var(--ac);border-radius:14px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;background:#fffdf7;margin-bottom:12px}
+.ans.ok{border-style:solid;border-color:var(--ok);background:var(--ok-l)}
+.ans.bad{border-style:solid;border-color:var(--bad);background:var(--bad-l)}
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.tok{border:2px solid var(--line);background:#fff;border-radius:12px;padding:7px 13px;cursor:pointer;font-weight:600}
+.tok:hover{border-color:var(--ac)}
+.ans .tok{border-color:var(--ac);background:#fff}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+/* done / final */
+.done-box{text-align:center;padding:10px 0 4px}
+.done-box .big{font-size:56px;line-height:1}
+.done-box h2{margin:8px 0 4px;font-size:26px}
+.done-box p{margin:0 0 18px;color:var(--muted)}
+.final .line{display:flex;justify-content:space-between;gap:10px;padding:9px 2px;border-bottom:1px dashed var(--line)}
+.final .line b{color:var(--ink)}
+.final .line:last-of-type{border-bottom:0}
+.round{border-radius:var(--r);border:2px solid var(--line);background:#fff;padding:20px 18px;box-shadow:0 8px 18px #0000000d}
+
+.ipa{margin:6px 0 2px;font-size:16px;color:var(--ink);display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center}
+.lg{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;background:#e9e1cb;color:#5b5444;border-radius:6px;padding:1px 7px;margin-right:5px}
+.namebox{background:#fff;border:2px solid var(--line);border-radius:18px;padding:14px 16px;margin-top:20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.namebox label{font-weight:700}
+.namebox input{flex:1;min-width:160px;border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:#fffdf7;outline:none}
+.namebox input:focus{border-color:var(--ink)}
+.namebox.shake{animation:sh .35s}
+.tip{margin:0 0 14px;font-size:14.5px;color:var(--muted);background:#fffaf0;border:1px dashed var(--line);border-radius:12px;padding:8px 12px}
+.tip .g{color:var(--ok);font-weight:700}.tip .r{color:var(--bad);font-weight:700}
+.ans .tok.ok{border-color:var(--ok);background:var(--ok-l);color:#14532d}
+.ans .tok.bad{border-color:var(--bad);background:var(--bad-l);color:#7f1d1d}
+.ans.mark{border-style:solid;border-color:var(--line);background:#fffdf7}
+.teacher{font-size:12px;font-weight:700;background:var(--ink);color:#fff;border-radius:8px;padding:2px 8px}
+.dot.jump{cursor:pointer}
+.hintv{font-size:14px;color:var(--muted);margin:0 0 12px}
+@media(max-width:520px){
+  body{font-size:16px}
+  .hero h1{font-size:26px}
+  .vw{font-size:26px}
+  .bn{font-size:17px}
+  .vrow{flex-direction:column}
+  .tick{flex-direction:row;flex:none;width:auto}
+}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+/* ================== DỮ LIỆU ==================
+   mc(câu hỏi, đáp án ĐÚNG, [3 đáp án sai], giải thích)
+   Đáp án đúng luôn đặt đầu tiên; web sẽ tự xáo trộn khi hiển thị. */
+const mc=(q,c,w,e)=>({q,opts:[c,...w],ans:0,exp:e});
+
+const DATA={
+/* ----------------------------------------------------------------- */
+A:{
+  tab:"Bài 1 · My Past Life",
+  kw:/\b(influenced|affects?|affected|growing up|neighborhood|gangster|lowlife|diabetes|scared|involved in|gangs?|grades?|graduate)\b/gi,
+  passage:[
+   "I'm going to write about my past life and how it has influenced me now that I am older. This includes most of the bad and good things I did while I was growing up.",
+   "Three things have affected my life. The first was when I was 11 years old, I found out that I was pretty good at playing basketball. Because of basketball, I'm glad I didn't turn out like the rest of my neighborhood friends, a gangster and a lowlife locked up for years.",
+   "The second is when I was in 6th grade, my older brother got sick from a disease called diabetes, which you get from eating too much sugar. When I found out, I got scared, and I stopped eating a lot of sweet stuff, and I started playing sports to keep myself healthy.",
+   "My third was when I was in the 7th grade, my friend started getting involved in gangs. When I got to high school, I found out that everything you do affects you in the future. I was getting bad grades, and I was never able to play sports because of my grades. Now I know I have to get good grades to play sports, and I could graduate from Avenal High School."
+  ],
+  vocab:[
+   {w:"influence",pos:"v",vn:"ảnh hưởng (đến)",en:"My teacher has <b>influenced</b> the way I study.",ex:"Giáo viên của em đã ảnh hưởng đến cách em học."},
+   {w:"affect",pos:"v",vn:"tác động, ảnh hưởng đến",en:"Eating too much sugar can <b>affect</b> your health.",ex:"Ăn quá nhiều đường có thể ảnh hưởng đến sức khỏe của em."},
+   {w:"grow up",pos:"phr v",vn:"lớn lên, trưởng thành",en:"I want to be a teacher when I <b>grow up</b>.",ex:"Em muốn làm giáo viên khi lớn lên."},
+   {w:"neighborhood",pos:"n",vn:"khu phố, khu xóm",en:"There is a nice park in my <b>neighborhood</b>.",ex:"Có một công viên đẹp trong khu phố của em."},
+   {w:"gangster",pos:"n",vn:"kẻ côn đồ, dân anh chị",en:"The film is about a dangerous <b>gangster</b>.",ex:"Bộ phim nói về một tên côn đồ nguy hiểm."},
+   {w:"diabetes",pos:"n",vn:"bệnh tiểu đường",en:"People with <b>diabetes</b> should eat less sugar.",ex:"Người bị tiểu đường nên ăn ít đường."},
+   {w:"scared",pos:"adj",vn:"sợ hãi, lo sợ",en:"I was <b>scared</b> of the dark when I was young.",ex:"Hồi nhỏ em sợ bóng tối."},
+   {w:"get involved in",pos:"phr v",vn:"dính líu vào, tham gia vào",en:"Don't <b>get involved in</b> bad groups.",ex:"Đừng dính líu vào những nhóm xấu."},
+   {w:"graduate",pos:"v",vn:"tốt nghiệp",en:"She will <b>graduate</b> from university next year.",ex:"Chị ấy sẽ tốt nghiệp đại học vào năm sau."},
+   {w:"grade",pos:"n",vn:"điểm số (ở trường); lớp",en:"He studies hard to get good <b>grades</b>.",ex:"Cậu ấy học chăm để đạt điểm tốt."}
+  ],
+  ru:[
+   mc("<b>influence</b> nghĩa là gì?","ảnh hưởng (đến)",["làm hỏng","bắt chước","tránh né"],"<b>influence</b> (v) = ảnh hưởng đến. Trong bài: how it has influenced me = cách nó ảnh hưởng đến tôi."),
+   mc("<b>affect</b> nghĩa là gì?","tác động, ảnh hưởng đến",["giúp đỡ","quên lãng","khen ngợi"],"<b>affect</b> (v) = tác động, ảnh hưởng đến. Ví dụ: everything you do affects you = mọi việc bạn làm đều ảnh hưởng đến bạn."),
+   mc("<b>grow up</b> nghĩa là gì?","lớn lên, trưởng thành",["nhỏ lại","bỏ cuộc","thức dậy"],"<b>grow up</b> (phr v) = lớn lên. Trong bài: while I was growing up = khi tôi đang lớn lên."),
+   mc("<b>neighborhood</b> nghĩa là gì?","khu phố, khu xóm",["trường học","bệnh viện","nhà máy"],"<b>neighborhood</b> (n) = khu phố, khu xóm (nơi mình sống)."),
+   mc("<b>gangster</b> nghĩa là gì?","kẻ côn đồ, dân anh chị",["bác sĩ","giáo viên","vận động viên"],"<b>gangster</b> (n) = kẻ côn đồ, thành viên băng nhóm tội phạm."),
+   mc("<b>diabetes</b> nghĩa là gì?","bệnh tiểu đường",["bệnh cảm cúm","đau đầu","gãy xương"],"<b>diabetes</b> (n) = bệnh tiểu đường, liên quan đến lượng đường trong máu."),
+   mc("<b>scared</b> nghĩa là gì?","sợ hãi, lo sợ",["vui vẻ","tức giận","buồn chán"],"<b>scared</b> (adj) = sợ hãi. Trong bài: I got scared = tôi thấy sợ."),
+   mc("Từ nào có nghĩa là “tốt nghiệp”?","graduate",["influence","affect","grow up"],"<b>graduate</b> (v) = tốt nghiệp. Ví dụ: graduate from high school = tốt nghiệp trung học."),
+   mc("Từ nào có nghĩa là “dính líu/tham gia vào”?","get involved in",["grow up","graduate","affect"],"<b>get involved in</b> = dính líu/tham gia vào. Trong bài: getting involved in gangs = dính vào băng nhóm."),
+   mc("Từ nào có nghĩa là “điểm số ở trường”?","grade",["gang","gangster","neighborhood"],"<b>grade</b> (n) = điểm số. Ví dụ: get good grades = đạt điểm tốt."),
+   mc("Từ nào viết ĐÚNG chính tả?","diabetes",["diabets","diabetis","diabetees"],"Viết đúng: <b>di-a-be-tes</b>."),
+   mc("Từ nào viết ĐÚNG chính tả?","neighborhood",["neighborhod","neigborhood","naighborhood"],"Viết đúng: <b>neigh-bor-hood</b> (có <b>gh</b> và đuôi -hood)."),
+   mc("Chọn chữ cái còn thiếu: gradu_te","a",["i","e","o"],"Viết đúng: <b>graduate</b> (gra-du-<b>a</b>-te)."),
+   mc("Chọn chữ cái còn thiếu: influ_nce","e",["a","i","o"],"Viết đúng: <b>influence</b> (in-flu-<b>e</b>nce)."),
+   mc("Chọn chữ cái còn thiếu: gang_ter","s",["z","c","k"],"Viết đúng: <b>gangster</b> (gang-<b>s</b>-ter).")
+  ],
+  ap:[
+   mc("Good friends can ___ your habits in a positive way.","influence",["graduate","grow up","grade"],"<b>can + V</b>: influence = ảnh hưởng đến (thói quen)."),
+   mc("Eating too much sugar can ___ your health.","affect",["graduate","grow up","grade"],"<b>affect</b> + danh từ = tác động/ảnh hưởng đến."),
+   mc("Children ___ quickly and soon become teenagers.","grow up",["graduate","affect","influence"],"<b>grow up</b> = lớn lên, trưởng thành."),
+   mc("He wants to ___ from high school next year.","graduate",["grow up","affect","influence"],"<b>graduate from</b> + trường = tốt nghiệp."),
+   mc("There is a small park in our ___.","neighborhood",["gangster","diabetes","grade"],"Cần danh từ chỉ nơi chốn: <b>neighborhood</b> = khu phố."),
+   mc("The ___ was arrested by the police.","gangster",["neighborhood","diabetes","grade"],"<b>gangster</b> = kẻ côn đồ (bị cảnh sát bắt)."),
+   mc("Her brother has ___, so he can't eat much sugar.","diabetes",["neighborhood","gangster","grade"],"<b>diabetes</b> = bệnh tiểu đường (liên quan đến đường)."),
+   mc("I felt ___ when I watched the horror film.","scared",["graduate","neighborhood","grade"],"<b>scared</b> (adj) = sợ hãi."),
+   mc("Please don't ___ bad company.","get involved in",["grow up","graduate","grade"],"<b>get involved in</b> = dính líu vào (nhóm/việc gì)."),
+   mc("She always gets good ___ at school.","grades",["gangsters","neighborhoods","diabetes"],"<b>get good grades</b> = đạt điểm tốt."),
+   mc("Basketball had a big influence ___ his life.","on",["in","at","of"],"<b>influence on</b> + danh từ = ảnh hưởng đến."),
+   mc("Everything you do affects you ___ the future.","in",["on","at","of"],"<b>in the future</b> = trong tương lai."),
+   mc("My brother got sick ___ a disease called diabetes.","from",["of","at","by"],"<b>get sick from</b> + bệnh = bị ốm vì."),
+   mc("I'm glad I didn't turn ___ like a gangster.","out",["in","on","off"],"<b>turn out</b> = hóa ra, trở thành (như thế nào)."),
+   mc("He was never able to play sports because ___ his grades.","of",["for","to","with"],"<b>because of</b> + danh từ = vì, bởi vì.")
+  ],
+  colloc:[
+   {l:"play",r:"basketball",p:"play basketball",vn:"chơi bóng rổ"},
+   {l:"get involved in",r:"gangs",p:"get involved in gangs",vn:"dính vào băng nhóm"},
+   {l:"eat",r:"sweet stuff",p:"eat sweet stuff",vn:"ăn đồ ngọt"},
+   {l:"keep yourself",r:"healthy",p:"keep yourself healthy",vn:"giữ cho mình khỏe mạnh"},
+   {l:"find",r:"out",p:"find out",vn:"phát hiện, nhận ra"},
+   {l:"get bad",r:"grades",p:"get bad grades",vn:"bị điểm kém"},
+   {l:"graduate from",r:"high school",p:"graduate from high school",vn:"tốt nghiệp trung học"},
+   {l:"turn",r:"out",p:"turn out",vn:"hóa ra, trở thành"},
+   {l:"locked up",r:"for years",p:"locked up for years",vn:"bị giam giữ nhiều năm"},
+   {l:"get sick from",r:"a disease",p:"get sick from a disease",vn:"bị mắc một căn bệnh"}
+  ],
+  read:[
+   {n:26,q:"Thanks to playing basketball, ______.",opts:["I didn't lead a low life","I played with my neighborhood friends","I stopped eating sweets","I got better grades"],ans:0,
+    exp:"<b>A đúng</b>: đoạn 2: “Because of basketball, I'm glad I didn't turn out like... a gangster and a lowlife.” → Nhờ bóng rổ, tác giả KHÔNG sa vào cuộc sống hư hỏng. <br>C là do biết anh bị tiểu đường; D không được nhắc."},
+   {n:27,q:"One benefit of playing sports is ______.",opts:["keeping fit","getting sick","becoming obese","getting scared"],ans:0,
+    exp:"<b>A đúng</b>: đoạn 3: tác giả chơi thể thao “to keep myself healthy” → lợi ích là giữ sức khỏe/giữ dáng. B, C, D đều tiêu cực, trái nghĩa."},
+   {n:28,q:"When did the author find out that everything we do affects our lives?",opts:["When his friends got involved in gangs","When he graduated from high school","When he started high school","When he got bad marks"],ans:2,
+    exp:"<b>C đúng</b>: đoạn cuối: “When I got to high school, I found out that everything you do affects you in the future.” → khi bắt đầu lên cấp 3."},
+   {n:29,q:"Which of the following is NOT true of the author?",opts:["He used to be a gangster","He used to eat sweets","He could play football quite well","Thinking about the troubles."],ans:0,
+    exp:"<b>A đúng</b> (câu hỏi NOT → chọn câu SAI): đoạn 2 — tác giả mừng vì mình KHÔNG trở thành gangster, nên “He used to be a gangster” là sai (đáp án đề). B đúng (từng ăn đồ ngọt rồi bỏ), C/D được đề xem là đúng. <br><i>Lưu ý: bài nói tác giả giỏi bóng rổ (basketball), không phải bóng đá (football) — nhưng đáp án chính thức của đề là A.</i>"},
+   {n:30,q:"The things which can change our lives are ______.",opts:["only good things","only bad things","our family and friends","both good and bad things we have done"],ans:3,
+    exp:"<b>D đúng</b>: đoạn 1: “most of the bad and good things I did” và cả bài cho thấy cả việc tốt lẫn việc xấu mình đã làm đều ảnh hưởng đến tương lai."}
+  ],
+  trans:[
+   mc("I'm going to write about my past life and how it has influenced me now that I am older.",
+    "Tôi sẽ viết về cuộc sống quá khứ của mình và cách nó đã ảnh hưởng đến tôi khi giờ đây tôi đã lớn hơn.",
+    ["Tôi sẽ viết về cuộc sống tương lai của mình và cách tôi ảnh hưởng đến nó khi tôi còn nhỏ.","Tôi đang viết về cuộc sống hiện tại và nó không hề ảnh hưởng đến tôi dù tôi đã lớn.","Tôi sẽ viết về cuộc sống quá khứ của người khác và cách họ ảnh hưởng đến tôi."],
+    "Bẫy: <i>past life</i> = cuộc sống quá khứ (không phải tương lai/hiện tại); <i>it has influenced me</i> = nó ảnh hưởng đến tôi (không đảo chủ thể); <i>now that I am older</i> = giờ tôi đã lớn hơn."),
+   mc("The first was when I was 11 years old, I found out that I was pretty good at playing basketball.",
+    "Điều đầu tiên là khi tôi 11 tuổi, tôi phát hiện ra mình khá giỏi chơi bóng rổ.",
+    ["Điều đầu tiên là khi tôi 11 tuổi, tôi phát hiện ra mình chơi bóng rổ rất tệ.","Điều đầu tiên là khi tôi 11 tuổi, bạn tôi phát hiện ra tôi giỏi bóng rổ.","Khi tôi khoảng 11 tuổi, tôi quyết định bắt đầu học chơi bóng rổ."],
+    "Bẫy: <i>pretty good</i> = khá giỏi (không phải tệ); <i>I found out</i> = chính tôi phát hiện (không phải bạn tôi); <i>found out</i> = phát hiện ra (không phải “quyết định học”)."),
+   mc("Because of basketball, I'm glad I didn't turn out like the rest of my neighborhood friends.",
+    "Nhờ bóng rổ, tôi mừng vì mình đã không trở nên giống những người bạn hàng xóm còn lại.",
+    ["Vì bóng rổ, tôi tiếc vì mình đã trở nên giống hệt những người bạn hàng xóm.","Nhờ bóng rổ, những người bạn hàng xóm của tôi đã không trở nên giống tôi.","Dù không chơi bóng rổ, tôi vẫn giống những người bạn hàng xóm còn lại."],
+    "Bẫy: <i>I'm glad</i> = tôi mừng (không phải tiếc); <i>didn't turn out like</i> = đã KHÔNG trở nên giống; <i>because of</i> = nhờ/vì (không phải “dù không”)."),
+   mc("My older brother got sick from a disease called diabetes, which you get from eating too much sugar.",
+    "Anh trai tôi bị ốm vì một căn bệnh tên là tiểu đường, căn bệnh mà bạn mắc phải do ăn quá nhiều đường.",
+    ["Em trai tôi bị ốm vì một căn bệnh tên là tiểu đường, bệnh mà bạn mắc do ăn quá ít đường.","Anh trai tôi khỏi bệnh tiểu đường nhờ ăn nhiều đường hơn.","Anh trai tôi bị ốm vì một căn bệnh lạ, nhưng không ai biết nguyên nhân là gì."],
+    "Bẫy: <i>older brother</i> = anh trai (không phải em); <i>too much sugar</i> = quá nhiều đường (không phải quá ít); <i>got sick</i> = bị ốm (không phải khỏi bệnh)."),
+   mc("When I found out, I got scared, and I stopped eating a lot of sweet stuff.",
+    "Khi phát hiện ra điều đó, tôi thấy sợ, và tôi đã ngừng ăn nhiều đồ ngọt.",
+    ["Khi phát hiện ra điều đó, tôi thấy vui, và tôi tiếp tục ăn nhiều đồ ngọt.","Khi phát hiện ra điều đó, tôi thấy sợ, nhưng tôi vẫn ăn rất nhiều đồ ngọt.","Sau khi hết sợ, tôi bắt đầu ăn nhiều đồ ngọt hơn để thấy dễ chịu."],
+    "Bẫy: <i>got scared</i> = thấy sợ (không phải vui); <i>stopped eating</i> = ngừng ăn (không phải tiếp tục/vẫn ăn/ăn nhiều hơn)."),
+   mc("Everything you do affects you in the future.",
+    "Mọi việc bạn làm đều ảnh hưởng đến bạn trong tương lai.",
+    ["Mọi việc bạn làm đều không ảnh hưởng gì đến tương lai của bạn.","Mọi việc xảy ra trong tương lai đều ảnh hưởng đến những gì bạn làm hôm nay.","Chỉ một vài việc bạn làm mới ảnh hưởng đến tương lai."],
+    "Bẫy: <i>everything</i> = mọi việc (không phải một vài); câu khẳng định (không thêm phủ định); việc bạn làm → tương lai (không đảo nhân quả)."),
+   mc("Now I know I have to get good grades to play sports, and I could graduate from Avenal High School.",
+    "Giờ tôi biết mình phải đạt điểm tốt để được chơi thể thao, và tôi có thể tốt nghiệp trường Trung học Avenal.",
+    ["Giờ tôi biết mình phải chơi thể thao để đạt điểm tốt, và nhờ đó tôi đã tốt nghiệp.","Trước đây tôi biết mình không cần điểm tốt vẫn được chơi thể thao.","Giờ tôi biết mình nên bỏ thể thao để tập trung đạt điểm tốt và tốt nghiệp."],
+    "Bẫy: <i>get good grades to play sports</i> = đạt điểm tốt ĐỂ được chơi thể thao (điểm là điều kiện, không đảo); <i>have to</i> = phải (không phải “không cần”); <i>could graduate</i> = có thể tốt nghiệp.")
+  ],
+  orderEasy:[
+   {vn:"Bóng rổ đã ảnh hưởng đến cuộc sống của tôi.",ch:["Basketball","has influenced","my","life."],note:"Hiện tại hoàn thành <i>has + V3 (influenced)</i>; tính từ sở hữu <i>my</i> đứng trước danh từ <i>life</i>."},
+   {vn:"Tôi đã ngừng ăn đồ ngọt.",ch:["I","stopped","eating","sweet stuff."],note:"<i>stop + V-ing</i> = ngừng làm gì → stopped eating."},
+   {vn:"Anh trai tôi bị ốm vì bệnh tiểu đường.",ch:["My older brother","got sick","from","diabetes."],note:"<i>get sick from</i> = bị ốm vì; <i>older brother</i> = anh trai."},
+   {vn:"Bạn phải đạt điểm tốt để được chơi thể thao.",ch:["You have to","get good grades","to play","sports."],note:"<i>have to + V</i> (nghĩa vụ); <i>to + V</i> chỉ mục đích (để chơi)."},
+   {vn:"Mọi việc bạn làm đều ảnh hưởng đến tương lai của bạn.",ch:["Everything you do","affects","your","future."],note:"<i>Everything</i> là số ít → động từ thêm -s (<i>affects</i>); <i>your future</i>."}
+  ],
+  orderHard:[
+   {vn:"Tôi sẽ viết về cuộc sống quá khứ và cách nó đã ảnh hưởng đến tôi.",en:"I'm going to write about my past life and how it has influenced me.",note:"<i>be going to + V</i>; mệnh đề <i>how it has influenced me</i> (how + hiện tại hoàn thành)."},
+   {vn:"Nhờ bóng rổ, tôi mừng vì mình đã không trở nên giống những người bạn hàng xóm.",en:"Because of basketball, I'm glad I didn't turn out like my neighborhood friends.",note:"<i>Because of + danh từ</i> đứng đầu câu, có dấu phẩy; <i>I'm glad (that) + mệnh đề</i>; <i>didn't turn out like</i>."},
+   {vn:"Tôi phát hiện ra mình khá giỏi chơi bóng rổ.",en:"I found out that I was pretty good at playing basketball.",note:"<i>find out that + mệnh đề</i>; <i>good at + V-ing</i> = giỏi làm gì."},
+   {vn:"Khi lên cấp 3, tôi nhận ra mọi việc mình làm đều ảnh hưởng đến tương lai.",en:"When I got to high school, I found out that everything affects you in the future.",note:"Mệnh đề thời gian <i>When…</i> đứng đầu + dấu phẩy; <i>everything</i> + động từ số ít (<i>affects</i>)."},
+   {vn:"Giờ tôi biết mình phải đạt điểm tốt để được chơi thể thao.",en:"Now I know I have to get good grades to play sports.",note:"<i>have to + V</i> (nghĩa vụ); <i>to play</i> = để chơi (chỉ mục đích)."}
+  ]
+},
+
+/* ----------------------------------------------------------------- */
+B:{
+  tab:"Bài 2 · How Shopping Has Changed",
+  kw:/\b(observations?|salespeople|salesperson|knowledge|relied on|rely on|advise|research|secure|false information|potential customers?|word of mouth|reviews?|opinions?)\b/gi,
+  passage:[
+   "These are my top two observations on how shopping has changed.",
+   "<u>1. Shoppers know as much as salespeople</u>",
+   "<b>Then:</b> People came into stores with little or <b>(21) ______</b> knowledge of the products, and they relied on a salesperson to advise them on what to buy.",
+   "<b>Now:</b> <b>(22) ______</b> usually do their own research before shopping to get the maximum value out of every dollar they spend, and to feel secure about the items they're buying. Therefore, shoppers nowadays have more power to <b>(23) ______</b> what they want to buy. If salespeople try to give false information about products, they risk losing potential customers.",
+   "<u>2. Opinions carry more weight than ever</u>",
+   "<b>Then:</b> Information about products was mostly shared among friends and family - and word of mouth was a <b>(24) ______</b> force that transformed a new product into a must-have.",
+   "<b>Now:</b> With YouTube and social networks, people are now sharing their opinions on products not just with a group of friends, but with <b>(25) ______</b> of people. Their reviews make it easy for people to discuss and get to know more about a product. They also affect people's decisions on whether to buy a product."
+  ],
+  vocab:[
+   {w:"shopper",pos:"n",vn:"người mua sắm, khách mua hàng",en:"Many <b>shoppers</b> read reviews before buying.",ex:"Nhiều người mua đọc đánh giá trước khi mua."},
+   {w:"salesperson",pos:"n",vn:"nhân viên bán hàng",en:"The <b>salesperson</b> helped me choose a phone.",ex:"Nhân viên bán hàng giúp em chọn một chiếc điện thoại."},
+   {w:"knowledge",pos:"n",vn:"kiến thức, hiểu biết",en:"She has a lot of <b>knowledge</b> about computers.",ex:"Cô ấy có nhiều hiểu biết về máy tính."},
+   {w:"rely on",pos:"phr v",vn:"dựa vào, trông cậy vào",en:"Shoppers used to <b>rely on</b> salespeople for advice.",ex:"Khách mua từng trông cậy vào nhân viên bán hàng để được tư vấn."},
+   {w:"advise",pos:"v",vn:"khuyên, tư vấn",en:"The teacher <b>advised</b> us to read more books.",ex:"Giáo viên khuyên chúng em đọc nhiều sách hơn."},
+   {w:"research",pos:"n",vn:"sự tìm hiểu, nghiên cứu",en:"I did some <b>research</b> before buying a laptop.",ex:"Em đã tìm hiểu một chút trước khi mua laptop."},
+   {w:"customer",pos:"n",vn:"khách hàng",en:"A good shop always takes care of its <b>customers</b>.",ex:"Một cửa hàng tốt luôn chăm sóc khách hàng của mình."},
+   {w:"opinion",pos:"n",vn:"ý kiến, quan điểm",en:"People share their <b>opinions</b> online every day.",ex:"Mọi người chia sẻ ý kiến của mình trên mạng mỗi ngày."},
+   {w:"review",pos:"n",vn:"bài đánh giá, nhận xét",en:"I read many <b>reviews</b> before choosing this game.",ex:"Em đọc nhiều bài đánh giá trước khi chọn trò chơi này."},
+   {w:"word of mouth",pos:"idiom",vn:"sự truyền miệng",en:"The restaurant became famous by <b>word of mouth</b>.",ex:"Nhà hàng trở nên nổi tiếng nhờ truyền miệng."}
+  ],
+  ru:[
+   mc("<b>shopper</b> nghĩa là gì?","người mua sắm",["người bán hàng","chủ cửa hàng","nhà sản xuất"],"<b>shopper</b> (n) = người đi mua sắm, khách mua hàng. Gốc từ là <i>shop</i>."),
+   mc("<b>salesperson</b> nghĩa là gì?","nhân viên bán hàng",["khách hàng","người mua","giám đốc"],"<b>salesperson</b> (n) = nhân viên bán hàng. Số nhiều: <i>salespeople</i>."),
+   mc("<b>knowledge</b> nghĩa là gì?","kiến thức, hiểu biết",["tiền bạc","sức khỏe","thời gian"],"<b>knowledge</b> (n) = kiến thức, hiểu biết. Trong bài: little or no knowledge = rất ít/không có hiểu biết."),
+   mc("<b>rely on</b> nghĩa là gì?","dựa vào, trông cậy vào",["từ chối","quên đi","rời khỏi"],"<b>rely on</b> (phr v) = dựa vào, trông cậy vào. Ví dụ: rely on a salesperson = trông cậy vào nhân viên bán hàng."),
+   mc("<b>advise</b> nghĩa là gì?","khuyên, tư vấn",["ra lệnh","phàn nàn","cấm đoán"],"<b>advise</b> (v) = khuyên, tư vấn. Ví dụ: advise them on what to buy = tư vấn cho họ nên mua gì."),
+   mc("Từ nào có nghĩa là “sự tìm hiểu, nghiên cứu”?","research",["opinion","customer","review"],"<b>research</b> (n) = sự tìm hiểu, nghiên cứu. Ví dụ: do your own research = tự tìm hiểu."),
+   mc("Từ nào có nghĩa là “khách hàng”?","customer",["salesperson","shopper","opinion"],"<b>customer</b> (n) = khách hàng. Trong bài: lose potential customers = mất khách hàng tiềm năng."),
+   mc("Từ nào có nghĩa là “ý kiến, quan điểm”?","opinion",["knowledge","research","review"],"<b>opinion</b> (n) = ý kiến. Ví dụ: share their opinions = chia sẻ ý kiến của họ."),
+   mc("Từ nào có nghĩa là “bài đánh giá, nhận xét”?","review",["research","opinion","knowledge"],"<b>review</b> (n) = bài đánh giá. Trong bài: their reviews = những bài đánh giá của họ."),
+   mc("Từ nào có nghĩa là “sự truyền miệng”?","word of mouth",["word of advice","word of honour","word for word"],"<b>word of mouth</b> = truyền miệng (thông tin lan từ người này sang người khác)."),
+   mc("Từ nào viết ĐÚNG chính tả?","knowledge",["knowlege","knowladge","knowledg"],"Viết đúng: <b>know-ledge</b> (có <b>know</b> + <b>ledge</b>)."),
+   mc("Từ nào viết ĐÚNG chính tả?","salesperson",["salesperon","salsperson","salespersen"],"Viết đúng: <b>sales-per-son</b>."),
+   mc("Chọn chữ cái còn thiếu: cust_mer","o",["a","e","u"],"Viết đúng: <b>customer</b> (cus-t<b>o</b>-mer)."),
+   mc("Chọn chữ cái còn thiếu: opin_on","i",["e","a","o"],"Viết đúng: <b>opinion</b> (o-pin-<b>i</b>-on)."),
+   mc("Chọn chữ cái còn thiếu: res_arch","e",["a","i","o"],"Viết đúng: <b>research</b> (re-s<b>e</b>-arch).")
+  ],
+  ap:[
+   mc("A friendly ___ helped me choose the right shoes.","salesperson",["shopper","review","research"],"<b>salesperson</b> = nhân viên bán hàng (người giúp khách chọn đồ)."),
+   mc("I always read product ___ before buying online.","reviews",["salespeople","shoppers","customers"],"<b>reviews</b> = những bài đánh giá (của người mua khác)."),
+   mc("These ___ compare prices in several shops before buying.","shoppers",["salespeople","reviews","opinions"],"<b>shoppers</b> = những người đi mua sắm."),
+   mc("Everyone has a different ___ about this phone.","opinion",["customer","research","salesperson"],"<b>opinion</b> = ý kiến, quan điểm."),
+   mc("She has deep ___ about electronic products.","knowledge",["review","opinion","salesperson"],"<b>knowledge</b> = kiến thức, hiểu biết."),
+   mc("In the past, shoppers ___ on a salesperson to help them.","relied",["advised","researched","reviewed"],"<b>rely on sb</b> = trông cậy vào ai (quá khứ: relied)."),
+   mc("Good salespeople ___ customers on what to buy.","advise",["rely","review","research"],"<b>advise sb on sth</b> = tư vấn cho ai về việc gì."),
+   mc("Shoppers do their own ___ before buying.","research",["opinion","customer","knowledge"],"<b>do research</b> = tìm hiểu, nghiên cứu."),
+   mc("Online ___ help people decide whether to buy a product.","reviews",["customers","salespeople","shoppers"],"<b>reviews</b> = những bài đánh giá (giúp người ta quyết định)."),
+   mc("If a shop gives false information, it may lose ___.","customers",["knowledge","opinions","research"],"<b>lose customers</b> = mất khách hàng."),
+   mc("They relied ___ a salesperson to help them.","on",["in","at","of"],"<b>rely on</b> + người = trông cậy vào."),
+   mc("She advised him ___ what to buy.","on",["to","in","of"],"<b>advise sb on sth</b> = tư vấn cho ai về việc gì."),
+   mc("Shoppers want the maximum value ___ of every dollar.","out",["in","on","off"],"<b>get value out of</b> = nhận được giá trị từ."),
+   mc("People share their opinions ___ products online.","on",["of","at","by"],"<b>opinions on</b> + chủ đề = ý kiến về."),
+   mc("Reviews affect people's decisions ___ whether to buy.","on",["of","in","at"],"<b>decisions on</b> + vấn đề = quyết định về.")
+  ],
+  colloc:[
+   {l:"do",r:"research",p:"do research",vn:"tìm hiểu, nghiên cứu"},
+   {l:"rely on",r:"a salesperson",p:"rely on a salesperson",vn:"trông cậy vào nhân viên bán hàng"},
+   {l:"give",r:"false information",p:"give false information",vn:"đưa thông tin sai"},
+   {l:"lose",r:"potential customers",p:"lose potential customers",vn:"mất khách hàng tiềm năng"},
+   {l:"word of",r:"mouth",p:"word of mouth",vn:"sự truyền miệng"},
+   {l:"share",r:"opinions",p:"share opinions",vn:"chia sẻ ý kiến"},
+   {l:"get the maximum",r:"value",p:"get the maximum value",vn:"nhận giá trị tối đa"},
+   {l:"feel",r:"secure",p:"feel secure",vn:"cảm thấy yên tâm"},
+   {l:"turn into",r:"a must-have",p:"turn into a must-have",vn:"biến thành món phải có"},
+   {l:"make a",r:"decision",p:"make a decision",vn:"đưa ra quyết định"}
+  ],
+  read:[
+   {n:21,q:"People came into stores with little or ___ knowledge of the products.",opts:["no","much","any","more"],ans:0,
+    exp:"<b>A. no</b>: <i>little or no knowledge</i> = rất ít hoặc không có hiểu biết. Trước đây khách gần như không biết gì về sản phẩm."},
+   {n:22,q:"___ usually do their own research before shopping.",opts:["Salespeople","Shoppers","Producers","Retailers"],ans:1,
+    exp:"<b>B. Shoppers</b>: người tự tìm hiểu trước khi mua là người mua (shoppers), không phải người bán."},
+   {n:23,q:"Shoppers nowadays have more power to ___ what they want to buy.",opts:["say","sell","make","decide"],ans:3,
+    exp:"<b>D. decide</b>: <i>decide what to buy</i> = quyết định mua gì."},
+   {n:24,q:"Word of mouth was a ___ force that transformed a new product into a must-have.",opts:["powerful","weak","gentle","silent"],ans:0,
+    exp:"<b>A. powerful</b>: <i>a powerful force</i> = một sức mạnh lớn, đủ để biến sản phẩm mới thành “hàng phải có”. <br><i>(Đề che mất 4 phương án của câu 24 — đây là đáp án hợp lý nhất.)</i>"},
+   {n:25,q:"People share their opinions not with a group of friends, but with ___ of people.",opts:["thousands","nobody","no one","a couple"],ans:0,
+    exp:"<b>A. thousands</b>: <i>thousands of people</i> = hàng nghìn người (tương phản với “một nhóm bạn”). <br><i>(Đề che mất 4 phương án của câu 25.)</i>"},
+   {q:"What is the passage mainly about?",opts:["How to become a good salesperson","How shopping has changed over time","Why online shopping is cheaper","How to start a business"],ans:1,
+    exp:"<b>B đúng</b>: câu mở đầu “how shopping has changed” → bài nói về việc mua sắm đã thay đổi thế nào."},
+   {q:"In the past, how did people decide what to buy?",opts:["They watched YouTube reviews","They did a lot of online research","They relied on a salesperson's advice","They asked thousands of people"],ans:2,
+    exp:"<b>C đúng</b>: phần “Then” — người ta trông cậy vào nhân viên bán hàng để được tư vấn."},
+   {q:"Why do shoppers today do their own research?",opts:["To get the best value and feel secure","Because salespeople refuse to help","Because products are more expensive","To become salespeople themselves"],ans:0,
+    exp:"<b>A đúng</b>: phần “Now” — tự tìm hiểu để nhận giá trị tối đa và cảm thấy yên tâm."},
+   {q:"What may happen if salespeople give false information?",opts:["They sell more products","They become more trusted","They risk losing potential customers","They get better reviews"],ans:2,
+    exp:"<b>C đúng</b>: “they risk losing potential customers” = họ có nguy cơ mất khách hàng tiềm năng."},
+   {q:"How do people share their opinions now?",opts:["Only with their family","Through YouTube and social networks, with many people","Only through word of mouth","By talking to salespeople"],ans:1,
+    exp:"<b>B đúng</b>: phần “Now” — dùng YouTube và mạng xã hội, chia sẻ ý kiến với rất nhiều người."}
+  ],
+  trans:[
+   mc("These are my top two observations on how shopping has changed.",
+    "Đây là hai nhận xét hàng đầu của tôi về cách mua sắm đã thay đổi.",
+    ["Đây là hai câu hỏi hàng đầu của tôi về cách mua sắm sẽ thay đổi.","Đây là hai nhận xét của bạn tôi về việc mua sắm không thay đổi gì.","Đây là hai sản phẩm tốt nhất mà tôi quan sát khi đi mua sắm."],
+    "Bẫy: <i>observations</i> = nhận xét (không phải câu hỏi/sản phẩm); <i>my</i> = của tôi; <i>has changed</i> = đã thay đổi (không phải “sẽ thay đổi”)."),
+   mc("People came into stores with little or no knowledge of the products.",
+    "Mọi người bước vào cửa hàng với rất ít hoặc không có hiểu biết gì về sản phẩm.",
+    ["Mọi người bước vào cửa hàng với rất nhiều hiểu biết về sản phẩm.","Sản phẩm được đưa vào cửa hàng mà không ai biết đến.","Mọi người rời khỏi cửa hàng vì không hiểu gì về sản phẩm."],
+    "Bẫy: <i>little or no knowledge</i> = rất ít/không có hiểu biết (không phải rất nhiều); <i>came into</i> = bước vào (không phải rời khỏi); chủ ngữ là <i>people</i>."),
+   mc("They relied on a salesperson to advise them on what to buy.",
+    "Họ trông cậy vào nhân viên bán hàng để được tư vấn nên mua gì.",
+    ["Họ tư vấn cho nhân viên bán hàng nên mua gì.","Họ không cần nhân viên bán hàng khi quyết định mua gì.","Nhân viên bán hàng trông cậy vào khách để biết nên bán gì."],
+    "Bẫy: <i>relied on a salesperson</i> = khách trông cậy vào NV bán hàng; <i>to advise them</i> = để tư vấn CHO họ (NV là người tư vấn, không đảo vai); <i>relied on</i> = trông cậy (không phải “không cần”)."),
+   mc("Shoppers usually do their own research before shopping to get the maximum value.",
+    "Người mua thường tự mình tìm hiểu trước khi mua sắm để nhận được giá trị tối đa.",
+    ["Người bán thường tìm hiểu giúp khách trước khi bán để lấy giá cao nhất.","Người mua hiếm khi tìm hiểu gì trước khi mua sắm.","Người mua tìm hiểu sau khi mua sắm để kiểm tra giá trị."],
+    "Bẫy: <i>Shoppers</i> = người mua (không phải người bán); <i>usually</i> = thường (không phải hiếm khi); <i>before shopping</i> = trước khi mua (không phải sau)."),
+   mc("If salespeople try to give false information, they risk losing potential customers.",
+    "Nếu nhân viên bán hàng cố đưa thông tin sai, họ có nguy cơ mất khách hàng tiềm năng.",
+    ["Nếu nhân viên bán hàng đưa thông tin đúng, họ sẽ mất khách hàng tiềm năng.","Nhân viên bán hàng luôn giữ được khách dù đưa thông tin sai.","Khách hàng có nguy cơ mất tiền nếu tin nhân viên bán hàng."],
+    "Bẫy: <i>false information</i> = thông tin sai (không phải đúng); <i>risk losing customers</i> = có nguy cơ MẤT khách (không phải luôn giữ được); chủ thể là nhân viên bán hàng."),
+   mc("Word of mouth was a powerful force that transformed a new product into a must-have.",
+    "Truyền miệng là một sức mạnh lớn biến một sản phẩm mới thành món đồ ai cũng phải có.",
+    ["Truyền miệng là một sức mạnh yếu ớt không thể làm sản phẩm mới nổi tiếng.","Một sản phẩm phải có đã biến lời truyền miệng thành sức mạnh lớn.","Quảng cáo trên TV đã biến sản phẩm mới thành món đồ phải có."],
+    "Bẫy: <i>powerful force</i> = sức mạnh lớn (không phải yếu); truyền miệng → sản phẩm (không đảo nhân quả); <i>word of mouth</i> = truyền miệng (không phải quảng cáo TV)."),
+   mc("Their reviews make it easy for people to discuss and get to know more about a product.",
+    "Những bài đánh giá của họ giúp mọi người dễ dàng thảo luận và tìm hiểu nhiều hơn về một sản phẩm.",
+    ["Những bài đánh giá của họ khiến mọi người khó thảo luận về sản phẩm hơn.","Mọi người đánh giá sản phẩm để các bài viết dễ được thảo luận hơn.","Những bài đánh giá giúp người bán giấu thông tin về sản phẩm."],
+    "Bẫy: <i>make it easy</i> = giúp dễ dàng (không phải khó); <i>get to know more</i> = tìm hiểu nhiều hơn (không phải giấu thông tin)."),
+  ],
+  orderEasy:[
+   {vn:"Người mua tự mình tìm hiểu trước khi mua sắm.",ch:["Shoppers","do their own research","before","shopping."],note:"<i>do research</i> = tìm hiểu; <i>before + V-ing</i> = trước khi làm gì."},
+   {vn:"Họ trông cậy vào nhân viên bán hàng.",ch:["They","relied on","a","salesperson."],note:"<i>rely on sb</i> = trông cậy vào ai (quá khứ: relied); mạo từ <i>a</i> + danh từ số ít."},
+   {vn:"Truyền miệng là một sức mạnh lớn.",ch:["Word of mouth","was","a powerful","force."],note:"<i>was</i> + danh từ số ít; <i>a powerful force</i> = một sức mạnh lớn."},
+   {vn:"Mọi người chia sẻ ý kiến trên mạng xã hội.",ch:["People","share","opinions","on social networks."],note:"<i>share opinions</i> = chia sẻ ý kiến; <i>on</i> + nền tảng/nơi chốn."},
+   {vn:"Những bài đánh giá ảnh hưởng đến quyết định của chúng ta.",ch:["Reviews","affect","our","decisions."],note:"<i>Reviews</i> (số nhiều) → <i>affect</i> không -s; <i>our decisions</i>."}
+  ],
+  orderHard:[
+   {vn:"Mọi người bước vào cửa hàng với rất ít hiểu biết về sản phẩm.",en:"People came into stores with little knowledge of the products.",note:"<i>come into</i> + nơi chốn; <i>little knowledge of</i> = ít hiểu biết về."},
+   {vn:"Người mua ngày nay có nhiều quyền hơn để quyết định mua gì.",en:"Shoppers nowadays have more power to decide what to buy.",note:"<i>have more power to V</i>; <i>what to buy</i> = mua gì (to-infinitive)."},
+   {vn:"Nếu nhân viên bán hàng đưa thông tin sai, họ có nguy cơ mất khách.",en:"If salespeople give false information, they risk losing customers.",note:"Câu điều kiện loại 1: <i>If + hiện tại, … hiện tại</i>; <i>risk + V-ing</i> (risk losing)."},
+   {vn:"Truyền miệng biến một sản phẩm mới thành món đồ ai cũng phải có.",en:"Word of mouth transformed a new product into a must-have.",note:"<i>transform sth into sth</i> = biến … thành …; <i>a must-have</i> = món phải có."},
+   {vn:"Những bài đánh giá ảnh hưởng đến quyết định mua một sản phẩm của mọi người.",en:"Reviews affect people's decisions on whether to buy a product.",note:"<i>affect people's decisions on</i>…; <i>whether to buy</i> = có nên mua hay không."}
+  ]
+}
+};
+
+/* ================== CÁCH ĐỌC (IPA) ==================
+   [UK, US]. Nếu chỉ có 1 phần tử = hai giọng đọc giống nhau. */
+const IPA={
+ "influence":["/ˈɪnfluəns/"],
+ "affect":["/əˈfekt/"],
+ "grow up":["/ˌɡrəʊ ˈʌp/","/ˌɡroʊ ˈʌp/"],
+ "neighborhood":["/ˈneɪbəhʊd/","/ˈneɪbərhʊd/"],
+ "gangster":["/ˈɡæŋstə(r)/","/ˈɡæŋstɚ/"],
+ "diabetes":["/ˌdaɪəˈbiːtiːz/"],
+ "scared":["/skeəd/","/skerd/"],
+ "get involved in":["/ˌɡet ɪnˈvɒlvd ɪn/","/ˌɡet ɪnˈvɑːlvd ɪn/"],
+ "graduate":["/ˈɡrædʒueɪt/"],
+ "grade":["/ɡreɪd/"],
+ "shopper":["/ˈʃɒpə(r)/","/ˈʃɑːpɚ/"],
+ "salesperson":["/ˈseɪlzpɜːsn/","/ˈseɪlzpɜːrsn/"],
+ "knowledge":["/ˈnɒlɪdʒ/","/ˈnɑːlɪdʒ/"],
+ "rely on":["/rɪˈlaɪ ɒn/","/rɪˈlaɪ ɑːn/"],
+ "advise":["/ədˈvaɪz/"],
+ "research":["/rɪˈsɜːtʃ/","/ˈriːsɜːrtʃ/"],
+ "customer":["/ˈkʌstəmə(r)/","/ˈkʌstəmɚ/"],
+ "opinion":["/əˈpɪnjən/"],
+ "review":["/rɪˈvjuː/"],
+ "word of mouth":["/ˌwɜːd əv ˈmaʊθ/","/ˌwɜːrd əv ˈmaʊθ/"]
+};
+/* Tên giáo viên: nhập một trong các tên này (không phân biệt hoa/thường, dấu, khoảng trắng) → mở khóa toàn bộ các mục.
+   Muốn thêm tên khác thì thêm vào mảng dưới đây (viết thường, không dấu, không cách). */
+const TEACHER_NAMES=["gv","gvthinh","thinhgv","thaythinh","thaythinhgv","mrthinh","congthinh","giaovien","teacher","gvct"];
+const normName=s=>(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/đ/g,"d").replace(/[^a-z0-9]/g,"");
+
+/* ================== ỨNG DỤNG ================== */
+const SECS=[
+ {id:"vocab",type:"vocab",name:"Từ vựng",ins:"Học từ mới. Xem từng từ một, tick “Em biết rồi” khi đã nhớ từ đó.",color:"#2563eb",emoji:"📘"},
+ {id:"ru",type:"mcq",name:"Nghĩa và chính tả",ins:"Chọn nghĩa đúng, từ đúng hoặc cách viết đúng.",color:"#ea7a1a",emoji:"🧠"},
+ {id:"ap",type:"mcq",name:"Điền từ vào câu",ins:"Chọn từ hoặc giới từ còn thiếu trong câu.",color:"#7c3aed",emoji:"✏️"},
+ {id:"colloc",type:"colloc",name:"Nối cụm từ",ins:"Bấm một từ bên trái, rồi bấm từ đi cùng nó bên phải.",color:"#0d9488",emoji:"🔗"},
+ {id:"read",type:"mcq",name:"Bài đọc",ins:"Đọc bài rồi trả lời từng câu hỏi.",color:"#c026d3",emoji:"📖"},
+ {id:"trans",type:"mcq",name:"Chọn bản dịch đúng",ins:"Chỉ một bản dịch hoàn toàn đúng. Đọc thật kỹ từng chi tiết!",color:"#ca8a04",emoji:"🔍",sent:true},
+ {id:"orderEasy",type:"order",name:"Sắp xếp câu (dễ)",ins:"Sắp xếp các cụm thành câu tiếng Anh. Cứ xếp xong rồi bấm “Nộp bài”, sai cũng không sao!",color:"#0891b2",emoji:"🧩"},
+ {id:"orderHard",type:"order",name:"Sắp xếp câu (khó)",ins:"Câu dài hơn, từ được chia nhỏ hơn. Xếp xong cứ bấm “Nộp bài”, chỗ sai sẽ hiện màu đỏ để em sửa.",color:"#4f46e5",emoji:"🏆",hard:true}
+];
+const PICKS={A:{c:"#2563eb",d:"#1b47a8",em:"🏀"},B:{c:"#ea7a1a",d:"#b85c10",em:"🛒"}};
+const $=(s,r=document)=>r.querySelector(s);
+const root=$("#app");
+const h=html=>{const d=document.createElement("div");d.innerHTML=html.trim();return d.firstElementChild;};
+function shuffle(a){const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;}
+/* Ghi nhớ chỗ đang làm qua Chuẩn bài Mr Thinh v2 (bộ nhớ trong RAM, không lưu trình duyệt) */
+const STORE={name:"",cur:null,states:{}};
+const newState=()=>({sec:0,i:0,ans:{},detail:{},known:[],seen:0});
+function loadState(k){const o=STORE.states[k];if(o&&typeof o.sec==="number")return Object.assign(newState(),o);return null;}
+let cur=null, st=null, myName="";
+const isTeacher=()=>TEACHER_NAMES.includes(normName(myName));
+function save(){STORE.name=myName;STORE.cur=cur;if(cur)STORE.states[cur]=st;if(window.luuTienDoMrThinh)window.luuTienDoMrThinh();}
+const rightOf=id=>Object.values(st.ans[id]||{}).filter(Boolean).length;
+function go(sec,i){st.sec=sec;st.i=i;save();render();window.scrollTo({top:0});}
+
+function renderTop(){
+  const t=h(`<div class="top"><div class="brand">Englishwithmrthinh</div><div class="dots"></div><div style="display:flex;align-items:center;gap:2px"></div></div>`);
+  if(cur){
+    const dots=$(".dots",t), tch=isTeacher();
+    SECS.forEach((S,k)=>{
+      const d=document.createElement("span");d.className="dot"+(k<st.sec?" done":(k===st.sec?" now":""))+(tch?" jump":"");
+      d.style.setProperty("--c",S.color);
+      if(tch){d.title="Mục "+(k+1)+": "+S.name;d.onclick=()=>{st.known=st.known;go(k,0);};}
+      dots.appendChild(d);
+    });
+    const right=t.lastElementChild;
+    if(tch) right.appendChild(h(`<span class="teacher">Giáo viên</span>`));
+    const r=h(`<button class="mini">↺ Làm lại</button>`), o=h(`<button class="mini">⇄ Đổi bài</button>`);
+    let armed=false, armTimer=null;
+    r.onclick=()=>{
+      if(!armed){armed=true;r.textContent="↺ Chắc chưa?";clearTimeout(armTimer);armTimer=setTimeout(()=>{armed=false;r.textContent="↺ Làm lại";},2500);return;}
+      clearTimeout(armTimer);if(window.batDauLaiMrThinh)window.batDauLaiMrThinh();st=newState();save();render();window.scrollTo({top:0});
+    };
+    o.onclick=()=>{cur=null;st=null;render();};
+    right.append(o,r);
+  }
+  root.appendChild(t);
+}
+function home(){
+  const v=h(`<div class="fade"><div class="hero"><h1>Reading Self-Study · Lớp 7</h1><p>Nhập tên rồi chọn một bài đọc. Em làm lần lượt từng mục, xong mục này mới sang mục sau nhé.</p></div>
+   <div class="namebox" id="nb"><label for="nm">Em tên là gì?</label><input id="nm" autocomplete="off" placeholder="Nhập tên của em" value="${myName.replace(/"/g,"&quot;")}"></div>
+   <div class="choose"></div></div>`);
+  const nm=$("#nm",v);
+  nm.oninput=()=>{myName=nm.value.trim();STORE.name=myName;if(window.luuTienDoMrThinh)window.luuTienDoMrThinh();};
+  Object.keys(DATA).forEach(k=>{
+    const s=loadState(k), P=PICKS[k];
+    const msg=s?(s.sec>=SECS.length?"Đã hoàn thành · bấm để xem lại":`Đang học: Mục ${s.sec+1}/${SECS.length} · bấm để tiếp tục`):"8 mục: từ vựng, bài đọc, luyện câu";
+    const b=h(`<button class="pick" style="--c:${P.c};--d:${P.d}"><span class="em">${P.em}</span><div><b>${DATA[k].tab}</b><span>${msg}</span></div></button>`);
+    b.onclick=()=>{
+      if(!myName.trim()){const nb=$("#nb",v);nb.classList.remove("shake");void nb.offsetWidth;nb.classList.add("shake");nm.focus();return;}
+      cur=k;st=s||newState();render();window.scrollTo({top:0});
+    };
+    $(".choose",v).appendChild(b);
+  });
+  root.appendChild(v);
+}
+function banner(S,k,pill){
+  return `<div class="banner"><span class="num">${k+1}</span><div class="bt"><div class="bn">Mục ${k+1}</div><div class="bi">${S.ins}</div></div>${pill?`<span class="pill">${pill}</span>`:""}</div>`;
+}
+function passageHTML(D){return `<div class="passage">${D.passage.map(p=>"<p>"+p.replace(D.kw,"<mark>$1</mark>")+"</p>").join("")}</div>`;}
+function nextSec(){go(st.sec+1,0);}
+
+function render(){
+  root.innerHTML="";
+  renderTop();
+  if(!cur) return home();
+  const D=DATA[cur];
+  if(st.sec>=SECS.length) return finalView(D);
+  const S=SECS[st.sec];
+  document.documentElement.style.setProperty("--ac",S.color);
+  const v=h(`<div class="fade"></div>`); root.appendChild(v);
+  ({vocab:vocabView,mcq:mcqView,colloc:collocView,order:orderView})[S.type](v,S,D);
+}
+
+function doneView(v,S,total,label){
+  const right=S.type==="vocab"?st.known.length:rightOf(S.id);
+  const r=right/total;
+  const em=S.type==="vocab"?"🎉":(r>=.8?"🎉":(r>=.5?"👍":"💪"));
+  const head=S.type==="vocab"?"Em đã biết hết các từ!":(r>=.8?"Tuyệt vời!":(r>=.5?"Khá tốt!":"Cố gắng thêm nhé!"));
+  const sub=S.type==="vocab"?`Em đã tick biết cả ${total} từ.`:`Em làm đúng ${right}/${total} ${label||"câu"}.`;
+  v.innerHTML=banner(S,st.sec)+`<div class="card"><div class="done-box"><div class="big">${em}</div><h2>${head}</h2><p>${sub}</p><button class="btn" id="nx">${st.sec===SECS.length-1?"Xem kết quả →":"Sang Mục "+(st.sec+2)+" →"}</button></div></div>`;
+  $("#nx",v).onclick=nextSec;
+}
+
+/* ---- Mục 1: từ vựng. Tick "biết rồi" thì thẻ ẩn đi; hết thẻ thì sang Mục 2 ---- */
+function vocabView(v,S,D){
+  const items=D.vocab;
+  const U=items.map((_,i)=>i).filter(i=>!st.known.includes(i));
+  if(!U.length) return doneView(v,S,items.length);
+  if(!U.includes(st.i)){st.i=U.find(i=>i>st.i)??U[0];save();}
+  const it=items[st.i], n=String(st.i+1).padStart(2,"0"), pos=U.indexOf(st.i);
+  const ip=IPA[it.w]||[];
+  const ipaHTML=ip.length===2?`<span><span class="lg">UK</span>${ip[0]}</span><span><span class="lg">US</span>${ip[1]}</span>`:(ip.length===1?`<span><span class="lg">UK · US</span>${ip[0]}</span>`:"");
+  v.innerHTML=banner(S,st.sec,`Còn ${U.length} từ`)+`<div class="card">
+    <p class="hintv">Tick “Em biết rồi” khi em đã nhớ từ này. Tick hết các từ thì em sẽ sang Mục 2.</p>
+    <div class="vimg"><img src="images/${cur}_${n}.png" alt="" onerror="this.closest('.vimg').remove()"></div>
+    <div class="vrow"><div class="vmain">
+      <div><span class="vw">${it.w}</span><span class="pos">${it.pos}</span></div>
+      <div class="ipa">${ipaHTML}</div>
+      <div class="vm">${it.vn}</div>
+      <div class="vex"><div>${it.en}</div><div class="vn">${it.ex}</div></div></div>
+      <label class="tick"><input type="checkbox">Em biết rồi</label></div>
+    <div class="nav"><button class="btn out" id="pv" ${U.length<2?"disabled":""}>← Trước</button><button class="btn" id="nx" ${U.length<2?"disabled":""}>Từ khác →</button></div></div>`;
+  $("input",v).onchange=e=>{
+    if(!e.target.checked)return;
+    st.known=[...new Set([...st.known,st.i])];
+    const rest=U.filter(i=>i!==st.i); st.i=rest.find(i=>i>st.i)??rest[0]??0; save();
+    setTimeout(()=>{render();window.scrollTo({top:0});},250);
+  };
+  $("#pv",v).onclick=()=>go(st.sec,U[(pos-1+U.length)%U.length]);
+  $("#nx",v).onclick=()=>go(st.sec,U[(pos+1)%U.length]);
+}
+
+/* ---- trắc nghiệm: từng câu một ---- */
+function mcqView(v,S,D){
+  const items=D[S.id], isRead=S.id==="read";
+  if(st.i>=items.length) return doneView(v,S,items.length);
+  const it=items[st.i];
+  let opts=it.opts.map((t,i)=>({t,ok:i===it.ans}));
+  if(!isRead) opts=shuffle(opts);
+  v.innerHTML=banner(S,st.sec,`${st.i+1}/${items.length}`)+`<div class="card">
+    ${isRead?`<details class="rev"${st.i===0?" open":""}><summary>📖 Bài đọc (bấm để ẩn/hiện)</summary>${passageHTML(D)}</details>`:""}
+    <p class="qt ${S.sent?"sent":""}">${it.n?"Question "+it.n+". ":""}${it.q}</p>
+    <div class="opts"></div><div class="exp" hidden></div>
+    <div class="nav end" hidden><button class="btn" id="nx">${st.i===items.length-1?"Hoàn thành →":"Câu tiếp theo →"}</button></div></div>`;
+  const wrap=$(".opts",v), ex=$(".exp",v), nav=$(".nav",v);
+  opts.forEach((o,oi)=>{
+    const b=document.createElement("button"); b.className="opt";
+    b.innerHTML=`<span class="l">${"ABCD"[oi]}.</span><span>${o.t}</span>`;
+    b.onclick=()=>{
+      wrap.querySelectorAll(".opt").forEach((x,xi)=>{x.disabled=true;if(opts[xi].ok)x.classList.add("ok");});
+      st.detail=st.detail||{};(st.detail[S.id]=st.detail[S.id]||{})[st.i]={chose:o.t,ok:!!o.ok};
+      (st.ans[S.id]=st.ans[S.id]||{})[st.i]=o.ok?1:0; save();
+      if(o.ok){ex.className="exp good";ex.innerHTML=`<span class="tag">✔ Chính xác!</span>${it.exp}`;}
+      else{b.classList.add("bad");ex.className="exp wrong";ex.innerHTML=`<span class="tag">✘ Chưa đúng.</span>${it.exp}`;}
+      ex.hidden=false; nav.hidden=false; nav.scrollIntoView({block:"nearest",behavior:"smooth"});
+    };
+    wrap.appendChild(b);
+  });
+  $("#nx",v).onclick=()=>go(st.sec,st.i+1);
+}
+
+/* ---- nối cụm từ: mỗi lượt 5 cặp ---- */
+function collocView(v,S,D){
+  const P=D.colloc, size=5, rounds=Math.ceil(P.length/size);
+  if(st.i>=rounds) return doneView(v,S,P.length,"cụm");
+  const base=st.i*size, part=P.slice(base,base+size);
+  v.innerHTML=banner(S,st.sec,`Lượt ${st.i+1}/${rounds}`)+`<div class="card"><div class="cgrid"><div class="col" id="cL"></div><div class="col" id="cR"></div></div>
+    <div class="hint" id="hint"></div><div class="cres" id="cres"></div><div class="nav end" hidden><button class="btn" id="nx">${st.i===rounds-1?"Hoàn thành →":"Lượt tiếp theo →"}</button></div></div>`;
+  const L=$("#cL",v),R=$("#cR",v),hint=$("#hint",v);
+  let sel=null,matched=0; const wrong=new Set();
+  part.forEach((p,i)=>{const b=document.createElement("button");b.className="cb";b.textContent=p.l;b.dataset.i=i;L.appendChild(b);});
+  shuffle(part.map((p,i)=>i)).forEach(i=>{const b=document.createElement("button");b.className="cb";b.textContent=part[i].r;b.dataset.i=i;R.appendChild(b);});
+  L.querySelectorAll(".cb").forEach(b=>b.onclick=()=>{
+    if(b.classList.contains("done"))return;
+    L.querySelectorAll(".cb").forEach(x=>x.classList.remove("sel")); b.classList.add("sel"); sel=b; hint.textContent="";
+  });
+  R.querySelectorAll(".cb").forEach(b=>b.onclick=()=>{
+    if(b.classList.contains("done"))return;
+    if(!sel){hint.style.color="var(--muted)";hint.textContent="Chọn một từ ở cột trái trước nhé.";return;}
+    const li=+sel.dataset.i;
+    if(li===+b.dataset.i){
+      const p=part[li];
+      sel.classList.remove("sel");sel.classList.add("done");b.classList.add("done");sel=null;matched++;hint.textContent="";
+      st.detail=st.detail||{};(st.detail.colloc=st.detail.colloc||{})[base+li]={pair:p.p,ok:!wrong.has(li)};
+      (st.ans.colloc=st.ans.colloc||{})[base+li]=wrong.has(li)?0:1; save();
+      $("#cres",v).appendChild(h(`<div class="row">✔ <b>${p.p}</b> <span>= ${p.vn}</span></div>`));
+      if(matched===part.length) $(".nav",v).hidden=false;
+    }else{
+      wrong.add(li); b.classList.add("shake");setTimeout(()=>b.classList.remove("shake"),400);
+      hint.style.color="var(--bad)";hint.textContent=`Chưa đúng: “${sel.textContent}” không đi với “${b.textContent}”. Thử lại nhé!`;
+    }
+  });
+  $("#nx",v).onclick=()=>go(st.sec,st.i+1);
+}
+
+/* ---- sắp xếp câu: nộp bài, từ đúng vị trí = xanh, sai = đỏ ---- */
+function orderView(v,S,D){
+  const items=D[S.id];
+  if(st.i>=items.length) return doneView(v,S,items.length);
+  const it=items[st.i], toks=S.hard?it.en.split(" "):it.ch, en=toks.join(" ");
+  let order=shuffle(toks.map((t,i)=>({t,i})));
+  if(toks.length>1) while(order.map(o=>o.t).join(" ")===en) order=shuffle(order);
+  let bank=order.slice(),ans=[],marks=null,tries=0,finished=false;
+  v.innerHTML=banner(S,st.sec,`${st.i+1}/${items.length}`)+`<div class="card"><p class="ovn">${it.vn}</p>
+    <p class="tip">💡 Cứ xếp xong rồi bấm “Nộp bài” nhé. Từ <span class="g">màu xanh</span> là đúng vị trí, từ <span class="r">màu đỏ</span> là chưa đúng. Em bấm vào từ đỏ để bỏ ra, xếp lại rồi nộp tiếp.</p>
+    <div class="ans"></div><div class="bank"></div>
+    <div class="btns"><button class="btn" id="chk">Nộp bài</button><button class="btn out" id="rst">Xếp lại từ đầu</button><button class="btn out" id="show" hidden>Xem đáp án</button></div>
+    <div class="exp" hidden></div><div class="nav end" hidden><button class="btn" id="nx">${st.i===items.length-1?"Hoàn thành →":"Câu tiếp theo →"}</button></div></div>`;
+  const A=$(".ans",v),B=$(".bank",v),ex=$(".exp",v),nav=$(".nav",v);
+  function draw(){
+    A.innerHTML="";B.innerHTML="";A.className="ans"+(marks?" mark":"");
+    ans.forEach((o,idx)=>{const b=document.createElement("button");b.className="tok"+(marks?(marks[idx]?" ok":" bad"):"");b.textContent=o.t;
+      b.onclick=()=>{if(finished)return;ans=ans.filter(x=>x!==o);bank.push(o);marks=null;draw();};A.appendChild(b);});
+    bank.forEach(o=>{const b=document.createElement("button");b.className="tok";b.textContent=o.t;
+      b.onclick=()=>{if(finished)return;bank=bank.filter(x=>x!==o);ans.push(o);marks=null;draw();};B.appendChild(b);});
+  }
+  function finish(first){
+    finished=true;st.detail=st.detail||{};(st.detail[S.id]=st.detail[S.id]||{})[st.i]={answer:ans.map(o=>o.t).join(" "),ok:!!first};
+    (st.ans[S.id]=st.ans[S.id]||{})[st.i]=first?1:0;save();
+    nav.hidden=false;$("#chk",v).disabled=true;$("#rst",v).disabled=true;$("#show",v).hidden=true;
+  }
+  $("#chk",v).onclick=()=>{
+    if(finished)return; ex.hidden=false;
+    if(!ans.length){ex.className="exp wrong";ex.innerHTML=`<span class="tag">Em chưa xếp từ nào.</span>Bấm các từ bên dưới để xếp thành câu rồi nộp nhé.`;return;}
+    marks=ans.map((o,idx)=>o.t===toks[idx]);
+    const okN=marks.filter(Boolean).length, missing=toks.length-ans.length;
+    draw();
+    if(!missing&&okN===toks.length){
+      tries++; finish(tries===1);
+      ex.className="exp good";ex.innerHTML=`<span class="tag">✔ Chính xác!</span><b>${en}</b><br>${it.note}`;
+    }else{
+      tries++;
+      ex.className="exp wrong";
+      ex.innerHTML=`<span class="tag">✘ Chưa đúng hết.</span>Em đúng ${okN}/${toks.length} từ`+(missing>0?`, còn ${missing} từ chưa xếp`:"")+`. Sửa các từ <b style="color:var(--bad)">màu đỏ</b> rồi nộp lại nhé.<br>Gợi ý: ${it.note}`;
+      if(tries>=3) $("#show",v).hidden=false;
+    }
+  };
+  $("#show",v).onclick=()=>{
+    ans=toks.map((t,i)=>({t,i}));bank=[];marks=toks.map(()=>true);draw();finish(false);
+    ex.hidden=false;ex.className="exp wrong";ex.innerHTML=`<span class="tag">Đáp án:</span><b>${en}</b><br>${it.note}`;
+  };
+  $("#rst",v).onclick=()=>{if(finished)return;bank=shuffle(bank.concat(ans));ans=[];marks=null;ex.hidden=true;draw();};
+  $("#nx",v).onclick=()=>go(st.sec,st.i+1);
+  draw();
+}
+
+/* ---- kết quả ---- */
+function finalView(D){
+  const total={vocab:D.vocab.length,ru:D.ru.length,ap:D.ap.length,colloc:D.colloc.length,read:D.read.length,trans:D.trans.length,orderEasy:D.orderEasy.length,orderHard:D.orderHard.length};
+  const lines=SECS.map((S,k)=>{
+    const val=S.type==="vocab"?`${st.known.length}/${total.vocab} từ đã biết`:`${rightOf(S.id)}/${total[S.id]}`;
+    return `<div class="line"><span>Mục ${k+1} · ${S.name}</span><b>${val}</b></div>`;
+  }).join("");
+  const nm=myName?(", "+myName.replace(/</g,"&lt;")):"";
+  const v=h(`<div class="fade"><div class="round final"><div class="done-box"><div class="big">🎓</div><h2>Hoàn thành ${DATA[cur].tab.replace(/^Bài /,"bài ")}!</h2><p>Em đã đi hết 8 mục. Giỏi lắm${nm}!</p></div>${lines}
+    <div class="btns" style="margin-top:18px;justify-content:center"><button class="btn out" id="again">↺ Làm lại</button><button class="btn" id="other">Chọn bài khác</button></div></div></div>`);
+  root.appendChild(v);
+  try{ if(window.guiKetQua){ const cau=buildCau(cur); const diem=cau.filter(c=>c.dung).length; window.guiKetQua({ten_bai:DATA[cur].tab,diem:diem,diem_toi_da:cau.length,cau:cau}); } }catch(e){}
+  $("#again",v).onclick=()=>{if(window.batDauLaiMrThinh)window.batDauLaiMrThinh();st=newState();save();render();window.scrollTo({top:0});};
+  $("#other",v).onclick=()=>{cur=null;st=null;render();window.scrollTo({top:0});};
+}
+
+/* ---- Gom mọi câu của bài để gửi kết quả cho thầy ---- */
+const stripHTML=s=>String(s==null?"":s).replace(/<[^>]+>/g,"").replace(/\s+/g," ").trim();
+function buildCau(k){
+  const D=DATA[k], out=[]; let seq=0; const L="ABCDEFGH";
+  const det=st.detail||{};
+  const pushMCQ=(id,kt)=>{(D[id]||[]).forEach((it,i)=>{
+    const opts=it.opts||[], lua=opts.map((t,j)=>L[j]+". "+stripHTML(t));
+    const d=(det[id]||{})[i]; let em="",dung=false;
+    if(d){const ci=opts.indexOf(d.chose);em=ci>=0?L[ci]:"";dung=!!d.ok;}
+    out.push({ma:"c"+(++seq),de:stripHTML((it.n?("Câu "+it.n+". "):"")+it.q),dang:"trac_nghiem",lua_chon:lua,dap_an_dung:L[it.ans||0],em_tra_loi:em,dung:dung,kien_thuc:kt});
+  });};
+  pushMCQ("ru","Nghĩa & chính tả"); pushMCQ("ap","Điền từ / giới từ"); pushMCQ("read","Đọc hiểu"); pushMCQ("trans","Chọn bản dịch đúng");
+  (D.colloc||[]).forEach((p,i)=>{const a=(st.ans.colloc||{}); const answered=(i in a);
+    out.push({ma:"c"+(++seq),de:stripHTML("Nối: "+p.l+" + ? ("+p.vn+")"),dang:"noi",lua_chon:[],dap_an_dung:stripHTML(p.p),em_tra_loi:answered?stripHTML(p.p):"",dung:a[i]===1,kien_thuc:"Cụm từ (collocation)"});});
+  [["orderEasy","Sắp xếp câu (dễ)"],["orderHard","Sắp xếp câu (khó)"]].forEach(pair=>{const id=pair[0],kt=pair[1];
+    (D[id]||[]).forEach((it,i)=>{const toks=id==="orderHard"?it.en.split(" "):it.ch; const correct=toks.join(" ");
+      const a=(st.ans[id]||{}), d=(det[id]||{})[i];
+      out.push({ma:"c"+(++seq),de:stripHTML(it.vn),dang:"sap_xep",lua_chon:[],dap_an_dung:correct,em_tra_loi:d?d.answer:"",dung:a[i]===1,kien_thuc:kt});});});
+  return out;
+}
+
+/* ---- Ghi nhớ chỗ đang làm & loại bài cho Chuẩn bài Mr Thinh v2 ---- */
+window.MRTHINH_BAI={
+  loai:"luyen_tap",
+  layTienDo:function(){
+    if(!myName && !cur && !Object.keys(STORE.states).length) return null;
+    return {name:myName, cur:cur, states:STORE.states};
+  },
+  napTienDo:function(d){
+    d=d||{};
+    if(typeof d.name==="string"){myName=d.name;STORE.name=d.name;}
+    if(d.states&&typeof d.states==="object"){for(const key in d.states){const s=d.states[key];if(DATA[key]&&s&&typeof s.sec==="number")STORE.states[key]=Object.assign(newState(),s);}}
+    if(d.cur&&DATA[d.cur]){cur=d.cur;st=STORE.states[d.cur]?Object.assign(newState(),STORE.states[d.cur]):newState();STORE.states[d.cur]=st;}
+    else{cur=null;st=null;}
+    render();try{window.scrollTo({top:0});}catch(e){}
+  },
+  khiTamDung:function(){}
+};
+
+render();
+</script>
+<!-- ===== CHUẨN BÀI MR THINH v2: dán nguyên đoạn này ngay trước </body>, không sửa ===== -->
+<script>
+(function () {
+  var batDau = Date.now(), daNop = false, roiTab = 0, henLuu = null;
+  var trongWeb = window.parent && window.parent !== window;
+  var bai = {}, kieu = 'luyen_tap', coTienDo = false;
+  function docCauHinh() {
+    bai = window.MRTHINH_BAI || {};
+    kieu = bai.loai === 'kiem_tra' ? 'kiem_tra' : 'luyen_tap';
+    coTienDo = typeof bai.layTienDo === 'function' && typeof bai.napTienDo === 'function';
+  }
+  function gui(goi) { if (trongWeb) { try { window.parent.postMessage(goi, '*'); } catch (e) {} } }
+  // Báo cho web: bài theo chuẩn, loại bài, có ghi nhớ chỗ đang làm hay không (đợi bài chạy xong phần khai báo).
+  function baoSanSang() { docCauHinh(); gui({ loai: 'mrthinh-san-sang', phien_ban: 2, kieu: kieu, co_tien_do: coTienDo }); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', baoSanSang); else setTimeout(baoSanSang, 0);
+  function luuNgay(lyDo) {
+    if (!coTienDo || daNop) return;
+    try {
+      var d = bai.layTienDo(); if (d == null) return;
+      gui({ loai: 'mrthinh-tien-do', ly_do: lyDo, kieu: kieu, bat_dau: batDau, da_lam_giay: Math.round((Date.now() - batDau) / 1000), roi_tab: roiTab, du_lieu: JSON.stringify(d) });
+    } catch (e) {}
+  }
+  // Bài gọi hàm này sau mỗi lần học sinh trả lời (web tự lưu chỗ đang làm).
+  window.luuTienDoMrThinh = function () { clearTimeout(henLuu); henLuu = setTimeout(function () { luuNgay('tu_dong'); }, 600); };
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState !== 'hidden') return;
+    if (kieu === 'kiem_tra' && !daNop) roiTab++;
+    luuNgay('roi_trang');
+  });
+  window.addEventListener('pagehide', function () { luuNgay('roi_trang'); });
+  window.addEventListener('message', function (e) {
+    if (!trongWeb || e.source !== window.parent) return;
+    var m = e.data || {};
+    if (m.loai === 'mrthinh-nap-tien-do' && coTienDo) {
+      try {
+        var d = JSON.parse(m.du_lieu);
+        batDau = kieu === 'kiem_tra' && m.bat_dau ? Number(m.bat_dau) : Date.now() - (Number(m.da_lam_giay) || 0) * 1000;
+        roiTab = Number(m.roi_tab) || 0;
+        bai.napTienDo(d);
+        gui({ loai: 'mrthinh-da-nap' });
+      } catch (err) { gui({ loai: 'mrthinh-tien-do-loi', loi: String(err && err.message || err) }); }
+    }
+    if (m.loai === 'mrthinh-tam-dung' && kieu === 'luyen_tap') {
+      try { if (typeof bai.khiTamDung === 'function') bai.khiTamDung(); } catch (err) {}
+      luuNgay('tam_dung');
+      gui({ loai: 'mrthinh-da-tam-dung' });
+    }
+  });
+  // Bài gọi hàm này MỖI LẦN học sinh nộp bài (làm lại thì gọi lại).
+  window.guiKetQua = function (kq) {
+    kq = kq || {};
+    var cau = Array.isArray(kq.cau) ? kq.cau : [];
+    var dung = 0;
+    for (var i = 0; i < cau.length; i++) { if (cau[i] && cau[i].dung === true) dung++; }
+    var goi = {
+      loai: 'mrthinh-ket-qua',
+      phien_ban: 2,
+      kieu: kieu,
+      ten_bai: kq.ten_bai || document.title || '',
+      diem: typeof kq.diem === 'number' ? kq.diem : dung,
+      diem_toi_da: typeof kq.diem_toi_da === 'number' ? kq.diem_toi_da : cau.length,
+      thoi_gian_giay: typeof kq.thoi_gian_giay === 'number' ? kq.thoi_gian_giay : Math.round((Date.now() - batDau) / 1000),
+      roi_tab: roiTab,
+      cau: cau
+    };
+    daNop = true; clearTimeout(henLuu);
+    window.__ketQuaMrThinh = goi;
+    gui(goi);
+    return goi;
+  };
+  // Làm lại: bài gọi hàm này khi học sinh bấm Làm lại.
+  window.batDauLaiMrThinh = function () { batDau = Date.now(); daNop = false; roiTab = 0; };
+})();
+</script>
+<!-- ===== HẾT CHUẨN BÀI MR THINH v2 ===== -->
+</body>
+</html>
