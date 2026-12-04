@@ -251,7 +251,8 @@
       '<iframe class="khung-bai" id="khungBai" title="' + esc(b.ten_bai) + '" src="' + esc(b.link) + '" sandbox="allow-scripts allow-forms allow-popups allow-modals allow-downloads" allow="autoplay; microphone"></iframe>';
     var khung = $('#khungBai'), tt = $('#ttBai'), chuan = false;
     function datTT(chu, kieu) { tt.textContent = chu; tt.className = 'trang-thai-bai ' + kieu; }
-    setTimeout(function () { if (!chuan && $('#khungBai') === khung) datTT('Bài này chưa tự lưu điểm: làm xong em chụp màn hình gửi thầy', 'vt-vang'); }, 6000);
+    // Chỉ báo "chưa tự lưu điểm" khi bài đã tải xong hẳn mà vẫn không báo sẵn sàng (bài nặng tải lâu thì không báo nhầm)
+    khung.addEventListener('load', function () { setTimeout(function () { if (!chuan && $('#khungBai') === khung) datTT('Bài này chưa tự lưu điểm: làm xong em chụp màn hình gửi thầy', 'vt-vang'); }, 4000); });
     if (ngheBai) window.removeEventListener('message', ngheBai);
     ngheBai = async function (e) {
       if (!khung.isConnected || e.source !== khung.contentWindow) return;

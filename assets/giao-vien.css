@@ -111,3 +111,6 @@ body{background:var(--tim);font-size:14px}
 .cs-bai input{width:18px;height:18px;margin-top:3px;accent-color:var(--tim)}
 .cs-cau{display:flex;flex-direction:column;padding:7px 10px;border-radius:12px;background:var(--kem);margin-bottom:5px;font-size:13.5px}
 @media (max-width:700px){.bc-o{grid-template-columns:1fr}}
+.bang .chi-sua{display:none}
+.bang.dang-sua .chi-sua{display:inline-block}
+.bang.dang-sua td:not(:first-child){outline:2px dashed #CFC4B2;outline-offset:-3px}
