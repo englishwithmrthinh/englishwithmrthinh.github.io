@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GB7 – Review Unit 4 &amp; 5 (bài 2)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;
+--bg:#f2f7ff;--card:#ffffff;--ink:#1b2440;--muted:#5d6987;--blue:#2f6bff;--blue2:#e8efff;--yellow:#ffd34d;--yel2:#fff6d6;
+--ok:#14a65a;--okbg:#e5f8ee;--bad:#e5483d;--badbg:#fdeceb;--line:#dbe4f5;--soft:#f6f9ff;--violet:#7a4dff;--vio2:#f1ebff}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:760px;margin:0 auto;padding:12px max(3vw,10px) 28px}
+.top{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:10px}
+h1{font:800 clamp(21px,4.6vw,28px)/1.1 "Baloo 2",Nunito,sans-serif;margin:0;color:var(--blue)}
+.track{flex:1 1 180px;height:12px;background:#dfe7f7;border-radius:99px;overflow:hidden}
+.fill{height:100%;width:0;background:linear-gradient(90deg,#2f6bff,#14a65a);border-radius:99px;transition:width .4s}
+.card{background:var(--card);border-radius:18px;padding:clamp(14px,3vw,22px);box-shadow:0 4px 0 var(--line),0 10px 26px rgba(30,60,140,.08)}
+.tags{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:8px}
+.tag{display:inline-block;font-weight:800;font-size:13px;border-radius:8px;padding:2px 10px;background:var(--yellow);color:#3a2a00}
+.tag.u{background:var(--blue);color:#fff}
+.tag.retry{background:var(--badbg);color:var(--bad)}
+.inst{margin:0 0 10px;font-size:15px;font-weight:700;color:var(--muted)}
+.inst i{display:block;font-style:normal;font-weight:400;font-size:14px}
+.q{font-size:clamp(18px,3.4vw,22px);font-weight:800;margin:0 0 14px}
+.q u{text-decoration-thickness:2px;text-underline-offset:3px}
+.q sup{font-size:12px;color:var(--blue);font-weight:800;margin-left:1px}
+.src{background:var(--soft);border-radius:12px;padding:10px 14px;margin:0 0 12px;font-size:clamp(17px,3.2vw,20px);font-weight:700}
+.key{display:inline-block;background:var(--vio2);color:var(--violet);border-radius:8px;padding:0 8px;font-weight:800;margin-left:4px;white-space:nowrap}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.long .opts{grid-template-columns:minmax(0,1fr)}
+.opt{font:inherit;text-align:left;min-height:50px;padding:8px 12px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink);cursor:pointer;display:flex;gap:10px;align-items:center}
+.opt b{flex:none;width:28px;height:28px;border-radius:50%;background:var(--blue2);color:var(--blue);display:grid;place-items:center;font-size:14px}
+.opt u{text-decoration-thickness:2px;text-underline-offset:3px;font-weight:800}
+.opt:hover:not(:disabled){border-color:var(--blue);background:var(--soft)}
+.opt:focus-visible,.btn:focus-visible,.tok:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.opt:disabled{cursor:default;opacity:.55}
+.opt.right{border-color:var(--ok);background:var(--okbg);opacity:1}.opt.right b{background:var(--ok);color:#fff}
+.opt.wrong{border-color:var(--bad);background:var(--badbg);opacity:1}.opt.wrong b{background:var(--bad);color:#fff}
+/* tiles */
+.zone{min-height:58px;border:2px dashed var(--blue);border-radius:12px;padding:7px;display:flex;flex-wrap:wrap;gap:7px;align-items:center;background:var(--soft);margin-bottom:10px}
+.zone:empty::before{content:"Chạm (hoặc kéo) các thẻ bên dưới vào đây";color:var(--muted);font-size:14px;padding:0 6px}
+.zone.ok{border:2px solid var(--ok);background:var(--okbg)}.zone.no{border:2px solid var(--bad);background:var(--badbg)}
+.pre{font-weight:800;padding:7px 4px;color:var(--violet)}
+.bank{display:flex;flex-wrap:wrap;gap:7px;min-height:44px}
+.tok{font:800 17px Nunito,sans-serif;padding:7px 13px;min-height:44px;border-radius:11px;border:2px solid var(--line);background:#fff;color:var(--ink);cursor:grab;box-shadow:0 3px 0 var(--line);touch-action:manipulation}
+.zone .tok{border-color:var(--blue)}
+.zone .tok.g{border-color:var(--ok);background:#fff;color:var(--ok);box-shadow:0 3px 0 #bfe9d2}
+.zone .tok.r{border-color:var(--bad);background:#fff;color:var(--bad);box-shadow:0 3px 0 #f6c8c4}
+.tok.used{visibility:hidden}.tok:disabled{cursor:default}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.btn{font:800 17px Nunito,sans-serif;min-height:46px;padding:9px 20px;border-radius:12px;border:0;background:var(--blue);color:#fff;cursor:pointer;margin-top:12px}
+.btn:disabled{opacity:.4;cursor:default}
+.btn.ghost{background:#fff;color:var(--blue);border:2px solid var(--blue)}
+/* feedback */
+.fb{margin-top:14px;display:none;scroll-margin-top:10px}
+.fb.show{display:block;animation:up .3s ease}
+@keyframes up{from{opacity:0;transform:translateY(6px)}}
+@media (prefers-reduced-motion:reduce){.fb.show{animation:none}.fill{transition:none}}
+.res{display:flex;gap:12px;align-items:center;border-radius:14px;padding:10px 14px;margin-bottom:10px}
+.res.ok{background:var(--okbg)}.res.no{background:var(--badbg)}
+.ico{flex:none;width:40px;height:40px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:22px}
+.res.ok .ico{background:var(--ok)}.res.no .ico{background:var(--bad)}
+.rt{font-weight:800;font-size:15px}.res.ok .rt{color:var(--ok)}.res.no .rt{color:var(--bad)}
+.ansbig{font:800 clamp(18px,3.6vw,22px)/1.3 Nunito,sans-serif;color:var(--ink)}
+.ansbig u{text-decoration-thickness:2px}
+.sent{border-left:5px solid var(--blue);background:var(--soft);border-radius:0 12px 12px 0;padding:8px 14px;margin-bottom:10px}
+.sent .en{margin:0;font-weight:700}.sent .vi{margin:2px 0 0;color:var(--muted);font-size:15px}
+mark{background:var(--yellow);color:#2a1d00;border-radius:5px;padding:0 4px;font-weight:800}
+.grid4{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-bottom:10px}
+.wcell{border:2px solid var(--line);border-radius:12px;padding:6px 6px 8px;text-align:center;background:#fff}
+.wcell.k{border-color:var(--ok);background:var(--okbg)}
+.wcell .w{font-weight:800;font-size:16px}.wcell .w u{text-decoration-thickness:2px}
+.wcell .p{font-size:14px;color:var(--muted)}
+.wcell .s{font-weight:700;font-size:15px;letter-spacing:.2px}.wcell .s em{font-style:normal;color:var(--bad);font-weight:800}
+.dots{margin-top:3px;display:flex;justify-content:center;gap:4px}
+.dots span{width:9px;height:9px;border-radius:50%;background:#cdd7ec}.dots span.on{width:14px;height:14px;background:var(--bad);margin-top:-2px}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.two.one{grid-template-columns:minmax(0,1fr)}
+.why,.memo{border-radius:12px;padding:9px 13px}
+.why{background:var(--blue2)}.memo{background:var(--yel2)}
+.why h4,.memo h4{margin:0 0 2px;font:800 14px "Baloo 2",Nunito,sans-serif;letter-spacing:.3px;text-transform:uppercase}
+.why h4{color:var(--blue)}.memo h4{color:#a06a00}
+.why p,.memo p{margin:0;font-size:15.5px}.memo p{font-weight:700}
+.nextbar{position:sticky;bottom:0;padding:10px 0 4px;background:linear-gradient(rgba(255,255,255,0),#fff 35%);display:flex;justify-content:flex-end}
+.nextbar .btn{margin:0;min-width:160px}
+/* end */
+.end h2{font:800 clamp(22px,4.6vw,30px)/1.15 "Baloo 2",sans-serif;margin:0 0 4px}
+.big{text-align:center;margin:10px 0 6px}
+.big strong{font:800 clamp(56px,14vw,80px)/1 "Baloo 2",sans-serif;color:var(--blue)}
+.big span{font:800 26px "Baloo 2",sans-serif;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:8px 0 14px}
+.stat{background:var(--soft);border-radius:12px;padding:8px;text-align:center}
+.stat strong{display:block;font:800 26px "Baloo 2",sans-serif;color:var(--blue)}
+.stat span{font-size:13px;color:var(--muted)}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th{text-align:left;font-size:13px;color:var(--muted);padding:6px 4px;border-bottom:2px solid var(--line)}
+.tbl td{padding:8px 4px;border-bottom:1px solid var(--line);vertical-align:middle}
+.tbl td.n{white-space:nowrap;text-align:right;font-weight:800}
+.mini{height:10px;border-radius:99px;background:#e3eaf8;overflow:hidden;min-width:60px}
+.mini i{display:block;height:100%;border-radius:99px}
+.small{font-size:14px;color:var(--muted);margin:8px 0 0}
+@media(max-width:560px){.opts{grid-template-columns:minmax(0,1fr)}.two{grid-template-columns:minmax(0,1fr)}.grid4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <h1>GB7 – Review Unit 4 &amp; 5</h1>
+    <div class="track" aria-label="Tiến độ"><div class="fill" id="fill"></div></div>
+  </div>
+  <div class="card" id="card"></div>
+</div>
+<script>
+{
+const SEC={s1:"Unit 4 · Sắp xếp câu",s2:"Unit 4 · Viết lại câu",s3:"Unit 5 · Phát âm",s4:"Unit 5 · Trọng âm",s5:"Mini test Unit 4 + 5"};
+const KTAG={ro:"Sắp xếp câu",rw:"Viết lại câu",pr:"Phát âm",st:"Trọng âm",mc:"Trắc nghiệm",vf:"Chia động từ",er:"Tìm lỗi sai"};
+const INS={
+ro:["Reorder the words and phrases to make meaningful sentences.","Sắp xếp từ/cụm từ thành câu hoàn chỉnh."],
+rw:["Rewrite each sentence using the word(s) in brackets so that the meaning stays the same.","Viết lại câu với từ trong ngoặc, nghĩa không đổi. Có 2 thẻ thừa, đừng dùng hết!"],
+pr:["Choose the word whose underlined part is pronounced differently from the others.","Chọn từ có phần gạch chân phát âm khác các từ còn lại."],
+st:["Choose the word that differs from the other three in the position of primary stress.","Chọn từ có trọng âm chính khác ba từ còn lại."],
+mc:["Choose the correct answer A, B, C or D.","Chọn đáp án đúng A, B, C hoặc D."],
+vf:["Choose the correct form of the verb(s) in brackets.","Chọn dạng đúng của động từ trong ngoặc."],
+er:["Choose the underlined part that needs correction.","Chọn phần gạch chân cần sửa."]};
+const sp=s=>s.split(" / ");
+const RO=(r,ans,vi,e,n,s="s1")=>({k:"ro",s,r:sp(r),pre:"",ans:[].concat(ans),vi,e,n});
+const RW=(src,key,pre,r,ans,vi,e,n,s="s2")=>({k:"rw",s,src,key,pre,r:sp(r),ans:[].concat(ans),vi,e,n});
+const PR=(o,ipa,a,n,s="s3")=>({k:"pr",s,o,ipa,a,n});
+const ST=(w,n,s="s4")=>{const c={};w.forEach(x=>c[x[2]]=(c[x[2]]||0)+1);const a=w.findIndex(x=>c[x[2]]===1);return{k:"st",s,w,o:w.map(x=>x[0]),a,n}};
+const MC=(k,q,o,a,vi,e,n,x={})=>({k,s:"s5",q,o,a,vi,e,n,en:x.en||"",fix:k==="er"});
+const D=[
+/* ===== S1: Unit 4 reorder (giữ nguyên đề sách) ===== */
+RO("museum / 200 / of / has / The / collection / paintings. / a","The museum has a collection of 200 paintings.","Bảo tàng có một bộ sưu tập gồm 200 bức tranh.","Chủ ngữ <b>The museum</b> + <b>has</b>; sau <b>a collection of</b> là danh từ số nhiều.","a collection of + N số nhiều: một bộ sưu tập …"),
+RO("interesting. / characters / are / The / film / not / in / the","The characters in the film are not interesting.","Các nhân vật trong bộ phim không thú vị.","Cụm <b>in the film</b> đứng ngay sau <b>characters</b> để bổ nghĩa, rồi mới đến <b>are not</b> + tính từ.","N + in the film: … trong phim"),
+RO("not / as / play. / is / A / long / film / as / a","A film is not as long as a play.","Một bộ phim không dài bằng một vở kịch.","So sánh không bằng: <b>is not as + adj + as</b>.","not as + adj + as: không … bằng"),
+RO("a / art. / traditional / of / puppetry / form / is / Water","Water puppetry is a traditional form of art.","Múa rối nước là một loại hình nghệ thuật truyền thống.","<b>Water puppetry</b> là chủ ngữ; <b>a traditional form of art</b>: tính từ đứng trước <b>form</b>.","a form of art: một loại hình nghệ thuật"),
+RO("the / under / used / water / control / They / strings / the / to / puppets.","They used strings under the water to control the puppets.","Họ dùng dây dưới nước để điều khiển các con rối.","<b>use + N + to V</b>: dùng cái gì để làm gì.","use sth to V · under the water: dưới nước"),
+RO("street / every / The / event / year. / happens / painting","The street painting event happens every year.","Sự kiện vẽ tranh đường phố diễn ra hằng năm.","<b>every year</b> → hiện tại đơn; chủ ngữ số ít → <b>happens</b>.","every year + hiện tại đơn"),
+RO("to / not / the / Learning / is / guitar / easy. / play","Learning to play the guitar is not easy.","Học chơi đàn guitar không dễ.","<b>V-ing</b> làm chủ ngữ (Learning to play the guitar) → động từ số ít <b>is</b>.","V-ing đầu câu + is"),
+RO("meet / artists / next / some / We / street / month. / will","We will meet some street artists next month.","Tháng sau chúng tôi sẽ gặp vài nghệ sĩ đường phố.","<b>next month</b> → tương lai đơn <b>will + V</b>.","will + V nguyên mẫu · next month"),
+RO("take / festival. / the / pop / Many / music / in / people / part","Many people take part in the pop music festival.","Nhiều người tham gia lễ hội nhạc pop.","<b>take part in</b> = tham gia, theo sau là nơi/sự kiện.","take part in + N: tham gia"),
+RO("this / as / song. / think / song / I / is / that / old / as",["I think this song is as old as that song.","I think that song is as old as this song."],"Tôi nghĩ bài hát này cũ như bài hát kia.","<b>I think</b> + mệnh đề; so sánh bằng <b>as + adj + as</b>.","as + adj + as: … như …"),
+RO("Taking / not / as / photos / as / is / painting. / fun","Taking photos is not as fun as painting.","Chụp ảnh không vui bằng vẽ tranh.","So sánh hai hoạt động V-ing: <b>V-ing is not as + adj + as V-ing</b>.","V-ing is not as + adj + as V-ing"),
+RO("Friday. / want / to / go / We / art / an / gallery / next / to","We want to go to an art gallery next Friday.","Thứ Sáu tới chúng tôi muốn đến một phòng tranh.","<b>want to V</b>, rồi <b>go to</b> + nơi chốn.","want to V · go to + nơi chốn"),
+RO("is / Louvre / The / in / largest / the / Paris / world's / museum.","The Louvre in Paris is the world's largest museum.","Bảo tàng Louvre ở Paris là bảo tàng lớn nhất thế giới.","<b>The Louvre in Paris</b> là chủ ngữ; <b>the world's + so sánh nhất + N</b>.","the world's + adj-est + N: … nhất thế giới"),
+RO("Do Nhuan / classical / was / Vietnamese / great / composer. / a",["Do Nhuan was a great Vietnamese classical composer.","Do Nhuan was a great classical Vietnamese composer."],"Đỗ Nhuận là một nhạc sĩ cổ điển vĩ đại của Việt Nam.","Thứ tự tính từ: ý kiến (<b>great</b>) → nguồn gốc (<b>Vietnamese</b>) → loại (<b>classical</b>) → danh từ.","a + great + Vietnamese + classical + N"),
+RO("national / Who / is / composer / of / the / Viet Nam's / anthem?","Who is the composer of Viet Nam's national anthem?","Ai là tác giả bài quốc ca Việt Nam?","Câu hỏi <b>Who is + the composer of + N?</b>","the composer of + N: tác giả (nhạc) của …"),
+RO("Is / the / Temple / Literature / of / as / Quan Thanh / old / Temple? / as","Is the Temple of Literature as old as Quan Thanh Temple?","Văn Miếu có lâu đời bằng đền Quán Thánh không?","Câu hỏi: <b>Is + S + as + adj + as + N?</b>","Is A as + adj + as B?"),
+RO("of / second / first / one. / The / song / the / is / like / the / version",["The second version of the song is like the first one.","The first version of the song is like the second one."],"Phiên bản thứ hai của bài hát giống phiên bản đầu tiên.","<b>one</b> thay cho <b>version</b> để khỏi lặp lại.","be like + N · the first one"),
+RO("contains / Louvre Museum / now / than / 380,000 / The / objects. / more","The Louvre Museum now contains more than 380,000 objects.","Bảo tàng Louvre hiện có hơn 380.000 hiện vật.","<b>now</b> đứng trước động từ thường <b>contains</b>; <b>more than + số</b>.","more than + số: hơn …"),
+RO("Artists / can / into / pavement / a / a / turn / masterpiece.","Artists can turn a pavement into a masterpiece.","Các nghệ sĩ có thể biến vỉa hè thành một kiệt tác.","<b>turn A into B</b>: biến A thành B.","turn A into B: biến A thành B"),
+RO("the / Trinh Cong Son's / all / remain / popular / among / Vietnamese / the / world / songs / over / today.","Trinh Cong Son's songs remain popular among the Vietnamese all over the world today.","Ngày nay, các bài hát của Trịnh Công Sơn vẫn được người Việt khắp thế giới yêu thích.","<b>remain + adj</b> (vẫn …); <b>among the Vietnamese all over the world</b>.","remain + adj · all over the world: khắp thế giới"),
+/* ===== S2: Unit 4 rewrite (câu 1–14 đổi ngữ cảnh, 15–20 giữ nguyên) ===== */
+RW("Watching a play is less boring than watching the news.","AS","Watching a play is","not / as / boring / as / watching / the / news. / than / so",["Watching a play is not as boring as watching the news.","Watching a play is not so boring as watching the news."],"Xem kịch không chán bằng xem thời sự.","<b>less + adj + than</b> (kém … hơn) = <b>not as/so + adj + as</b> (không … bằng). Giữ nguyên thứ tự hai vế.","A is less + adj + than B = A is not as/so + adj + as B"),
+RW("My drawing is like Lan's drawing.","SIMILAR","My drawing","is / similar / to / Lan's / drawing. / from / like","My drawing is similar to Lan's drawing.","Bức vẽ của tôi giống bức vẽ của Lan.","<b>similar</b> luôn đi với <b>to</b>.","be like + N = be similar to + N"),
+RW("I like painting better than singing.","TO","I","prefer / painting / to / singing. / than / like","I prefer painting to singing.","Tôi thích vẽ hơn hát.","<b>like A better than B</b> = <b>prefer A to B</b>. Sau prefer không dùng than.","prefer A to B: thích A hơn B"),
+RW("This exhibition is more interesting than that exhibition.","SO","That exhibition","is / not / so / interesting / as / this / exhibition. / more / than","That exhibition is not so interesting as this exhibition.","Triển lãm kia không thú vị bằng triển lãm này.","Câu mới bắt đầu bằng vế kém hơn (<b>That exhibition</b>) → <b>is not so + adj + as</b>.","A more + adj + than B = B is not so/as + adj + as A"),
+RW("Playing the piano is not the same as playing the violin.","FROM","Playing the piano","is / different / from / playing / the / violin. / same / as","Playing the piano is different from playing the violin.","Chơi piano khác với chơi violin.","<b>not the same as</b> = <b>different from</b>.","not the same as = different from"),
+RW("This singer is popular. That singer is popular too.","AS","This singer","is / as / popular / as / that / singer. / than / so","This singer is as popular as that singer.","Ca sĩ này nổi tiếng như ca sĩ kia.","Hai người ngang nhau, câu khẳng định → <b>as + adj + as</b> (không dùng so).","A is as + adj + as B"),
+RW("Cai Luong and Cheo are not similar.","FROM","Cai Luong","is / different / from / Cheo. / to / similar","Cai Luong is different from Cheo.","Cải lương khác với chèo.","<b>not similar</b> (không giống) = <b>different from</b> (khác với).","A and B are not similar = A is different from B"),
+RW("Her voice and her mother's voice are similar.","LIKE","Her voice","is / like / her / mother's / voice. / alike / are","Her voice is like her mother's voice.","Giọng cô ấy giống giọng mẹ cô ấy.","<b>like</b> cần danh từ phía sau; <b>alike</b> đứng cuối câu, không có danh từ theo sau.","A and B are similar/alike = A is like B"),
+RW("The music festival will happen in the city park next month.","PLACE","The music festival","will / take / place / in / the / city / park / next / month. / happen / takes","The music festival will take place in the city park next month.","Lễ hội âm nhạc sẽ diễn ra ở công viên thành phố vào tháng sau.","<b>happen</b> = <b>take place</b>. Sau <b>will</b> dùng V nguyên mẫu → take.","take place = happen: diễn ra"),
+RW("Dance shows are exciting. Magic shows are not exciting.","AS","Magic shows","are / not / as / exciting / as / dance / shows. / is / than","Magic shows are not as exciting as dance shows.","Các tiết mục ảo thuật không hấp dẫn bằng tiết mục múa.","Vế phủ định (<b>Magic shows</b>) làm chủ ngữ → <b>are not as + adj + as</b>.","B is not as + adj + as A"),
+RW("Mai plays the piano. Her sister plays the piano, too.","same instrument","Mai and her sister","play / the / same / instrument. / plays / different","Mai and her sister play the same instrument.","Mai và chị gái chơi cùng một loại nhạc cụ.","Chủ ngữ <b>Mai and her sister</b> số nhiều → <b>play</b> (không thêm s).","A and B + V + the same + N"),
+RW("This ticket is 100,000 dong. That ticket is 80,000 dong.","price … different","The price of this ticket","is / different / from / the / price / of / that / ticket. / same / as","The price of this ticket is different from the price of that ticket.","Giá của vé này khác giá của vé kia.","So sánh giá → <b>the price of A</b> is different from <b>the price of B</b>.","The price of A is different from the price of B"),
+RW("Folk songs are slow. Rap songs are fast.","different from","Folk songs","are / different / from / rap / songs. / is / to","Folk songs are different from rap songs.","Dân ca khác với nhạc rap.","Chủ ngữ số nhiều → <b>are</b>; khác với → <b>different from</b>.","A is/are different from B"),
+RW("Quan Ho singing is famous. Ca Tru singing is famous.","as … as","Quan Ho singing","is / as / famous / as / Ca Tru / singing. / than / more","Quan Ho singing is as famous as Ca Tru singing.","Quan họ nổi tiếng như ca trù.","Hai bên ngang nhau → <b>as + adj + as</b>.","A is as + adj + as B"),
+RW("Emily speaks French. Sarah speaks English.","same language","Emily and Sarah","don't / speak / the / same / language. / doesn't / different","Emily and Sarah don't speak the same language.","Emily và Sarah không nói cùng một ngôn ngữ.","Hai bạn nói hai thứ tiếng → phủ định; chủ ngữ số nhiều → <b>don't</b>.","A and B don't + V + the same + N"),
+RW("My picture is different from my brother's.","same","My picture","is / not / the / same / as / my / brother's. / from / like","My picture is not the same as my brother's.","Bức tranh của tôi không giống tranh của anh trai tôi.","<b>different from</b> = <b>not the same as</b>.","different from = not the same as"),
+RW("Van is a better singer than Trang.","doesn't","Trang","doesn't / sing / as / well / as / Van. / good / better","Trang doesn't sing as well as Van.","Trang hát không hay bằng Vân.","Đổi vai: Trang làm chủ ngữ. <b>sing</b> là động từ → dùng trạng từ <b>well</b>.","S + doesn't + V + as + adv + as"),
+RW("His composition is the worst of all the students' in his class.","as","No other student's composition in his class","is / as / bad / as / his. / worse / than","No other student's composition in his class is as bad as his.","Không bài sáng tác của bạn nào trong lớp tệ bằng bài của cậu ấy.","So sánh nhất (<b>the worst</b>) = <b>No other + N + is as + adj + as</b>.","the + so sánh nhất = No other + N + is as + adj + as"),
+RW("This portrait is like that portrait.","not","This portrait","is / not / different / from / that / portrait. / like / same","This portrait is not different from that portrait.","Bức chân dung này không khác bức chân dung kia.","<b>like</b> (giống) = <b>not different from</b> (không khác).","be like = be not different from"),
+RW("Stories are not as interesting as movies.","more","Movies","are / more / interesting / than / stories. / as / most","Movies are more interesting than stories.","Phim hay hơn truyện.","Đảo vế: <b>A not as … as B</b> = <b>B is more … than A</b>.","A not as + adj + as B = B more + adj + than A"),
+/* ===== S3: Unit 5 pronunciation (đề mới) ===== */
+PR(["ch<u>o</u>p","sh<u>o</u>p","p<u>o</u>pcorn","c<u>o</u>rn"],["/tʃɒp/","/ʃɒp/","/ˈpɒpkɔːn/","/kɔːn/"],3,"o đọc /ɒ/ (chop, shop) · or đọc /ɔː/ (corn, fork, pork)"),
+PR(["j<u>a</u>m","sn<u>a</u>ck","c<u>a</u>rrot","c<u>a</u>ke"],["/dʒæm/","/snæk/","/ˈkærət/","/keɪk/"],3,"a + phụ âm + e câm → /eɪ/ (cake, make, taste)"),
+PR(["br<u>ea</u>d","m<u>ea</u>t","h<u>ea</u>t","t<u>ea</u>"],["/bred/","/miːt/","/hiːt/","/tiː/"],0,"ea thường đọc /iː/ · ngoại lệ /e/: bread, head, breakfast"),
+PR(["c<u>oo</u>kie","g<u>oo</u>d","l<u>oo</u>k","n<u>oo</u>dle"],["/ˈkʊki/","/ɡʊd/","/lʊk/","/ˈnuːdl/"],3,"oo /ʊ/: cook, good, look · oo /uː/: food, noodle, spoon"),
+PR(["b<u>u</u>tter","c<u>u</u>p","l<u>u</u>nch","p<u>u</u>dding"],["/ˈbʌtə/","/kʌp/","/lʌntʃ/","/ˈpʊdɪŋ/"],3,"u thường đọc /ʌ/ · /ʊ/: pudding, sugar, put"),
+PR(["f<u>i</u>sh","r<u>i</u>ce","d<u>i</u>sh","ch<u>i</u>lli"],["/fɪʃ/","/raɪs/","/dɪʃ/","/ˈtʃɪli/"],1,"i + phụ âm + e câm → /aɪ/ (rice, slice) · còn lại /ɪ/"),
+PR(["b<u>ow</u>l","br<u>ow</u>n","d<u>ow</u>n","h<u>ow</u>"],["/bəʊl/","/braʊn/","/daʊn/","/haʊ/"],0,"ow thường đọc /aʊ/ · /əʊ/: bowl, slow, know"),
+PR(["m<u>e</u>nu","l<u>e</u>mon","p<u>e</u>pper","d<u>e</u>licious"],["/ˈmenjuː/","/ˈlemən/","/ˈpepə/","/dɪˈlɪʃəs/"],3,"e ở âm tiết nhận trọng âm đọc /e/ · de-, pre- không nhận trọng âm đọc /ɪ/"),
+PR(["<u>ch</u>icken","<u>ch</u>eese","lun<u>ch</u>","<u>ch</u>ef"],["/ˈtʃɪkɪn/","/tʃiːz/","/lʌntʃ/","/ʃef/"],3,"ch thường đọc /tʃ/ · từ gốc Pháp đọc /ʃ/: chef, machine"),
+PR(["<u>s</u>auce","<u>s</u>alt","<u>s</u>ugar","<u>s</u>oup"],["/sɔːs/","/sɔːlt/","/ˈʃʊɡə/","/suːp/"],2,"s đọc /s/ · sugar, sure đọc /ʃ/"),
+PR(["h<u>o</u>ney","<u>o</u>nion","<u>o</u>ven","<u>o</u>range"],["/ˈhʌni/","/ˈʌnjən/","/ˈʌvn/","/ˈɒrɪndʒ/"],3,"o đọc /ʌ/: honey, onion, oven, money, love"),
+PR(["fl<u>ou</u>r","s<u>ou</u>r","gr<u>ou</u>nd","s<u>ou</u>p"],["/ˈflaʊə/","/ˈsaʊə/","/ɡraʊnd/","/suːp/"],3,"ou thường đọc /aʊ/ · soup, group đọc /uː/"),
+PR(["c<u>o</u>ffee","h<u>o</u>t","b<u>o</u>ttle","f<u>o</u>rk"],["/ˈkɒfi/","/hɒt/","/ˈbɒtl/","/fɔːk/"],3,"/ɒ/ ngắn: hot, bottle, coffee · /ɔː/ dài: fork, pork, sauce"),
+PR(["br<u>ea</u>kfast","br<u>ea</u>d","h<u>ea</u>lthy","b<u>ea</u>ns"],["/ˈbrekfəst/","/bred/","/ˈhelθi/","/biːnz/"],3,"ea /e/: bread, healthy, breakfast · ea /iː/: beans, meat, tea"),
+PR(["p<u>a</u>ncake","s<u>a</u>lad","s<u>a</u>ndwich","b<u>a</u>nana"],["/ˈpænkeɪk/","/ˈsæləd/","/ˈsænwɪtʃ/","/bəˈnɑːnə/"],3,"a ở âm tiết không nhận trọng âm thường đọc /ə/ (banana, tomato)"),
+/* ===== S4: Unit 5 stress (đề mới) ===== */
+ST([["pizza","piz·za",0],["butter","but·ter",0],["carrot","car·rot",0],["dessert","des·sert",1]],"Danh từ 2 âm tiết thường nhấn âm 1 · ngoại lệ: dessert"),
+ST([["salad","sa·lad",0],["chicken","chick·en",0],["sugar","su·gar",0],["prepare","pre·pare",1]],"Động từ 2 âm tiết thường nhấn âm 2 (prepare, enjoy, arrange)"),
+ST([["breakfast","break·fast",0],["dinner","din·ner",0],["apple","ap·ple",0],["combine","com·bine",1]],"Động từ 2 âm tiết thường nhấn âm 2: combine"),
+ST([["coffee","cof·fee",0],["pancake","pan·cake",0],["seafood","sea·food",0],["arrange","ar·range",1]],"Danh từ ghép nhấn âm 1 (pancake, seafood) · động từ arrange nhấn âm 2"),
+ST([["chocolate","cho·co·late",0],["vegetable","ve·ge·ta·ble",0],["hamburger","ham·bur·ger",0],["banana","ba·na·na",1]],"banana, tomato, potato nhấn âm 2"),
+ST([["tomato","to·ma·to",1],["spaghetti","spa·ghet·ti",1],["delicious","de·li·cious",1],["coconut","co·co·nut",0]],"Đuôi -ious nhấn ngay trước nó: deLIcious"),
+ST([["pineapple","pine·ap·ple",0],["cucumber","cu·cum·ber",0],["cinema","ci·ne·ma",0],["lemonade","le·mon·ade",2]],"Đuôi -ade nhận trọng âm: lemoNADE"),
+ST([["Japanese","Ja·pa·nese",2],["afternoon","af·ter·noon",2],["understand","un·der·stand",2],["restaurant","res·tau·rant",0]],"Đuôi -ese, -oon nhận trọng âm · restaurant nhấn âm 1"),
+ST([["important","im·por·tant",1],["amazing","a·ma·zing",1],["together","to·ge·ther",1],["popular","po·pu·lar",0]],"popular nhấn âm 1: POpular"),
+ST([["favourite","fa·vour·ite",0],["different","dif·fer·ent",0],["recipe","re·ci·pe",0],["ingredient","in·gre·di·ent",1]],"ingredient nhấn âm 2: inGREdient · recipe nhấn âm 1"),
+ST([["traditional","tra·di·tion·al",1],["experience","ex·pe·ri·ence",1],["delivery","de·li·ve·ry",1],["vegetarian","ve·ge·ta·ri·an",2]],"Đuôi -ian nhấn ngay trước nó: vegeTArian"),
+ST([["menu","me·nu",0],["kitchen","kit·chen",0],["flavour","fla·vour",0],["decide","de·cide",1]],"Động từ 2 âm tiết thường nhấn âm 2: deCIDE"),
+ST([["water","wa·ter",0],["lunchtime","lunch·time",0],["mixture","mix·ture",0],["instead","in·stead",1]],"instead nhấn âm 2 · đuôi -ture không nhận trọng âm"),
+ST([["broccoli","broc·co·li",0],["omelette","om·e·lette",0],["strawberry","straw·ber·ry",0],["potato","po·ta·to",1]],"potato nhấn âm 2: poTAto"),
+ST([["cupboard","cup·board",0],["toaster","toas·ter",0],["teapot","tea·pot",0],["machine","ma·chine",1]],"machine (gốc Pháp) nhấn âm 2"),
+/* ===== S5: Mini test (đề mới) ===== */
+PR(["l<u>o</u>bster","ch<u>o</u>colate","sh<u>o</u>pping","p<u>o</u>rtion"],["/ˈlɒbstə/","/ˈtʃɒklət/","/ˈʃɒpɪŋ/","/ˈpɔːʃn/"],3,"/ɒ/: lobster, chocolate · /ɔː/: portion, pork, sauce","s5"),
+ST([["sugar","su·gar",0],["dinner","din·ner",0],["lettuce","let·tuce",0],["tonight","to·night",1]],"tonight nhấn âm 2: toNIGHT","s5"),
+MC("vf","How many eggs do we need ______ (make) an omelette?",["make","to make","making","made"],1,"Chúng ta cần bao nhiêu quả trứng để làm món trứng ốp lết?","Chỉ mục đích (để làm gì) → <b>to V</b>.","need + N + to V: cần … để …"),
+MC("vf","Remember ______ (turn) off the cooker after you finish.",["turn","to turn","turning","turned"],1,"Nhớ tắt bếp sau khi nấu xong nhé.","Việc chưa làm, nhắc phải làm → <b>remember to V</b>.","remember / forget + to V: nhớ / quên phải làm"),
+MC("vf","My brother can't ______ (cook) well, but he can ______ (make) great pancakes.",["cook – make","to cook – to make","cooking – making","cooks – makes"],0,"Anh tôi nấu ăn không giỏi, nhưng anh ấy làm bánh kếp rất ngon.","Sau <b>can / can't</b> luôn là V nguyên mẫu.","can / can't + V nguyên mẫu",{en:"My brother can't <mark>cook</mark> well, but he can <mark>make</mark> great pancakes."}),
+MC("vf","Look! Dad ______ (fry) some spring rolls in the kitchen.",["fries","is frying","fried","fry"],1,"Nhìn kìa! Bố đang rán nem trong bếp.","<b>Look!</b> → việc đang diễn ra → hiện tại tiếp diễn.","Look! / Listen! / now → am/is/are + V-ing"),
+MC("vf","______ your mum ______ (buy) beef at the market last Sunday?",["Does – buy","Did – buy","Did – bought","Is – buying"],1,"Chủ nhật tuần trước mẹ bạn có mua thịt bò ở chợ không?","<b>last Sunday</b> → quá khứ đơn. Câu hỏi: <b>Did + S + V nguyên mẫu</b> (không dùng bought).","Did + S + V nguyên mẫu …?",{en:"<mark>Did</mark> your mum <mark>buy</mark> beef at the market last Sunday?"}),
+MC("er","My <u>sister</u><sup>A</sup> <u>is</u><sup>B</sup> the <u>same</u><sup>C</sup> height <u>with</u><sup>D</sup> me.",["A. sister","B. is","C. same","D. with"],3,"Chị tôi cao bằng tôi.","<b>the same …</b> đi với <b>as</b> → sửa <b>with</b> thành <b>as</b>.","the same + N + as",{en:"My sister is the same height <mark>as</mark> me."}),
+MC("er","Can I <u>have</u><sup>A</sup> <u>any</u><sup>B</sup> orange juice <u>with</u><sup>C</sup> my <u>pancakes</u><sup>D</sup>, please?",["A. have","B. any","C. with","D. pancakes"],1,"Cho mình xin ít nước cam ăn kèm bánh kếp nhé?","Lời xin, lời mời (Can I have…? / Would you like…?) dùng <b>some</b>, không dùng any.","some trong lời mời, lời xin",{en:"Can I have <mark>some</mark> orange juice with my pancakes, please?"}),
+MC("er","<u>They</u><sup>A</sup> <u>opened</u><sup>B</sup> the new <u>art</u><sup>C</sup> gallery <u>on</u><sup>D</sup> 2019.",["A. They","B. opened","C. art","D. on"],3,"Họ mở phòng tranh mới vào năm 2019.","Trước năm dùng <b>in</b>; on dùng cho ngày, thứ.","in + năm/tháng · on + ngày/thứ · at + giờ",{en:"They opened the new art gallery <mark>in</mark> 2019."}),
+MC("mc","How ______ bottles of water do you need?",["much","some","many","any"],2,"Bạn cần bao nhiêu chai nước?","<b>bottles</b> là danh từ đếm được số nhiều → How many.","How many + N đếm được số nhiều"),
+MC("mc","These chopsticks are made ______ bamboo.",["of","by","in","on"],0,"Đôi đũa này được làm bằng tre.","Vẫn nhìn ra chất liệu tre → <b>made of</b>.","be made of: làm bằng (còn thấy chất liệu) · be made from: làm từ (đã biến đổi)"),
+MC("mc","Which ______ do we need to make a fruit salad?",["foods","ingredients","kinds","materials"],1,"Chúng ta cần những nguyên liệu nào để làm salad hoa quả?","Thứ cần để nấu một món → <b>ingredients</b>. materials là vật liệu (gỗ, vải…).","ingredient (n): nguyên liệu nấu ăn"),
+MC("mc","Is there ______ milk left in the fridge, Dad?",["some","many","a","any"],3,"Bố ơi, trong tủ lạnh còn sữa không ạ?","Câu hỏi thông thường + danh từ không đếm được (milk) → <b>any</b>.","any: câu hỏi, câu phủ định"),
+MC("mc","The concert wasn't ______ exciting as I expected.",["to","as","like","than"],1,"Buổi hòa nhạc không hấp dẫn như tôi mong đợi.","Phía sau đã có <b>as</b> → hoàn thành <b>not as … as</b>.","not as + adj + as"),
+MC("mc","My grandma prefers folk songs ______ pop songs.",["as","more","than","to"],3,"Bà tôi thích dân ca hơn nhạc pop.","<b>prefer</b> đi với <b>to</b>, không đi với than.","prefer A to B: thích A hơn B"),
+MC("mc","______ my brother, who loves spicy food, I can't eat chilli at all.",["Unlike","Not like","Dislike","Like"],0,"Khác với anh trai tôi (người mê đồ cay), tôi không ăn được ớt chút nào.","Hai người trái ngược → <b>Unlike + N</b>. dislike là động từ, không đứng đầu câu kiểu này.","Unlike + N, S + V: không giống …"),
+MC("mc","How ______ sugar should I put in the lemonade?",["many","much","any","a"],1,"Tôi nên cho bao nhiêu đường vào nước chanh?","<b>sugar</b> không đếm được → How much.","How much + N không đếm được"),
+RO("When / the / puppet / start? / does / water / show","When does the water puppet show start?","Buổi múa rối nước bắt đầu lúc mấy giờ?","Câu hỏi Wh- hiện tại đơn: <b>When + does + S + V?</b> Chủ ngữ là <b>the water puppet show</b>.","Wh- + do/does + S + V?","s5"),
+RW("This year's food festival is different from last year's.","same","This year's food festival","isn't / the / same / as / last / year's. / from / like","This year's food festival isn't the same as last year's.","Lễ hội ẩm thực năm nay không giống năm ngoái.","<b>different from</b> = <b>not the same as</b>.","different from = not the same as","s5")
+];
+const N=D.length,card=document.getElementById('card'),TITLE="GB7 – Review Unit 4 & 5 (bài 2)";
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const strip=s=>String(s).replace(/<sup>.*?<\/sup>/g,'').replace(/<[^>]+>/g,'');
+let restoring=false,queue=null,passed=0,wrongs,attempts=0,cur,first,firstAns,name='',gv=false,placed=[],bankOrder=[],locked=false;
+const save=()=>{if(!restoring&&window.luuTienDoMrThinh)luuTienDoMrThinh()};
+const login=()=>{queue=null;document.getElementById('fill').style.width='0';
+card.innerHTML=`<div class="tags"><span class="tag">Bắt đầu</span></div><p class="q">Nhập tên của em để bắt đầu nhé</p>
+<p class="inst" style="font-weight:400">Gồm 5 phần: Sắp xếp câu · Viết lại câu · Phát âm · Trọng âm · Mini test. Làm sai thì câu đó quay lại cuối hàng, đúng mới qua. Điểm tính theo lần làm đầu tiên.</p>
+<form id="lf"><input id="nm" autocomplete="off" placeholder="Họ và tên" style="font:inherit;font-size:18px;width:100%;min-height:48px;padding:9px 14px;border:2px solid var(--line);border-radius:12px;background:#fff;color:var(--ink)">
+<p class="inst" id="err" style="color:var(--bad);min-height:1.4em;margin:6px 0 0"></p>
+<button class="btn" type="submit" style="margin-top:4px">Bắt đầu →</button></form>`;
+const nm=document.getElementById('nm');nm.focus();
+document.getElementById('lf').addEventListener('submit',e=>{e.preventDefault();const v=nm.value.trim();
+if(!v){document.getElementById('err').textContent='Em chưa nhập tên.';return}
+name=v;gv=/^gv(\s|$)/i.test(v);start()})};
+const start=()=>{const g={};D.forEach((d,i)=>(g[d.s]=g[d.s]||[]).push(i));
+queue=[...shuf(g.s1),...shuf(g.s2),...shuf(g.s3),...shuf(g.s4),...g.s5];
+passed=0;wrongs=Array(N).fill(0);first=Array(N).fill(null);firstAns=Array(N).fill('');attempts=0;show();save()};
+const upd=()=>{document.getElementById('fill').style.width=(passed/N*100)+'%'};
+const head=d=>`<div class="tags"><span class="tag u">${SEC[d.s]}</span><span class="tag">${KTAG[d.k]}</span>${wrongs[cur]?'<span class="tag retry">Làm lại</span>':''}</div>`;
+const ins=d=>{const x=INS[d.k];return`<p class="inst">${x[0]}<i>${x[1]}</i></p>`};
+const gvBtn=()=>'';
+const bindSkip=()=>{const s=document.getElementById('skip');if(s)s.addEventListener('click',()=>{if(first[cur]===null)first[cur]=false;queue.shift();passed++;save();show()})};
+const show=()=>{upd();if(!queue.length)return finish();cur=queue[0];locked=false;const d=D[cur];
+if(d.k==='ro'||d.k==='rw')return showRO(d);
+const order=d.fix?[0,1,2,3]:shuf([0,1,2,3]),txt=d.k==='pr'?d.o:d.o.map(esc),long=d.o.some(x=>strip(x).length>24);
+const q=d.k==='pr'||d.k==='st'?'':`<p class="q">${d.q}</p>`;
+card.innerHTML=`${head(d)}${ins(d)}${q}
+<div class="${long?'long':''}"><div class="opts">${order.map((k,p)=>`<button class="opt" data-k="${k}"><b>${'ABCD'[p]}</b><span>${txt[k]}</span></button>`).join('')}</div></div>
+<div class="fb" id="fb"></div>${gvBtn()}`;
+card.querySelectorAll('.opt').forEach(b=>b.addEventListener('click',()=>pickMC(b,order)));bindSkip();window.scrollTo({top:0});
+if(gv){locked=true;card.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(+x.dataset.k===d.a)x.classList.add('right')});
+after(true,'',`${d.fix?'':'ABCD'[order.indexOf(d.a)]+'. '}${d.k==='pr'?d.o[d.a]:esc(d.o[d.a])}`,true)}};
+const pickMC=(b,order)=>{if(locked)return;locked=true;const d=D[cur],k=+b.dataset.k,ok=k===d.a;
+card.querySelectorAll('.opt').forEach(x=>{x.disabled=true;if(+x.dataset.k===d.a)x.classList.add('right')});
+if(!ok)b.classList.add('wrong');
+const shown='ABCD'[order.indexOf(d.a)];
+after(ok,'ABCD'[k],`${d.fix?'':shown+'. '}${d.k==='pr'?d.o[d.a]:esc(d.o[d.a])}`)};
+/* ---- tiles: sắp xếp / viết lại ---- */
+const needAll=d=>d.k==='ro';
+const showRO=d=>{placed=[];bankOrder=shuf(d.r.map((_,i)=>i));
+const src=d.k==='rw'?`<p class="src">${esc(d.src)} <span class="key">${esc(d.key)}</span></p>`:'';
+card.innerHTML=`${head(d)}${ins(d)}${src}
+<div class="zone" id="zone"></div><div class="bank" id="bank"></div>
+<div class="row"><button class="btn" id="chk" disabled>Kiểm tra</button><button class="btn ghost" id="clr">Xếp lại</button></div>
+<div class="fb" id="fb"></div>${gvBtn()}`;
+drawRO();
+const zone=document.getElementById('zone'),bank=document.getElementById('bank');
+zone.addEventListener('dragover',e=>e.preventDefault());bank.addEventListener('dragover',e=>e.preventDefault());
+zone.addEventListener('drop',e=>{e.preventDefault();if(locked)return;const i=+e.dataTransfer.getData('text');if(isNaN(i))return;const t=e.target.closest('.tok');
+placed=placed.filter(x=>x!==i);let pos=placed.length;if(t&&t.parentNode===zone){const j=+t.dataset.i;if(j!==i)pos=placed.indexOf(j)}placed.splice(pos,0,i);drawRO();save()});
+bank.addEventListener('drop',e=>{e.preventDefault();if(locked)return;const i=+e.dataTransfer.getData('text');placed=placed.filter(x=>x!==i);drawRO();save()});
+document.getElementById('chk').addEventListener('click',checkRO);
+document.getElementById('clr').addEventListener('click',()=>{if(locked)return;placed=[];drawRO()});bindSkip();window.scrollTo({top:0});
+if(gv){const a=d.ans[0],t=d.pre?a.slice(d.pre.length+1):a,used=[];placed=tokenize(t,d.r).map(w=>{const j=d.r.findIndex((x,i)=>x===w&&!used.includes(i));used.push(j);return j}).filter(j=>j>=0);
+locked=true;drawRO();document.getElementById('zone').classList.add('ok');document.getElementById('chk').remove();document.getElementById('clr').remove();after(true,'',a,true)}};
+const tokBtn=(i,where,cls='')=>`<button class="tok${where==='bank'&&placed.includes(i)?' used':''}${cls}" draggable="${!locked}" data-i="${i}" data-w="${where}" ${locked?'disabled':''}>${esc(D[cur].r[i])}</button>`;
+let marks=null;
+const drawRO=()=>{const d=D[cur],zone=document.getElementById('zone'),bank=document.getElementById('bank');
+zone.innerHTML=(d.pre?`<span class="pre">${esc(d.pre)}</span>`:'')+placed.map((i,p)=>tokBtn(i,'zone',marks?(marks[p]?' g':' r'):'')).join('');
+bank.innerHTML=locked?'':bankOrder.map(i=>tokBtn(i,'bank')).join('');bank.style.display=locked?'none':'';
+card.querySelectorAll('.tok').forEach(t=>{t.addEventListener('click',()=>{if(locked)return;const i=+t.dataset.i;if(t.dataset.w==='zone')placed=placed.filter(x=>x!==i);else if(!placed.includes(i))placed.push(i);drawRO()});
+t.addEventListener('dragstart',e=>e.dataTransfer.setData('text',t.dataset.i))});
+const c=document.getElementById('chk');if(c)c.disabled=locked||(needAll(d)?placed.length!==d.r.length:placed.length===0)};
+const full=d=>(d.pre?d.pre+' ':'')+placed.map(i=>d.r[i]).join(' ');
+const checkRO=()=>{const d=D[cur],s=full(d),ok=d.ans.includes(s);
+const mine=placed.map(i=>d.r[i]);let best=null,bs=-1;
+d.ans.forEach(a=>{const t=(d.pre?a.slice(d.pre.length+1):a);const at=tokenize(t,d.r);const m=mine.map((w,p)=>at[p]===w);const sc=m.filter(Boolean).length;if(sc>bs){bs=sc;best=m}});
+marks=best;locked=true;drawRO();marks=null;
+document.getElementById('zone').classList.add(ok?'ok':'no');document.getElementById('chk').remove();document.getElementById('clr').remove();
+after(ok,s,d.ans[0])};
+const tokenize=(sent,tiles)=>{const set=[...new Set(tiles)].sort((a,b)=>b.length-a.length),out=[];let r=sent;
+while(r.length){r=r.replace(/^\s+/,'');if(!r)break;const t=set.find(x=>r.startsWith(x)&&(r.length===x.length||r[x.length]===' '));if(!t){out.push(r);break}out.push(t);r=r.slice(t.length)}return out};
+/* ---- feedback ---- */
+const after=(ok,ansTxt,keyTxt,reveal)=>{const d=D[cur];
+if(reveal){if(first[cur]===null)first[cur]=false}else{attempts++;if(first[cur]===null){first[cur]=ok;firstAns[cur]=strip(ansTxt)}}
+const sk=document.getElementById('skip');if(sk)sk.remove();
+queue.shift();if(ok||gv)passed++;else{wrongs[cur]++;queue.push(cur)}
+const rt=reveal?'🔑 Đáp án (chế độ GV)':ok?'Chính xác!':gv?'Chưa đúng (chế độ GV: vẫn cho qua)':'Chưa đúng – câu này sẽ quay lại cuối hàng';
+let mid='';
+if(d.k==='pr'){mid=`<div class="grid4">${d.o.map((w,i)=>`<div class="wcell${i===d.a?' k':''}"><div class="w">${w}</div><div class="p">${d.ipa[i]}</div></div>`).join('')}</div>`}
+else if(d.k==='st'){mid=`<div class="grid4">${d.w.map((w,i)=>{const sy=w[1].split('·');return`<div class="wcell${i===d.a?' k':''}"><div class="s">${sy.map((x,j)=>j===w[2]?`<em>${esc(x.toUpperCase())}</em>`:esc(x)).join('·')}</div><div class="dots">${sy.map((_,j)=>`<span class="${j===w[2]?'on':''}"></span>`).join('')}</div><div class="p">âm ${w[2]+1}</div></div>`}).join('')}</div>`}
+else if(d.k==='ro'||d.k==='rw'){mid=`<div class="sent"><p class="vi" style="margin:0">→ ${d.vi}</p></div>`}
+else{const en=d.en||d.q.replace(/______/,`<mark>${esc(d.o[d.a])}</mark>`);mid=`<div class="sent"><p class="en">${d.k==='er'?en:en}</p><p class="vi">→ ${d.vi}</p></div>`}
+const why=d.e?`<div class="why"><h4>💡 Vì sao?</h4><p>${d.e}</p></div>`:'';
+const fb=document.getElementById('fb');
+fb.innerHTML=`<div class="res ${ok?'ok':'no'}"><div class="ico">${ok?'✓':'✗'}</div><div><div class="rt">${rt}</div><div class="ansbig">${keyTxt}</div></div></div>
+${mid}<div class="two${why?'':' one'}">${why}<div class="memo"><h4>📝 Ghi nhớ</h4><p>${d.n}</p></div></div>
+<div class="nextbar"><button class="btn" id="next">${queue.length?'Câu tiếp →':'Xem kết quả'}</button></div>`;
+fb.classList.add('show');upd();save();const nx=document.getElementById('next');nx.addEventListener('click',show);
+const r=fb.getBoundingClientRect();if(!reveal&&r.top>window.innerHeight*0.45)fb.scrollIntoView({behavior:'smooth',block:'start'});if(!reveal)nx.focus({preventScroll:true})};
+const finish=()=>{const right=first.filter(x=>x===true).length,score=Math.round(right/N*100)/10;
+guiKetQua({ten_bai:TITLE,diem:right,diem_toi_da:N,cau:D.map((d,i)=>{const isT=d.k==='ro'||d.k==='rw';return{
+ma:"c"+(i+1),
+de:d.k==='ro'?"Reorder: "+d.r.join(" / "):d.k==='rw'?"Rewrite ("+d.key+"): "+d.src+" → "+d.pre+" …":d.k==='pr'?"Pronunciation: "+d.o.map(strip).join(" / ")+" (gạch chân: "+d.o.map(x=>(x.match(/<u>(.*?)<\/u>/)||[,''])[1]).join(", ")+")":d.k==='st'?"Stress: "+d.o.join(" / "):strip(d.q),
+dang:d.k==='ro'?"sap_xep":d.k==='rw'?"viet_lai":"trac_nghiem",
+lua_chon:isT?[]:d.o.map((x,k)=>d.k==='er'?strip(x):'ABCD'[k]+'. '+strip(x)),
+dap_an_dung:isT?d.ans[0]:'ABCD'[d.a],em_tra_loi:firstAns[i]||"",dung:first[i]===true,kien_thuc:strip(d.n)}})});
+const rows=Object.keys(SEC).map(s=>{const ids=D.map((d,i)=>d.s===s?i:-1).filter(i=>i>=0),r=ids.filter(i=>first[i]===true).length,p=r/ids.length;
+const col=p>=.8?'var(--ok)':p>=.5?'var(--yellow)':'var(--blue)';
+return`<tr><td>${SEC[s]}</td><td style="width:34%"><div class="mini"><i style="width:${p*100}%;background:${col}"></i></div></td><td class="n">${r}/${ids.length}</td></tr>`}).join('');
+card.innerHTML=`<div class="end"><h2>${esc(name)} đã hoàn thành bài ôn tập!</h2>
+<p class="small" style="margin:0">Điểm tính theo lần làm đầu tiên của mỗi câu${gv?' · chế độ GV':''}.</p>
+<div class="big"><strong>${String(score).replace('.',',')}</strong><span> / 10</span></div>
+<div class="stats"><div class="stat"><strong>${right}/${N}</strong><span>đúng ngay lần đầu</span></div><div class="stat"><strong>${attempts}</strong><span>lượt trả lời</span></div></div>
+<table class="tbl"><thead><tr><th>Phần</th><th></th><th style="text-align:right">Đúng lần đầu</th></tr></thead><tbody>${rows}</tbody></table>
+<p class="small">Em chụp màn hình này gửi thầy nhé.</p>
+<button class="btn" id="again">Làm lại từ đầu</button> <button class="btn ghost" id="other">Đổi tên</button></div>`;
+document.getElementById('again').addEventListener('click',()=>{batDauLaiMrThinh();start()});
+document.getElementById('other').addEventListener('click',()=>{batDauLaiMrThinh();login()})};
+window.MRTHINH_BAI={loai:"luyen_tap",
+layTienDo:function(){if(!queue)return null;return{name,gv,queue,passed,wrongs,first,firstAns,attempts}},
+napTienDo:function(d){if(!d||!Array.isArray(d.queue))return;const ok=x=>Array.isArray(x)&&x.length===N;
+name=d.name||'';gv=!!d.gv;queue=d.queue.filter(i=>Number.isInteger(i)&&i>=0&&i<N);passed=Math.min(N,+d.passed||0);
+wrongs=ok(d.wrongs)?d.wrongs:Array(N).fill(0);first=ok(d.first)?d.first:Array(N).fill(null);firstAns=ok(d.firstAns)?d.firstAns:Array(N).fill('');attempts=+d.attempts||0;restoring=true;try{show()}finally{restoring=false}},
+khiTamDung:function(){}};
+login();
+}
+</script>
+<!-- ===== CHUẨN BÀI MR THINH v2: dán nguyên đoạn này ngay trước </body>, không sửa ===== -->
+<script>
+(function () {
+  var batDau = Date.now(), daNop = false, roiTab = 0, henLuu = null;
+  var trongWeb = window.parent && window.parent !== window;
+  var bai = {}, kieu = 'luyen_tap', coTienDo = false;
+  function docCauHinh() {
+    bai = window.MRTHINH_BAI || {};
+    kieu = bai.loai === 'kiem_tra' ? 'kiem_tra' : 'luyen_tap';
+    coTienDo = typeof bai.layTienDo === 'function' && typeof bai.napTienDo === 'function';
+  }
+  function gui(goi) { if (trongWeb) { try { window.parent.postMessage(goi, '*'); } catch (e) {} } }
+  // Báo cho web: bài theo chuẩn, loại bài, có ghi nhớ chỗ đang làm hay không (đợi bài chạy xong phần khai báo).
+  function baoSanSang() { docCauHinh(); gui({ loai: 'mrthinh-san-sang', phien_ban: 2, kieu: kieu, co_tien_do: coTienDo }); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', baoSanSang); else setTimeout(baoSanSang, 0);
+  function luuNgay(lyDo) {
+    if (!coTienDo || daNop) return;
+    try {
+      var d = bai.layTienDo(); if (d == null) return;
+      gui({ loai: 'mrthinh-tien-do', ly_do: lyDo, kieu: kieu, bat_dau: batDau, da_lam_giay: Math.round((Date.now() - batDau) / 1000), roi_tab: roiTab, du_lieu: JSON.stringify(d) });
+    } catch (e) {}
+  }
+  // Bài gọi hàm này sau mỗi lần học sinh trả lời (web tự lưu chỗ đang làm).
+  window.luuTienDoMrThinh = function () { clearTimeout(henLuu); henLuu = setTimeout(function () { luuNgay('tu_dong'); }, 600); };
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState !== 'hidden') return;
+    if (kieu === 'kiem_tra' && !daNop) roiTab++;
+    luuNgay('roi_trang');
+  });
+  window.addEventListener('pagehide', function () { luuNgay('roi_trang'); });
+  window.addEventListener('message', function (e) {
+    if (!trongWeb || e.source !== window.parent) return;
+    var m = e.data || {};
+    if (m.loai === 'mrthinh-nap-tien-do' && coTienDo) {
+      try {
+        var d = JSON.parse(m.du_lieu);
+        batDau = kieu === 'kiem_tra' && m.bat_dau ? Number(m.bat_dau) : Date.now() - (Number(m.da_lam_giay) || 0) * 1000;
+        roiTab = Number(m.roi_tab) || 0;
+        bai.napTienDo(d);
+        gui({ loai: 'mrthinh-da-nap' });
+      } catch (err) { gui({ loai: 'mrthinh-tien-do-loi', loi: String(err && err.message || err) }); }
+    }
+    if (m.loai === 'mrthinh-tam-dung' && kieu === 'luyen_tap') {
+      try { if (typeof bai.khiTamDung === 'function') bai.khiTamDung(); } catch (err) {}
+      luuNgay('tam_dung');
+      gui({ loai: 'mrthinh-da-tam-dung' });
+    }
+  });
+  // Bài gọi hàm này MỖI LẦN học sinh nộp bài (làm lại thì gọi lại).
+  window.guiKetQua = function (kq) {
+    kq = kq || {};
+    var cau = Array.isArray(kq.cau) ? kq.cau : [];
+    var dung = 0;
+    for (var i = 0; i < cau.length; i++) { if (cau[i] && cau[i].dung === true) dung++; }
+    var goi = {
+      loai: 'mrthinh-ket-qua',
+      phien_ban: 2,
+      kieu: kieu,
+      ten_bai: kq.ten_bai || document.title || '',
+      diem: typeof kq.diem === 'number' ? kq.diem : dung,
+      diem_toi_da: typeof kq.diem_toi_da === 'number' ? kq.diem_toi_da : cau.length,
+      thoi_gian_giay: typeof kq.thoi_gian_giay === 'number' ? kq.thoi_gian_giay : Math.round((Date.now() - batDau) / 1000),
+      roi_tab: roiTab,
+      cau: cau
+    };
+    daNop = true; clearTimeout(henLuu);
+    window.__ketQuaMrThinh = goi;
+    gui(goi);
+    return goi;
+  };
+  // Làm lại: bài gọi hàm này khi học sinh bấm Làm lại.
+  window.batDauLaiMrThinh = function () { batDau = Date.now(); daNop = false; roiTab = 0; };
+})();
+</script>
+<!-- ===== HẾT CHUẨN BÀI MR THINH v2 ===== -->
+</body>
+</html>
