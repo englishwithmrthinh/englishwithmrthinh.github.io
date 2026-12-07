@@ -1,0 +1,827 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Builder _ Reading : Enhancing the taste of our food</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff8ea;--paper:#fffdf7;--ink:#23212b;--mute:#6d6a76;--coral:#ef6351;--teal:#2a9d8f;--sun:#ffd166;--lav:#e6dcff;--r:3px;--sh:3px 3px 0 var(--ink)}
+*{box-sizing:border-box;margin:0}
+html,body{height:100%}
+body{font-family:'Lora',Georgia,serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.5;display:flex;flex-direction:column;overflow:hidden}
+button,input,select,textarea{font-family:inherit;font-size:inherit;color:inherit}
+button{cursor:pointer}
+.btn{background:var(--sun);border:2px solid var(--ink);border-radius:var(--r);padding:6px 14px;font-weight:700;box-shadow:var(--sh);transition:transform .08s,box-shadow .08s}
+.btn:hover:not(:disabled){transform:translate(1px,1px);box-shadow:2px 2px 0 var(--ink)}
+.btn:disabled{opacity:.4;cursor:not-allowed;box-shadow:none}
+.btn.go{background:var(--coral);color:#fff}
+.btn.teal{background:var(--teal);color:#fff}
+.btn.sm{padding:3px 9px;font-size:13px;box-shadow:2px 2px 0 var(--ink)}
+header{display:flex;align-items:center;gap:10px;padding:6px 12px;border-bottom:2px solid var(--ink);background:var(--paper);flex:none;flex-wrap:wrap}
+header h1{font-size:16px;font-weight:700;white-space:nowrap}
+header h1 small{display:block;font-size:11px;color:var(--mute);font-weight:500}
+#steps{display:flex;gap:4px;flex:1;min-width:0;flex-wrap:wrap}
+.st{border:2px solid var(--ink);background:#fff;border-radius:var(--r);padding:2px 9px;font-size:13px;font-weight:600}
+.st.on{background:var(--teal);color:#fff}
+.st.done{background:var(--lav)}
+.st:disabled{opacity:.4;cursor:not-allowed;border-style:dashed}
+#timer{font-weight:700;font-size:17px;border:2px solid var(--ink);padding:1px 10px;border-radius:var(--r);background:var(--sun);min-width:74px;text-align:center}
+#timer.low{background:var(--coral);color:#fff}
+#who{font-size:13px;color:var(--mute)}
+main{flex:1;min-height:0;display:flex}
+.pane{overflow:auto;padding:12px}
+/* login */
+#login{margin:auto;background:var(--paper);border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:26px 30px;border-radius:var(--r);max-width:380px;text-align:center}
+#login h2{font-size:22px;margin-bottom:4px}
+#login p{color:var(--mute);margin-bottom:14px;font-size:14px}
+#login input{width:100%;padding:8px 10px;border:2px solid var(--ink);border-radius:var(--r);margin-bottom:12px;background:#fff}
+/* step1 */
+#left{flex:1.25;border-right:2px solid var(--ink);display:flex;flex-direction:column;min-width:0}
+#right{flex:1;display:flex;flex-direction:column;min-width:0}
+.tools{display:flex;gap:5px;align-items:center;padding:6px 12px;border-bottom:2px solid var(--ink);background:var(--paper);flex-wrap:wrap}
+.tools span{font-size:12px;color:var(--mute);margin-right:2px}
+.tb{border:2px solid var(--ink);border-radius:var(--r);background:#fff;min-width:28px;height:26px;padding:0 6px;font-weight:700;line-height:1}
+.tb.y{background:#ffe566}.tb.p{background:#ffb3c7}.tb.g{background:#a8e6b0}
+.ptitle{font-size:20px;font-weight:700;padding:8px 12px 2px}
+.ptitle small{font-size:12px;color:var(--mute);font-weight:500;margin-left:6px}
+.prow{display:grid;grid-template-columns:1fr 150px;gap:10px;margin-bottom:10px}
+.ptext{background:var(--paper);border:2px solid var(--ink);border-radius:var(--r);padding:8px 10px 8px 34px;position:relative;line-height:1.6}
+.ptext>i{position:absolute;left:7px;top:7px;font-style:normal;font-weight:700;background:var(--teal);color:#fff;width:20px;height:20px;border-radius:2px;text-align:center;font-size:13px;line-height:20px;user-select:none}
+.n{font-size:11px;font-weight:700;color:var(--coral);vertical-align:super;margin-right:2px;user-select:none}
+.note{width:100%;height:100%;min-height:90px;resize:none;border:2px dashed var(--ink);border-radius:var(--r);background:#fff7cf;padding:6px 8px;font-size:13px;line-height:1.35}
+.m-y{background:#ffe566}.m-p{background:#ffb3c7}.m-g{background:#a8e6b0}.m-b{font-weight:700}.m-u{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:2px}
+.qbox{background:var(--paper);border:2px solid var(--ink);border-radius:var(--r);padding:8px 10px;margin-bottom:9px}
+.qbox h3{font-size:13px;background:var(--ink);color:#fff;display:inline-block;padding:0 8px;border-radius:2px;margin-bottom:5px}
+.qbox .ins{font-size:12px;color:var(--mute);margin-bottom:6px}
+.q{display:flex;gap:7px;align-items:flex-start;padding:4px 0;border-top:1px dotted #bbb;flex-wrap:wrap}
+.q:first-of-type{border-top:0}
+.q .no{font-weight:700;background:var(--coral);color:#fff;border-radius:2px;min-width:22px;height:22px;text-align:center;line-height:22px;font-size:13px;flex:none}
+.q .tx{flex:1;min-width:150px}
+.q select,.q input[type=text]{border:2px solid var(--ink);border-radius:var(--r);padding:2px 6px;background:#fff;max-width:100%}
+.q input[type=text]{width:130px}
+.opt{display:flex;gap:10px;flex-wrap:wrap;width:100%;padding-left:29px}
+.opt label{cursor:pointer;display:flex;gap:4px;align-items:flex-start}
+.mc label{width:100%}
+.heads{font-size:13px;columns:1;margin-bottom:4px}
+.heads div{padding:1px 0}.heads b{display:inline-block;width:24px;color:var(--coral)}
+.sub{margin-top:auto;padding:8px 12px;border-top:2px solid var(--ink);background:var(--paper);display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap}
+.sub small{color:var(--mute)}
+.lock input,.lock select,.lock textarea{pointer-events:none;opacity:.75}
+/* clip */
+#clipL{flex:1.7;padding:12px;display:flex;flex-direction:column;gap:8px;min-width:0}
+#clipR{flex:1;border-left:2px solid var(--ink);padding:12px;background:var(--paper);overflow:auto}
+video{width:100%;max-height:calc(100vh - 170px);background:#000;border:2px solid var(--ink);border-radius:var(--r);display:block}
+.ctabs{display:flex;gap:6px;flex-wrap:wrap}
+.ctab{border:2px solid var(--ink);border-radius:var(--r);background:#fff;padding:3px 12px;font-weight:600}
+.ctab.on{background:var(--teal);color:#fff}
+.ctab:disabled{opacity:.4;border-style:dashed;cursor:not-allowed}
+.ctab.ok::after{content:" ✓"}
+.todo{list-style:none;padding:0;margin:8px 0}
+.todo li{padding:5px 0 5px 24px;position:relative;border-bottom:1px dotted #bbb;font-size:14px}
+.todo li::before{content:"✎";position:absolute;left:2px;color:var(--coral)}
+.chk{display:flex;gap:8px;align-items:flex-start;background:var(--lav);border:2px solid var(--ink);border-radius:var(--r);padding:8px;margin:10px 0;font-weight:600}
+.chk input{margin-top:5px}
+.hint{font-size:13px;color:var(--mute)}
+/* para */
+.wrap{max-width:900px;margin:0 auto;width:100%}
+.pr{background:var(--paper);border:2px solid var(--ink);border-radius:var(--r);padding:7px 10px;margin-bottom:7px;display:grid;grid-template-columns:1fr 330px;gap:10px;align-items:center}
+.pr .sent{font-size:14px}
+.pr .sent mark{background:var(--sun);padding:0 3px;font-weight:700}
+.pr .where{font-size:12px;color:var(--mute)}
+.pr .where b{color:var(--coral)}
+.pr input{width:100%;border:2px solid var(--ink);border-radius:var(--r);padding:4px 8px;background:#fff}
+.ck{display:inline-flex;flex-direction:column;vertical-align:top;margin:0 4px 10px;max-width:100%}
+.ck u{align-self:flex-start;text-decoration-thickness:3px;text-decoration-color:var(--coral);text-underline-offset:3px;font-weight:700;background:#fff3cc}
+.ck input{margin-top:4px;border:2px solid var(--ink);border-radius:var(--r);padding:3px 7px;background:#fff;width:100%}
+.ck input.ok{background:#d9f3ec}.ck input.half{background:#fff3cc}.ck input.bad{background:#ffe0da}
+.ck .res{font-size:12px;max-width:280px;margin-top:2px;line-height:1.3}
+.pr .res{font-size:13px;margin-top:3px}
+.ok{color:var(--teal);font-weight:700}.bad{color:var(--coral);font-weight:700}
+.pr.right{background:#e6f7f2}.pr.wrong{background:#ffe9e5}.pr.half{background:#fff3cc}
+/* explain */
+#exL{width:150px;border-right:2px solid var(--ink);background:var(--paper);padding:10px;display:flex;flex-wrap:wrap;gap:6px;align-content:flex-start}
+.qn{width:40px;height:34px;border:2px solid var(--ink);border-radius:var(--r);background:#fff;font-weight:700}
+.qn.ok{background:#a8e6b0}.qn.no{background:#ffb3c7}.qn.on{outline:3px solid var(--ink);outline-offset:1px}
+#exR{flex:1;padding:14px}
+.card{background:var(--paper);border:2px solid var(--ink);border-radius:var(--r);padding:10px 12px;margin-bottom:9px}
+.card h4{font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--mute);margin-bottom:3px}
+.vi{color:#8a4b00}
+.tag{display:inline-block;border:2px solid var(--ink);border-radius:2px;padding:0 7px;font-size:12px;font-weight:700;background:var(--sun)}
+/* vocab */
+.vgrid{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.vc{background:var(--paper);border:2px solid var(--ink);border-radius:var(--r);box-shadow:var(--sh);overflow:hidden;display:flex;flex-direction:column}
+.vc .im{aspect-ratio:1/1;background:var(--lav);display:flex;align-items:center;justify-content:center;font-size:44px;font-weight:700;color:var(--ink);border-bottom:2px solid var(--ink);overflow:hidden}
+.vc .im img{width:100%;height:100%;object-fit:cover}
+.vc .tx{padding:5px 8px 7px}
+.vc b{display:block;font-size:14px;line-height:1.25}
+.vc span{font-size:13px;color:#8a4b00}
+.vc .im.haspr{aspect-ratio:auto;min-height:100%;align-items:stretch;font-size:12px;font-weight:400;background:#fff7cf}
+.pr-box{padding:6px;display:flex;flex-direction:column;gap:4px;line-height:1.3}
+.pr-t{font-size:11.5px;color:var(--ink)}
+.pr-f{font-size:11px;color:var(--coral);font-weight:700;word-break:break-all}
+/* score */
+#sc{background:var(--paper);border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);padding:20px 24px;max-width:480px;width:100%;margin:0 auto;border-radius:var(--r)}
+#sc h2{font-size:20px;text-align:center;margin-bottom:10px}
+#sc table{width:100%;border-collapse:collapse}
+#sc td{border:2px solid var(--ink);padding:8px 10px}
+#sc td:first-child{background:var(--lav);font-weight:700;width:40%}
+#sc td.big{font-size:22px;font-weight:700}
+/* modal */
+.mask{position:fixed;inset:0;background:rgba(35,33,43,.55);display:flex;align-items:center;justify-content:center;z-index:50;padding:14px}
+.modal{background:var(--paper);border:2px solid var(--ink);box-shadow:6px 6px 0 var(--ink);border-radius:var(--r);padding:16px 18px;max-width:420px;width:100%}
+.modal.wide{max-width:820px;max-height:90vh;overflow:auto}
+.modal .row{display:flex;gap:8px;justify-content:flex-end;margin-top:12px}
+.tr p{margin-bottom:8px}.tr p.v{color:#8a4b00;margin-bottom:14px}
+.tabm{display:none}
+@media(max-width:820px){
+ body{font-size:14px}
+ main{flex-direction:column}
+ #left,#right{flex:1;border:0}
+ .tabm{display:flex;gap:6px;padding:5px 10px;background:var(--paper);border-bottom:2px solid var(--ink)}
+ .prow{grid-template-columns:1fr}.note{min-height:60px}
+ #clipR{border-left:0;border-top:2px solid var(--ink)}
+ .pr{grid-template-columns:1fr}
+ .vgrid{grid-template-columns:repeat(2,1fr)}
+ #exL{width:auto;border-right:0;border-bottom:2px solid var(--ink)}
+ main.ex{flex-direction:column}
+ header h1 small{display:none}
+}
+</style>
+</head>
+<body>
+<header id="hd" hidden>
+  <h1>Enhancing the Taste of Our Food<small>IELTS Reading - Mr Thinh</small></h1>
+  <div id="steps"></div>
+  <span id="timer" hidden>30:00</span>
+  <span id="who"></span>
+  <button class="btn sm" id="reset">↺ Reset</button>
+</header>
+<main id="main"></main>
+<div id="clipstore" hidden>
+<video id="cv-a" preload="metadata"></video>
+<video id="cv-b" preload="metadata"></video>
+<video id="cv-c" preload="metadata"></video>
+<video id="cv-d" preload="metadata"></video>
+<video id="cv-e" preload="metadata"></video>
+<video id="cv-f" preload="metadata"></video>
+<video id="cv-m" preload="metadata"></video>
+</div>
+<div id="imgstore" hidden>
+<img id="is-a-savoury-flavour" alt="" src="img/01-a306fdac78.jpg">
+<img id="is-a-tasty" alt="" src="img/02-fd6f7179a7.jpg">
+<img id="is-a-potential-health-problems" alt="" src="img/03-ef9ec5d1d4.jpg">
+<img id="is-a-processed-food" alt="" src="img/04-13f0b2c7bf.jpg">
+<img id="is-a-be-aware-of" alt="" src="img/05-a35b649280.jpg">
+<img id="is-a-manufacturer" alt="" src="img/06-a64135ef84.jpg">
+<img id="is-a-advertise" alt="" src="img/07-8715e7e156.jpg">
+<img id="is-a-bland" alt="" src="img/08-ab3686c9e8.jpg">
+<img id="is-a-consumer" alt="" src="img/09-a6fe23574b.jpg">
+<img id="is-a-without-sacrificing-taste" alt="" src="img/10-0d88f65b19.jpg">
+<img id="is-b-stick-out-your-tongue" alt="" src="img/11-9cdf79e48a.jpg">
+<img id="is-b-tiny-bumps" alt="" src="img/12-41313b3cb7.jpg">
+<img id="is-b-taste-buds" alt="" src="img/13-c0bfc8e462.jpg">
+<img id="is-b-receptor" alt="" src="img/14-0ee31aab04.jpg">
+<img id="is-b-sour" alt="" src="img/15-476c2087d6.jpg">
+<img id="is-b-bitter" alt="" src="img/16-241f55367e.jpg">
+<img id="is-b-the-roof-of-the-mouth" alt="" src="img/17-af1c005a96.jpg">
+<img id="is-b-poisonous" alt="" src="img/18-2ea0a03cc3.jpg">
+<img id="is-c-natural-chemicals" alt="" src="img/19-8bf2319f6e.jpg">
+<img id="is-c-fit-into" alt="" src="img/20-e11f974e8b.jpg">
+<img id="is-c-trigger" alt="" src="img/21-ea366fc1f9.jpg">
+<img id="is-c-mimic" alt="" src="img/22-234d9f60c9.jpg">
+<img id="is-c-be-in-existence" alt="" src="img/23-bae7e8877b.jpg">
+<img id="is-c-a-common-ingredient" alt="" src="img/24-1ff0661e6b.jpg">
+<img id="is-c-disadvantage" alt="" src="img/25-77409d0822.jpg">
+<img id="is-c-aftertaste" alt="" src="img/26-b6f389d1b7.jpg">
+<img id="is-c-in-large-quantities" alt="" src="img/27-ab854c48a5.jpg">
+<img id="is-d-an-improvement-on" alt="" src="img/28-6d063d1407.jpg">
+<img id="is-d-artificial-sweetener" alt="" src="img/29-65ce18c932.jpg">
+<img id="is-d-taste-enhancer" alt="" src="img/30-dba0d29374.jpg">
+<img id="is-d-target" alt="" src="img/31-9b8f0295a2.jpg">
+<img id="is-d-be-sensitive-to" alt="" src="img/32-e2b16cf3e7.jpg">
+<img id="is-d-molecule" alt="" src="img/33-d7188e24f5.jpg">
+<img id="is-d-double" alt="" src="img/34-32638ff06b.jpg">
+<img id="is-d-substance" alt="" src="img/35-0cf02e5dba.jpg">
+<img id="is-d-have-the-potential-to" alt="" src="img/36-28ad3e550e.jpg">
+<img id="is-d-benefit" alt="" src="img/37-040ca84b65.jpg">
+<img id="is-e-advantage" alt="" src="img/38-31d59b473a.jpg">
+<img id="is-e-reverse" alt="" src="img/39-5f854df558.jpg">
+<img id="is-e-block" alt="" src="img/40-235fcbb18e.jpg">
+<img id="is-e-stimulate" alt="" src="img/41-a18dd1ceee.jpg">
+<img id="is-e-be-persuaded-to" alt="" src="img/42-cd3729d563.jpg">
+<img id="is-e-soy-protein" alt="" src="img/43-890217649a.jpg">
+<img id="is-f-the-marketplace" alt="" src="img/44-60f2f04eea.jpg">
+<img id="is-f-as-yet" alt="" src="img/45-70ae31a8c6.jpg">
+<img id="is-f-widely-used" alt="" src="img/46-4f51b212f8.jpg">
+<img id="is-f-a-significant-change" alt="" src="img/47-a5a3f67654.jpg">
+</div>
+
+<!-- ===== CLIP NHÚNG SẴN (base64) ===== -->
+<script type="text/plain" id="vd-a" data-src="tep/vd-a.mp4"></script>
+<script type="text/plain" id="vd-b" data-src="tep/vd-b.mp4"></script>
+<script type="text/plain" id="vd-c" data-src="tep/vd-c.mp4"></script>
+<script type="text/plain" id="vd-d" data-src="tep/vd-d.mp4"></script>
+<script type="text/plain" id="vd-e" data-src="tep/vd-e.mp4"></script>
+<script type="text/plain" id="vd-f" data-src="tep/vd-f.mp4"></script>
+<script type="text/plain" id="vd-m" data-src="tep/vd-m.mp4"></script>
+<script>
+/* ======================= DỮ LIỆU ======================= */
+var TEN_BAI = "Builder _ Reading : Enhancing the taste of our food";
+var SO_PHUT = 30;
+var PASSAGE = [
+ {k:"A", s:[
+  "What are your favourite foods?",
+  "Do you like pizza, hamburgers, roast pork, or sweet cakes and cookies?",
+  "Chances are that, whatever you like best, it has a strong taste and a salty, sweet or savoury flavour.",
+  "People generally like to eat tasty foods, and this can create potential health problems, especially with the consumption of fast or processed food.",
+  "Fast food traditionally contains a lot of salt or sugar, because this is a cheap way to make food taste good and it encourages people to buy more cookies, chips, and soft drinks, for example.",
+  "However, people are becoming increasingly aware of the dangers of an unhealthy diet, and the manufacturers of processed food know that sales will increase if they can advertise that their product has less salt or sugar.",
+  "They also know that if their product tastes bland or boring, no amount of health benefits will make it a popular choice with consumers, and they will lose money if their product is not popular.",
+  "However, a new technology is currently being developed that may allow fast food manufacturers to reduce salt and sugar without sacrificing taste."],
+  vi:"Món ăn yêu thích của bạn là gì? Bạn có thích pizza, hamburger, thịt lợn quay, hay bánh ngọt và bánh quy không? Nhiều khả năng là dù bạn thích món nào nhất, món đó cũng có vị đậm và hương vị mặn, ngọt hoặc mặn đậm đà. Mọi người thường thích ăn đồ ngon, và điều này có thể gây ra những vấn đề sức khỏe tiềm ẩn, nhất là khi ăn đồ ăn nhanh hoặc thực phẩm chế biến sẵn. Đồ ăn nhanh xưa nay chứa nhiều muối hoặc đường, vì đây là cách rẻ để làm đồ ăn ngon và nó khiến người ta mua nhiều bánh quy, khoai tây chiên và nước ngọt hơn, chẳng hạn. Tuy nhiên, mọi người ngày càng nhận thức được tác hại của chế độ ăn không lành mạnh, và các nhà sản xuất thực phẩm chế biến sẵn biết rằng doanh số sẽ tăng nếu họ có thể quảng cáo rằng sản phẩm của mình ít muối hoặc ít đường hơn. Họ cũng biết rằng nếu sản phẩm có vị nhạt nhẽo, chán ngắt thì lợi ích sức khỏe đến đâu cũng không khiến người tiêu dùng chọn mua, và họ sẽ mất tiền nếu sản phẩm không được ưa chuộng. Tuy nhiên, một công nghệ mới hiện đang được phát triển có thể giúp các nhà sản xuất đồ ăn nhanh giảm muối và đường mà không phải hy sinh hương vị."},
+ {k:"B", s:[
+  "If you stick out your tongue and look in the mirror, you will see that it is covered with tiny bumps.",
+  "These bumps are called taste buds and they are the receptors in our skin that allow us to taste different kinds of foods.",
+  "There are five different taste receptors, for sweet, salty, sour, bitter, and savoury flavours.",
+  "When we are born, we have a lot of these on the roof of our mouth as well as on our tongue, but as we get older, we lose taste buds, which is why older people find it harder to taste things.",
+  "Adults typically have about 10,000 taste buds, but older people may have as few as 5,000.",
+  "We have more receptors for bitter tastes than for any others; researchers think that this may be because these taste buds warn us if food is poisonous."],
+  vi:"Nếu bạn thè lưỡi ra và soi gương, bạn sẽ thấy lưỡi được phủ đầy những nốt nhỏ li ti. Những nốt này gọi là nụ vị giác, chúng là các thụ thể trên da giúp ta nếm được nhiều loại thức ăn khác nhau. Có năm loại thụ thể vị giác, cho vị ngọt, mặn, chua, đắng và vị mặn đậm đà (umami). Khi mới sinh, ta có rất nhiều nụ vị giác ở vòm miệng cũng như trên lưỡi, nhưng khi lớn lên ta mất dần nụ vị giác, đó là lý do người già khó nếm vị hơn. Người trưởng thành thường có khoảng 10.000 nụ vị giác, nhưng người già có thể chỉ còn 5.000. Ta có nhiều thụ thể cho vị đắng hơn bất kỳ vị nào khác; các nhà nghiên cứu cho rằng có thể vì những nụ vị giác này cảnh báo ta nếu thức ăn có độc."},
+ {k:"C", s:[
+  "The food that we eat contains natural chemicals that fit into the different shaped receptors on our tongues; for example, sweet foods trigger the sweet receptors.",
+  "The technology to mimic, or copy, these natural flavours with chemicals such as aspartame has been in existence for a long time, and aspartame is a common ingredient in many diet soft drinks and other diet products.",
+  "While aspartame allows us to experience a sweet taste without eating sugar, it also has disadvantages.",
+  "Firstly, many people do not like its bitter aftertaste, and secondly, some people say that it is bad for health if taken in large quantities."],
+  vi:"Thức ăn chúng ta ăn chứa các chất hóa học tự nhiên khớp vào những thụ thể có hình dạng khác nhau trên lưỡi; ví dụ, đồ ngọt kích hoạt thụ thể vị ngọt. Công nghệ bắt chước, hay sao chép, những hương vị tự nhiên này bằng các chất hóa học như aspartame đã có từ lâu, và aspartame là thành phần phổ biến trong nhiều loại nước ngọt ăn kiêng và sản phẩm ăn kiêng khác. Dù aspartame cho ta cảm nhận vị ngọt mà không cần ăn đường, nó cũng có nhược điểm. Thứ nhất, nhiều người không thích hậu vị đắng của nó, và thứ hai, một số người cho rằng nó có hại cho sức khỏe nếu dùng với lượng lớn."},
+ {k:"D", s:[
+  "However, a new technology is being developed that may be an improvement on artificial sweeteners and other chemicals.",
+  "Taste enhancers target the taste receptors on our tongues, and they make us more sensitive to sweet, sour, or salty tastes.",
+  "Just a few molecules of a taste enhancer could double the sweetness effect of a teaspoon of sugar, or the salty effect of a teaspoon of salt.",
+  "This means that instead of using artificial chemicals to make food tasty, food manufacturers could use half the quantity of the real substance and a tiny quantity of taste enhancer to make the food taste good.",
+  "This has the potential to save food manufacturers money by replacing large quantities of sugar and salt with tiny amounts of chemicals.",
+  "It could also benefit our health if we can eat food that tastes good and is low in sugar and salt."],
+  vi:"Tuy nhiên, một công nghệ mới đang được phát triển, có thể là một bước cải tiến so với chất tạo ngọt nhân tạo và các hóa chất khác. Chất tăng vị nhắm vào các thụ thể vị giác trên lưỡi và khiến ta nhạy cảm hơn với vị ngọt, chua hoặc mặn. Chỉ vài phân tử chất tăng vị có thể làm tăng gấp đôi độ ngọt của một thìa đường, hoặc độ mặn của một thìa muối. Điều này có nghĩa là thay vì dùng hóa chất nhân tạo để làm đồ ăn ngon, các nhà sản xuất có thể dùng một nửa lượng chất thật cùng một lượng rất nhỏ chất tăng vị để món ăn vẫn ngon. Việc này có tiềm năng giúp nhà sản xuất tiết kiệm tiền nhờ thay lượng lớn đường và muối bằng một lượng rất nhỏ hóa chất. Nó cũng có thể có lợi cho sức khỏe của chúng ta nếu ta được ăn đồ ngon mà ít đường, ít muối."},
+ {k:"E", s:[
+  "Taste enhancers have other advantages, too.",
+  "People generally do not like bitter tasting food, but reversing this technology so that the bitter taste receptors are blocked instead of stimulated may reduce the bitter taste of some healthy foods.",
+  "This means, for example, that people may be persuaded to eat more soy protein."],
+  vi:"Chất tăng vị còn có những ưu điểm khác. Mọi người thường không thích đồ ăn có vị đắng, nhưng nếu đảo ngược công nghệ này để chặn thụ thể vị đắng thay vì kích thích chúng, ta có thể giảm vị đắng của một số thực phẩm lành mạnh. Ví dụ, điều này có nghĩa là mọi người có thể được thuyết phục ăn nhiều đạm đậu nành hơn."},
+ {k:"F", s:[
+  "Taste enhancer technology is very new to the marketplace, and as yet it is not widely used, but it has the potential to make a significant change to the processed food industry and to improve the healthiness of many fast foods."],
+  vi:"Công nghệ chất tăng vị còn rất mới trên thị trường và cho đến nay vẫn chưa được dùng rộng rãi, nhưng nó có tiềm năng tạo ra thay đổi lớn cho ngành thực phẩm chế biến sẵn và giúp nhiều món ăn nhanh lành mạnh hơn."}
+];
+var TFNG = ["TRUE","FALSE","NOT GIVEN"];
+var Q = [
+ {t:"mc",a:"b",kt:"Trắc nghiệm: paraphrase (advertise → tell people)",
+  de:"Manufacturers know that their sales will improve",
+  opts:["a  if their food tastes bland or boring.","b  if they tell people they have reduced the sugar and salt.","c  if they tell people they have increased the sugar and salt."],
+  opts_vi:["a  nếu đồ ăn của họ nhạt nhẽo, chán ngắt.","b  nếu họ cho mọi người biết họ đã giảm đường và muối.","c  nếu họ cho mọi người biết họ đã tăng đường và muối."],
+  vi:"Các nhà sản xuất biết rằng doanh số của họ sẽ tăng", ans_vi:"b — nếu họ cho mọi người biết họ đã giảm đường và muối",
+  why:"Câu 6 đoạn A: “sales will increase if they can advertise that their product has less salt or sugar”. “advertise” = “tell people”, “less salt or sugar” = “reduced the sugar and salt”. Đáp án a ngược với câu 7 (nhạt nhẽo thì không ai mua). Đáp án c ngược hẳn ý bài."},
+ {t:"mc",a:"a",kt:"Trắc nghiệm: chi tiết (chemicals such as aspartame)",
+  de:"The artificial sweetener that manufacturers add to food is",
+  opts:["a  a chemical.","b  a diet product.","c  a natural flavour."],
+  opts_vi:["a  một chất hóa học.","b  một sản phẩm ăn kiêng.","c  một hương vị tự nhiên."],
+  vi:"Chất tạo ngọt nhân tạo mà nhà sản xuất cho vào đồ ăn là", ans_vi:"a — một chất hóa học",
+  why:"Câu 2 đoạn C: “mimic … these natural flavours with chemicals such as aspartame”. Aspartame là một chất hóa học. b là bẫy: aspartame là thành phần CỦA sản phẩm ăn kiêng (an ingredient in diet products), không phải sản phẩm ăn kiêng. c là bẫy: aspartame BẮT CHƯỚC hương vị tự nhiên chứ không phải hương vị tự nhiên."},
+ {t:"mc",a:"c",kt:"Trắc nghiệm: paraphrase (tiny → very small)",
+  de:"Instead of using artificial chemicals to make food taste better, manufacturers could",
+  opts:["a  add double the quantity of taste enhancer.","b  add half the quantity of taste enhancer.","c  add a very small quantity of taste enhancer."],
+  opts_vi:["a  cho gấp đôi lượng chất tăng vị.","b  cho một nửa lượng chất tăng vị.","c  cho một lượng rất nhỏ chất tăng vị."],
+  vi:"Thay vì dùng hóa chất nhân tạo để đồ ăn ngon hơn, nhà sản xuất có thể", ans_vi:"c — cho một lượng rất nhỏ chất tăng vị",
+  why:"Câu 4 đoạn D: “use half the quantity of the real substance and a tiny quantity of taste enhancer”. “half” đi với chất thật (đường, muối), còn chất tăng vị là “a tiny quantity” = “a very small quantity”. b là bẫy ghép nhầm “half” vào chất tăng vị. a là bẫy lấy chữ “double” ở câu 3."},
+ {t:"mc",a:"a",kt:"Trắc nghiệm: paraphrase (other advantages → another benefit)",
+  de:"Another benefit of taste enhancers is",
+  opts:["a  people will enjoy bitter tasting healthy food.","b  people will eat more unhealthy food.","c  people will reverse their eating habits."],
+  opts_vi:["a  mọi người sẽ thích ăn những đồ ăn lành mạnh có vị đắng.","b  mọi người sẽ ăn nhiều đồ ăn không lành mạnh hơn.","c  mọi người sẽ thay đổi ngược lại thói quen ăn uống."],
+  vi:"Một lợi ích khác của chất tăng vị là", ans_vi:"a — mọi người sẽ thích ăn những đồ ăn lành mạnh có vị đắng",
+  why:"Đoạn E: chặn thụ thể vị đắng “may reduce the bitter taste of some healthy foods”, nên người ta có thể ăn nhiều đậu nành hơn. Đồ lành mạnh bớt đắng thì dễ ăn hơn. b ngược ý bài. c là bẫy chữ “reversing”: bài nói đảo ngược CÔNG NGHỆ, không phải thói quen ăn uống."},
+ {t:"mc",a:"b",kt:"Trắc nghiệm: paraphrase (processed food industry → industrially produced food)",
+  de:"Taste enhancers have the potential to",
+  opts:["a  make people stop eating so much processed food.","b  make healthy changes to industrially produced food.","c  make all the food we eat healthier and better for us."],
+  opts_vi:["a  khiến mọi người ngừng ăn quá nhiều thực phẩm chế biến sẵn.","b  tạo thay đổi lành mạnh cho thực phẩm sản xuất công nghiệp.","c  làm mọi thứ ta ăn đều lành mạnh và tốt hơn."],
+  vi:"Chất tăng vị có tiềm năng", ans_vi:"b — tạo thay đổi lành mạnh cho thực phẩm sản xuất công nghiệp",
+  why:"Đoạn F: “make a significant change to the processed food industry and to improve the healthiness of many fast foods”. b paraphrase đúng ý này. a sai: bài không nói người ta ăn ít đi. c sai vì “all the food” quá rộng, bài chỉ nói “many fast foods”."},
+ {t:"fill",a:[["mouth"],["tongue"]],kt:"Điền từ: tìm cụm “when we are born” (2 chỗ trống)",
+  de:"When we are born, we have taste buds on the roof of our ____ and on our ____.",
+  vi:"Khi mới sinh, ta có nụ vị giác ở vòm ____ và trên ____.", ans_vi:"mouth / tongue — miệng / lưỡi",
+  why:"Câu 4 đoạn B: “When we are born, we have a lot of these on the roof of our mouth as well as on our tongue”. “as well as” = “and”. Phải đúng cả hai chỗ trống mới được điểm câu 6."},
+ {t:"fill",a:[["poisonous"]],kt:"Điền từ: paraphrase (warn us → tell us)",
+  de:"Researchers believe that one of the functions of the bitter taste buds is to tell us if food is ____.",
+  vi:"Các nhà nghiên cứu cho rằng một chức năng của nụ vị giác vị đắng là báo cho ta biết thức ăn có ____ hay không.", ans_vi:"poisonous — có độc",
+  why:"Câu 6 đoạn B: “researchers think that this may be because these taste buds warn us if food is poisonous”. “think” = “believe”, “warn us” = “tell us”."},
+ {t:"fill",a:[["few molecules"]],kt:"Điền từ: paraphrase (double → twice as)",
+  de:"A teaspoon of sugar could taste twice as sweet if a ____ of taste enhancer is added.",
+  vi:"Một thìa đường có thể ngọt gấp đôi nếu thêm ____ chất tăng vị.", ans_vi:"few molecules — vài phân tử",
+  why:"Câu 3 đoạn D: “Just a few molecules of a taste enhancer could double the sweetness effect of a teaspoon of sugar”. Đề đã có sẵn “a” trước chỗ trống, nên chỉ điền “few molecules” (2 từ). “double the sweetness” = “taste twice as sweet”."},
+ {t:"fill",a:[["food manufacturers"]],kt:"Điền từ: đọc kỹ ai được lợi",
+  de:"Replacing some of the salt and sugar with small amounts of chemicals could save money for ____.",
+  vi:"Thay một phần muối và đường bằng một lượng nhỏ hóa chất có thể giúp ____ tiết kiệm tiền.", ans_vi:"food manufacturers — các nhà sản xuất thực phẩm",
+  why:"Câu 5 đoạn D: “This has the potential to save food manufacturers money by replacing large quantities of sugar and salt with tiny amounts of chemicals”. Người tiết kiệm tiền là “food manufacturers”."},
+ {t:"tfng",a:"FALSE",kt:"T/F/NG: ý trái ngược",
+  de:"Consumers are happy to buy healthy food even if it tastes bland or boring.",
+  vi:"Người tiêu dùng vẫn sẵn lòng mua đồ ăn lành mạnh dù nó nhạt nhẽo, chán ngắt.", ans_vi:"FALSE — trái với bài",
+  why:"Câu 7 đoạn A: nếu sản phẩm nhạt nhẽo thì “no amount of health benefits will make it a popular choice with consumers”. Lợi ích sức khỏe đến đâu cũng không làm người mua thích, trái với đề, nên FALSE."},
+ {t:"tfng",a:"TRUE",kt:"T/F/NG: paraphrase (different kinds → many flavours)",
+  de:"Taste buds enable the body to taste foods of many flavours.",
+  vi:"Nụ vị giác giúp cơ thể nếm được thức ăn của nhiều vị khác nhau.", ans_vi:"TRUE — khớp với bài",
+  why:"Câu 2 đoạn B: taste buds “allow us to taste different kinds of foods”, và câu 3 kể năm vị. “allow” = “enable”, “different kinds” ≈ “many flavours”."},
+ {t:"tfng",a:"TRUE",kt:"T/F/NG: suy ra từ so sánh",
+  de:"Younger people can taste more flavours than older people.",
+  vi:"Người trẻ nếm được nhiều vị hơn người già.", ans_vi:"TRUE — khớp với bài",
+  why:"Câu 4 đoạn B: càng lớn tuổi ta càng mất nụ vị giác, “which is why older people find it harder to taste things”. Câu 5: người lớn có khoảng 10.000 nụ, người già chỉ còn 5.000. Vậy người trẻ nếm vị tốt hơn người già."},
+ {t:"tfng",a:"FALSE",kt:"T/F/NG: ý trái ngược (more ≠ uncommon)",
+  de:"Bitter taste buds are more uncommon than other taste buds.",
+  vi:"Nụ vị giác vị đắng hiếm hơn các nụ vị giác khác.", ans_vi:"FALSE — trái với bài",
+  why:"Câu 6 đoạn B: “We have more receptors for bitter tastes than for any others”. Nụ vị đắng NHIỀU nhất, đề nói “more uncommon” (hiếm hơn) là ngược lại, nên FALSE."},
+ {t:"tfng",a:"NOT GIVEN",kt:"T/F/NG: chi tiết lạ không có trong bài",
+  de:"Aspartame is a chemical produced in large quantities in the USA.",
+  vi:"Aspartame là một chất hóa học được sản xuất với số lượng lớn ở Mỹ.", ans_vi:"NOT GIVEN — bài không nói",
+  why:"Đoạn C có nói aspartame là chất hóa học và có cụm “in large quantities”, nhưng cụm này nói về việc DÙNG nhiều thì có hại. Bài không hề nhắc nơi sản xuất hay nước Mỹ. Thấy chữ giống bài nhưng thông tin mới (USA) thì nghĩ ngay NOT GIVEN."},
+ {t:"tfng",a:"NOT GIVEN",kt:"T/F/NG: chi tiết lạ không có trong bài",
+  de:"Artificial sweeteners and other chemicals cause tooth decay.",
+  vi:"Chất tạo ngọt nhân tạo và các hóa chất khác gây sâu răng.", ans_vi:"NOT GIVEN — bài không nói",
+  why:"Bài chỉ nói hai nhược điểm của aspartame: hậu vị đắng và có thể có hại nếu dùng nhiều (đoạn C). Bài không nhắc gì đến răng hay sâu răng, nên NOT GIVEN."},
+ {t:"tfng",a:"TRUE",kt:"T/F/NG: paraphrase (improvement on → better than)",
+  de:"Taste enhancers may be better for our health than aspartame.",
+  vi:"Chất tăng vị có thể tốt cho sức khỏe hơn aspartame.", ans_vi:"TRUE — khớp với bài",
+  why:"Câu 1 đoạn D: chất tăng vị “may be an improvement on artificial sweeteners” (aspartame là một chất tạo ngọt nhân tạo). Câu 6 đoạn D: “It could also benefit our health”. Trong khi đó đoạn C nói aspartame có thể có hại nếu dùng nhiều. Ghép lại: có thể tốt cho sức khỏe hơn aspartame."},
+ {t:"tfng",a:"TRUE",kt:"T/F/NG: chữ nối ví dụ (for example)",
+  de:"Soy protein is an example of a bitter tasting food.",
+  vi:"Đạm đậu nành là một ví dụ về thực phẩm có vị đắng.", ans_vi:"TRUE — khớp với bài",
+  why:"Đoạn E: chặn thụ thể vị đắng giúp giảm vị đắng của một số thực phẩm lành mạnh. “This means, for example, that people may be persuaded to eat more soy protein.” Chữ “for example” cho thấy đạm đậu nành là ví dụ cho đồ lành mạnh có vị đắng."},
+ {t:"mc",a:"d",kt:"Ý chính cả bài: tránh đáp án quá chắc chắn",
+  de:"The writer’s main idea is:",
+  opts:["a  We should not eat so much salt and sugar, especially in fast food.","b  Taste enhancers will reduce the amount of salt and sugar in our diet.","c  The fast food industry prefers to manufacture healthy food.","d  It is possible that taste enhancers may improve our diet."],
+  opts_vi:["a  Chúng ta không nên ăn quá nhiều muối và đường, nhất là trong đồ ăn nhanh.","b  Chất tăng vị sẽ giảm lượng muối và đường trong chế độ ăn của ta.","c  Ngành đồ ăn nhanh thích sản xuất đồ ăn lành mạnh hơn.","d  Có khả năng chất tăng vị sẽ cải thiện chế độ ăn của chúng ta."],
+  vi:"Ý chính của tác giả là:", ans_vi:"d — Có khả năng chất tăng vị sẽ cải thiện chế độ ăn của chúng ta",
+  why:"Cả bài đi từ vấn đề (đoạn A) đến cách cũ (C), cách mới là chất tăng vị (D, E) và kết luận (F): công nghệ còn mới, chưa dùng rộng rãi, nhưng “has the potential to … improve the healthiness of many fast foods”. Tác giả dùng “may”, “could”, “potential” nên d (“It is possible… may”) đúng giọng. b sai vì “will” quá chắc chắn. a chỉ là ý đoạn A. c không có trong bài."}
+];
+Q.forEach(function(q,i){q.n=i+1;});
+var GROUPS = [
+ {from:0,to:4,title:"Questions 1–5",ins:"Choose the correct letter, a, b or c."},
+ {from:5,to:8,title:"Questions 6–9",ins:"Complete the sentences below. Choose NO MORE THAN TWO WORDS from the passage for each answer."},
+ {from:9,to:16,title:"Questions 10–17",ins:"Do the following statements agree with the information given in the passage? Write TRUE, FALSE or NOT GIVEN."},
+ {from:17,to:17,title:"Question 18",ins:"Choose the correct letter, a, b, c or d."}
+];
+var PARA = [
+ {qn:1,lb:"Câu 1 - đáp án b",s:"Manufacturers know that their sales will improve if they tell people they have reduced the sugar and salt.",ch:[
+   {c:"sales will improve",n:3,a:"sales will increase"},
+   {c:"tell people",n:1,a:"advertise"},
+   {c:"reduced the sugar and salt",n:4,a:"less salt or sugar"}]},
+ {qn:2,lb:"Câu 2 - đáp án a",s:"The artificial sweetener that manufacturers add to food is a chemical.",ch:[
+   {c:"a chemical",n:4,a:"chemicals such as aspartame"}]},
+ {qn:3,lb:"Câu 3 - đáp án c",s:"Instead of using artificial chemicals to make food taste better, manufacturers could add a very small quantity of taste enhancer.",ch:[
+   {c:"make food taste better",n:3,a:"make food tasty"},
+   {c:"a very small quantity",n:3,a:"a tiny quantity"}]},
+ {qn:4,lb:"Câu 4 - đáp án a",s:"Another benefit of taste enhancers is people will enjoy bitter tasting healthy food.",ch:[
+   {c:"Another benefit",n:2,a:"other advantages"},
+   {c:"enjoy bitter tasting healthy food",n:8,a:"reduce the bitter taste of some healthy foods",note:"đồ lành mạnh bớt đắng thì người ta dễ ăn hơn"}]},
+ {qn:5,lb:"Câu 5 - đáp án b",s:"Taste enhancers have the potential to make healthy changes to industrially produced food.",ch:[
+   {c:"make healthy changes",n:3,a:"improve the healthiness"},
+   {c:"industrially produced food",n:4,a:"the processed food industry"}]},
+ {qn:7,lb:"Câu 7",s:"Researchers believe that one of the functions of the bitter taste buds is to tell us if food is ____.",ch:[
+   {c:"believe",n:1,a:"think"},
+   {c:"tell us",n:2,a:"warn us"}]},
+ {qn:8,lb:"Câu 8",s:"A teaspoon of sugar could taste twice as sweet if a ____ of taste enhancer is added.",ch:[
+   {c:"taste twice as sweet",n:4,a:"double the sweetness effect"}]},
+ {qn:9,lb:"Câu 9",s:"Replacing some of the salt and sugar with small amounts of chemicals could save money for ____.",ch:[
+   {c:"small amounts",n:2,a:"tiny amounts"}]},
+ {qn:10,lb:"Câu 10",s:"Consumers are happy to buy healthy food even if it tastes bland or boring.",ch:[
+   {c:"are happy to buy healthy food",n:11,a:"no amount of health benefits will make it a popular choice",note:"ý trái ngược: không ai mua đồ nhạt dù tốt cho sức khỏe"}]},
+ {qn:12,lb:"Câu 12",s:"Younger people can taste more flavours than older people.",ch:[
+   {c:"older people",n:7,a:"older people find it harder to taste things"}]},
+ {qn:13,lb:"Câu 13",s:"Bitter taste buds are more uncommon than other taste buds.",ch:[
+   {c:"more uncommon",n:9,a:"more receptors for bitter tastes than for any others",note:"ý trái ngược: nhiều nhất ≠ hiếm hơn"}]},
+ {qn:16,lb:"Câu 16",s:"Taste enhancers may be better for our health than aspartame.",ch:[
+   {c:"may be better",n:5,a:"may be an improvement on"},
+   {c:"for our health",n:3,a:"benefit our health"}]},
+ {qn:17,lb:"Câu 17",s:"Soy protein is an example of a bitter tasting food.",ch:[
+   {c:"is an example of",n:2,a:"for example"}]},
+ {qn:18,lb:"Câu 18 - đáp án d",s:"It is possible that taste enhancers may improve our diet.",ch:[
+   {c:"improve our diet",n:7,a:"improve the healthiness of many fast foods"}]}
+];
+var PF = [];
+PARA.forEach(function(g){g.ch.forEach(function(k){k.g=g;k.i=PF.length;PF.push(k);});});
+var VOC = {
+ A:[["savoury flavour","","vị mặn, đậm đà","a happy steaming bowl of rich savoury meat broth character with herbs and a little salt shaker friend, cute 3D cartoon illustration, soft clay-like render, big expressive eyes, warm cream background, soft shadow, centered single subject, square 1:1, no text, no letters"],["tasty","adj","ngon, đậm vị","a smiling pizza slice character licking its lips, with sparkles of deliciousness around it, cute 3D cartoon illustration, soft clay-like render, big expressive eyes, warm cream background, soft shadow, centered single subject, square 1:1, no text, no letters"],["potential health problems","","vấn đề sức khỏe tiềm ẩn","a cheeseburger character next to a small worried heart character, a faint yellow warning triangle floating above them, cute 3D cartoon illustration, soft clay-like render, big expressive eyes, warm cream background, soft shadow, centered single subject, square 1:1, no text, no letters"],["processed food","","thực phẩm chế biến sẵn","a little factory conveyor belt carrying cute packaged snacks, chip bags and canned food with faces, cute 3D cartoon illustration, soft clay-like render, big expressive eyes, warm cream background, soft shadow, centered single subject, square 1:1, no text, no letters"],["be aware of","","nhận thức được","a character with a glowing light bulb above its head, carefully looking at a sugar cube with a small warning triangle, cute 3D cartoon illustration, soft clay-like render, big expressive eyes, warm cream background, soft shadow, centered single subject, square 1:1, no text, no letters"],["manufacturer","n","nhà sản xuất","a cheerful factory owner character in a hard hat standing proudly in front of a small food factory, cute 3D cartoon illustration, soft clay-like render, big expressive eyes, warm cream background, soft shadow, centered single subject, square 1:1, no text, no letters"],["advertise","v","quảng cáo","a character shouting happily into a megaphone next to a billboard showing a sugar cube icon crossed out with a red line, cute 3D cartoon illustration, soft clay-like render, big expressive eyes, warm cream background, soft shadow, centered single subject, square 1:1, no text, no letters"],["bland","adj","nhạt nhẽo","a plain boiled potato character with a bored, sleepy face, dull grey colours, no seasoning, cute 3D cartoon illustration, soft clay-like render, big expressive eyes, warm cream background, soft shadow, centered single subject, square 1:1, no text, no letters"],["consumer","n","người tiêu dùng","a shopper character pushing a shopping cart full of snacks down a supermarket aisle, cute 3D cartoon illustration, soft clay-like render, big expressive eyes, warm cream background, soft shadow, centered single subject, square 1:1, no text, no letters"],["without sacrificing taste","","mà không hy sinh hương vị","a happy cookie character pushing away a salt shaker and sugar bag, still surrounded by hearts and sparkles of deliciousness, cute 3D cartoon illustration, soft clay-like render, big expressive eyes, warm cream background, soft shadow, centered single subject, square 1:1, no text, no letters"]],
+ B:[["stick out your tongue","","thè lưỡi","a cute child character sticking out their tongue while looking into a round mirror, cute 3D cartoon illustration, soft clay-like render, big expressive eyes, warm cream background, soft shadow, centered single subject, square 1:1, no text, no letters"],["tiny bumps","","những nốt nhỏ","a magnifying glass over a pink tongue surface covered with many tiny round bumps, cute 3D cartoon illustration, soft clay-like render, big expressive eyes, warm cream background, soft shadow, centered single subject, square 1:1, no text, no letters"],["taste buds","","nụ vị giác","a group of tiny cute bud characters sitting on a pink tongue like little flowers, cute 3D cartoon illustration, soft clay-like render, big expressive eyes, warm cream background, soft shadow, centered single subject, square 1:1, no text, no letters"],["receptor","n","thụ thể (bộ phận nhận)","a small round receptor character with a satellite-dish head catching a falling sugar crystal, cute 3D cartoon illustration, soft clay-like render, big expressive eyes, warm cream background, soft shadow, centered single subject, square 1:1, no text, no letters"],["sour","adj","chua","a lemon character with an extremely sour puckered face, cute 3D cartoon illustration, soft clay-like render, big expressive eyes, warm cream background, soft shadow, centered single subject, square 1:1, no text, no letters"],["bitter","adj","đắng","a cup of black coffee character and a bitter melon character both grimacing, cute 3D cartoon illustration, soft clay-like render, big expressive eyes, warm cream background, soft shadow, centered single subject, square 1:1, no text, no letters"],["the roof of the mouth","","vòm miệng","a simple cartoon side view of an open mouth with a curved arrow pointing to the upper palate, cute 3D cartoon illustration, soft clay-like render, big expressive eyes, warm cream background, soft shadow, centered single subject, square 1:1, no text, no letters"],["poisonous","adj","có độc","a purple spotted mushroom with a green toxic glow and a small skull icon, a character backing away nervously, cute 3D cartoon illustration, soft clay-like render, big expressive eyes, warm cream background, soft shadow, centered single subject, square 1:1, no text, no letters"]],
+ C:[["natural chemicals","","chất hóa học tự nhiên","a fresh strawberry and a red apple with tiny glowing molecule bubbles floating out of them, cute 3D cartoon illustration, soft clay-like render, big expressive eyes, warm cream background, soft shadow, centered single subject, square 1:1, no text, no letters"],["fit into","","khớp vào","a candy-shaped puzzle piece fitting perfectly into a matching slot on a pink tongue, cute 3D cartoon illustration, soft clay-like render, big expressive eyes, warm cream background, soft shadow, centered single subject, square 1:1, no text, no letters"],["trigger","v","kích hoạt","a candy character pressing a big red button that makes a tongue light up, cute 3D cartoon illustration, soft clay-like render, big expressive eyes, warm cream background, soft shadow, centered single subject, square 1:1, no text, no letters"],["mimic","v","bắt chước","a parrot wearing a strawberry costume, copying a real strawberry standing next to it, cute 3D cartoon illustration, soft clay-like render, big expressive eyes, warm cream background, soft shadow, centered single subject, square 1:1, no text, no letters"],["be in existence","","đã có, tồn tại","an old vintage soda can character with a long white beard and a walking stick, cute 3D cartoon illustration, soft clay-like render, big expressive eyes, warm cream background, soft shadow, centered single subject, square 1:1, no text, no letters"],["a common ingredient","","thành phần phổ biến","a small white sweetener powder character appearing inside a row of diet soda cans and diet snacks, cute 3D cartoon illustration, soft clay-like render, big expressive eyes, warm cream background, soft shadow, centered single subject, square 1:1, no text, no letters"],["disadvantage","n","nhược điểm","a sweetener packet character under a small black rain cloud, giving a thumbs down, cute 3D cartoon illustration, soft clay-like render, big expressive eyes, warm cream background, soft shadow, centered single subject, square 1:1, no text, no letters"],["aftertaste","n","hậu vị","a character sipping a diet soda then making a face as a wavy green bitter trail lingers on its tongue, cute 3D cartoon illustration, soft clay-like render, big expressive eyes, warm cream background, soft shadow, centered single subject, square 1:1, no text, no letters"],["in large quantities","","với lượng lớn","a huge mountain of sweetener packets towering over a tiny surprised character, cute 3D cartoon illustration, soft clay-like render, big expressive eyes, warm cream background, soft shadow, centered single subject, square 1:1, no text, no letters"]],
+ D:[["an improvement on","","một cải tiến so với","an old rusty bicycle next to a shiny new bicycle with a green upward arrow between them, cute 3D cartoon illustration, soft clay-like render, big expressive eyes, warm cream background, soft shadow, centered single subject, square 1:1, no text, no letters"],["artificial sweetener","","chất tạo ngọt nhân tạo","a small packet of artificial sweetener character standing beside a bubbling lab flask, cute 3D cartoon illustration, soft clay-like render, big expressive eyes, warm cream background, soft shadow, centered single subject, square 1:1, no text, no letters"],["taste enhancer","","chất tăng vị","a tiny glowing droplet superhero character making a sugar cube shine twice as bright, cute 3D cartoon illustration, soft clay-like render, big expressive eyes, warm cream background, soft shadow, centered single subject, square 1:1, no text, no letters"],["target","v","nhắm vào","a dart hitting the bullseye of a target painted on a pink tongue, cute 3D cartoon illustration, soft clay-like render, big expressive eyes, warm cream background, soft shadow, centered single subject, square 1:1, no text, no letters"],["be sensitive to","","nhạy cảm với","a tongue character with big alert eyes jumping in surprise at a single tiny grain of sugar, cute 3D cartoon illustration, soft clay-like render, big expressive eyes, warm cream background, soft shadow, centered single subject, square 1:1, no text, no letters"],["molecule","n","phân tử","a cute ball-and-stick molecule character with colourful atoms, cute 3D cartoon illustration, soft clay-like render, big expressive eyes, warm cream background, soft shadow, centered single subject, square 1:1, no text, no letters"],["double","v","tăng gấp đôi","one sugar cube on the left and two identical glowing sugar cubes on the right, a green arrow between them, cute 3D cartoon illustration, soft clay-like render, big expressive eyes, warm cream background, soft shadow, centered single subject, square 1:1, no text, no letters"],["substance","n","chất","two glass jars filled with white granules, one with a sugar cube icon and one with a salt shaker icon, cute 3D cartoon illustration, soft clay-like render, big expressive eyes, warm cream background, soft shadow, centered single subject, square 1:1, no text, no letters"],["have the potential to","","có tiềm năng","a tiny seedling in a pot casting the shadow of a big tall tree on the wall behind it, cute 3D cartoon illustration, soft clay-like render, big expressive eyes, warm cream background, soft shadow, centered single subject, square 1:1, no text, no letters"],["benefit","v","có lợi cho","a smiling healthy heart character glowing warmly and receiving a gift box, cute 3D cartoon illustration, soft clay-like render, big expressive eyes, warm cream background, soft shadow, centered single subject, square 1:1, no text, no letters"]],
+ E:[["advantage","n","ưu điểm","a character standing on a winner's podium with a gold star, giving a thumbs up, cute 3D cartoon illustration, soft clay-like render, big expressive eyes, warm cream background, soft shadow, centered single subject, square 1:1, no text, no letters"],["reverse","v","đảo ngược","a road sign with a big U-turn arrow and a small car turning around, cute 3D cartoon illustration, soft clay-like render, big expressive eyes, warm cream background, soft shadow, centered single subject, square 1:1, no text, no letters"],["block","v","chặn","a shield character bravely blocking flying bitter green arrows, cute 3D cartoon illustration, soft clay-like render, big expressive eyes, warm cream background, soft shadow, centered single subject, square 1:1, no text, no letters"],["stimulate","v","kích thích","a small lightning spark waking up a sleepy tongue character, cute 3D cartoon illustration, soft clay-like render, big expressive eyes, warm cream background, soft shadow, centered single subject, square 1:1, no text, no letters"],["be persuaded to","","bị thuyết phục để","a friendly character gently convincing a hesitant child to taste a spoonful of tofu, cute 3D cartoon illustration, soft clay-like render, big expressive eyes, warm cream background, soft shadow, centered single subject, square 1:1, no text, no letters"],["soy protein","","đạm đậu nành","smiling soybean and tofu block characters flexing their muscles, cute 3D cartoon illustration, soft clay-like render, big expressive eyes, warm cream background, soft shadow, centered single subject, square 1:1, no text, no letters"]],
+ F:[["the marketplace","","thị trường","a busy colourful market with stalls full of products and shoppers, cute 3D cartoon illustration, soft clay-like render, big expressive eyes, warm cream background, soft shadow, centered single subject, square 1:1, no text, no letters"],["as yet","","cho đến nay","an hourglass still half full next to a progress bar that is not finished yet, cute 3D cartoon illustration, soft clay-like render, big expressive eyes, warm cream background, soft shadow, centered single subject, square 1:1, no text, no letters"],["widely used","","được dùng rộng rãi","the same small product box appearing in many different houses across a little town map, cute 3D cartoon illustration, soft clay-like render, big expressive eyes, warm cream background, soft shadow, centered single subject, square 1:1, no text, no letters"],["a significant change","","một thay đổi lớn","a caterpillar transforming into a bright butterfly, with a sparkle trail, cute 3D cartoon illustration, soft clay-like render, big expressive eyes, warm cream background, soft shadow, centered single subject, square 1:1, no text, no letters"]]
+};
+var CLIPS = [
+ {id:"a",lb:"Đoạn A",todo:["Khoanh chữ nối trong đoạn A (Chances are, because, However…) và nối mũi tên câu nào quay lại câu nào.","Hai câu hỏi mở đầu đóng vai trò gì? Ghi bên cạnh.","Gạch phần phụ, đóng khung lõi câu.","Ghi mạch đoạn A: vấn đề → lối ra. Viết ý chính đoạn A bằng một câu ngắn."]},
+ {id:"b",lb:"Đoạn B",todo:["Tìm chỗ đoạn B nối với đoạn A (đoạn A hứa gì mà đoạn B lùi lại giải thích?).","Nối mũi tên “These bumps” về câu 1. Khoanh số liệu 10,000 / 5,000.","Ghi mạch đoạn B và ý chính đoạn B."]},
+ {id:"c",lb:"Đoạn C",todo:["Vẽ cái cân ưu, nhược của aspartame trên phiếu.","Khoanh While, Firstly, secondly: mỗi chữ báo hiệu điều gì?","Ghi mạch đoạn C và ý chính đoạn C."]},
+ {id:"d",lb:"Đoạn D",todo:["Khoanh However ở đầu đoạn D: đổi hướng từ cái gì sang cái gì?","Nối mũi tên các chữ This, This, It về câu trước.","Đánh dấu hai lợi ích của chất tăng vị (tiết kiệm tiền, tốt cho sức khỏe).","Ghi mạch đoạn D và ý chính đoạn D."]},
+ {id:"e",lb:"Đoạn E",todo:["Khoanh “other advantages, too”: nối về lợi ích nào ở đoạn D?","Khoanh but và “This means, for example”.","Ghi mạch đoạn E và ý chính đoạn E."]},
+ {id:"f",lb:"Đoạn F",todo:["Khoanh as yet và but: phần nào là hạn chế, phần nào là tiềm năng?","Ghi ý chính đoạn F (kết luận cả bài).","Chép từ vựng đoạn E và F vào sổ."]},
+ {id:"m",lb:"Bản đồ cả bài",todo:["Vẽ bản đồ cả bài trên phiếu: A → B → C, A ↓ D → E → F, ghi chữ nối giữa các đoạn.","Liệt kê các chữ nối đã săn được trong bài."]}
+];
+var STEPS = ["1 Làm bài","2 Xem clip chữa","3 Paraphrase","4 Đáp án","5 Từ vựng","6 Bảng điểm"];
+
+/* ======================= TRẠNG THÁI ======================= */
+var S = null;
+function fresh(name){return {name:name,gv:/^\s*gv\s*$/i.test(name),step:1,max:1,ans:{},notes:{},marks:{},left:SO_PHUT*60,endAt:0,sub:false,res:null,clips:{},para:{},paraDone:false,paraPct:null,date:"",exi:0};}
+function save(){if(S&&window.luuTienDoMrThinh)luuTienDoMrThinh();}
+function $(id){return document.getElementById(id);}
+function esc(t){return String(t).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function ask(msg,ok,cb,hideCancel){
+  var m=document.createElement("div");m.className="mask";
+  m.innerHTML='<div class="modal"><p>'+msg+'</p><div class="row">'+(hideCancel?'':'<button class="btn sm" data-x="0">Huỷ</button>')+'<button class="btn go sm" data-x="1">'+ok+'</button></div></div>';
+  m.addEventListener("click",function(e){var x=e.target.getAttribute&&e.target.getAttribute("data-x");if(x===null||x===undefined)return;document.body.removeChild(m);if(x==="1"&&cb)cb();});
+  document.body.appendChild(m);
+}
+
+/* ======================= KHUNG ======================= */
+function renderLogin(){
+  storeVideos();
+  $("hd").hidden=true;
+  $("main").className="";
+  $("main").innerHTML='<div id="login"><h2>'+TEN_BAI+'</h2><p>IELTS Reading - '+Q.length+' câu - '+SO_PHUT+' phút</p><input id="nm" placeholder="Nhập họ tên của em" autocomplete="off"><button class="btn go" id="go">Bắt đầu</button></div>';
+  $("go").onclick=function(){
+    var v=$("nm").value.trim(); if(!v){$("nm").focus();return;}
+    S=fresh(v); save(); render();
+  };
+  $("nm").onkeydown=function(e){if(e.key==="Enter")$("go").click();};
+}
+function canGo(i){return S.gv||i<=S.max;}
+function renderHead(){
+  $("hd").hidden=false; $("who").textContent=S.gv?"GV (mở khoá)":S.name;
+  var h="";
+  STEPS.forEach(function(t,i){var n=i+1;h+='<button class="st'+(S.step===n?' on':(n<S.max?' done':''))+'" data-s="'+n+'"'+(canGo(n)?'':' disabled')+'>'+t+'</button>';});
+  $("steps").innerHTML=h;
+  Array.prototype.forEach.call($("steps").children,function(b){b.onclick=function(){S.step=+b.getAttribute("data-s");save();render();};});
+  $("timer").hidden=!(S.step===1&&!S.sub);
+}
+function storeVideos(){var st=$("clipstore");Array.prototype.forEach.call(document.querySelectorAll("#main video"),function(v){try{v.pause();}catch(e){}st.appendChild(v);});}
+function render(){
+  storeVideos();
+  if(!S){renderLogin();return;}
+  renderHead();
+  $("main").className="";$("main").style.flexDirection="";
+  if(S.step===1)rStep1(); else if(S.step===2)rStep2(); else if(S.step===3)rStep3(); else if(S.step===4)rStep4(); else if(S.step===5)rStep5(); else rStep6();
+}
+function advance(n){if(n>S.max)S.max=n;S.step=n;save();render();}
+
+/* ======================= BƯỚC 1: LÀM BÀI ======================= */
+var tickTimer=null;
+function fmt(s){var m=Math.floor(s/60),x=s%60;return (m<10?"0":"")+m+":"+(x<10?"0":"")+x;}
+function paraHTML(p){
+  var h="";p.s.forEach(function(t,i){h+='<span class="n">'+(i+1)+'</span>'+esc(t)+' ';});return h;
+}
+function optHTML(q,i){
+  return '<div class="opt mc">'+q.opts.map(function(o){return '<label><input type="radio" name="q'+i+'" data-q="'+i+'" value="'+o.charAt(0)+'">'+esc(o)+'</label>';}).join("")+'</div>';
+}
+function qHTML(){
+  var h='';
+  GROUPS.forEach(function(g){
+    h+='<div class="qbox"><h3>'+g.title+'</h3><div class="ins">'+g.ins+'</div>';
+    for(var i=g.from;i<=g.to;i++){var q=Q[i];
+      h+='<div class="q"><span class="no">'+q.n+'</span>';
+      if(q.t==="fill"){var b=0;h+='<span class="tx">'+esc(q.de).replace(/____/g,function(){return '<input type="text" data-q="'+i+'" data-b="'+(b++)+'" autocomplete="off" spellcheck="false">';})+'</span>';}
+      else if(q.t==="tfng"){h+='<span class="tx">'+esc(q.de)+'</span><div class="opt">'+TFNG.map(function(v){return '<label><input type="radio" name="q'+i+'" data-q="'+i+'" value="'+v+'">'+v+'</label>';}).join("")+'</div>';}
+      else {h+='<span class="tx">'+esc(q.de)+'</span>'+optHTML(q,i);}
+      h+='</div>';}
+    h+='</div>';
+  });
+  return h;
+}
+function daLam(v){if(Array.isArray(v))return v.some(function(x){return x&&String(x).trim();});return !!(v&&String(v).trim());}
+function hienTL(v){return Array.isArray(v)?v.map(function(x){return (x||"").trim()||"…";}).join(" / "):(v||"");}
+function rStep1(){
+  var m=$("main");
+  var h='<div class="tabm"><button class="btn sm" data-t="L">Bài đọc</button><button class="btn sm" data-t="R">Câu hỏi</button></div>';
+  h+='<section id="left"><div class="tools"><span>Công cụ:</span><button class="tb y" data-m="m-y" title="Highlight vàng">A</button><button class="tb p" data-m="m-p" title="Highlight hồng">A</button><button class="tb g" data-m="m-g" title="Highlight xanh">A</button><button class="tb" data-m="m-b" title="In đậm"><b>B</b></button><button class="tb" data-m="m-u" title="Gạch chân"><u>U</u></button><button class="tb" data-m="x" title="Xoá định dạng">✕</button><span>Bôi đen chữ rồi bấm công cụ.</span></div>';
+  h+='<div class="pane" style="flex:1"><div class="ptitle" style="padding:0 0 8px">'+TEN_BAI+'<small>Reading Passage</small></div>';
+  PASSAGE.forEach(function(p){
+    h+='<div class="prow"><div class="ptext" data-p="'+p.k+'"><i>'+p.k+'</i><div class="pt">'+(S.marks[p.k]||paraHTML(p))+'</div></div><textarea class="note" data-n="'+p.k+'" placeholder="Notes '+p.k+'">'+esc(S.notes[p.k]||"")+'</textarea></div>';
+  });
+  h+='</div></section><section id="right"><div class="pane '+(S.sub?'lock':'')+'" style="flex:1" id="qs">'+qHTML()+'</div><div class="sub"><small id="sinfo"></small><button class="btn go" id="nop">Nộp bài</button></div></section>';
+  m.innerHTML=h;
+  // khôi phục đáp án
+  Q.forEach(function(q,i){var v=S.ans[i];if(v===undefined||v==="")return;
+    if(q.t==="fill"){var arr=Array.isArray(v)?v:[v];Array.prototype.forEach.call(m.querySelectorAll('input[type=text][data-q="'+i+'"]'),function(el){el.value=arr[+el.getAttribute("data-b")]||"";});return;}
+    Array.prototype.forEach.call(m.querySelectorAll('input[type=radio][data-q="'+i+'"]'),function(r){if(r.value===v)r.checked=true;});});
+  m.addEventListener("input",onAns);m.addEventListener("change",onAns);
+  Array.prototype.forEach.call(m.querySelectorAll(".note"),function(t){t.oninput=function(){S.notes[t.getAttribute("data-n")]=t.value;save();};if(S.sub)t.readOnly=false;});
+  Array.prototype.forEach.call(m.querySelectorAll(".tb"),function(b){
+    b.onmousedown=function(e){e.preventDefault();};
+    b.ontouchstart=function(e){e.preventDefault();b.click();};
+    b.onclick=function(){markSel(b.getAttribute("data-m"));};});
+  Array.prototype.forEach.call(m.querySelectorAll(".tabm button"),function(b){b.onclick=function(){var L=b.getAttribute("data-t")==="L";$("left").style.display=L?"flex":"none";$("right").style.display=L?"none":"flex";};});
+  if(window.innerWidth<=820){$("right").style.display="none";}
+  $("nop").onclick=function(){
+    var left=Q.filter(function(q,i){return !daLam(S.ans[i]);}).length;
+    ask(left?('Còn <b>'+left+'</b> câu chưa làm. Nộp bài luôn?'):'Nộp bài? Nộp rồi sẽ không sửa được.','Nộp bài',nopBai);};
+  if(S.sub){$("nop").disabled=true;$("nop").textContent="Đã nộp";$("sinfo").textContent="Đã nộp bài. Sang bước 2 để xem clip chữa.";
+    var nx=document.createElement("button");nx.className="btn teal";nx.textContent="Tiếp: Xem clip →";nx.onclick=function(){advance(2);};$("nop").parentNode.appendChild(nx);}
+  else{updInfo();startTimer();}
+}
+function updInfo(){var d=Q.filter(function(q,i){return daLam(S.ans[i]);}).length;var e=$("sinfo");if(e)e.textContent="Đã làm "+d+"/"+Q.length+" câu";}
+function onAns(e){
+  var t=e.target,q=t.getAttribute&&t.getAttribute("data-q");if(q===null||q===undefined||S.sub)return;
+  var b=t.getAttribute("data-b");
+  if(b!==null){var arr=Array.isArray(S.ans[q])?S.ans[q]:[];arr[+b]=t.value.trim();S.ans[q]=arr;}
+  else S.ans[q]=t.value.trim();
+  save();updInfo();
+}
+function markSel(cls){
+  var sel=window.getSelection();if(!sel.rangeCount||sel.isCollapsed)return;
+  var r=sel.getRangeAt(0);
+  var host=r.commonAncestorContainer;host=host.nodeType===1?host:host.parentNode;
+  host=host.closest?host.closest(".pt"):null;if(!host)return;
+  if(cls==="x"){
+    Array.prototype.forEach.call(host.querySelectorAll("span[class^=m-]"),function(el){
+      if(sel.containsNode(el,true)){var f=document.createDocumentFragment();while(el.firstChild)f.appendChild(el.firstChild);el.parentNode.replaceChild(f,el);}});
+  } else {
+    var sp=document.createElement("span");sp.className=cls;
+    sp.appendChild(r.extractContents());r.insertNode(sp);
+  }
+  sel.removeAllRanges();host.normalize();
+  S.marks[host.parentNode.getAttribute("data-p")]=host.innerHTML;save();
+}
+function startTimer(){
+  clearInterval(tickTimer);
+  if(!S.endAt){S.endAt=Date.now()+S.left*1000;save();}
+  var tm=$("timer");
+  function tick(){
+    if(S.sub||S.step!==1){clearInterval(tickTimer);return;}
+    S.left=Math.max(0,Math.ceil((S.endAt-Date.now())/1000));
+    tm.textContent=fmt(S.left);tm.className=S.left<=300?"low":"";
+    if(S.left<=0){clearInterval(tickTimer);ask("Hết "+SO_PHUT+" phút. Bài của em sẽ được nộp.","Nộp bài",nopBai,true);}
+  }
+  tick();tickTimer=setInterval(tick,1000);
+}
+function chuan(s){return String(s||"").toLowerCase().replace(/[’'‘`.,]/g,"").replace(/\s+/g," ").trim();}
+function chamQ(q,i){
+  var v=S.ans[i];
+  if(q.t==="fill"){var arr=Array.isArray(v)?v:[v];
+    return q.a.every(function(ok,b){return ok.map(chuan).indexOf(chuan(arr[b]))>=0;});}
+  return chuan(v)===chuan(q.a);
+}
+function buildCau(){
+  return Q.map(function(q,i){
+    var lc=[],dang="khac";
+    if(q.t==="mc"){lc=q.opts.slice();dang="trac_nghiem";}
+    else if(q.t==="tfng"){lc=TFNG.slice();dang="dung_sai";}
+    else if(q.t==="fill"){dang="dien_tu";}
+    return {ma:"c"+(i+1),de:q.de,dang:dang,lua_chon:lc,dap_an_dung:q.t==="fill"?q.a.map(function(x){return x[0];}).join(" / "):String(q.a),em_tra_loi:hienTL(S.ans[i]),dung:chamQ(q,i),kien_thuc:q.kt};
+  });
+}
+function nopBai(){
+  clearInterval(tickTimer);
+  var cau=buildCau();var d=cau.filter(function(c){return c.dung;}).length;
+  S.sub=true;S.res={diem:d,cau:cau};S.date=new Date().toLocaleDateString("vi-VN");save();
+  if(window.guiKetQua)guiKetQua({ten_bai:TEN_BAI,diem:d,diem_toi_da:Q.length,cau:cau});
+  S.max=Math.max(S.max,2);S.step=2;save();render();
+}
+
+/* ======================= BƯỚC 2: CLIP ======================= */
+function clipOpen(i){return S.gv||i===0||(S.clips[CLIPS[i-1].id]&&S.clips[CLIPS[i-1].id].chk);}
+function napClip(vd){
+  if(vd.getAttribute("src"))return;
+  var id=vd.id.replace("cv-",""),el=document.getElementById("vd-"+id);if(!el)return;
+  var ext=el.getAttribute("data-src");
+  if(ext){vd.src=ext;return;}
+  var bin=atob(el.textContent.trim()),n=bin.length,u=new Uint8Array(n);
+  for(var i=0;i<n;i++)u[i]=bin.charCodeAt(i);
+  vd.src=URL.createObjectURL(new Blob([u],{type:"video/mp4"}));
+}
+function rStep2(){
+  storeVideos();
+  var cur=S.cur2||0;
+  if(!clipOpen(cur))cur=0;
+  var c=CLIPS[cur],st=S.clips[c.id]||{};
+  var h='<section id="clipL"><div class="ctabs">'+CLIPS.map(function(x,i){var s=S.clips[x.id]||{};return '<button class="ctab'+(i===cur?' on':'')+(s.chk?' ok':'')+'" data-i="'+i+'"'+(clipOpen(i)?'':' disabled')+'>'+x.lb+'</button>';}).join("")+'</div><div id="vslot"></div><div class="hint">Phiếu giấy để bên cạnh. Dừng clip bất cứ lúc nào để ghi.</div></section>';
+  h+='<aside id="clipR"><h3 style="font-size:17px">Check phiếu - '+c.lb+'</h3><ul class="todo">'+c.todo.map(function(t){return '<li>'+t+'</li>';}).join("")+'</ul><label class="chk"><input type="checkbox" id="ck" '+(st.chk?'checked':'')+((st.end||S.gv||st.chk)?'':' disabled')+'><span>Mình đã xem hết clip và check xong phiếu '+c.lb.toLowerCase()+'.</span></label><div id="cmsg" class="hint">'+((st.end||S.gv||st.chk)?'':'Xem hết clip để tick được ô trên.')+'</div><div style="margin-top:10px;text-align:right" id="cnx"></div></aside>';
+  $("main").innerHTML=h;
+  var vd=$("cv-"+c.id);napClip(vd);vd.controls=true;vd.setAttribute("playsinline","");$("vslot").appendChild(vd);vd.onended=function(){S.clips[c.id]=S.clips[c.id]||{};S.clips[c.id].end=true;save();$("ck").disabled=false;$("cmsg").textContent="";};
+  Array.prototype.forEach.call(document.querySelectorAll(".ctab"),function(b){b.onclick=function(){S.cur2=+b.getAttribute("data-i");rStep2();};});
+  $("ck").onchange=function(){S.clips[c.id]=S.clips[c.id]||{};S.clips[c.id].chk=$("ck").checked;save();rStep2();};
+  var all=CLIPS.every(function(x){return S.clips[x.id]&&S.clips[x.id].chk;});
+  var nx=document.createElement("button");nx.className="btn go";
+  if(cur<CLIPS.length-1){nx.textContent="Clip tiếp →";nx.disabled=!clipOpen(cur+1);nx.onclick=function(){S.cur2=cur+1;rStep2();};}
+  else{nx.textContent="Tiếp: Paraphrase →";nx.disabled=!(all||S.gv);nx.onclick=function(){advance(3);};}
+  $("cnx").appendChild(nx);
+  if(S.gv&&cur===CLIPS.length-1){}
+}
+
+/* ======================= BƯỚC 3: PARAPHRASE ======================= */
+function toks(s){return s.toLowerCase().replace(/[’'‘`]/g,"").replace(/[^a-z0-9\s-]/g," ").split(/\s+/).filter(Boolean);}
+function chamPara(p,v){
+  var e=toks(p.a),t=toks(v||""),pool=t.slice(),ok=0;
+  e.forEach(function(w){var i=pool.indexOf(w);if(i>=0){ok++;pool.splice(i,1);}});
+  return ok/Math.max(e.length,t.length||1);
+}
+function sentHTML(g){
+  var str=g.s,out="",pos=0;
+  g.ch.forEach(function(k){
+    var idx=str.indexOf(k.c,pos);out+=esc(str.slice(pos,idx));pos=idx+k.c.length;
+    var v=S.para[k.i]||"",cls="",res="";
+    if(S.paraDone){var sc=chamPara(k,v);cls=sc>=.99?"ok":(sc>0?"half":"bad");
+      res='<span class="res">'+(sc>=.99?'<span class="ok">Đúng</span>':'<span class="bad">'+Math.round(sc*100)+'%</span>')+' - <b>'+esc(k.a)+'</b>'+(k.note?'<br><i>'+esc(k.note)+'</i>':'')+'</span>';}
+    out+='<span class="ck"><u>'+esc(k.c)+'</u><input type="text" class="'+cls+'" data-i="'+k.i+'" value="'+esc(v)+'" placeholder="'+k.n+' từ" style="width:'+Math.min(380,Math.max(100,k.n*62))+'px" '+(S.paraDone?'readonly':'')+' autocomplete="off" spellcheck="false">'+res+'</span>';
+  });
+  return out+esc(str.slice(pos));
+}
+function rStep3(){
+  var pass='';
+  PASSAGE.forEach(function(p){pass+='<div class="ptext" style="margin-bottom:8px;padding-left:34px"><i>'+p.k+'</i><div>'+(S.marks[p.k]||paraHTML(p))+'</div></div>';});
+  var h='<section id="left" style="flex:1"><div class="pane" style="flex:1"><div class="ptitle" style="padding:0 0 8px">'+TEN_BAI+'<small>Bài đọc</small></div>'+pass+'</div></section>';
+  h+='<section id="right" style="flex:1.15"><div class="pane" style="flex:1"><h3 style="font-size:17px;margin-bottom:2px">Paraphrase</h3><div class="hint" style="margin-bottom:8px">Mỗi cụm gạch chân trong đề đã được viết lại trong bài. Số từ ghi trong ô. Tìm trong bài đọc rồi chép vào ô.</div>';
+  PARA.forEach(function(g){
+    h+='<div class="pr" style="grid-template-columns:1fr;gap:2px"><div class="where"><b>'+esc(g.lb)+'</b></div><div class="sent" style="line-height:1.5">'+sentHTML(g)+'</div></div>';
+  });
+  h+='</div><div class="sub"><small id="pinfo">'+(S.paraDone?'Điểm paraphrase: <b>'+S.paraPct+'%</b>':'Điền hết rồi bấm Nộp để xem đáp án.')+'</small><span>';
+  h+=S.paraDone?'<button class="btn teal" id="p2">Xem đáp án và giải thích →</button>':'<button class="btn go" id="pn">Nộp paraphrase</button>';
+  h+='</span></div></section>';
+  var m=$("main");m.style.flexDirection="";m.innerHTML=h;
+  Array.prototype.forEach.call(document.querySelectorAll(".ck input"),function(t){t.oninput=function(){S.para[t.getAttribute("data-i")]=t.value;save();};});
+  if($("pn"))$("pn").onclick=function(){
+    var emp=PF.filter(function(k){return !(S.para[k.i]||"").trim();}).length;
+    ask(emp?('Còn <b>'+emp+'</b> ô trống. Nộp luôn?'):'Nộp paraphrase và xem đáp án?','Nộp',function(){
+      var tot=0,sw=0;PF.forEach(function(k){tot+=k.n;sw+=chamPara(k,S.para[k.i])*k.n;});
+      S.paraPct=Math.round(sw/tot*100);S.paraDone=true;save();rStep3();});};
+  if($("p2"))$("p2").onclick=function(){advance(4);};
+  if(S.gv&&!S.paraDone){var g=document.createElement("button");g.className="btn sm";g.textContent="GV: sang bước 4";g.onclick=function(){advance(4);};$("pinfo").parentNode.appendChild(g);}
+}
+
+/* ======================= BƯỚC 4: ĐÁP ÁN ======================= */
+function rStep4(){
+  if(!S.res){var cau=buildCau();S.res={diem:cau.filter(function(c){return c.dung;}).length,cau:cau};}
+  var i0=S.exi||0;
+  var m=$("main");m.className="ex";m.style.flexDirection="";
+  var l='<aside id="exL">'+Q.map(function(q,i){var ok=S.res.cau[i].dung;return '<button class="qn '+(ok?'ok':'no')+(i===i0?' on':'')+'" data-i="'+i+'">'+q.n+'</button>';}).join("")+'<div class="hint" style="width:100%;margin-top:6px">Xanh: đúng<br>Hồng: sai</div></aside>';
+  var q=Q[i0],c=S.res.cau[i0];
+  var r='<section id="exR" class="pane">';
+  r+='<div style="margin-bottom:8px"><span class="tag">Câu '+q.n+'</span> <span class="tag" style="background:var(--lav)">'+esc(q.kt)+'</span></div>';
+  r+='<div class="card"><h4>Đề bài</h4><div>'+esc(q.de)+'</div>';
+  if(q.t==="mc"){r+='<div style="margin-top:4px">'+q.opts.map(esc).join("<br>")+'</div>';}
+  r+='<div class="vi" style="margin-top:4px">'+esc(q.vi)+'</div>';
+  if(q.t==="mc"){r+='<div class="vi">'+q.opts_vi.map(esc).join("<br>")+'</div>';}
+  r+='</div>';
+  r+='<div class="card"><h4>Đáp án</h4><div><span class="'+(c.dung?'ok':'bad')+'">Em chọn: '+(c.em_tra_loi?esc(c.em_tra_loi):'(bỏ trống)')+(c.dung?' ✓':' ✗')+'</span> - Đáp án đúng: <b>'+esc(c.dap_an_dung)+'</b></div><div class="vi">'+esc(q.ans_vi)+'</div></div>';
+  var pf=PF.filter(function(k){return k.g.qn===q.n;});
+  if(pf.length)r+='<div class="card"><h4>Paraphrase</h4>'+pf.map(function(k){return '<div><u style="text-decoration-color:var(--coral);text-decoration-thickness:2px">'+esc(k.c)+'</u> → <b>'+esc(k.a)+'</b>'+(k.note?' <span class="vi">('+esc(k.note)+')</span>':'')+'</div>';}).join("")+'</div>';
+  r+='<div class="card"><h4>Vì sao chọn đáp án này</h4><div>'+esc(q.why)+'</div></div>';
+  r+='<div style="display:flex;justify-content:space-between;gap:8px"><button class="btn sm" id="pv"'+(i0===0?' disabled':'')+'>← Câu trước</button>'+(i0<Q.length-1?'<button class="btn sm" id="nv">Câu sau →</button>':'<button class="btn teal" id="nv2">Tiếp: Từ vựng →</button>')+'</div></section>';
+  m.innerHTML=l+r;
+  Array.prototype.forEach.call(document.querySelectorAll(".qn"),function(b){b.onclick=function(){S.exi=+b.getAttribute("data-i");save();rStep4();};});
+  if($("pv"))$("pv").onclick=function(){S.exi=i0-1;save();rStep4();};
+  if($("nv"))$("nv").onclick=function(){S.exi=i0+1;save();rStep4();};
+  if($("nv2"))$("nv2").onclick=function(){advance(5);};
+}
+
+/* ======================= BƯỚC 5: TỪ VỰNG ======================= */
+function slug(s){return s.toLowerCase().replace(/[^a-z0-9]+/g,"-").replace(/^-|-$/g,"");}
+function copyTxt(t,btn){
+  function ok(){if(btn){var o=btn.textContent;btn.textContent="Đã copy ✓";setTimeout(function(){btn.textContent=o;},1200);}}
+  if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(t).then(ok,function(){fb();});}else fb();
+  function fb(){var ta=document.createElement("textarea");ta.value=t;document.body.appendChild(ta);ta.select();try{document.execCommand("copy");ok();}catch(e){}document.body.removeChild(ta);}
+}
+function rStep5(){
+  var cur=S.vt||"A";
+  var h='<div class="pane" style="flex:1"><div class="wrap" style="max-width:1100px"><div class="ctabs" style="margin-bottom:10px">'+Object.keys(VOC).map(function(k){return '<button class="ctab'+(k===cur?' on':'')+'" data-k="'+k+'">Từ vựng đoạn '+k+'</button>';}).join("");
+  if(S.gv)h+='<button class="btn sm" id="cpall" style="margin-left:auto">📋 Copy prompt ảnh đoạn '+cur+'</button>';
+  h+='</div>';
+  if(S.gv)h+='<div class="hint" style="margin-bottom:8px">Chế độ GV: ô chưa có ảnh sẽ hiện prompt tạo ảnh. Tên ảnh (id) ghi dưới mỗi prompt. Học sinh chỉ thấy chữ cái đầu.</div>';
+  h+='<div class="vgrid">';
+  VOC[cur].forEach(function(w,j){
+    var id=cur.toLowerCase()+"-"+slug(w[0]);
+    var co=!!$("is-"+id);
+    var inner=(S.gv&&!co&&w[3])?'<div class="pr-box"><div class="pr-t">'+esc(w[3])+'</div><div class="pr-f">is-'+id+'</div><button class="btn sm" data-cp="'+j+'">📋 Copy</button></div>':esc(w[0]).charAt(0).toUpperCase();
+    h+='<div class="vc"><div class="im'+((S.gv&&!co&&w[3])?' haspr':'')+'" data-im="'+id+'">'+inner+'</div><div class="tx"><b>'+esc(w[0])+(w[1]?' <i style="font-weight:500;color:#6d6a76">('+w[1]+')</i>':'')+'</b><span>'+esc(w[2])+'</span></div></div>';
+  });
+  h+='</div></div></div><div class="sub"><small>Chép từ cần nhớ vào sổ.</small><button class="btn teal" id="v6">Tiếp: Bảng điểm →</button></div>';
+  var m=$("main");m.className="";m.style.flexDirection="column";m.innerHTML=h;
+  Array.prototype.forEach.call(document.querySelectorAll(".ctab"),function(b){b.onclick=function(){S.vt=b.getAttribute("data-k");rStep5();};});
+  Array.prototype.forEach.call(document.querySelectorAll(".im[data-im]"),function(d){var src=$("is-"+d.getAttribute("data-im"));if(src){d.textContent="";d.appendChild(src.cloneNode());}});
+  Array.prototype.forEach.call(document.querySelectorAll("[data-cp]"),function(b){b.onclick=function(){copyTxt(VOC[cur][+b.getAttribute("data-cp")][3],b);};});
+  if($("cpall"))$("cpall").onclick=function(){copyTxt(VOC[cur].map(function(w){return "is-"+cur.toLowerCase()+"-"+slug(w[0])+".jpg — "+w[0]+"\n"+w[3];}).join("\n\n"),$("cpall"));};
+  $("v6").onclick=function(){advance(6);};
+}
+
+/* ======================= BƯỚC 6: BẢNG ĐIỂM ======================= */
+function rStep6(){
+  if(!S.res){var cau=buildCau();S.res={diem:cau.filter(function(c){return c.dung;}).length,cau:cau};}
+  var d=S.date||new Date().toLocaleDateString("vi-VN");
+  var m=$("main");m.className="";m.style.flexDirection="column";
+  m.innerHTML='<div class="pane" style="flex:1;display:flex;flex-direction:column;justify-content:center"><div id="sc"><h2>Bảng điểm - '+esc(TEN_BAI)+'</h2><table><tr><td>Họ tên</td><td class="big">'+esc(S.gv?"GV":S.name)+'</td></tr><tr><td>Ngày làm</td><td class="big">'+esc(d)+'</td></tr><tr><td>Điểm '+Q.length+' câu</td><td class="big">'+S.res.diem+' / '+Q.length+'</td></tr><tr><td>Điểm paraphrase</td><td class="big">'+(S.paraPct===null?'–':S.paraPct+'%')+'</td></tr></table><p class="hint" style="margin-top:10px;text-align:center">Chụp màn hình bảng này, gửi thầy kèm ảnh phiếu đã làm.</p></div><div style="text-align:center;margin-top:14px"><button class="btn" id="tr">📖 Xem dịch cả bài</button></div></div>';
+  $("tr").onclick=function(){
+    var mk=document.createElement("div");mk.className="mask";
+    var b='<div class="modal wide"><h3 style="margin-bottom:8px">'+TEN_BAI+' - bản dịch</h3><div class="tr">';
+    PASSAGE.forEach(function(p){b+='<p><b>'+p.k+'.</b> '+p.s.map(esc).join(" ")+'</p><p class="v">'+esc(p.vi)+'</p>';});
+    b+='</div><div class="row"><button class="btn sm" data-x="1">Đóng</button></div></div>';
+    mk.innerHTML=b;mk.onclick=function(e){if(e.target===mk||e.target.getAttribute("data-x"))document.body.removeChild(mk);};document.body.appendChild(mk);};
+}
+
+/* ======================= RESET ======================= */
+$("reset").onclick=function(){
+  if(!S)return;
+  ask("Xoá toàn bộ bài làm đã lưu của <b>"+esc(S.name)+"</b> và làm lại từ đầu?","Reset",function(){
+    var n=S.name;clearInterval(tickTimer);
+    S=fresh(n);save();if(window.batDauLaiMrThinh)batDauLaiMrThinh();render();});
+};
+renderLogin();
+</script>
+
+<script>
+window.MRTHINH_BAI = {
+  loai: "kiem_tra",
+  layTienDo: function () { return S ? JSON.parse(JSON.stringify(S)) : null; },
+  napTienDo: function (d) {
+    if (!d || typeof d !== "object" || !d.name) return;
+    var f = fresh(String(d.name)), k;
+    for (k in f) { if (d[k] !== undefined && d[k] !== null) f[k] = d[k]; }
+    f.gv = /^\s*gv\s*$/i.test(f.name);
+    clearInterval(tickTimer); S = f; render();
+  },
+  khiTamDung: function () {
+    clearInterval(tickTimer);
+    var v = document.querySelector("#main video"); if (v && v.pause) v.pause();
+  }
+};
+</script>
+<!-- ===== CHUẨN BÀI MR THINH v2: dán nguyên đoạn này ngay trước </body>, không sửa ===== -->
+<script>
+(function () {
+  var batDau = Date.now(), daNop = false, roiTab = 0, henLuu = null;
+  var trongWeb = window.parent && window.parent !== window;
+  var bai = {}, kieu = 'luyen_tap', coTienDo = false;
+  function docCauHinh() {
+    bai = window.MRTHINH_BAI || {};
+    kieu = bai.loai === 'kiem_tra' ? 'kiem_tra' : 'luyen_tap';
+    coTienDo = typeof bai.layTienDo === 'function' && typeof bai.napTienDo === 'function';
+  }
+  function gui(goi) { if (trongWeb) { try { window.parent.postMessage(goi, '*'); } catch (e) {} } }
+  // Báo cho web: bài theo chuẩn, loại bài, có ghi nhớ chỗ đang làm hay không (đợi bài chạy xong phần khai báo).
+  function baoSanSang() { docCauHinh(); gui({ loai: 'mrthinh-san-sang', phien_ban: 2, kieu: kieu, co_tien_do: coTienDo }); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', baoSanSang); else setTimeout(baoSanSang, 0);
+  function luuNgay(lyDo) {
+    if (!coTienDo || daNop) return;
+    try {
+      var d = bai.layTienDo(); if (d == null) return;
+      gui({ loai: 'mrthinh-tien-do', ly_do: lyDo, kieu: kieu, bat_dau: batDau, da_lam_giay: Math.round((Date.now() - batDau) / 1000), roi_tab: roiTab, du_lieu: JSON.stringify(d) });
+    } catch (e) {}
+  }
+  // Bài gọi hàm này sau mỗi lần học sinh trả lời (web tự lưu chỗ đang làm).
+  window.luuTienDoMrThinh = function () { clearTimeout(henLuu); henLuu = setTimeout(function () { luuNgay('tu_dong'); }, 600); };
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState !== 'hidden') return;
+    if (kieu === 'kiem_tra' && !daNop) roiTab++;
+    luuNgay('roi_trang');
+  });
+  window.addEventListener('pagehide', function () { luuNgay('roi_trang'); });
+  window.addEventListener('message', function (e) {
+    if (!trongWeb || e.source !== window.parent) return;
+    var m = e.data || {};
+    if (m.loai === 'mrthinh-nap-tien-do' && coTienDo) {
+      try {
+        var d = JSON.parse(m.du_lieu);
+        batDau = kieu === 'kiem_tra' && m.bat_dau ? Number(m.bat_dau) : Date.now() - (Number(m.da_lam_giay) || 0) * 1000;
+        roiTab = Number(m.roi_tab) || 0;
+        bai.napTienDo(d);
+        gui({ loai: 'mrthinh-da-nap' });
+      } catch (err) { gui({ loai: 'mrthinh-tien-do-loi', loi: String(err && err.message || err) }); }
+    }
+    if (m.loai === 'mrthinh-tam-dung' && kieu === 'luyen_tap') {
+      try { if (typeof bai.khiTamDung === 'function') bai.khiTamDung(); } catch (err) {}
+      luuNgay('tam_dung');
+      gui({ loai: 'mrthinh-da-tam-dung' });
+    }
+  });
+  // Bài gọi hàm này MỖI LẦN học sinh nộp bài (làm lại thì gọi lại).
+  window.guiKetQua = function (kq) {
+    kq = kq || {};
+    var cau = Array.isArray(kq.cau) ? kq.cau : [];
+    var dung = 0;
+    for (var i = 0; i < cau.length; i++) { if (cau[i] && cau[i].dung === true) dung++; }
+    var goi = {
+      loai: 'mrthinh-ket-qua',
+      phien_ban: 2,
+      kieu: kieu,
+      ten_bai: kq.ten_bai || document.title || '',
+      diem: typeof kq.diem === 'number' ? kq.diem : dung,
+      diem_toi_da: typeof kq.diem_toi_da === 'number' ? kq.diem_toi_da : cau.length,
+      thoi_gian_giay: typeof kq.thoi_gian_giay === 'number' ? kq.thoi_gian_giay : Math.round((Date.now() - batDau) / 1000),
+      roi_tab: roiTab,
+      cau: cau
+    };
+    daNop = true; clearTimeout(henLuu);
+    window.__ketQuaMrThinh = goi;
+    gui(goi);
+    return goi;
+  };
+  // Làm lại: bài gọi hàm này khi học sinh bấm Làm lại.
+  window.batDauLaiMrThinh = function () { batDau = Date.now(); daNop = false; roiTab = 0; };
+})();
+</script>
+<!-- ===== HẾT CHUẨN BÀI MR THINH v2 ===== -->
+</body>
+</html>
