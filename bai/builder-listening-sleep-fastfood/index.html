@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Teen Talk: Sleep, Snacks and School</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAF7F2; --card:#FFFFFF; --ink:#2B2A33; --muted:#6F6C78; --line:#E8E2D6;
+  --ok:#1E8E4E; --ok-bg:#E7F6ED; --bad:#C93A3A; --bad-bg:#FCEAEA;
+  --ac:#2F6F5E; --ac-bg:#E7F2EE; --hl:#FFE9A8; --note:#FFFBEF; --note-line:#E0C97A;
+  --blue:#2457C5; --blue-bg:#E6EEFF;
+}
+*{box-sizing:border-box;font-family:'Lora',Georgia,serif}
+button,input{font-family:inherit}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px 80px}
+h1,h2,h3,h4{margin:0;line-height:1.25}
+.center{text-align:center}
+.small{color:var(--muted);font-size:.9rem}
+
+/* buttons */
+.btn{border:2px solid var(--ink);background:var(--ink);color:#fff;border-radius:999px;padding:12px 26px;font-size:1rem;font-weight:600;cursor:pointer}
+.btn:hover:not(:disabled){opacity:.88}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.small{padding:6px 14px;font-size:.85rem}
+.btn:focus-visible,.opt:focus-visible,.spk:focus-visible,.jump:focus-visible,.chk:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+
+/* onboarding */
+.onb{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 16px}
+.onb-card{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:38px 30px;max-width:540px;width:100%;box-shadow:0 12px 40px rgba(60,40,10,.07);text-align:center}
+.kicker{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.onb-card h1{font-size:2.1rem;margin:10px 0 6px}
+.onb-card h1 span{color:var(--ac)}
+.onb-card p.sub{color:var(--muted);margin:0 0 22px}
+.steps-mini{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 24px}
+.steps-mini div{background:var(--bg);border-radius:14px;padding:10px 6px;font-size:.78rem;color:var(--muted)}
+.steps-mini b{display:block;font-size:1.05rem;color:var(--ink)}
+.onb-card label{display:block;text-align:left;font-weight:600;margin-bottom:6px}
+.onb-card input{width:100%;border:2px solid var(--line);border-radius:14px;padding:12px 14px;font-size:1.05rem;background:var(--bg);outline:none}
+.onb-card input:focus{border-color:var(--ink)}
+.onb-card .btn{margin-top:18px;width:100%}
+
+/* top & stepper */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0 8px}
+.brand{font-weight:700;font-size:.95rem}
+.brand small{display:block;font-weight:400;color:var(--muted);font-size:.8rem}
+.stepper{position:sticky;top:0;z-index:20;background:var(--bg);padding:8px 0 12px;display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.pill{flex:1;text-align:center;padding:8px 2px;border-radius:999px;background:#EFE9DC;color:var(--muted);font-size:.78rem;font-weight:600}
+.pill.on{background:var(--ink);color:#fff}
+.pill.done{background:#DAD3C2;color:var(--ink);cursor:pointer}
+
+/* sections */
+.sec{margin-bottom:46px;scroll-margin-top:84px}
+.sec-head{margin-bottom:18px}
+.no{display:inline-block;background:var(--ink);color:#fff;border-radius:999px;padding:2px 12px;font-size:.8rem;font-weight:600;margin-bottom:8px}
+.sec-head h2{font-size:1.65rem}
+.sec-head p{margin:6px 0 0;color:var(--muted)}
+.cta{margin-top:24px;text-align:center}
+.tickbar,.notepanel{background:var(--note);border:2px dashed var(--note-line);border-radius:16px;padding:12px 16px;margin-bottom:18px;font-size:.95rem}
+.notepanel{border-radius:22px;padding:22px 24px;margin-top:10px;text-align:center}
+.notepanel h3{font-size:1.2rem;margin-bottom:6px}
+.notepanel ul{text-align:left;max-width:520px;margin:10px auto 16px;padding-left:20px}
+mark{background:var(--hl);color:var(--ink);font-weight:700;padding:0 4px;border-radius:5px}
+u.vc{text-decoration:underline;text-decoration-color:var(--ac);text-decoration-thickness:2px;text-underline-offset:3px}
+
+/* vocab list */
+.vlist{display:flex;flex-direction:column;gap:10px}
+.vrow{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:6px 14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px 14px}
+.vrow img{width:96px;height:auto;max-height:90px;object-fit:contain;border-radius:10px;background:#FBF7EC}
+.vw{font-weight:700;font-size:1.12rem}
+.vw small{font-weight:400;color:var(--muted);font-size:.8rem;margin-left:4px}
+.vm{color:var(--ac);font-weight:600;font-size:.95rem}
+.ve{font-size:.9rem;color:var(--muted);margin-top:2px}
+.vact{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.spkrow{display:flex;gap:6px}
+.spk{border:1.5px solid var(--ink);background:#fff;color:var(--ink);border-radius:999px;padding:3px 11px;font-size:.8rem;font-weight:600;cursor:pointer}
+.spk:hover{background:var(--ink);color:#fff}
+.tick{display:inline-flex;align-items:center;gap:6px;font-size:.85rem;color:var(--ink);cursor:pointer;user-select:none;white-space:nowrap;font-weight:500}
+.tick input{width:20px;height:20px;accent-color:#2B2A33;cursor:pointer;margin:0}
+.is-known{opacity:.55;background:var(--bg)}
+
+/* game */
+.gtop{display:flex;align-items:center;gap:10px;padding:8px 0}
+.gtop .gt{flex:1;font-weight:700}
+.timer{font-size:1.3rem;font-weight:700;background:var(--ac-bg);color:var(--ac);padding:3px 12px;border-radius:10px;min-width:74px;text-align:center;font-variant-numeric:tabular-nums}
+.timer.low{background:var(--bad-bg);color:var(--bad)}
+.prog{height:10px;background:#ECE6D9;border-radius:6px;overflow:hidden;margin:6px 0 4px}
+.prog i{display:block;height:100%;background:var(--ac);transition:width .3s}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:12px 0}
+.gq{font-size:1.15rem;font-weight:600;margin:6px 0 12px}
+.gimg{display:block;margin:0 auto 6px;max-width:150px;max-height:130px;width:auto;height:auto;border-radius:12px}
+.gex{background:#F4EFE4;border-radius:10px;padding:10px 12px;font-style:italic;text-align:center}
+.gopts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.gopt{background:#fff;color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:12px;font-size:1rem;font-weight:500;text-align:center;cursor:pointer}
+.gopt:hover:not(:disabled){border-color:var(--ink)}
+.gopt.right{background:var(--ok-bg);border-color:var(--ok)}
+.gopt.wrong{background:var(--bad-bg);border-color:var(--bad)}
+.gnote{margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--ac-bg);min-height:44px}
+.over{position:fixed;inset:0;background:rgba(30,28,40,.72);display:flex;align-items:center;justify-content:center;z-index:50;padding:20px}
+.over .card{max-width:420px;text-align:center}
+
+/* quiz 20 */
+.q{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px 20px;margin-bottom:16px}
+.q.r{border-color:var(--ok)} .q.w{border-color:var(--bad)}
+.q-top{display:flex;gap:12px;align-items:flex-start}
+.q-n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.9rem}
+.q.r .q-n{background:var(--ok)} .q.w .q-n{background:var(--bad)}
+.q-s{font-size:1.06rem;font-weight:500;flex:1;min-width:0}
+.q-ask{margin:8px 0 0 46px;font-weight:600;color:var(--muted)}
+.blank{display:inline-block;min-width:90px;border-bottom:2px solid var(--ink);margin:0 3px}
+.fill{display:inline-block;border-bottom:2px solid var(--ok);padding:0 6px;font-weight:700;margin:0 2px;color:var(--ok);background:var(--ok-bg);border-radius:6px 6px 0 0}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 0 46px}
+.opts.one{grid-template-columns:1fr}
+.opt{display:flex;gap:10px;align-items:center;text-align:left;background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:10px 14px;font-size:1rem;cursor:pointer;color:var(--ink)}
+.opt .l{flex:none;width:26px;height:26px;border-radius:50%;background:#fff;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:700}
+.opt:hover:not(.lock){border-color:var(--ink)}
+.opt.lock{cursor:default}
+.opt.right{border-color:var(--ok);background:var(--ok-bg)}
+.opt.right .l{background:var(--ok);color:#fff;border-color:var(--ok)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt.wrong .l{background:var(--bad);color:#fff;border-color:var(--bad)}
+.opt.dim{opacity:.55}
+.why{margin:14px 0 0 46px;padding:12px 16px;border-radius:14px;background:#F6F2E8;font-size:.95rem}
+.why .t{font-weight:700;margin-bottom:2px}
+.why .jot{display:inline-block;margin-top:6px;font-weight:600;color:var(--bad)}
+.score-bar{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 18px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.score-bar b{font-size:1.2rem}
+
+/* audio bar */
+.audio-wrap{position:sticky;top:50px;z-index:15;background:var(--card);padding:10px 14px;margin-bottom:14px;border-radius:14px;border:1.5px solid #C9DBFA;box-shadow:0 8px 20px -14px rgba(38,50,127,.5)}
+.audio-wrap audio{width:100%;display:block}
+.audio-tools{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:.85rem;color:var(--muted);flex-wrap:wrap}
+.rate-btn{border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:16px;padding:2px 12px;font-weight:600;font-size:.85rem;cursor:pointer}
+.rate-btn.on{background:var(--ink);color:#fff}
+.badge{margin-left:auto;font-weight:700;color:var(--blue);background:var(--blue-bg);padding:2px 12px;border-radius:14px}
+.badge.limit{color:var(--bad);background:var(--bad-bg)}
+.badge.free{color:var(--ok);background:var(--ok-bg)}
+
+/* dictation */
+.dguide{background:var(--blue-bg);border:1px solid #BFD1FA;border-radius:12px;padding:12px 16px;font-size:.93rem;margin-bottom:16px}
+.dguide ul{margin:6px 0 0;padding-left:20px}
+.ptitle{display:flex;align-items:center;gap:10px;margin:22px 0 6px;font-weight:700}
+.ptitle .jump{border:1.5px solid var(--ink);background:#fff;color:var(--ink);border-radius:999px;padding:2px 12px;font-size:.8rem;font-weight:600;cursor:pointer}
+.ptitle .jump:hover{background:var(--ink);color:#fff}
+.para{font-size:1.04rem;line-height:2.55;margin:0 0 6px}
+.unit{display:inline}
+.gap{display:inline-flex;flex-direction:column;vertical-align:middle;margin:4px 2px;background:#FBFAF6;border:1.5px solid #CFC8B6;border-radius:9px;padding:3px 6px 3px 4px;max-width:100%}
+.gap:focus-within{border-color:var(--ink);background:#fff}
+.gline{display:flex;align-items:center;gap:6px}
+.gchip{display:inline-flex;align-items:center;gap:5px;background:var(--ink);color:#fff;border-radius:6px;padding:0 8px;font-size:.78rem;font-weight:700;white-space:nowrap;line-height:1.8}
+.gchip small{font-weight:500;opacity:.75;font-size:.7rem}
+input.db{font-size:.98rem;width:min(250px,60vw);border:none;background:transparent;color:var(--ink);padding:3px 4px;outline:none}
+input.db::placeholder{color:#B5AE9E}
+.gfb{display:none;font-size:.88rem;line-height:1.6;padding:3px 6px 2px;margin-top:2px;border-top:1px dashed #D6CFBD}
+.gfb.show{display:block}
+.gfb .sum{display:block;font-size:.8rem;color:var(--muted);font-style:italic}
+.gap.ok{background:var(--ok-bg);border-color:var(--ok)}
+.gap.ok .gchip{background:var(--ok)}
+.gap.ok input.db{color:var(--ok);font-weight:600}
+.gap.bad{background:var(--bad-bg);border-color:var(--bad)}
+.gap.bad .gchip{background:var(--bad)}
+.gap.miss{border-style:dashed;border-color:var(--muted)}
+.w.ok{color:var(--ok);font-weight:600}
+.w.miss{color:var(--bad);font-weight:700;text-decoration:underline wavy;text-underline-offset:3px}
+.ph{display:inline-block;min-width:20px;text-align:center;color:var(--bad);font-weight:700;border-bottom:2px dashed var(--bad);margin:0 1px}
+.chk{border:1.5px solid var(--ink);background:#fff;color:var(--ink);border-radius:999px;padding:2px 13px;font-weight:600;font-size:.8rem;cursor:pointer;margin:0 6px 0 4px;white-space:nowrap}
+.chk:hover{background:var(--ink);color:#fff}
+.ufb{font-size:.82rem;color:var(--muted);font-style:italic}
+
+/* paraphrase */
+.layout{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:22px;align-items:start}
+.tr{position:sticky;top:60px;background:var(--card);border:1.5px solid var(--line);border-radius:14px;max-height:calc(100vh - 80px);overflow:auto}
+.tr summary{font-weight:700;font-size:1.05rem;padding:12px 18px;cursor:pointer;list-style:none;position:sticky;top:0;background:var(--card);border-bottom:1px solid var(--line)}
+.tr summary::-webkit-details-marker{display:none}
+.tr summary::after{content:"Ẩn";float:right;font-weight:600;font-size:.8rem;color:var(--muted)}
+.tr:not([open]) summary::after{content:"Mở"}
+.tr .body{padding:6px 18px 16px;font-size:.95rem}
+.tr h3{font-size:.95rem;margin:16px 0 4px;color:var(--ac)}
+.tr p{margin:0 0 10px}
+.gtitle{font-size:1.2rem;margin:0 0 10px;color:var(--ac)}
+.gtitle small{font-weight:400;font-size:.85rem;color:var(--muted);margin-left:6px}
+.rows{display:flex;flex-direction:column;gap:12px;margin-bottom:22px}
+.row{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px}
+.qhead{display:flex;gap:10px;align-items:baseline}
+.qn{flex:none;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;font-size:.85rem;display:inline-flex;align-items:center;justify-content:center;align-self:flex-start}
+.qtext{font-size:1rem;min-width:0}
+.slots{display:flex;flex-direction:column;gap:8px;margin:12px 0 0 38px}
+.slot{display:grid;grid-template-columns:minmax(110px,170px) minmax(0,1fr) auto;gap:8px;align-items:center}
+.slot label{font-size:.85rem;color:var(--muted)}
+.slot label b{background:var(--hl);color:var(--ink);padding:0 5px;border-radius:4px;font-weight:600}
+.slot input{font-size:.98rem;color:var(--ink);padding:8px 10px;border:none;border-bottom:2px solid #B9B2E3;background:#F4F1FF;border-radius:6px 6px 0 0;width:100%;min-width:0}
+.slot input:focus{outline:2px solid var(--blue);outline-offset:1px}
+.tag{font-size:.8rem;font-weight:700;padding:2px 9px;border-radius:6px;white-space:nowrap}
+.tag.ok{color:var(--ok);background:var(--ok-bg)} .tag.bad{color:var(--bad);background:var(--bad-bg)}
+.reveal{margin:10px 0 0 38px;padding:10px 12px;border-top:1px dashed var(--line);font-size:.9rem;color:var(--muted)}
+.reveal b{color:var(--ink)}
+.reveal .ref{display:block;margin-top:2px}
+.reveal q{quotes:none;font-style:italic;color:var(--ink)}
+.chot{margin-top:28px}
+.chot-card{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:10px;display:grid;grid-template-columns:34px minmax(0,1fr);gap:4px 12px}
+.chot-card .ansl{font-weight:700;font-size:1.05rem}
+.chot-card .ansl span{background:var(--hl);padding:0 8px;border-radius:6px}
+.chot-card .pp{font-size:.92rem}
+.chot-card .tp{font-size:.88rem;color:var(--bad);margin-top:2px}
+.skills{background:var(--ac-bg);border-radius:14px;padding:14px 18px;margin:14px 0}
+.skills ul{margin:6px 0 0;padding-left:20px}
+
+/* final */
+.nsheet{background:var(--card);border:1.5px solid var(--ac);border-radius:14px;padding:16px 20px 12px}
+.nsheet h4{font-size:1.05rem;color:var(--ac);margin-bottom:6px}
+.nl{line-height:2.5;font-size:1.02rem}
+input.nb{font-size:1rem;padding:3px 8px;width:150px;max-width:55vw;border:none;border-bottom:2px solid #8FB3F2;background:var(--blue-bg);color:var(--ink);border-radius:6px 6px 0 0}
+input.nb:focus{outline:2px solid var(--blue)}
+input.nb:disabled{background:transparent;opacity:1}
+.rtag{font-size:.8rem;font-weight:700;padding:2px 8px;border-radius:6px;margin-left:6px}
+.rtag.ok{color:var(--ok);background:var(--ok-bg)} .rtag.bad{color:var(--bad);background:var(--bad-bg)}
+.explain{margin-top:20px}
+.ex{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 16px;margin-bottom:12px}
+.ex.r{border-color:var(--ok)} .ex.w{border-color:var(--bad)}
+.exh{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.exn{width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;font-size:.85rem;display:inline-flex;align-items:center;justify-content:center}
+.ex.r .exn{background:var(--ok)} .ex.w .exn{background:var(--bad)}
+.snip{font-size:.95rem;line-height:1.7}
+.trap{font-size:.88rem;color:#8A5A12;font-style:italic;margin-top:6px;padding-top:6px;border-top:1px dashed #E7D3A8}
+.result{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:28px 22px;text-align:center;box-shadow:0 12px 40px rgba(60,40,10,.07);margin-bottom:18px}
+.result h2{font-size:1.8rem;margin:6px 0 14px}
+.ring{--p:0;width:150px;height:150px;border-radius:50%;margin:0 auto 14px;background:conic-gradient(var(--ink) calc(var(--p)*1%),#ECE6D9 0);display:flex;align-items:center;justify-content:center}
+.ring span{width:118px;height:118px;border-radius:50%;background:var(--card);display:flex;align-items:center;justify-content:center;font-size:1.8rem;font-weight:700}
+.fulltr{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 18px 14px;font-size:.95rem;line-height:1.85}
+
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(30,25,15,.45);display:flex;align-items:center;justify-content:center;z-index:60;padding:16px}
+.modal div{background:#fff;border-radius:22px;padding:26px;max-width:380px;text-align:center}
+.modal p{margin:0 0 16px}
+.modal .btn{margin:0 4px}
+
+
+/* paraphrase intro + summary */
+.pstep{display:flex;align-items:center;gap:10px;margin:6px 0 10px;font-size:1.05rem}
+.pno{width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:.9rem}
+.examimg{display:block;width:100%;max-width:640px;margin:0 auto;border:1px solid var(--line);border-radius:14px;background:#fff}
+.model{background:var(--note);border:2px dashed var(--note-line);border-radius:18px;padding:16px 18px}
+.model .mq{display:flex;gap:12px;align-items:center;font-weight:600;margin-bottom:12px}
+.model .mq .qn{flex:none}
+.model .mline{padding:8px 0;border-top:1px dashed var(--note-line)}
+.model .mk{display:inline-block;background:var(--ink);color:#fff;border-radius:999px;font-size:.72rem;padding:1px 10px;margin-right:8px}
+.model .msn{display:inline-block;margin-top:4px;font-style:italic}
+.model .ansl span{background:var(--hl);padding:0 8px;border-radius:6px;font-weight:700}
+.ovr{display:grid;gap:8px;max-width:520px;margin:14px auto 0;text-align:left}
+.ovl{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) 48px;gap:10px;align-items:center;font-size:.9rem}
+.ovl b{text-align:right;font-size:1rem}
+.ovb{height:10px;border-radius:99px;background:#ECE6D9;overflow:hidden;display:block}
+.ovb u{display:block;height:100%;background:var(--ink);border-radius:99px}
+.ovl.tot{border-top:2px solid var(--ink);padding-top:8px;font-weight:700}
+.sumlist{display:grid;gap:12px}
+.srow{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 18px}
+.srow .sh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.srow .sh b{font-size:1.02rem}
+.srow .sh span{color:var(--muted);font-size:.9rem;flex:1}
+.srow .sh em{font-style:normal;font-weight:700;font-size:1.15rem}
+.srow .bar{height:10px;border-radius:99px;background:#ECE6D9;margin:8px 0 10px;overflow:hidden}
+.srow .bar i{display:block;height:100%;background:var(--ink);border-radius:99px}
+.srow .sd{font-size:.9rem;display:grid;gap:4px}
+.chip{display:inline-block;border-radius:999px;padding:1px 10px;font-size:.82rem;border:1px solid var(--line);background:#F4EFE4;margin:2px 0}
+.chip.ok{background:var(--ok-bg);color:var(--ok);border-color:#BFE3CD}
+.chip.bad{background:var(--bad-bg);color:var(--bad);border-color:#F0C2C2}
+@media(max-width:700px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  .tr{position:static;max-height:none}
+  .slots,.reveal{margin-left:0}
+  .slot{grid-template-columns:minmax(0,1fr) auto}
+  .slot label{grid-column:1 / -1}
+  .opts{grid-template-columns:1fr;margin-left:0}
+  .q-ask,.why{margin-left:0}
+  .q{padding:16px}
+  .pill{font-size:.64rem;padding:7px 1px}
+  .vrow{grid-template-columns:72px minmax(0,1fr)}
+  .vrow img{width:72px}
+  .vact{grid-column:1 / -1;flex-direction:row;justify-content:space-between;align-items:center}
+  .gopts{grid-template-columns:1fr}
+  .audio-wrap{top:46px}
+}
+
+.phl{background:var(--blue-bg);border-bottom:2px solid var(--blue);border-radius:4px;padding:0 3px}
+.tabs{display:none}
+.vrow2{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 16px}
+.vrow2.done{background:var(--ac-bg);border-color:#BFD9CF}
+.player{display:flex;align-items:center;gap:12px}
+.player .pbtn{flex:none}
+.player input[type=range]{flex:1;accent-color:#2B2A33}
+.player .pt{font-variant-numeric:tabular-nums;font-size:.9rem;color:var(--muted);min-width:84px;text-align:right}
+.dl{display:flex;flex-wrap:wrap;align-items:center;gap:6px;line-height:2.4;font-size:1.05rem}
+.dl input.db{width:min(380px,70vw);border-bottom:2px solid #8FB3F2;background:var(--blue-bg);border-radius:6px 6px 0 0;padding:4px 8px}
+.dcard{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 18px;margin-bottom:14px}
+.dcard.r{border-color:var(--ok)} .dcard.w{border-color:var(--bad)}
+.dtop{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.dn{width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;font-size:.85rem;display:inline-flex;align-items:center;justify-content:center}
+.dcard.r .dn{background:var(--ok)} .dcard.w .dn{background:var(--bad)}
+.dfb{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-size:.98rem}
+.ptab{width:100%;border-collapse:separate;border-spacing:0 10px}
+.err{color:var(--bad);font-weight:600;font-size:.9rem;margin-top:8px;text-align:center}
+.mini{font-size:.82rem;color:var(--muted)}
+
+.hero{width:100%;border-radius:18px;margin:-8px 0 16px;display:block}
+.banner{width:100%;border-radius:18px;display:block;margin:0 0 14px}
+.tg{display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.04em;padding:1px 8px;border-radius:999px;vertical-align:middle}
+.tg.tb{background:#EDE7DA;color:#6F6C78}.tg.tn{background:#FFE1D2;color:#B4461B}
+.vrow{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:6px 14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 14px}
+.vrow.done{background:var(--ac-bg);border-color:#BFD9CF}
+.vrow img{width:96px;height:96px;object-fit:cover;border-radius:12px}
+.vact .spk{min-width:84px}
+.pick{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.popt{border:3px solid var(--line);background:#fff;border-radius:14px;padding:4px;cursor:pointer}
+.popt img{width:100%;display:block;border-radius:10px;aspect-ratio:1/1;object-fit:cover}
+.popt:hover:not(:disabled){border-color:var(--ink)}
+.popt.right{border-color:var(--ok);background:var(--ok-bg)}.popt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.popt:disabled{cursor:default}
+@media(max-width:560px){.pick{grid-template-columns:repeat(2,1fr)}.vrow{grid-template-columns:70px minmax(0,1fr)}.vrow img{width:70px;height:70px}.vact{grid-column:1/-1;flex-direction:row;justify-content:flex-end}}
+.dlg{display:flex;flex-direction:column;gap:8px;padding-top:10px}
+.turn{display:grid;grid-template-columns:58px minmax(0,1fr);gap:10px;align-items:start}
+.turn p{margin:0}
+.who{font-weight:700;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;padding-top:4px}
+.turn.e .who{color:#B4461B}.turn.b .who{color:var(--blue)}
+.qsup{font-weight:700;color:var(--ac);margin-left:1px}
+mark{background:var(--hl);padding:0 2px;border-radius:3px}
+.dsec{margin:26px 0 12px}.dsec h3{font-size:1.2rem}.dsec p{margin:2px 0 0}
+textarea.dfull{width:100%;font-size:1.02rem;border:none;border-bottom:2px solid #8FB3F2;background:var(--blue-bg);border-radius:6px 6px 0 0;padding:8px 10px;color:var(--ink);resize:vertical;font-family:inherit}
+textarea.dfull:focus{outline:2px solid var(--blue)}
+.dl input.db{min-width:6ch;max-width:100%}
+.dfb .ctx{color:var(--muted)}
+.dfb .gap{background:#F4EFE4;border-radius:6px;padding:1px 4px;margin:0 2px}
+.flip{cursor:pointer}.flip.hid{color:transparent;background:#ECE6D9;border-radius:6px;user-select:none}
+.qn2{display:inline-block;min-width:22px;text-align:center;background:var(--ink);color:#fff;border-radius:6px;font-size:.8rem;line-height:1.5;margin-right:2px}
+.nsheet h4{margin-top:10px}.nsheet h4.nt{font-size:1.2rem;text-align:center;color:var(--ink);margin:4px 0 4px}
+.dfb{display:block!important;line-height:2.1}
+.dfb .gap{display:inline!important;white-space:normal;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.dfb .sum{display:block!important;margin-top:2px}
+@media(max-width:420px){.player{gap:8px}.player .pt{min-width:0;font-size:.78rem}.player input[type=range]{min-width:0}.audio-wrap{overflow:hidden}}
+
+</style></head><body>
+<div id="app"></div><audio id="aud" preload="auto" style="display:none"></audio><audio id="vaud" preload="auto" style="display:none"></audio>
+<script>const AUDIO_B64="tep/dialogue.mp3";const VOCAB_B64="tep/vocab.mp3";const IMG={"v": ["tep/v1.jpg", "tep/v2.jpg", "tep/v3.jpg", "tep/v4.jpg", "tep/v5.jpg", "tep/v6.jpg", "tep/v7.jpg", "tep/v8.jpg", "tep/v9.jpg", "tep/v10.jpg", "tep/v11.jpg", "tep/v12.jpg", "tep/v13.jpg", "tep/v14.jpg", "tep/v15.jpg", "tep/v16.jpg", "tep/v17.jpg", "tep/v18.jpg"], "s": ["tep/s1.jpg", "tep/s2.jpg", "tep/s3.jpg", "tep/s4.jpg"]};</script>
+<script>/* ===== DATA ===== */
+const VOCAB=[{"w": "absolutely exhausted", "vi": "kiệt sức hoàn toàn", "ex": "I was absolutely exhausted.", "rx": "I was absolutely exhausted.", "tb": true, "s": 71.05, "e": 73.26}, {"w": "run out of", "vi": "hết sạch (cái gì)", "ex": "We had run out of coffee.", "rx": "Normally I have a cup of coffee with breakfast, but we had run out of coffee.", "tb": true, "s": 73.33, "e": 77.6}, {"w": "body clock", "vi": "đồng hồ sinh học", "ex": "Teenagers' body clocks are different from adults'.", "rx": "When you are sleep-deprived, your body clock gets confused, and your brain starts looking for quick energy.", "tb": true, "s": 132.3, "e": 138.86}, {"w": "in a bad mood", "vi": "tâm trạng tệ, cáu kỉnh", "ex": "I was in a really bad mood all day.", "rx": "I was in a really bad mood all day.", "tb": true, "s": 106.48, "e": 109.26}, {"w": "put on weight", "vi": "tăng cân", "ex": "You could easily put on weight.", "rx": "So if you sleep badly for a month, you could easily put on weight.", "tb": true, "s": 167.12, "e": 171.22}, {"w": "dying of hunger", "vi": "đói muốn xỉu", "ex": "After school I was dying of hunger.", "rx": "Every day after school I was dying of hunger, and I used to grab fried chicken or a burger on the way home.", "tb": true, "s": 197.74, "e": 203.71}, {"w": "spoil your appetite", "vi": "làm mất cảm giác thèm ăn (bữa chính)", "ex": "It always spoiled my appetite.", "rx": "It was quick and cheap, but it always spoiled my appetite.", "tb": true, "s": 203.62, "e": 208.51}, {"w": "take a nap", "vi": "chợp mắt, ngủ ngắn", "ex": "I used to take a nap every day after lunch.", "rx": "I used to take a nap every day after lunch.", "tb": true, "s": 258.73, "e": 261.67}, {"w": "once in a while", "vi": "thỉnh thoảng", "ex": "I still have fast food once in a while.", "rx": "Of course, I still have fast food once in a while with my friends.", "tb": true, "s": 269.59, "e": 273.49}, {"w": "cram for a test", "vi": "học nhồi, học dồn trước khi thi", "ex": "I always cram for a test the night before.", "rx": "But no, I was cramming for a big history test.", "tb": false, "s": 55.46, "e": 58.96}, {"w": "groggy", "vi": "lờ đờ, mụ mẫm (sau khi thiếu ngủ)", "ex": "I felt really groggy.", "rx": "The next morning, my alarm went off at six, and I felt really groggy.", "tb": false, "s": 66.76, "e": 71.14}, {"w": "a sugar crash", "vi": "tụt năng lượng sau khi ăn/uống nhiều đường", "ex": "Then I had a terrible sugar crash.", "rx": "Then I had a terrible sugar crash, and I felt even worse.", "tb": false, "s": 87.7, "e": 91.61}, {"w": "sleep-deprived", "vi": "bị thiếu ngủ", "ex": "When you are sleep-deprived, your body clock gets confused.", "rx": "When you are sleep-deprived, your body clock gets confused, and your brain starts looking for quick energy.", "tb": false, "s": 132.3, "e": 138.86}, {"w": "crave", "vi": "thèm (một món gì đó)", "ex": "When I'm stressed, I crave chocolate.", "rx": "A lot of people think a tired brain craves salty food, like chips.", "tb": false, "s": 138.97, "e": 143.64}, {"w": "a vicious circle", "vi": "vòng luẩn quẩn", "ex": "Scientists call it a vicious circle.", "rx": "Scientists call it a vicious circle.", "tb": false, "s": 177.46, "e": 180.19}, {"w": "willpower", "vi": "ý chí, sức tự kiềm chế", "ex": "I tried to stop with willpower alone.", "rx": "At first I tried to stop with willpower alone, but that only lasted three days.", "tb": false, "s": 212.48, "e": 218.12}, {"w": "nutritious", "vi": "bổ dưỡng", "ex": "It is cheap, tasty and nutritious.", "rx": "It only takes fifteen minutes, and it is cheap, tasty and nutritious.", "tb": false, "s": 242.35, "e": 247.4}, {"w": "wind down", "vi": "thư giãn dần (trước khi ngủ)", "ex": "You can wind down before bed.", "rx": "Then you can wind down before bed and fall asleep much faster.", "tb": false, "s": 288.24, "e": 292.41}];
+const VT=[[0, 2.14], [2.4, 3.45], [3.76, 4.64], [4.97, 6.27], [6.54, 7.62], [7.9, 9.21], [9.52, 11.06], [11.36, 12.21], [12.53, 13.5], [13.82, 15.23], [15.56, 16.23], [16.55, 17.68], [17.92, 19.18], [19.47, 20.29], [20.56, 21.89], [22.19, 23.03], [23.33, 24.35], [24.62, 25.76]];
+const NOTES=[["Ben's bad night", [["turned off the light at ", 1, " a.m."], ["reason: revising for a ", 2, " test"], ["breakfast: two cans of ", 3, ""], ["fell asleep during ", 4, " class"]]], ["What the science says", [["a tired brain mainly wants ", 5, ""], ["one study: tired people eat about ", 6, " extra calories a day"]]], ["Emma's change", [["learned to cook from her ", 7, ""], ["first dish: ", 8, " and egg soup"], ["result: felt less ", 9, " in the afternoon"]]], ["Advice", [["keep your phone in another ", 10, " at night"]]]];
+const ANS={"1": {"a": ["2.30", "2:30", "230", "half past two", "two thirty"], "show": "2.30", "note": "Ben ĐỊNH đi ngủ lúc 11 giờ (eleven), nhưng thực tế đến half past two mới tắt đèn."}, "2": {"a": ["history"], "show": "history", "note": "Mẹ Ben tưởng cậu chơi game, nhưng \"no, I was cramming for a big history test\"."}, "3": {"a": ["cola", "colas"], "show": "cola", "note": "Bẫy: Ben THƯỜNG uống coffee, nhưng hôm đó nhà hết cà phê (we had run out of coffee) nên mua cola."}, "4": {"a": ["maths", "math"], "show": "maths", "note": "Bẫy: Ben KHÔNG ngủ trong bài kiểm tra history (too nervous), mà ngủ ở tiết sau là maths."}, "5": {"a": ["sugar"], "show": "sugar", "note": "Bẫy: nhiều người nghĩ não mệt thèm đồ mặn (salty food, chips), \"but actually, it mostly asks for sugar\"."}, "6": {"a": ["300", "three hundred"], "show": "300", "note": "Bẫy: 500 là con số đọc trên mạng (read online); nghiên cứu Emma đọc là about three hundred."}, "7": {"a": ["grandmother", "grandma", "granny", "grandmother's"], "show": "grandmother", "note": "Bẫy: mẹ Emma đi làm muộn nên không dạy được (she couldn't teach me); người dạy là bà."}, "8": {"a": ["tomato", "tomatoes"], "show": "tomato", "note": "Bẫy: Emma muốn nấu phở nhưng phở mất hàng giờ; món đầu tiên là tomato and egg soup."}, "9": {"a": ["sleepy"], "show": "sleepy", "note": "Bẫy: Emma không thấy giảm cân (lost weight) — thay đổi rõ nhất là \"much less sleepy in the afternoon\"."}, "10": {"a": ["room"], "show": "room", "note": "Bẫy: Ben bảo ĐỪNG để điện thoại trong ngăn kéo (drawer) cạnh giường, mà \"put it in another room\"."}};
+const TR=[["E", "Hi everyone, and welcome back to Teen Talk, the podcast for students who are busy, tired and usually hungry. I'm Emma."], ["B", "And I'm Ben. Today we're talking about two things teenagers love: sleep and food."], ["E", "And we're doing it in a fun way. I've got two cue cards, just like in IELTS Speaking Part 2. Ben, you go first."], ["B", "Oh no. OK, I'm ready."], ["E", "Here's your card. Describe a time when you didn't get enough sleep. Say when it was, why it happened, and how you felt the next day."], ["B", "OK. So this happened last month, on a Thursday night. My plan was to go to bed at eleven, like a good student. But I didn't turn off the light until {1:half past two} in the morning."], ["E", "Half past two! Were you playing games?"], ["B", "That's what everyone thinks! My mum said the same thing. But no, I was cramming for a big {2:history} test. I left everything until the last minute, so I had to learn three chapters in one night."], ["E", "Classic."], ["B", "I know. The next morning, my alarm went off at six, and I felt really groggy. I was absolutely exhausted. Normally I have a cup of coffee with breakfast, but we had run out of coffee. So on the way to school, I bought two cans of {3:cola} instead."], ["E", "For breakfast? Ben!"], ["B", "I know, I know. It worked for about an hour. Then I had a terrible sugar crash, and I felt even worse. And the funny thing is, I didn't fall asleep in the history test. I was too nervous. But in the next lesson, which was {4:maths}, I fell asleep at my desk. My teacher had to wake me up."], ["E", "Oh dear. And how did you feel for the rest of the day?"], ["B", "I was in a really bad mood all day. When you are tired, every small problem feels like a big one."], ["E", "That's a great answer, Ben. You told a story, you gave reasons, and you explained your feelings."], ["B", "Thanks. And I learned my lesson. Now I always start revising a week before every test."], ["E", "Before my turn, I want to share some science, because your story is a perfect example. When you are sleep-deprived, your body clock gets confused, and your brain starts looking for quick energy. A lot of people think a tired brain craves salty food, like chips. But actually, it mostly asks for {5:sugar}."], ["B", "So that explains the cola."], ["E", "Exactly. And there's a study about this. You might read online that tired people eat five hundred extra calories a day. But the study I read found it was about {6:three hundred}. That is like eating a big bar of chocolate every single day."], ["B", "Every day? Wow. So if you sleep badly for a month, you could easily put on weight."], ["E", "Right. Bad sleep leads to junk food, and junk food leads to more bad sleep. Scientists call it a vicious circle. OK, Ben, now it's your turn to give me a card."], ["B", "Here you go. Describe a change you made to your eating habits. Say what the change was, who helped you, and how you felt about it."], ["E", "Great. So, last summer I decided to stop eating so much fast food. Every day after school I was dying of hunger, and I used to grab fried chicken or a burger on the way home. It was quick and cheap, but it always spoiled my appetite. I never wanted a proper dinner."], ["B", "I know that feeling."], ["E", "At first I tried to stop with willpower alone, but that only lasted three days. So I decided to learn to cook. My mum works late most evenings, so she couldn't teach me. It was actually my {7:grandmother} who helped me. She came to our house three evenings a week."], ["B", "That's lovely. What did you learn first?"], ["E", "Well, I wanted to make phở, but my grandma laughed and said it takes hours. So we started with something simple: {8:tomato} and egg soup. It only takes fifteen minutes, and it is cheap, tasty and nutritious."], ["B", "And how did you feel after the change?"], ["E", "People always ask if I lost weight. Honestly, I didn't really notice any difference there. But I felt much less {9:sleepy} in the afternoon. I used to take a nap every day after lunch. Now I don't need it."], ["B", "So home-cooked food helped your sleep too. Everything is connected!"], ["E", "It is. Of course, I still have fast food once in a while with my friends. I just don't eat it every day."], ["B", "OK, before we finish, let's each give one tip. Mine is about phones. Don't put your phone in a drawer next to your bed. Trust me, you'll just open the drawer. Put it in another {10:room}. Then you can wind down before bed and fall asleep much faster."], ["E", "Good one. My tip: if you're hungry late at night, have a light snack, like a banana. Not a bag of crisps!"], ["B", "And that's all for today. Thanks for listening to Teen Talk."], ["E", "Sleep well, eat well, and see you next week!"]];
+const DICT=[{"t": "A", "s": 40.81, "e": 44.43, "parts": ["My plan was to ", {"g": "go to bed"}, " at ", {"g": "eleven"}, ", like a good student."]}, {"t": "A", "s": 58.95, "e": 64.13, "parts": ["I left everything until the ", {"g": "last minute"}, ", so I had to learn ", {"g": "three chapters"}, " in ", {"g": "one night"}, "."]}, {"t": "A", "s": 66.76, "e": 71.14, "parts": ["The next morning, my ", {"g": "alarm went off"}, " at six, and I felt ", {"g": "really groggy"}, "."]}, {"t": "A", "s": 85.94, "e": 91.61, "parts": ["It worked for about ", {"g": "an hour"}, ". Then I had a terrible ", {"g": "sugar crash"}, ", and I felt ", {"g": "even worse"}, "."]}, {"t": "A", "s": 172.18, "e": 177.4, "parts": ["Bad sleep leads to ", {"g": "junk food"}, ", and junk food leads to ", {"g": "more bad sleep"}, "."]}, {"t": "A", "s": 203.62, "e": 208.51, "parts": ["It was ", {"g": "quick and cheap"}, ", but it always ", {"g": "spoiled my appetite"}, "."]}, {"t": "A", "s": 242.35, "e": 247.4, "parts": ["It only takes ", {"g": "fifteen minutes"}, ", and it is cheap, ", {"g": "tasty"}, " and ", {"g": "nutritious"}, "."]}, {"t": "B", "s": 73.33, "e": 77.6, "parts": ["Normally I have ", {"g": "a cup of coffee with breakfast"}, ", but we had run out of coffee."]}, {"t": "B", "s": 96.56, "e": 100.67, "parts": ["But in the next lesson, which was maths, ", {"g": "I fell asleep at my desk"}, "."]}, {"t": "B", "s": 109.28, "e": 113.08, "parts": ["When you are tired, ", {"g": "every small problem feels like"}, " a big one."]}, {"t": "B", "s": 167.12, "e": 171.22, "parts": ["So if you sleep badly for a month, ", {"g": "you could easily put on weight"}, "."]}, {"t": "B", "s": 197.74, "e": 203.71, "parts": ["Every day after school ", {"g": "I was dying of hunger"}, ", and I used to grab fried chicken or a burger on the way home."]}, {"t": "B", "s": 258.73, "e": 261.67, "parts": ["I used to ", {"g": "take a nap every day after"}, " lunch."]}, {"t": "B", "s": 294.5, "e": 298.82, "parts": ["If you're hungry late at night, ", {"g": "have a light snack, like a banana"}, "."]}, {"t": "C", "text": "Now I always start revising a week before every test.", "s": 122.4, "e": 126.34}, {"t": "C", "text": "So on the way to school, I bought two cans of cola instead.", "s": 77.55, "e": 81.5}, {"t": "C", "text": "A lot of people think a tired brain craves salty food, like chips.", "s": 138.97, "e": 143.64}, {"t": "C", "text": "My mum works late most evenings, so she couldn't teach me.", "s": 220.68, "e": 224.39}, {"t": "C", "text": "Of course, I still have fast food once in a while with my friends.", "s": 269.59, "e": 273.49}, {"t": "C", "text": "Don't put your phone in a drawer next to your bed.", "s": 281.21, "e": 284.06}];
+const DUR=307.85;
+
+</script>
+<script>
+/* ===== HELPERS ===== */
+const MAX_LISTENS=2;
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const mmss=t=>{t=Math.max(0,Math.floor(t||0));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+
+/* ---- chuẩn hoá để chấm: viết tắt, số, Anh–Mỹ, dấu câu ---- */
+const CONTR={"don't":"do not","didn't":"did not","couldn't":"could not","can't":"can not","cannot":"can not","won't":"will not","isn't":"is not","aren't":"are not","doesn't":"does not","wasn't":"was not","weren't":"were not","haven't":"have not","hasn't":"has not","i'm":"i am","you're":"you are","we're":"we are","they're":"they are","it's":"it is","that's":"that is","there's":"there is","here's":"here is","what's":"what is","let's":"let us","i've":"i have","we've":"we have","you've":"you have","i'll":"i will","you'll":"you will","we'll":"we will","it'll":"it will","we'd":"we had","i'd":"i had","you'd":"you had"};
+const NUM={'0':'zero','1':'one','2':'two','3':'three','4':'four','5':'five','6':'six','7':'seven','8':'eight','9':'nine','10':'ten','11':'eleven','12':'twelve','13':'thirteen','14':'fourteen','15':'fifteen','16':'sixteen','17':'seventeen','18':'eighteen','19':'nineteen','20':'twenty'};
+const VAR={'math':'maths','mom':'mum','mommy':'mum','favorite':'favourite','ok':'okay','gotta':'got to'};
+function canonTokens(s){
+  s=(s||'').toLowerCase().replace(/[’‘`´]/g,"'").replace(/[“”]/g,'"').replace(/-/g,' ');
+  s=s.replace(/[^a-z0-9'\s]/g,' ');
+  let t=s.split(/\s+/).filter(Boolean);
+  t=t.flatMap(w=>(CONTR[w]||w).split(' '));
+  t=t.map(w=>w.replace(/'/g,'')).filter(Boolean);
+  t=t.flatMap(w=>(NUM[w]||VAR[w]||w).split(' '));
+  return t;
+}
+const normA=s=>(s||'').toLowerCase().replace(/[’']/g,"'").replace(/\s+/g,' ').replace(/[.]$/,'').trim();
+
+function fresh(){return {name:'',step:1,max:1,v:{},q:{i:0,done:false,score:0,ans:{},order:null},l:{listens:0,a:{},submitted:false,score:0,res:{}},d:{v:{},submitted:false,score:0,res:{}}};}
+let S=fresh();
+function save(){try{if(typeof luuTienDoMrThinh==='function')luuTienDoMrThinh();}catch(e){}}
+/* ===== CHUẨN BÀI MR THINH: ghi nhớ chỗ đang làm ===== */
+window.MRTHINH_BAI={
+  loai:'luyen_tap',
+  layTienDo:function(){ if(!S.name) return null; return JSON.parse(JSON.stringify(S)); },
+  napTienDo:function(d){
+    if(!d||typeof d!=='object')return;
+    const f=fresh(),o=Object.assign(f,d);
+    ['v','q','l','d'].forEach(k=>{if(typeof o[k]!=='object'||o[k]===null)o[k]=fresh()[k];});
+    o.q=Object.assign(fresh().q,o.q);o.l=Object.assign(fresh().l,o.l);o.d=Object.assign(fresh().d,o.d);
+    if(o.q.order&&(!Array.isArray(o.q.order)||o.q.order.length!==VOCAB.length)){o.q=fresh().q;}
+    o.step=Math.min(4,Math.max(1,+o.step||1));o.max=Math.min(4,Math.max(o.step,+o.max||1));
+    S=o;stopAudio();render();window.scrollTo(0,0);
+  },
+  khiTamDung:function(){stopAudio();syncPlayer();}
+};
+const aud=()=>$('#aud'), vaud=()=>$('#vaud');
+
+/* ===== AUDIO ===== */
+let segEnd=null,segRate=1,vEnd=null;
+function playSeg(s,e,rate){const a=aud();vaud().pause();a.pause();a.currentTime=s;a.playbackRate=rate||1;segEnd=e;a.play().catch(()=>{});}
+function playWord(i){const a=vaud();aud().pause();a.pause();const[s,e]=VT[i];a.currentTime=s;vEnd=e;a.play().catch(()=>{});}
+function stopAudio(){aud().pause();vaud().pause();segEnd=null;vEnd=null;}
+
+/* ===== TRANSCRIPT ===== */
+function fmt(t,ans){let h=esc(t);return h.replace(/\{(\d+):([^}]+)\}/g,(m,n,x)=>ans?`<mark title="Câu ${n}">${x}</mark><sup class="qsup">${n}</sup>`:x);}
+function trHTML(ans){return `<div class="dlg">`+TR.map(([sp,t])=>`<div class="turn ${sp==='E'?'e':'b'}"><span class="who">${sp==='E'?'Emma':'Ben'}</span><p>${fmt(t,ans)}</p></div>`).join('')+`</div>`;}
+
+/* ===== SHELL ===== */
+const STEPS=['Từ vựng','Nghe & Test','Dictation','Ôn tập & Tổng kết'];
+function render(){
+  const app=$('#app');
+  if(!S.name){
+    app.innerHTML=`<div class="onb"><div class="onb-card">
+      <img class="hero" src="${IMG.s[0]}" alt="">
+      <div class="kicker">Podcast · IELTS Listening</div>
+      <h1>Teen Talk: <span>Sleep, Snacks &amp; School</span></h1>
+      <p class="sub">Emma và Ben nói chuyện về giấc ngủ và đồ ăn nhanh, theo kiểu IELTS Speaking Part 2.</p>
+      <div class="steps-mini" style="grid-template-columns:repeat(4,1fr)">${STEPS.map((s,i)=>`<div><b>${i+1}</b>${s}</div>`).join('')}</div>
+      <label for="nm">Tên của em</label>
+      <input id="nm" placeholder="Ví dụ: Minh Anh" autocomplete="off">
+      <button class="btn" data-act="start">Bắt đầu</button>
+      <p class="small" style="margin:14px 0 0">Bài làm được tự lưu trong trình duyệt này.</p>
+    </div></div>`;
+    return;
+  }
+  app.innerHTML=`<div class="wrap">
+    <div class="top"><div class="brand">Teen Talk · Sleep, Snacks &amp; School<small>${esc(S.name)} · Englishwithmrthinh</small></div>
+      <button class="btn ghost small" data-act="resetAsk">Làm lại từ đầu</button></div>
+    <div class="stepper">${STEPS.map((s,i)=>`<div class="pill ${S.step===i+1?'on':(i+1<=S.max?'done':'')}" ${i+1<=S.max?`data-act="go" data-n="${i+1}"`:''}>${i+1}. ${s}</div>`).join('')}</div>
+    <div id="main"></div></div>`;
+  [null,vocabStep,listenStep,dictStep,summaryStep][S.step]();
+  syncPlayer();
+}
+function go(n){stopAudio();S.step=n;if(n>S.max)S.max=n;save();render();window.scrollTo(0,0);}
+
+/* ===== STEP 1: VOCAB ===== */
+function vocabStep(){
+  const heard=VOCAB.filter((v,i)=>S.v[i]).length, left=VOCAB.length-heard;
+  const learn=`<section class="sec"><div class="sec-head"><span class="no">Bước 1</span><h2>Học từ mới</h2>
+    <p>Bấm 🔊 nghe từng cụm (giọng Anh–Anh), đọc to theo 2 lần. Nhãn <span class="tg tb">Giáo trình</span> là từ đã học trên lớp, <span class="tg tn">Mới</span> là từ mới trong bài nghe.</p></div>
+    <div class="vlist">${VOCAB.map((v,i)=>`<div class="vrow ${S.v[i]?'done':''}">
+      <img src="${IMG.v[i]}" alt="">
+      <div><div class="vw">${esc(v.w)} <span class="tg ${v.tb?'tb':'tn'}">${v.tb?'Giáo trình':'Mới'}</span> <small>${S.v[i]?'✓':''}</small></div><div class="vm">${esc(v.vi)}</div><div class="ve">“${esc(v.ex)}”</div></div>
+      <div class="vact"><button class="spk" data-act="word" data-i="${i}">🔊 Nghe</button></div></div>`).join('')}</div>
+    <div class="cta">${left?`<button class="btn" disabled>Còn ${left} cụm chưa nghe</button>`:''}</div></section>`;
+  const quiz=left?'':quizHTML();
+  $('#main').innerHTML=learn+quiz;
+}
+/* quick check: nghe từ → chọn đúng tranh */
+function quizHTML(){
+  if(!S.q.order){S.q.order=shuffle(VOCAB.map((v,i)=>i)).map(i=>({i,opts:shuffle([i,...shuffle(VOCAB.map((v,k)=>k).filter(k=>k!==i)).slice(0,3)])}));save();}
+  const Q=S.q.order, n=Q.length;
+  let body;
+  if(S.q.done){
+    body=`<div class="result"><div class="kicker">Kết quả kiểm tra từ vựng</div><div class="ring" style="--p:${Math.round(S.q.score/n*100)}"><span>${S.q.score}/${n}</span></div>
+      <p class="small">Em có thể làm lại phần này bao nhiêu lần cũng được.</p></div>
+      <div class="cta"><button class="btn ghost" data-act="qredo">Làm lại kiểm tra</button> <button class="btn" data-act="go" data-n="2">Tiếp tục → Nghe &amp; Test</button></div>`;
+  }else{
+    const it=Q[S.q.i], a=S.q.ans[S.q.i];
+    body=`<div class="prog"><i style="width:${Math.round(S.q.i/n*100)}%"></i></div>
+      <div class="card"><div class="gq">Câu ${S.q.i+1}/${n}: Nghe và chọn tranh đúng</div>
+      <div class="center"><button class="btn small" data-act="word" data-i="${it.i}">🔊 Nghe lại</button></div>
+      <div class="pick">${it.opts.map(k=>`<button class="popt ${a!=null?(k===it.i?'right':(k===a?'wrong':'')):''}" data-act="qpick" data-k="${k}" ${a!=null?'disabled':''}><img src="${IMG.v[k]}" alt=""></button>`).join('')}</div>
+      ${a!=null?`<div class="gnote">${a===it.i?'✓ Đúng! ':'✗ Chưa đúng. '}<b>${esc(VOCAB[it.i].w)}</b>: ${esc(VOCAB[it.i].vi)}</div><div class="cta" style="margin-top:12px"><button class="btn" data-act="qnext">${S.q.i+1<n?'Câu tiếp':'Xem kết quả'}</button></div>`:''}</div>`;
+  }
+  return `<section class="sec" id="quiz"><div class="sec-head"><span class="no">Kiểm tra nhanh</span><h2>Nghe từ, chọn tranh</h2><p>18 câu. Bấm 🔊 để nghe, rồi chọn bức tranh đúng nghĩa.</p></div>${body}</section>`;
+}
+
+/* ===== STEP 2: LISTENING ===== */
+function playerHTML(free){
+  return `<div class="audio-wrap"><div class="player">
+    <button class="btn small pbtn" data-act="play" id="pbtn">▶ Nghe</button>
+    <input type="range" id="prog" min="0" max="1000" value="0" ${free?'':'disabled'}>
+    <span class="pt" id="ptime">0:00</span></div>
+    <div class="audio-tools">${free?'<span>Nghe lại thoải mái, kéo thanh để tua.</span>':'<span>Không tua được khi đang làm bài, giống thi thật.</span>'}<span class="badge ${free?'free':''}" id="lbadge"></span></div></div>`;
+}
+function listenBadge(){const b=$('#lbadge');if(!b)return;b.classList.remove('limit');
+  if(S.l.submitted){b.textContent='Đã nộp bài';return;}
+  b.textContent=`Lượt nghe: ${Math.min(S.l.listens,MAX_LISTENS)}/${MAX_LISTENS}`;if(S.l.listens>=MAX_LISTENS)b.classList.add('limit');}
+function listenStep(){
+  const sub=S.l.submitted;
+  const notes=NOTES.map(([h,items])=>`<h4>${esc(h)}</h4><div class="nl">`+items.map(([pre,n,post])=>{
+    const r=S.l.res[n];
+    return `• ${esc(pre)}<b class="qn2">${n}</b> <input class="nb" data-q="${n}" value="${esc(S.l.a[n]||'')}" ${sub?'disabled':''} autocomplete="off" spellcheck="false" autocapitalize="off">${esc(post)}${sub?(r?'<span class="rtag ok">✓</span>':`<span class="rtag bad">✗ ${esc(ANS[n].show)}</span>`):''}<br>`;
+  }).join('')+`</div>`).join('');
+  $('#main').innerHTML=`<section class="sec"><div class="sec-head"><span class="no">Bước 2</span><h2>Listening · Questions 1–10</h2>
+    <p>Nghe podcast của Emma và Ben. Hoàn thành ghi chú. Write <b>ONE WORD AND/OR A NUMBER</b> for each answer. Câu hỏi đi theo đúng thứ tự bài nói. Em được nghe <b>${MAX_LISTENS} lần</b>.</p></div>
+    <img class="banner" src="${IMG.s[1]}" alt="">
+    <div class="tickbar">Trước khi nghe: đọc lướt ghi chú 1 phút, đoán loại từ cần điền (số, danh từ, tính từ…). Cẩn thận bẫy: người nói hay nhắc một đáp án rồi <b>sửa lại</b> hoặc <b>gạt đi</b> (but, actually, not…).</div>
+    ${playerHTML(sub)}
+    <div class="nsheet"><h4 class="nt">Sleep, snacks and school</h4>${notes}</div>
+    ${sub?'':`<div class="cta"><button class="btn" data-act="subL">Nộp bài</button></div>`}
+    ${sub?listenResult():''}</section>`;
+  listenBadge();
+}
+function listenResult(){
+  const sc=S.l.score;
+  return `<div class="result" style="margin-top:22px"><div class="kicker">Kết quả phần nghe</div><div class="ring" style="--p:${sc*10}"><span>${sc}/10</span></div></div>
+   <div class="explain"><h3 style="margin-bottom:10px">Đáp án &amp; bẫy</h3>${Object.keys(ANS).map(n=>{const r=S.l.res[n];return `<div class="ex ${r?'r':'w'}"><div class="exh"><span class="exn">${n}</span><b>${esc(ANS[n].show)}</b><span class="rtag ${r?'ok':'bad'}">${r?'Đúng':'Em viết: '+esc(S.l.a[n]||'(trống)')}</span></div><div class="trap">${esc(ANS[n].note)}</div></div>`}).join('')}</div>
+   <h3 style="margin:22px 0 8px">Transcript</h3><div class="fulltr">${trHTML(true)}</div>
+   <div class="cta"><button class="btn" data-act="go" data-n="3">Tiếp tục → Dictation</button></div>`;
+}
+function submitL(){
+  let sc=0;S.l.res={};
+  for(let n=1;n<=10;n++){const u=normA(S.l.a[n]);const ok=u!==''&&ANS[n].a.includes(u);S.l.res[n]=ok;if(ok)sc++;}
+  S.l.score=sc;S.l.submitted=true;stopAudio();save();render();
+}
+
+/* ===== STEP 3: DICTATION ===== */
+const SECT={A:['Phần A · Điền 2–3 chỗ trống','Nghe cả câu, điền các cụm còn thiếu.'],B:['Phần B · Điền một cụm dài 5–7 từ','Chỗ trống là một cụm liền nhau, nghe kỹ từng từ nhỏ (a, the, to…).'],C:['Phần C · Chép cả câu','Nghe và gõ lại cả câu (từ 10 từ trở lên).']};
+function dictStep(){
+  const sub=S.d.submitted;let last='',k=0;
+  const cards=DICT.map((d,i)=>{
+    let head='';if(d.t!==last){last=d.t;head=`<div class="dsec"><h3>${SECT[d.t][0]}</h3><p class="small">${SECT[d.t][1]}</p></div>`;}
+    const r=S.d.res[i];let line;k=0;
+    if(d.t==='C'){line=`<textarea class="dfull" data-d="${i}" data-g="0" rows="2" ${sub?'disabled':''} placeholder="Gõ cả câu…" autocomplete="off" spellcheck="false" autocapitalize="off">${esc((S.d.v[i]||{})[0]||'')}</textarea>`;}
+    else line=d.parts.map(p=>{if(typeof p==='string')return `<span>${esc(p)}</span>`;const g=k++;const val=(S.d.v[i]||{})[g]||'';const nw=p.g.split(' ').length;const w=Math.max(7,nw*5.4);
+      return `<input class="db" style="width:${w}ch" data-d="${i}" data-g="${g}" value="${esc(val)}" ${sub?'disabled':''} placeholder="${nw} từ" autocomplete="off" spellcheck="false" autocapitalize="off">`;}).join('');
+    return head+`<div class="dcard ${sub?(r.ok?'r':'w'):''}"><div class="dtop"><span class="dn">${i+1}</span><button class="btn ghost small" data-act="seg" data-i="${i}">🔊 Nghe câu ${i+1}</button></div>
+      <div class="dl">${line}</div>${sub?`<div class="dfb">${r.html}</div>`:''}</div>`;
+  }).join('');
+  $('#main').innerHTML=`<section class="sec"><div class="sec-head"><span class="no">Bước 3</span><h2>Dictation · 20 câu</h2>
+    <p>Bấm 🔊 để nghe, nghe lại bao nhiêu lần cũng được. Viết tắt hay viết đầy đủ đều được chấm đúng (don't = do not, it's = it is), số viết bằng chữ hay bằng số đều được (eleven = 11). Không tính chữ hoa và dấu câu.</p></div>
+    <div class="audio-tools" style="margin:0 0 14px"><span>Tốc độ:</span>
+     <button class="rate-btn ${segRate===1?'on':''}" data-act="rate" data-r="1">1×</button><button class="rate-btn ${segRate===.8?'on':''}" data-act="rate" data-r="0.8">0.8×</button><button class="rate-btn ${segRate===.65?'on':''}" data-act="rate" data-r="0.65">0.65×</button></div>
+    ${cards}
+    ${sub?`<div class="result"><div class="kicker">Kết quả dictation</div><div class="ring" style="--p:${Math.round(S.d.score/DICT.length*100)}"><span>${S.d.score}/${DICT.length}</span></div><p class="small">Số câu đúng hoàn toàn. Từ màu đỏ là từ em viết thiếu hoặc sai.</p></div>
+      <div class="cta"><button class="btn" data-act="go" data-n="4">Tiếp tục → Ôn tập &amp; Tổng kết</button></div>`
+      :`<div class="cta"><button class="btn" data-act="subD">Nộp bài</button></div>`}</section>`;
+}
+function alignWords(exp,usr){
+  const n=exp.length,m=usr.length,dp=Array.from({length:n+1},()=>Array(m+1).fill(0));
+  for(let i=1;i<=n;i++)for(let j=1;j<=m;j++)dp[i][j]=exp[i-1]===usr[j-1]?dp[i-1][j-1]+1:Math.max(dp[i-1][j],dp[i][j-1]);
+  const ok=Array(n).fill(false);let i=n,j=m;
+  while(i>0&&j>0){if(exp[i-1]===usr[j-1]){ok[i-1]=true;i--;j--;}else if(dp[i-1][j]>=dp[i][j-1])i--;else j--;}
+  return ok;
+}
+/* chấm một đoạn: so khớp theo token đã chuẩn hoá, trả về từng từ hiển thị đúng/sai */
+function gradePiece(expText,userText){
+  const shown=expText.split(/\s+/).filter(Boolean);
+  const groups=shown.map(w=>canonTokens(w)); // một từ hiển thị có thể thành 2 token (couldn't → could not)
+  const exp=groups.flat(), usr=canonTokens(userText);
+  const okTok=alignWords(exp,usr);
+  let p=0;const okShown=groups.map(g=>{const r=g.every((_,q)=>okTok[p+q]);p+=g.length;return g.length?r:true;});
+  const extra=usr.length>exp.length+0;
+  const all=okShown.every(Boolean)&&usr.length===exp.length;
+  return {all,html:shown.map((w,q)=>`<span class="w ${okShown[q]?'ok':'miss'}">${esc(w)}</span>`).join(' '),extra};
+}
+function submitD(){
+  let sc=0;S.d.res={};
+  DICT.forEach((d,i)=>{
+    const v=S.d.v[i]||{};let all=true,parts=[];
+    if(d.t==='C'){const g=gradePiece(d.text,v[0]);all=g.all;parts.push(g.html);}
+    else{let k=0;d.parts.forEach(p=>{if(typeof p==='string'){parts.push(`<span class="ctx">${esc(p)}</span>`);return;}const g=gradePiece(p.g,v[k++]);if(!g.all)all=false;parts.push(`<span class="gap">${g.html}</span>`);});}
+    if(all)sc++;
+    const mine=d.t==='C'?(v[0]||''):Object.keys(v).sort().map(k=>v[k]).join(' / ');
+    S.d.res[i]={ok:all,html:parts.join('')+(all?'':`<span class="sum">Em viết: ${esc(mine)||'(trống)'}</span>`)};
+  });
+  S.d.score=sc;S.d.submitted=true;stopAudio();save();render();
+  try{guiKetQua(buildKetQua());}catch(e){}
+}
+
+/* ===== GỬI KẾT QUẢ (chuẩn Mr Thinh) ===== */
+function buildKetQua(){
+  const L='ABCD',cau=[];
+  (S.q.order||[]).map((it,k)=>[it,k]).sort((x,y)=>x[0].i-y[0].i).forEach(([it,k])=>{const a=S.q.ans[k];
+    cau.push({ma:'v'+(it.i+1),de:'Nghe từ và chọn tranh đúng nghĩa: "'+VOCAB[it.i].w+'"',dang:'trac_nghiem',
+      lua_chon:it.opts.map((o,q)=>L[q]+'. tranh "'+VOCAB[o].w+'"'),dap_an_dung:L[it.opts.indexOf(it.i)],
+      em_tra_loi:a==null?'':L[it.opts.indexOf(a)],dung:a===it.i,kien_thuc:'Từ vựng: '+VOCAB[it.i].w+' ('+VOCAB[it.i].vi+')'});});
+  NOTES.forEach(([h,items])=>items.forEach(([pre,n,post])=>{
+    cau.push({ma:'l'+n,de:'Listening Q'+n+' ('+h+'): '+pre+'____'+post,dang:'dien_tu',lua_chon:[],dap_an_dung:ANS[n].show,
+      em_tra_loi:(S.l.a[n]||'').trim(),dung:!!S.l.res[n],kien_thuc:'IELTS Listening note completion · '+ANS[n].note});}));
+  DICT.forEach((d,i)=>{const v=S.d.v[i]||{};
+    if(d.t==='C')cau.push({ma:'d'+(i+1),de:'Dictation '+(i+1)+': nghe và chép cả câu',dang:'viet_lai',lua_chon:[],dap_an_dung:d.text,em_tra_loi:(v[0]||'').trim(),dung:!!(S.d.res[i]&&S.d.res[i].ok),kien_thuc:'Dictation phần C · chép cả câu'});
+    else{let k=0;const de=d.parts.map(p=>typeof p==='string'?p:'____').join('');const gaps=d.parts.filter(p=>typeof p!=='string').map(p=>p.g);const mine=gaps.map(()=>(v[k++]||'').trim());
+      cau.push({ma:'d'+(i+1),de:'Dictation '+(i+1)+': '+de,dang:'dien_tu',lua_chon:[],dap_an_dung:gaps.join(' / '),em_tra_loi:mine.some(Boolean)?mine.join(' / '):'',dung:!!(S.d.res[i]&&S.d.res[i].ok),kien_thuc:d.t==='A'?'Dictation phần A · điền 2–3 cụm':'Dictation phần B · điền cụm 5–7 từ'});}
+  });
+  const diem=cau.filter(c=>c.dung).length;
+  return {ten_bai:'Teen Talk: Sleep, Snacks and School',diem:diem,diem_toi_da:cau.length,cau:cau};
+}
+
+/* ===== STEP 4: REVIEW + SUMMARY ===== */
+function summaryStep(){
+  const rows=[['Kiểm tra từ vựng',S.q.score,VOCAB.length],['Listening · 10 câu',S.l.score,10],['Dictation · 20 câu',S.d.score,DICT.length]];
+  const tot=rows.reduce((a,r)=>a+r[1],0),max=rows.reduce((a,r)=>a+r[2],0),pct=Math.round(tot/max*100);
+  $('#main').innerHTML=`<section class="sec"><div class="result"><div class="kicker">Tổng kết bài học</div><h2>${esc(S.name)}</h2>
+    <div class="ring" style="--p:${pct}"><span>${pct}%</span></div>
+    <div class="ovr">${rows.map(r=>`<div class="ovl"><span>${r[0]}</span><span class="ovb"><u style="width:${Math.round(r[1]/r[2]*100)}%"></u></span><b>${r[1]}/${r[2]}</b></div>`).join('')}
+      <div class="ovl tot"><span>Tổng</span><span></span><b>${tot}/${max}</b></div></div>
+    <p class="small" style="max-width:480px;margin:14px auto 0">${pct>=80?'Rất tốt! Em đã nắm chắc bài này.':pct>=50?'Khá ổn. Em xem lại các câu sai ở từng bước nhé.':'Em nghe lại bài và xem lại transcript thêm một lần nữa nhé.'}</p></div></section>
+    <section class="sec"><div class="sec-head"><span class="no">Ôn tập</span><h2>Từ vựng trong bài</h2>
+    <p>🔊 Từ: nghe lại từ. ▶ Câu: nghe đúng câu trong podcast có từ đó. Bấm vào nghĩa để ẩn/hiện, tự kiểm tra xem em còn nhớ không.</p></div>
+    <div class="center" style="margin-bottom:12px"><button class="btn ghost small" data-act="hideall">Ẩn / hiện tất cả nghĩa</button></div>
+    <div class="vlist">${VOCAB.map((v,i)=>`<div class="vrow">
+      <img src="${IMG.v[i]}" alt="">
+      <div><div class="vw">${esc(v.w)} <span class="tg ${v.tb?'tb':'tn'}">${v.tb?'Giáo trình':'Mới'}</span></div><div class="vm flip" data-act="flip">${esc(v.vi)}</div><div class="ve">“${esc(v.rx)}”</div></div>
+      <div class="vact"><button class="spk" data-act="word" data-i="${i}">🔊 Từ</button><button class="spk" data-act="vex" data-i="${i}">▶ Câu</button></div></div>`).join('')}</div>
+    <div class="cta"><button class="btn ghost" data-act="go" data-n="2">Xem lại bài nghe &amp; transcript</button></div></section>`;
+}
+
+/* ===== PLAYER SYNC ===== */
+function syncPlayer(){
+  const a=aud(),b=$('#pbtn'),pr=$('#prog'),t=$('#ptime');
+  if(!b)return;
+  const dur=a.duration||DUR;
+  const full=segEnd===null;
+  b.textContent=(a.paused||!full)?(a.currentTime>0.5&&!a.ended&&full?'▶ Tiếp tục':'▶ Nghe'):'❚❚ Tạm dừng';
+  if(pr&&document.activeElement!==pr)pr.value=Math.round(a.currentTime/dur*1000);
+  if(t)t.textContent=mmss(a.currentTime)+' / '+mmss(dur);
+}
+
+/* ===== EVENTS ===== */
+document.addEventListener('click',e=>{
+  const t=e.target.closest('[data-act]');if(!t)return;
+  const act=t.dataset.act;
+  if(act==='start'){const v=$('#nm').value.trim();if(!v){$('#nm').focus();return;}S.name=v;save();render();}
+  else if(act==='go')go(+t.dataset.n);
+  else if(act==='word'){const i=+t.dataset.i;playWord(i);if(S.step===1&&!S.v[i]){S.v[i]=true;save();const sy=window.scrollY;vocabStep();window.scrollTo(0,sy);}}
+  else if(act==='vex'){const i=+t.dataset.i;playSeg(VOCAB[i].s,VOCAB[i].e,1);}
+  else if(act==='qpick'){if(S.q.ans[S.q.i]!=null)return;const k=+t.dataset.k;S.q.ans[S.q.i]=k;if(k===S.q.order[S.q.i].i)S.q.score++;save();rerenderQuiz();}
+  else if(act==='qnext'){S.q.i++;if(S.q.i>=S.q.order.length){S.q.done=true;}save();rerenderQuiz();if(!S.q.done)playWord(S.q.order[S.q.i].i);}
+  else if(act==='qredo'){S.q={i:0,done:false,score:0,ans:{},order:null};save();rerenderQuiz();}
+  else if(act==='play'){
+    const a=aud();vaud().pause();
+    if(a.paused||segEnd!==null){
+      if(!S.l.submitted&&(a.currentTime<0.5||a.ended||segEnd!==null)){
+        if(S.l.listens>=MAX_LISTENS){showMsg('Em đã dùng hết '+MAX_LISTENS+' lượt nghe. Hãy hoàn thành và nộp bài.');return;}
+        S.l.listens++;save();a.currentTime=0;listenBadge();
+      }
+      segEnd=null;a.playbackRate=1;a.play().catch(()=>{});
+    }else a.pause();
+  }
+  else if(act==='subL')submitL();
+  else if(act==='subD')submitD();
+  else if(act==='seg'){const d=DICT[+t.dataset.i];playSeg(d.s,d.e,segRate);}
+  else if(act==='rate'){segRate=+t.dataset.r;$$('.rate-btn').forEach(b=>b.classList.toggle('on',+b.dataset.r===segRate));}
+  else if(act==='flip')t.classList.toggle('hid');
+  else if(act==='hideall'){const f=$$('.flip');const h=!f.every(x=>x.classList.contains('hid'));f.forEach(x=>x.classList.toggle('hid',h));}
+  else if(act==='resetAsk'){const m=document.createElement('div');m.className='modal';m.id='modal';m.innerHTML=`<div><p><b>Làm lại từ đầu?</b><br>Toàn bộ bài làm sẽ bị xóa.</p><button class="btn ghost" data-act="resetNo">Hủy</button> <button class="btn" data-act="resetYes">Xóa &amp; làm lại</button></div>`;document.body.appendChild(m);}
+  else if(act==='resetNo'||act==='msgOk')$('#modal')&&$('#modal').remove();
+  else if(act==='resetYes'){const nm=S.name;stopAudio();try{batDauLaiMrThinh();}catch(err){}S=fresh();S.name=nm;save();$('#modal')&&$('#modal').remove();render();window.scrollTo(0,0);}
+});
+function showMsg(txt){const m=document.createElement('div');m.className='modal';m.id='modal';m.innerHTML=`<div><p>${esc(txt)}</p><button class="btn" data-act="msgOk">OK</button></div>`;document.body.appendChild(m);}
+function rerenderQuiz(){const q=$('#quiz');if(!q)return;const w=document.createElement('div');w.innerHTML=quizHTML();q.replaceWith(w.firstElementChild);}
+document.addEventListener('input',e=>{
+  const t=e.target;
+  if(t.dataset.q){S.l.a[t.dataset.q]=t.value;save();}
+  else if(t.dataset.d!==undefined){const i=t.dataset.d;S.d.v[i]=S.d.v[i]||{};S.d.v[i][t.dataset.g]=t.value;save();}
+  else if(t.id==='prog'){const a=aud();a.currentTime=t.value/1000*(a.duration||DUR);}
+});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='nm')$('[data-act=start]').click();});
+function b64url(b64){if(/^tep\//.test(b64))return b64;try{const bin=atob(b64),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);return URL.createObjectURL(new Blob([u8],{type:'audio/mpeg'}));}catch(err){return 'data:audio/mpeg;base64,'+b64;}}
+(function(){
+  const a=aud(),v=vaud();
+  a.addEventListener('timeupdate',syncPlayer);
+  (function tick(){ if(segEnd!==null&&!a.paused&&a.currentTime>=segEnd){a.pause();segEnd=null;syncPlayer();} if(vEnd!==null&&!v.paused&&v.currentTime>=vEnd){v.pause();vEnd=null;} requestAnimationFrame(tick); })();
+  ['play','pause','ended','loadedmetadata'].forEach(ev=>a.addEventListener(ev,syncPlayer));
+  a.addEventListener('ended',()=>{a.currentTime=0;});
+  a.src=b64url(AUDIO_B64); v.src=b64url(VOCAB_B64);
+})();
+render();
+
+</script>
+<!-- ===== CHUẨN BÀI MR THINH v2: dán nguyên đoạn này ngay trước </body>, không sửa ===== -->
+<script>
+(function () {
+  var batDau = Date.now(), daNop = false, roiTab = 0, henLuu = null;
+  var trongWeb = window.parent && window.parent !== window;
+  var bai = {}, kieu = 'luyen_tap', coTienDo = false;
+  function docCauHinh() {
+    bai = window.MRTHINH_BAI || {};
+    kieu = bai.loai === 'kiem_tra' ? 'kiem_tra' : 'luyen_tap';
+    coTienDo = typeof bai.layTienDo === 'function' && typeof bai.napTienDo === 'function';
+  }
+  function gui(goi) { if (trongWeb) { try { window.parent.postMessage(goi, '*'); } catch (e) {} } }
+  // Báo cho web: bài theo chuẩn, loại bài, có ghi nhớ chỗ đang làm hay không (đợi bài chạy xong phần khai báo).
+  function baoSanSang() { docCauHinh(); gui({ loai: 'mrthinh-san-sang', phien_ban: 2, kieu: kieu, co_tien_do: coTienDo }); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', baoSanSang); else setTimeout(baoSanSang, 0);
+  function luuNgay(lyDo) {
+    if (!coTienDo || daNop) return;
+    try {
+      var d = bai.layTienDo(); if (d == null) return;
+      gui({ loai: 'mrthinh-tien-do', ly_do: lyDo, kieu: kieu, bat_dau: batDau, da_lam_giay: Math.round((Date.now() - batDau) / 1000), roi_tab: roiTab, du_lieu: JSON.stringify(d) });
+    } catch (e) {}
+  }
+  // Bài gọi hàm này sau mỗi lần học sinh trả lời (web tự lưu chỗ đang làm).
+  window.luuTienDoMrThinh = function () { clearTimeout(henLuu); henLuu = setTimeout(function () { luuNgay('tu_dong'); }, 600); };
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState !== 'hidden') return;
+    if (kieu === 'kiem_tra' && !daNop) roiTab++;
+    luuNgay('roi_trang');
+  });
+  window.addEventListener('pagehide', function () { luuNgay('roi_trang'); });
+  window.addEventListener('message', function (e) {
+    if (!trongWeb || e.source !== window.parent) return;
+    var m = e.data || {};
+    if (m.loai === 'mrthinh-nap-tien-do' && coTienDo) {
+      try {
+        var d = JSON.parse(m.du_lieu);
+        batDau = kieu === 'kiem_tra' && m.bat_dau ? Number(m.bat_dau) : Date.now() - (Number(m.da_lam_giay) || 0) * 1000;
+        roiTab = Number(m.roi_tab) || 0;
+        bai.napTienDo(d);
+        gui({ loai: 'mrthinh-da-nap' });
+      } catch (err) { gui({ loai: 'mrthinh-tien-do-loi', loi: String(err && err.message || err) }); }
+    }
+    if (m.loai === 'mrthinh-tam-dung' && kieu === 'luyen_tap') {
+      try { if (typeof bai.khiTamDung === 'function') bai.khiTamDung(); } catch (err) {}
+      luuNgay('tam_dung');
+      gui({ loai: 'mrthinh-da-tam-dung' });
+    }
+  });
+  // Bài gọi hàm này MỖI LẦN học sinh nộp bài (làm lại thì gọi lại).
+  window.guiKetQua = function (kq) {
+    kq = kq || {};
+    var cau = Array.isArray(kq.cau) ? kq.cau : [];
+    var dung = 0;
+    for (var i = 0; i < cau.length; i++) { if (cau[i] && cau[i].dung === true) dung++; }
+    var goi = {
+      loai: 'mrthinh-ket-qua',
+      phien_ban: 2,
+      kieu: kieu,
+      ten_bai: kq.ten_bai || document.title || '',
+      diem: typeof kq.diem === 'number' ? kq.diem : dung,
+      diem_toi_da: typeof kq.diem_toi_da === 'number' ? kq.diem_toi_da : cau.length,
+      thoi_gian_giay: typeof kq.thoi_gian_giay === 'number' ? kq.thoi_gian_giay : Math.round((Date.now() - batDau) / 1000),
+      roi_tab: roiTab,
+      cau: cau
+    };
+    daNop = true; clearTimeout(henLuu);
+    window.__ketQuaMrThinh = goi;
+    gui(goi);
+    return goi;
+  };
+  // Làm lại: bài gọi hàm này khi học sinh bấm Làm lại.
+  window.batDauLaiMrThinh = function () { batDau = Date.now(); daNop = false; roiTab = 0; };
+})();
+</script>
+<!-- ===== HẾT CHUẨN BÀI MR THINH v2 ===== -->
+</body></html>
