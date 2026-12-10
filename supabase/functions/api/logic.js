@@ -23,6 +23,7 @@ var BANG = {
   DiemKT: ['ma_kt', 'ma_hs', 'diem', 'nhan_xet'],
   BaoCao: ['ma_hs', 'ma_lop', 'thang', 'diem_sang', 'can_co', 'loi_nhan', 'trang_thai', 'ngay_gui'],
   TienDo: ['ma_giao', 'ma_hs', 'du_lieu', 'bat_dau', 'da_lam_giay', 'roi_tab', 'luc'],
+  LamLai: ['ma_giao', 'ma_hs', 'han_nop', 'luc'], // thầy cho em làm lại: hạn mới riêng của em
   NhatKy: ['ma_buoi', 'ma_hs', 'ten', 'diem_danh', 'muon_phut', 'btvn1', 'btvn2', 'btvn3', 'btvn4', 'ngay_nop_bu', 'kt_dau_gio', 'y_thuc', 'nhan_xet', 'da_bao_ph']
 };
 var TZ = 'Asia/Ho_Chi_Minh';
@@ -132,12 +133,12 @@ function docToken_(t, canVai) {
 // Bảng nào chỉ thêm, không đọc (KetQuaCau) thì không nạp, cho nhanh.
 // TienDo (bài làm dở, có thể nặng) chỉ nạp cho các việc cần đến.
 var BANG_NAP = Object.keys(BANG).filter(function (t) { return t !== 'KetQuaCau' && t !== 'TienDo'; });
-var CAN_TIEN_DO = { hsBai: 1, hsLuuTienDo: 1, hsXoaTienDo: 1, nopKetQua: 1, gvSuaBai: 1 };
+var CAN_TIEN_DO = { hsBai: 1, hsLuuTienDo: 1, hsXoaTienDo: 1, nopKetQua: 1, gvSuaBai: 1, gvChoLamLai: 1 };
 async function xuLy(yc) {
   try {
     var ham = API[yc && yc.hanh_dong];
     if (!ham) loi_('Không có hành động ' + (yc && yc.hanh_dong));
-    napBang_(await nen.nap(yc.hanh_dong === 'gvCauSai' ? BANG_NAP.concat(['KetQuaCau']) : CAN_TIEN_DO[yc.hanh_dong] ? BANG_NAP.concat(['TienDo']) : BANG_NAP));
+    napBang_(await nen.nap(yc.hanh_dong === 'gvCauSai' ? BANG_NAP.concat(['KetQuaCau']) : yc.hanh_dong === 'gvChoLamLai' ? BANG_NAP.concat(['KetQuaCau', 'TienDo']) : CAN_TIEN_DO[yc.hanh_dong] ? BANG_NAP.concat(['TienDo']) : BANG_NAP));
     var kq = await ham(yc);
     if (_ghi.length) await nen.ghi(_ghi.map(function (g) {
       if (g.loai !== 'them') return g;
@@ -579,7 +580,7 @@ var API = {
     var thay = tatKq.filter(laThay_).pop();
     var kq = tatKq.filter(function (r) { return !laThay_(r); })
       .map(function (r) { return { luot: Number(r.luot), diem: Number(r.diem), diem_toi_da: Number(r.diem_toi_da), phan_tram: pt_(r), thoi_gian_giay: Number(r.thoi_gian_giay), luc: String(r.thoi_diem), ghi_chu: r.ghi_chu || '' }; });
-    var mt = moTaBai_(g); mt.noi_dung = String(g.noi_dung || '');
+    var mt = moTaBaiEm_(g, me.id); mt.noi_dung = String(g.noi_dung || '');
     var cuoi = tatKq.filter(function (r) { return !laThay_(r); }).pop();
     var anh = cuoi && cuoi.anh ? await nen.linkAnh(ds_(cuoi.anh)) : [];
     var td = doc_('TienDo').filter(function (r) { return r.ma_giao === g.ma_giao && r.ma_hs === me.id; }).pop();
@@ -630,7 +631,7 @@ var API = {
     var t = trangCuaEm_(me.id, yc.ma_giao), hom = homNay_();
     var bai = doc_('BaiGiao').filter(function (g) { return g.thuoc_trang === t.ma_giao && g.trang_thai !== 'xoa' && apDung_(g, me.id) && !daBo_(g.ma_giao, me.id); }).map(function (g) {
       var kq = doc_('KetQua').filter(function (r) { return r.ma_giao === g.ma_giao && r.ma_hs === me.id; });
-      var o = moTaBai_(g); o.so_luot = kq.length; o.diem_cao = maxPt_(kq); o.qua_han = !kq.length && o.han_nop && o.han_nop < hom;
+      var o = moTaBaiEm_(g, me.id); o.so_luot = kq.length; o.diem_cao = maxPt_(kq); o.qua_han = !kq.length && o.han_nop && o.han_nop < hom;
       return o;
     });
     var mt = moTaBai_(t); mt.noi_dung = String(t.noi_dung || '');
@@ -749,12 +750,12 @@ var API = {
     var hom = homNay_();
     var lop = doc_('Lop').filter(function (l) { return l.ma_lop === yc.ma_lop; })[0] || {};
     var gioHoc = gioBatDau_(lop.gio);
-    function hanLuc(g) { var h = ngay_(g.han_nop); return h ? h + 'T' + (gioHoc || '23:59') + ':00' : ''; }
-    function hanNop(g, luc) { // so lúc nộp lần đầu với hạn (hạn = giờ vào học ngày hạn, lớp chưa có giờ thì hết ngày hạn)
-      var hl = hanLuc(g); luc = String(luc || '').slice(0, 19);
+    function hanLuc(g, maHs) { var h = hanEm_(g, maHs); return h ? h + 'T' + (gioHoc || '23:59') + ':00' : ''; }
+    function hanNop(g, luc, maHs) { // so lúc nộp lần đầu với hạn (hạn = giờ vào học ngày hạn, lớp chưa có giờ thì hết ngày hạn)
+      var hl = hanLuc(g, maHs); luc = String(luc || '').slice(0, 19);
       if (!hl || !luc) return { nop_luc: luc, dung_han: null, muon_ngay: 0 };
       if (luc <= hl) return { nop_luc: luc, dung_han: true, muon_ngay: 0 };
-      var n = Math.round((new Date(luc.slice(0, 10) + 'T12:00:00') - new Date(ngay_(g.han_nop) + 'T12:00:00')) / 864e5);
+      var n = Math.round((new Date(luc.slice(0, 10) + 'T12:00:00') - new Date(hl.slice(0, 10) + 'T12:00:00')) / 864e5);
       return { nop_luc: luc, dung_han: false, muon_ngay: n };
     }
     return {
@@ -765,12 +766,13 @@ var API = {
           if (!apDung_(g, h.ma_hs)) return { trang_thai: 'khong_giao' };
           if (daBo_(g.ma_giao, h.ma_hs)) return { trang_thai: 'da_bo' };
           var kq = doc_('KetQua').filter(function (r) { return r.ma_giao === g.ma_giao && r.ma_hs === h.ma_hs; });
-          if (!kq.length) return { trang_thai: (hanLuc(g) && hanLuc(g) < bayGio_()) ? 'qua_han' : 'chua_lam' };
+          var ll = lamLai_(g.ma_giao, h.ma_hs), them = ll ? { lam_lai: true, han_em: hanLuc(g, h.ma_hs) } : {};
+          if (!kq.length) return Object.assign({ trang_thai: (hanLuc(g, h.ma_hs) && hanLuc(g, h.ma_hs) < bayGio_()) ? 'qua_han' : 'chua_lam' }, them);
           var tu = kq.filter(function (r) { return !laThay_(r); }).sort(function (a, b) { return String(a.thoi_diem) < String(b.thoi_diem) ? -1 : 1; }), th = kq.filter(laThay_).pop();
           if (!tu.length) return { trang_thai: 'da_lam', thay_nhap: true, ghi_chu_thay: th.ghi_chu || '', luot: 0, phan_tram_dau: null, phan_tram_cao: pt_(th), thoi_gian_giay: 0, ghi_chu: '', luc: th.thoi_diem, so_anh: 0, nop_luc: '', dung_han: null, muon_ngay: 0 };
           kq = tu.concat(th ? [th] : []);
           var roi = tu.filter(function (r) { return r.roi_tab !== ''; }).map(function (r) { return Number(r.roi_tab) || 0; });
-          return Object.assign({ trang_thai: 'da_lam', roi_tab: roi.length ? roi[roi.length - 1] : null, thay_nhap: !!th, ghi_chu_thay: th ? th.ghi_chu || '' : '', luot: tu.length, phan_tram_dau: pt_(tu[0]), phan_tram_cao: maxPt_(kq), thoi_gian_giay: Number(tu[0].thoi_gian_giay) || 0, ghi_chu: tu[tu.length - 1].ghi_chu || '', luc: tu[tu.length - 1].thoi_diem, so_anh: ds_(tu[tu.length - 1].anh).length }, hanNop(g, tu[0].thoi_diem));
+          return Object.assign({ trang_thai: 'da_lam', roi_tab: roi.length ? roi[roi.length - 1] : null, thay_nhap: !!th, ghi_chu_thay: th ? th.ghi_chu || '' : '', luot: tu.length, phan_tram_dau: pt_(tu[0]), phan_tram_cao: maxPt_(kq), thoi_gian_giay: Number(tu[0].thoi_gian_giay) || 0, ghi_chu: tu[tu.length - 1].ghi_chu || '', luc: tu[tu.length - 1].thoi_diem, so_anh: ds_(tu[tu.length - 1].anh).length }, hanNop(g, tu[0].thoi_diem, h.ma_hs), them);
         }) };
       })
     };
@@ -861,6 +863,29 @@ var API = {
     var r = doc_('BoBai').filter(function (x) { return x.ma_giao === yc.ma_giao && x.ma_hs === yc.ma_hs; });
     r.forEach(function (x) { xoa_('BoBai', x._dong); });
     return { ok: true };
+  },
+  // Thầy cho em làm lại: xoá sạch mọi lần làm của em ở bài này (điểm, từng câu, ảnh, bài làm dở, điểm thầy nhập),
+  // không tính gì nữa; em làm lại từ đầu với hạn mới riêng (mặc định trước buổi học tiếp theo tính từ hôm nay).
+  gvChoLamLai: async function (yc) {
+    docToken_(yc.token, 'gv');
+    var g = doc_('BaiGiao').filter(function (x) { return x.ma_giao === yc.ma_giao && x.trang_thai !== 'xoa' && !laTrang_(x); })[0];
+    if (!g) loi_('Không thấy bài');
+    var dsHs = (yc.ma_hs_ds || [yc.ma_hs]).filter(Boolean);
+    if (!dsHs.length) loi_('Chưa chọn học sinh');
+    var lop = doc_('Lop').filter(function (l) { return l.ma_lop === g.ma_lop; })[0] || {};
+    var han = ngay_(yc.han_nop) || hanMacDinh_(lop, homNay_());
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(han)) loi_('Hạn nộp không hợp lệ');
+    var anh = [];
+    dsHs.forEach(function (m) {
+      doc_('KetQua').filter(function (r) { return r.ma_giao === g.ma_giao && r.ma_hs === m; }).forEach(function (r) { anh = anh.concat(ds_(r.anh)); xoa_('KetQua', r._dong); });
+      doc_('KetQuaCau').filter(function (r) { return r.ma_giao === g.ma_giao && r.ma_hs === m; }).forEach(function (r) { xoa_('KetQuaCau', r._dong); });
+      doc_('TienDo').filter(function (r) { return r.ma_giao === g.ma_giao && r.ma_hs === m; }).forEach(function (r) { xoa_('TienDo', r._dong); });
+      doc_('BoBai').filter(function (r) { return r.ma_giao === g.ma_giao && r.ma_hs === m; }).forEach(function (r) { xoa_('BoBai', r._dong); });
+      doc_('LamLai').filter(function (r) { return r.ma_giao === g.ma_giao && r.ma_hs === m; }).forEach(function (r) { xoa_('LamLai', r._dong); });
+      them_('LamLai', { ma_giao: g.ma_giao, ma_hs: m, han_nop: han, luc: bayGio_() });
+    });
+    if (anh.length) { try { await nen.xoaAnh(anh); } catch (e) {} }
+    return { han_nop: han, so_em: dsHs.length };
   },
   gvXoaBai: function (yc) {
     docToken_(yc.token, 'gv');
@@ -1046,6 +1071,14 @@ function trangCuaEm_(maHs, maGiao) {
   if (!hs || !t || ds_(hs.lop).indexOf(t.ma_lop) < 0 || !apDung_(t, maHs)) loi_('Không tìm thấy trang này');
   return t;
 }
+function lamLai_(maGiao, maHs) { return doc_('LamLai').filter(function (x) { return x.ma_giao === maGiao && x.ma_hs === maHs; }).pop(); }
+function hanEm_(g, maHs) { var l = maHs && lamLai_(g.ma_giao, maHs); return l ? ngay_(l.han_nop) : ngay_(g.han_nop); }
+function moTaBaiEm_(g, maHs) { // bài nhìn từ phía một em: thầy cho làm lại thì dùng hạn mới
+  var o = moTaBai_(g), l = lamLai_(g.ma_giao, maHs);
+  if (l) { o.han_nop = ngay_(l.han_nop); o.lam_lai = true; }
+  return o;
+}
+
 function moTaBai_(g) {
   return { ma_giao: g.ma_giao, ma_bai: g.ma_bai, ten_bai: g.ten_bai, link: g.link, nhan: g.nhan, ma_lop: g.ma_lop,
     rieng: ds_(g.hoc_sinh).length > 0, ngay_buoi: ngay_(g.ngay_buoi), han_nop: ngay_(g.han_nop), cach_cham: g.cach_cham, loi_dan: g.loi_dan, co_noi_dung: !!String(g.noi_dung || ''), thuoc_trang: g.thuoc_trang || '', la_trang: laTrang_(g), nop_anh: g.nop_anh === 'khong' ? 'khong' : '' };
@@ -1076,7 +1109,7 @@ function trangHocSinh_(maHs) {
   var trangs = tatCa.filter(laTrang_);
   function goi(g) {
     var kq = doc_('KetQua').filter(function (r) { return r.ma_giao === g.ma_giao && r.ma_hs === maHs; });
-    var o = moTaBai_(g);
+    var o = moTaBaiEm_(g, maHs);
     o.so_luot = kq.length;
     o.diem_cao = maxPt_(kq);
     o.qua_han = !kq.length && o.han_nop && o.han_nop < hom;

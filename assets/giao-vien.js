@@ -147,14 +147,15 @@
       h += '<tr><td' + (coChua ? ' class="o-mau"' : '') + '>' + esc(hs.ten) + (tomTat ? '<span class="nhan-nho" style="display:block;font-weight:700">' + tomTat + '</span>' : '') + '</td>' + hs.o.map(function (o, i) {
         var b = r.bai[i], k = esc(JSON.stringify({ ma_giao: b.ma_giao, ma_hs: hs.ma_hs }));
         var nutDiem = '<br><button class="nut-chu chi-sua" style="font-size:12px" data-diem="' + esc(JSON.stringify({ ma_giao: b.ma_giao, ma_hs: hs.ma_hs, ten: hs.ten, bai: b.ten_bai, thay: !!o.thay_nhap, pt: o.thay_nhap ? o.phan_tram_cao : null, gc: o.ghi_chu_thay || '', tt: o.trang_thai })) + '">✎ Sửa</button>';
+        var nhanLamLai = o.lam_lai ? '<span class="vien-tron" style="font-size:11px;background:var(--tim-nen);color:var(--tim)">' + (o.trang_thai === 'da_lam' ? 'Đã làm lại' : 'Làm lại, hạn ' + esc(lucChu(o.han_em))) + '</span><br>' : '';
         var nhanThay = o.thay_nhap ? '<br><span class="vien-tron vt-xam" style="font-size:10.5px" title="' + esc(o.ghi_chu_thay || '') + '">Thầy sửa' + (o.ghi_chu_thay ? ': ' + esc(o.ghi_chu_thay.slice(0, 24)) : '') + '</span>' : '';
         if (o.trang_thai === 'khong_giao') return '<td style="color:var(--phu)">Không giao</td>';
         if (o.trang_thai === 'da_bo') return '<td><b style="color:var(--phu)">Đã bỏ qua</b><br><button class="nut-chu chi-sua" data-hoan="' + k + '">Hoàn tác</button></td>';
-        if (o.trang_thai === 'da_lam' && o.phan_tram_cao == null) return '<td>' + oHan(o) + '<b style="color:#1F7A55">Đã làm xong</b>' + nhanThay + (o.ghi_chu ? '<br>' + (/^https?:\/\//.test(o.ghi_chu) ? '<a href="' + esc(o.ghi_chu) + '" target="_blank" rel="noopener" style="font-weight:800">Xem bài nộp</a>' : '<span style="font-size:12px">' + esc(o.ghi_chu) + '</span>') : '') + (o.so_anh ? '<br><button class="nut nho vang" style="min-height:28px;margin-top:3px;font-size:11.5px" data-xemnop="' + esc(b.ma_giao) + '">Xem ' + o.so_anh + ' ảnh</button>' : '') + nutDiem + '</td>';
-        if (o.trang_thai === 'da_lam') return '<td>' + oHan(o) + '<span style="font-size:12px;font-weight:700">' + (o.luot > 1 || (o.thay_nhap && o.luot) ? 'Điểm cao nhất ' : 'Điểm ') + '</span><b style="color:' + (o.phan_tram_cao >= 80 ? '#1F7A55' : o.phan_tram_cao >= 50 ? '#8A5A00' : '#B42318') + '">' + o.phan_tram_cao + '%</b>' +
+        if (o.trang_thai === 'da_lam' && o.phan_tram_cao == null) return '<td>' + nhanLamLai + oHan(o) + '<b style="color:#1F7A55">Đã làm xong</b>' + nhanThay + (o.ghi_chu ? '<br>' + (/^https?:\/\//.test(o.ghi_chu) ? '<a href="' + esc(o.ghi_chu) + '" target="_blank" rel="noopener" style="font-weight:800">Xem bài nộp</a>' : '<span style="font-size:12px">' + esc(o.ghi_chu) + '</span>') : '') + (o.so_anh ? '<br><button class="nut nho vang" style="min-height:28px;margin-top:3px;font-size:11.5px" data-xemnop="' + esc(b.ma_giao) + '">Xem ' + o.so_anh + ' ảnh</button>' : '') + nutDiem + '</td>';
+        if (o.trang_thai === 'da_lam') return '<td>' + nhanLamLai + oHan(o) + '<span style="font-size:12px;font-weight:700">' + (o.luot > 1 || (o.thay_nhap && o.luot) ? 'Điểm cao nhất ' : 'Điểm ') + '</span><b style="color:' + (o.phan_tram_cao >= 80 ? '#1F7A55' : o.phan_tram_cao >= 50 ? '#8A5A00' : '#B42318') + '">' + o.phan_tram_cao + '%</b>' +
           (o.luot > 1 ? '<br><span class="nhan-nho" style="display:inline">Làm ' + o.luot + ' lần, lần đầu được ' + o.phan_tram_dau + '%</span>' : '') +
           (o.luot && o.thoi_gian_giay ? '<br><span class="nhan-nho" style="display:inline">Lần đầu làm mất ' + thoiLuong(o.thoi_gian_giay) + '</span>' : '') + (o.roi_tab != null ? '<br><span class="nhan-nho" style="display:inline;color:' + (o.roi_tab ? '#B42318' : '#1F7A55') + '">' + (o.roi_tab ? 'Rời trang ' + o.roi_tab + ' lần' : 'Không rời trang') + '</span>' : '') + nhanThay + nutDiem + '</td>';
-        return '<td class="o-mau"><b style="color:#B42318">' + (o.trang_thai === 'qua_han' ? 'Chưa làm, quá hạn' : 'Chưa làm') + '</b>' + nutDiem + '</td>';
+        return '<td class="o-mau">' + nhanLamLai + '<b style="color:#B42318">' + (o.trang_thai === 'qua_han' ? 'Chưa làm, quá hạn' : 'Chưa làm') + '</b>' + nutDiem + '</td>';
       }).join('') + (coAn ? '<td></td>' : '') + '</tr>';
     });
     h += '</tbody></table></div>';
@@ -507,6 +508,11 @@
       '<div style="display:flex;gap:6px"><button type="button" class="chip" data-kieu="diem" aria-pressed="true">Có điểm</button><button type="button" class="chip" data-kieu="xong" aria-pressed="false">Đã làm, không chấm điểm</button></div>' +
       '<label class="nhan-o" id="ndO">Điểm<input class="o-nhap" id="ndDiem" inputmode="decimal" placeholder="Ví dụ: 85 (nghĩa là 85%) hoặc 8/10 hoặc 17/20" value="' + (o.pt != null ? o.pt : '') + '"></label>' +
       '<label class="nhan-o">Ghi chú (không bắt buộc)<input class="o-nhap" id="ndGc" maxlength="300" placeholder="Ví dụ: làm trên giấy, link lỗi" value="' + esc(o.gc) + '"></label>' +
+      (o.tt === 'da_lam' ? '<div style="border:2px dashed var(--tim);border-radius:16px;padding:10px 12px;display:flex;flex-direction:column;gap:8px">' +
+        '<p style="margin:0;font-weight:800;color:var(--tim)">Cho em làm lại từ đầu</p>' +
+        '<p class="nhan-nho" style="margin:0">Xoá hết các lần em đã làm bài này (điểm, từng câu, ảnh, điểm thầy nhập). Không tính gì nữa, em thấy bài là chưa làm và làm lại với hạn mới.</p>' +
+        '<div style="display:flex;flex-wrap:wrap;align-items:flex-end;gap:8px"><label class="nhan-o" style="flex:1 1 160px">Hạn làm lại<input class="o-nhap" type="date" id="ndHanLai"></label><button type="button" class="nut do" id="ndLamLai">Xoá hết, cho làm lại</button></div>' +
+        '<p class="nhan-nho" style="margin:0">Để trống hạn thì web đặt là trước buổi học tiếp theo.</p></div>' : '') +
       '<div id="ndLoi" class="loi-hop an"></div>' +
       '<div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px"><span style="display:flex;gap:6px;flex-wrap:wrap">' + (o.thay ? '<button type="button" class="nut do" id="ndXoa">Xoá điểm thầy nhập</button>' : '') +
       (o.tt === 'chua_lam' || o.tt === 'qua_han' ? '<button type="button" class="nut" id="ndBo" title="Em không phải làm bài này nữa, không tính là chưa làm">Bỏ bài này cho em</button>' : '') + '</span>' +
@@ -526,6 +532,15 @@
       catch (e) { nut.disabled = false; var l = $('#ndLoi', hop); l.textContent = e.message; l.classList.remove('an'); }
     }
     if ($('#ndXoa', hop)) $('#ndXoa', hop).onclick = function () { gui({ xoa: true }, this); };
+    if ($('#ndLamLai', hop)) $('#ndLamLai', hop).onclick = async function () {
+      var n = this;
+      if (!n.dataset.hoi) { n.dataset.hoi = '1'; n.textContent = 'Bấm lần nữa để xoá hết'; return; }
+      n.disabled = true;
+      try {
+        var kq = await MT.goi('gvChoLamLai', { ma_giao: o.ma_giao, ma_hs: o.ma_hs, han_nop: $('#ndHanLai', hop).value }, VAI);
+        dong(); MT.thongBao('Đã xoá bài cũ, ' + o.ten + ' làm lại, hạn ' + MT.ngayCoThu(kq.han_nop), 'tot'); if (xong) xong();
+      } catch (e) { n.disabled = false; var l = $('#ndLoi', hop); l.textContent = e.message; l.classList.remove('an'); }
+    };
     if ($('#ndBo', hop)) $('#ndBo', hop).onclick = async function () {
       var n = this; n.disabled = true;
       try { await MT.goi('gvBoBai', { ma_giao: o.ma_giao, ma_hs: o.ma_hs }, VAI); dong(); MT.thongBao('Đã bỏ bài cho em', 'tot'); if (xong) xong(); } catch (e) { n.disabled = false; MT.thongBao(e.message, 'xau'); }

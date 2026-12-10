@@ -1,0 +1,33 @@
+// Thầy cho em làm lại: xoá sạch các lần làm, hạn mới riêng
+const { taoMoiTruong } = require('./supa-mock');
+const env = taoMoiTruong({ props: {} }); let ok = 0, fail = 0;
+const kt = (t, d, x) => { if (d) ok++; else { fail++; console.log('SAI', t, JSON.stringify(x).slice(0, 400)); } };
+env.chay('taoDuLieuMau()');
+env.chay("sua_('CaiDat', doc_('CaiDat').filter(function(x){return x.khoa==='mat_khau_giao_vien'})[0]._dong, {gia_tri:'gv'})");
+const t = env.goi('dangNhap', { vai: 'gv', mat_khau: 'gv' }).du_lieu.token;
+const tAn = env.goi('dangNhap', { vai: 'hs', lop: 'mau-builder', ten: '0101', mat_khau: '0101' }).du_lieu.token;
+env.goi('nopKetQua', { token: tAn, ma_giao: 'mau-g2', ket_qua: { diem: 2, diem_toi_da: 10, cau: [{ ma: 'c1', dung: false }] } });
+env.goi('nopKetQua', { token: tAn, ma_giao: 'mau-g2', ket_qua: { diem: 3, diem_toi_da: 10 } });
+env.goi('gvNhapDiem', { token: t, ma_giao: 'mau-g2', ma_hs: 'mau-an', phan_tram: 50 });
+env.goi('hsLuuTienDo', { token: tAn, ma_giao: 'mau-g2', du_lieu: '{"a":1}' });
+kt('co kq truoc', env.db.KetQua.filter(r => r.ma_giao === 'mau-g2' && r.ma_hs === 'mau-an').length === 3);
+let r = env.goi('gvChoLamLai', { token: t, ma_giao: 'mau-g2', ma_hs: 'mau-an', han_nop: '2026-12-20' });
+kt('cho lam lai', r.ok && r.du_lieu.han_nop === '2026-12-20', r);
+kt('xoa kq', !env.db.KetQua.some(r => r.ma_giao === 'mau-g2' && r.ma_hs === 'mau-an'));
+kt('xoa cau', !(env.db.KetQuaCau || []).some(r => r.ma_giao === 'mau-g2' && r.ma_hs === 'mau-an'));
+kt('xoa tien do', !(env.db.TienDo || []).some(r => r.ma_giao === 'mau-g2' && r.ma_hs === 'mau-an'));
+kt('em khac con', env.db.KetQua.some(r => r.ma_giao === 'mau-g2' && r.ma_hs === 'mau-binh'));
+let bl = env.goi('gvBangLop', { token: t, ma_lop: 'mau-builder' }).du_lieu, i = bl.bai.findIndex(b => b.ma_giao === 'mau-g2');
+let o = bl.hang.find(h => h.ma_hs === 'mau-an').o[i];
+kt('bang: chua lam, lam lai', o.trang_thai === 'chua_lam' && o.lam_lai && o.han_em.startsWith('2026-12-20'), o);
+let hs = env.goi('hsTrangChu', { token: tAn }).du_lieu, b = hs.lop[0].bai.find(x => x.ma_giao === 'mau-g2');
+kt('hs thay han moi', b.han_nop === '2026-12-20' && b.lam_lai && !b.qua_han && b.so_luot === 0, b);
+kt('hs bai', env.goi('hsBai', { token: tAn, ma_giao: 'mau-g2' }).du_lieu.bai.han_nop === '2026-12-20');
+env.goi('nopKetQua', { token: tAn, ma_giao: 'mau-g2', ket_qua: { diem: 9, diem_toi_da: 10 } });
+o = env.goi('gvBangLop', { token: t, ma_lop: 'mau-builder' }).du_lieu.hang.find(h => h.ma_hs === 'mau-an').o[i];
+kt('lam lai xong dung han', o.trang_thai === 'da_lam' && o.luot === 1 && o.phan_tram_cao === 90 && o.dung_han === true && o.lam_lai, o);
+// mặc định hạn, cho làm lại lần 2 chỉ 1 dòng LamLai
+r = env.goi('gvChoLamLai', { token: t, ma_giao: 'mau-g2', ma_hs: 'mau-an' });
+kt('han mac dinh', r.ok && /^\d{4}-\d{2}-\d{2}$/.test(r.du_lieu.han_nop) && env.db.LamLai.length === 1, r);
+kt('can quyen gv', !env.goi('gvChoLamLai', { token: tAn, ma_giao: 'mau-g2', ma_hs: 'mau-an' }).ok);
+console.log('test-lamlai:', ok, 'đúng,', fail, 'sai'); if (fail) process.exit(1);

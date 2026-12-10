@@ -206,7 +206,7 @@
   // ---------- Một lớp ----------
   function dongBai(b) {
     var xong = b.so_luot > 0;
-    return '<li class="dong-bai' + (xong ? ' da' : '') + '"><div class="ten"><b>' + esc(b.ten_bai) + '</b><span>Buổi ' + esc(MT.ngayCoThu(b.ngay_buoi)) + (b.nhan ? ', ' + esc(b.nhan) : '') + '</span></div>' +
+    return '<li class="dong-bai' + (xong ? ' da' : '') + '"><div class="ten"><b>' + esc(b.ten_bai) + '</b><span>Buổi ' + esc(MT.ngayCoThu(b.ngay_buoi)) + (b.nhan ? ', ' + esc(b.nhan) : '') + '</span>' + (b.lam_lai && !xong ? '<span style="color:var(--tim);font-weight:800">Thầy yêu cầu em làm lại bài này</span>' : '') + '</div>' +
       (xong ? (b.diem_cao == null ? '<div><p class="nhan-nho">Trạng thái</p><p style="margin:0;font-weight:800;font-size:16px;color:#1F7A55">Đã làm xong</p></div>' : '<div><p class="nhan-nho">Điểm cao nhất</p><p style="margin:0;font-weight:800;font-size:18px">' + b.diem_cao + '%</p></div>')
         : '<div><p class="nhan-nho">Hạn nộp</p><p class="han' + (b.qua_han ? ' gap' : '') + '" style="margin:0">' + esc(MT.hanChu(b.han_nop)) + '</p></div>') +
       '<a class="nut ' + (xong ? '' : 'chinh') + '" href="#/lam/' + encodeURIComponent(b.ma_giao) + '">' + (xong ? (b.diem_cao == null ? 'Xem lại' : 'Làm lại') : 'Làm bài') + '</a></li>';
@@ -245,7 +245,7 @@
     if (b.noi_dung || b.cach_cham === 'danh_dau') return veBaiLinkNgoai(b, luot, quay, r.anh);
     nd.innerHTML = '<div class="thanh-lam"><div style="display:flex;align-items:center;gap:12px;min-width:0">' +
       '<a class="nut nho" href="' + quay + '" aria-label="Quay lại">←</a><div style="min-width:0"><h1 style="font-size:18px">' + esc(b.ten_bai) + '</h1>' +
-      '<p class="nhan-nho">Hạn ' + esc(MT.hanChu(b.han_nop)) + (luot.length ? ', đã làm ' + luot.length + ' lần, cao nhất ' + Math.max.apply(null, luot.map(function (x) { return x.phan_tram; })) + '%' : '') + '</p></div></div>' +
+      '<p class="nhan-nho">' + (b.lam_lai && !luot.length ? 'Thầy yêu cầu em làm lại, hạn ' : 'Hạn ') + esc(MT.hanChu(b.han_nop)) + (luot.length ? ', đã làm ' + luot.length + ' lần, cao nhất ' + Math.max.apply(null, luot.map(function (x) { return x.phan_tram; })) + '%' : '') + '</p></div></div>' +
       '<span style="display:flex;flex-wrap:wrap;align-items:center;gap:8px"><span class="trang-thai-bai vt-xam" id="ttBai">Đang mở bài...</span>' +
       '<button type="button" class="nut nho vang an" id="nutDung">⏸ Tạm dừng</button>' +
       '<a class="nut nho" href="' + esc(b.link) + '" target="_blank" rel="noopener">Mở ở tab mới</a></span></div>' +
@@ -334,6 +334,7 @@
     var xong = b.so_luot > 0;
     var tt = xong ? (b.diem_cao == null ? '<span class="vien-tron vt-xanh">Đã làm xong</span>' : '<span class="vien-tron vt-xanh">Đã làm, cao nhất ' + b.diem_cao + '%</span>')
       : '<span class="vien-tron ' + (b.qua_han ? 'vt-do' : 'vt-vang') + '">' + (b.qua_han ? 'Quá hạn ' + esc(MT.ngayNgan(b.han_nop)) : 'Hạn ' + esc(MT.hanChu(b.han_nop))) + '</span>';
+    if (b.lam_lai && !xong) tt += '<span class="vien-tron" style="background:var(--tim-nen);color:var(--tim)">Thầy yêu cầu làm lại</span>';
     return '<span class="the-bai-trang' + (xong ? ' xong' : '') + '"><span class="tbt-chu"><b>' + esc(b.ten_bai) + '</b>' + tt + '</span>' +
       '<a class="nut ' + (xong ? '' : 'chinh') + '" href="#/lam/' + encodeURIComponent(b.ma_giao) + '">' + (xong ? (b.diem_cao == null ? 'Xem lại' : 'Làm lại') : 'Vào làm →') + '</a></span>';
   }

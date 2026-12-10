@@ -139,3 +139,12 @@ create table if not exists "TienDo" (
 );
 alter table "TienDo" enable row level security;
 alter table "BaiGiao" add column if not exists nop_anh text not null default '';
+-- 10/12/2026: thầy cho em làm lại (hạn mới riêng của em)
+create table if not exists "LamLai" (
+  id bigint generated always as identity primary key,
+  ma_giao text not null default '',
+  ma_hs text not null default '',
+  han_nop text not null default '',
+  luc text not null default ''
+);
+alter table "LamLai" enable row level security;
