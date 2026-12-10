@@ -745,7 +745,7 @@ var API = {
     docToken_(yc.token, 'gv');
     var hsLop = hocSinhLop_(yc.ma_lop);
     var giao = doc_('BaiGiao').filter(function (g) { return !laTrang_(g) && g.ma_lop === yc.ma_lop && g.trang_thai !== 'xoa' && (!yc.ngay_buoi || ngay_(g.ngay_buoi) === yc.ngay_buoi); })
-      .sort(function (a, b) { return ngay_(b.ngay_buoi) < ngay_(a.ngay_buoi) ? -1 : 1; }).slice(0, 8);
+      .sort(function (a, b) { return ngay_(b.ngay_buoi) < ngay_(a.ngay_buoi) ? -1 : 1; }).slice(0, 30);
     var hom = homNay_();
     var lop = doc_('Lop').filter(function (l) { return l.ma_lop === yc.ma_lop; })[0] || {};
     var gioHoc = gioBatDau_(lop.gio);
