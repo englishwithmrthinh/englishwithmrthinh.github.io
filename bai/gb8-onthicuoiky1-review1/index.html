@@ -1,0 +1,798 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>25-Minute English Test</title>
+    <!-- Font Lora -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --bg-cream: #FFFBF0;
+            --main-text: #1a1a1a;
+            --acc-green: #4ADE80; 
+            --acc-red: #F87171;   
+            --acc-blue: #60A5FA;
+            --acc-yellow: #FACC15;
+            --border-thick: 2px solid #000;
+            --shadow-hard: 4px 4px 0px #000;
+            --shadow-hover: 2px 2px 0px #000;
+        }
+
+        * {
+            box-sizing: border-box;
+            font-family: 'Lora', serif !important;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-cream);
+            color: var(--main-text);
+            min-height: 100vh;
+            padding-bottom: 50px;
+            font-size: 16px;
+        }
+
+        .hidden { display: none !important; }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        /* --- COMPONENTS --- */
+        .box {
+            background: white;
+            border: var(--border-thick);
+            box-shadow: var(--shadow-hard);
+            border-radius: 8px;
+            padding: 25px;
+            margin-bottom: 25px;
+            position: relative;
+        }
+
+        .btn {
+            display: block;
+            background: var(--main-text);
+            color: white;
+            border: var(--border-thick);
+            box-shadow: var(--shadow-hard);
+            padding: 12px 24px;
+            font-weight: 700;
+            font-size: 1rem;
+            text-transform: uppercase;
+            cursor: pointer;
+            border-radius: 8px;
+            transition: all 0.1s;
+            text-align: center;
+            width: 100%;
+            margin-top: 15px;
+        }
+
+        .btn:hover { transform: translate(2px, 2px); box-shadow: var(--shadow-hover); }
+        .btn:active { transform: translate(4px, 4px); box-shadow: none; }
+        .btn-primary { background-color: var(--acc-yellow); color: black; }
+        .btn-success { background-color: var(--acc-green); color: black; }
+        .btn-warning { background-color: #FB923C; color: black; }
+
+        /* SCREENS */
+        #welcome-screen { text-align: center; padding-top: 40px; }
+        
+        h1.title {
+            font-size: 2rem; font-weight: 700; margin-bottom: 20px;
+            background-color: var(--acc-green); color: black;
+            display: inline-block; padding: 15px 25px;
+            border: var(--border-thick); box-shadow: var(--shadow-hard);
+            transform: rotate(-1deg);
+        }
+
+        .sticky-header {
+            position: sticky; top: 10px; z-index: 100;
+            background: #fff; border: var(--border-thick);
+            padding: 10px 20px; display: flex;
+            justify-content: space-between; align-items: center;
+            margin-bottom: 30px; box-shadow: var(--shadow-hard);
+            border-radius: 8px;
+        }
+
+        .timer { font-weight: 700; font-size: 1.4rem; color: #DC2626; }
+
+        /* Questions */
+        .q-title { font-weight: 600; font-size: 1.15rem; margin-bottom: 12px; line-height: 1.5; }
+        .q-number {
+            background: black; color: white; padding: 2px 8px;
+            border-radius: 4px; margin-right: 8px; font-size: 0.9rem;
+        }
+
+        .options-grid { display: grid; gap: 10px; }
+        .option-label {
+            display: flex; align-items: center; padding: 10px 15px;
+            border: 1px solid #000; border-radius: 6px; cursor: pointer;
+            background: white; transition: 0.2s;
+        }
+        .option-label:hover { background-color: #f0f0f0; border-width: 2px; }
+        .option-label input { margin-right: 15px; width: 18px; height: 18px; accent-color: black; }
+
+        /* Writing Input */
+        .writing-input {
+            width: 100%; padding: 10px; border: 2px solid #000;
+            border-radius: 6px; font-size: 1rem; margin-top: 10px;
+            background: #f9f9f9;
+        }
+
+        /* Review Mode Styles */
+        .feedback-box { margin-top: 15px; padding: 15px; border: 2px solid #000; background-color: #f1f5f9; display: none; }
+        .option-label.correct-choice { background-color: #dcfce7; border: 2px solid var(--acc-green); }
+        .option-label.wrong-choice { background-color: #fee2e2; border: 2px solid var(--acc-red); }
+        .correct-text { color: #166534; font-weight: bold; margin-top: 5px; }
+
+        /* Final Report */
+        .report-card { text-align: center; }
+        .score-display { font-size: 3.5rem; font-weight: 700; margin: 15px 0; color: #000; text-shadow: 3px 3px 0px var(--acc-yellow); }
+        .info-row { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px dashed #ccc; }
+        .wrong-list { text-align: left; margin-top: 20px; background: #fff0f0; padding: 15px; border: 2px solid #f87171; border-radius: 8px; }
+        .wrong-badge { display: inline-block; background: #ef4444; color: white; padding: 2px 8px; border-radius: 4px; margin: 2px; font-size: 0.9rem; }
+
+        .pagination-controls { display: flex; justify-content: space-between; gap: 10px; margin-top: 20px; }
+
+        /* Retry loop (làm lại câu sai) */
+        .retry-head { background: #FFEDD5; font-weight: 700; text-align: center; }
+        .retry-head small { display: block; font-weight: 400; margin-top: 6px; color: #444; }
+        .retry-msg { margin-top: 12px; padding: 10px 14px; border: 2px solid #000; border-radius: 6px; font-weight: 600; }
+        .retry-msg.ok { background: #dcfce7; }
+        .retry-msg.no { background: #fee2e2; }
+        .hint-box { margin-top: 12px; padding: 10px 14px; border: 2px dashed #000; border-radius: 6px; background: #FEF9C3; }
+        .writing-input.ok { background: #dcfce7; border-color: #16a34a; }
+        .writing-input.no { background: #fee2e2; border-color: #dc2626; }
+        .done-note { margin-top: 15px; padding: 12px; background: #dcfce7; border: 2px solid #16a34a; border-radius: 8px; font-weight: 700; }
+
+        @media (max-width: 600px) {
+            .sticky-header { flex-direction: column; gap: 5px; }
+            .pagination-controls { flex-direction: column; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        <!-- WELCOME SCREEN -->
+        <div id="welcome-screen" class="box">
+            <h1 class="title">BÀI KIỂM TRA 25 PHÚT</h1>
+            <div style="text-align: left; background: #fff; border: 1px solid #000; padding: 20px; margin: 20px 0;">
+                <p>📚 <strong>Chủ đề:</strong> Unit 4 - Review (MCQ + Writing)</p>
+                <p>🕒 <strong>Thời gian:</strong> 25 phút</p>
+                <p>📝 <strong>Số lượng:</strong> 30 câu (25 Trắc nghiệm + 5 Tự luận)</p>
+            </div>
+            <div style="margin-bottom: 25px;">
+                <label style="display:block; text-align:left; font-weight:bold; margin-bottom:5px;">Họ và tên học sinh:</label>
+                <input type="text" id="student-name" placeholder="Nhập tên của em..." style="width: 100%; padding: 12px; border: 2px solid #000; border-radius: 6px;">
+            </div>
+            <button class="btn btn-primary" onclick="startQuiz()">BẮT ĐẦU LÀM BÀI</button>
+        </div>
+
+        <!-- ARENA SCREEN -->
+        <div id="arena-screen" class="hidden">
+            <div class="sticky-header">
+                <div>
+                    <span id="progress-display" style="font-weight: 700;">PAGE 1/6</span>
+                </div>
+                <div class="timer" id="timer-display">25:00</div>
+            </div>
+
+            <div id="questions-container">
+                <!-- Questions rendered here -->
+            </div>
+
+            <div class="pagination-controls">
+                <button id="btn-prev" class="btn hidden" style="background:#ddd; color:#555;" onclick="changePage(-1)">⬅️ Quay lại</button>
+                <button id="btn-next" class="btn btn-warning" onclick="changePage(1)">Trang tiếp theo ➡️</button>
+                <button id="btn-submit" class="btn btn-success hidden" onclick="submitQuiz()">NỘP BÀI (FINISH) 🏁</button>
+            </div>
+        </div>
+
+        <!-- FINAL SCREEN (ONBOARDING STYLE) -->
+        <div id="final-screen" class="hidden box report-card">
+            <h2 style="text-transform: uppercase; border-bottom: 2px solid black; padding-bottom: 10px;">KẾT QUẢ BÀI THI</h2>
+            
+            <div class="info-row">
+                <span>Học sinh:</span>
+                <strong id="report-name">---</strong>
+            </div>
+            <div class="info-row">
+                <span>Thời gian làm bài:</span>
+                <strong id="report-time">---</strong>
+            </div>
+
+            <div class="score-display" id="final-score">0.0</div>
+            <p style="color:#666;">(Thang điểm 10)</p>
+
+            <div class="wrong-list" id="wrong-container">
+                <h4 style="margin-top:0; color:#b91c1c;">⚠️ DANH SÁCH CÂU SAI:</h4>
+                <div id="wrong-items">
+                    <!-- List wrong IDs -->
+                </div>
+                <p id="perfect-msg" class="hidden text-green-600 font-bold">Xuất sắc! Em không sai câu nào! 🎉</p>
+            </div>
+            
+            <p style="margin-top:20px; font-style: italic; font-size: 0.9rem;">(Học sinh chụp màn hình phần này để nộp)</p>
+
+            <div id="retry-done-note" class="done-note hidden"></div>
+            <button id="btn-retry" class="btn btn-warning hidden" onclick="startRetry()">LÀM LẠI CÂU SAI 🔁</button>
+            <p id="retry-lock-msg" class="hidden" style="font-size:0.9rem; color:#666; margin-top:10px;">Sửa đúng hết các câu sai thì em mới xem được đáp án và giải thích nhé.</p>
+            <button id="btn-review" class="btn btn-primary" onclick="reviewMode()">XEM LẠI BÀI LÀM & GIẢI THÍCH 🔍</button>
+        </div>
+
+        <!-- RETRY SCREEN (vòng lặp làm lại câu sai) -->
+        <div id="retry-screen" class="hidden">
+            <div class="box retry-head" id="retry-head">VÒNG 1</div>
+            <div id="retry-container"></div>
+            <button id="btn-retry-check" class="btn btn-success" onclick="checkRetry()">KIỂM TRA ✅</button>
+        </div>
+    </div>
+
+    <script>
+        // --- DATA ---
+        const questionsData = [
+            // PART 1: MCQ (25 Questions)
+            {id: 1, type: 'mcq', q: "Many teenagers in my city are _______ on using social media to connect with friends.", options: {A: "addicted", B: "hooked", C: "into", D: "fond"}, key: "B", explain: "Hooked on: Bị lôi cuốn/nghiện (nhẹ hơn addicted)."},
+            {id: 2, type: 'mcq', q: "The Nung people have _______ abundant wealth of folk arts and cultural activities.", options: {A: "a", B: "an", C: "the", D: "Ø"}, key: "B", explain: "'Abundant' bắt đầu bằng nguyên âm -> Dùng 'an'."},
+            {id: 3, type: 'mcq', q: "In the countryside, children usually learn how to _______ cattle to help their parents.", options: {A: "raise", B: "collect", C: "herd", D: "lead"}, key: "C", explain: "Herd cattle: Chăn gia súc."},
+            {id: 4, type: 'mcq', q: "Living in a nomadic way is _______ than living permanently in one place.", options: {A: "more challenging", B: "more challenged", C: "as challenging", D: "challenging"}, key: "A", explain: "So sánh hơn với tính từ dài 'challenging'."},
+            {id: 5, type: 'mcq', q: "_______ Hoa Ban Festival is _______ important celebration for _______ Thai people.", options: {A: "The/ an/ the", B: "A/ an/ the", C: "The/ a/ x", D: "Ø/ an/ the"}, key: "A", explain: "The + Tên lễ hội; An + important; The + tên dân tộc."},
+            
+            {id: 6, type: 'mcq', q: "Students should manage their time _______; otherwise, they will feel overwhelmed.", options: {A: "effective", B: "efficiently", C: "effect", D: "efficiency"}, key: "B", explain: "Sau động từ 'manage' cần trạng từ 'efficiently'."},
+            {id: 7, type: 'mcq', q: "If you don't make an effort to preserve your _______, it will be lost to future generations.", options: {A: "heritage site", B: "custom", C: "cultural heritage", D: "tradition"}, key: "C", explain: "Cultural heritage: Di sản văn hóa."},
+            {id: 8, type: 'mcq', q: "My sister prefers _______ DIY projects to _______ to music in her free time.", options: {A: "doing/ listen", B: "to do/ listening", C: "doing/ listening", D: "do/ listening"}, key: "C", explain: "Prefer V-ing to V-ing."},
+            {id: 9, type: 'mcq', q: "A: 'Do you fancy going for a walk in the vast paddy fields?' - B: '_______'", options: {A: "That's great. Thanks.", B: "No, I'm not.", C: "Why are you asking?", D: "Yes, I do."}, key: "A", explain: "Đáp lại lời mời lịch sự."},
+            {id: 10, type: 'mcq', q: "We _______ the train if we don't hurry up to the station right now.", options: {A: "miss", B: "missed", C: "will miss", D: "won't miss"}, key: "C", explain: "Câu điều kiện loại 1: Will + V."},
+
+            {id: 11, type: 'mcq', q: "_______ month is the Ok Om Bok Festival of the Khmer people held in?", options: {A: "When", B: "What", C: "Which", D: "How often"}, key: "C", explain: "Which month: Tháng nào (trong 12 tháng)."},
+            {id: 12, type: 'mcq', q: "In many Vietnamese villages, people put up a bamboo pole _______ the yard of the communal house.", options: {A: "on", B: "in", C: "at", D: "into"}, key: "B", explain: "In the yard: Trong sân."},
+            {id: 13, type: 'mcq', q: "My Son sanctuary was recognized by UNESCO _______ it has great historical value.", options: {A: "therefore", B: "however", C: "but", D: "because"}, key: "D", explain: "Because + mệnh đề chỉ nguyên nhân."},
+            {id: 14, type: 'mcq', q: "Villagers often _______ with each other in the communal house.", options: {A: "socialize", B: "social", C: "society", D: "sociable"}, key: "A", explain: "Cần động từ 'socialize' (giao lưu)."},
+            {id: 15, type: 'mcq', q: "I think I work _______ than Jack does, but he gets better results.", options: {A: "more hard", B: "harder", C: "more hardly", D: "hardlier"}, key: "B", explain: "Hard vừa là tính từ vừa là trạng từ -> So sánh hơn là Harder."},
+
+            {id: 16, type: 'mcq', q: "Correction: If you <u>stay (A)</u> awake all night, you <u>would (B)</u> be very <u>tired (C)</u> and <u>sleepy (D)</u> tomorrow.", options: {A: "A", B: "B", C: "C", D: "D"}, key: "B", explain: "Sai: would -> Sửa: will (Câu điều kiện loại 1)."},
+            {id: 17, type: 'mcq', q: "Correction: Nam <u>drives (A)</u> his car <u>more (B)</u> <u>careful (C)</u> than his brother <u>does (D)</u>.", options: {A: "A", B: "B", C: "C", D: "D"}, key: "C", explain: "Sai: careful -> Sửa: carefully (Trạng từ bổ nghĩa cho drives)."},
+            {id: 18, type: 'mcq', q: "Correction: Louise <u>is (A)</u> very <u>fond (B)</u> <u>going (C)</u> camping with <u>her (D)</u> friends.", options: {A: "A", B: "B", C: "C", D: "D"}, key: "C", explain: "Sai: going -> Sửa: of going (Fond of)."},
+            
+            {id: 19, type: 'mcq', q: "Meaning: We won’t talk to her if she doesn’t apologize for her behavior.", options: {A: "Unless she apologizes, we won’t talk to her.", B: "If she apologizes, we won’t talk to her.", C: "Unless she doesn’t apologize, we will talk to her.", D: "We will talk to her if she doesn’t apologize."}, key: "A", explain: "If... not = Unless (khẳng định)."},
+            {id: 20, type: 'mcq', q: "Meaning: The black dress is more expensive than the white one.", options: {A: "The white dress is as cheap as the black one.", B: "The white dress is cheaper than the black one.", C: "The white dress is more expensive than the black one.", D: "The white dress is not as cheap than the black one."}, key: "B", explain: "Đen đắt hơn Trắng = Trắng rẻ hơn Đen."},
+
+            {id: 21, type: 'mcq', q: "Meaning: I detest motor racing, and I will never do it in my life.", options: {A: "I fancy motor racing most in my life.", B: "Motor racing is the thing that I hate most.", C: "I don't think I hate motor racing most.", D: "I will never see motor racing in my life."}, key: "B", explain: "Detest = Hate very much."},
+            {id: 22, type: 'mcq', q: "Meaning: It is really interesting for him to talk with his music teacher about jazz.", options: {A: "He finds it interesting talk with his music teacher about jazz.", B: "He is interested in talking with his music teacher about jazz.", C: "He fancies to talk with his music teacher about jazz.", D: "He isn’t into talking with his music teacher about jazz."}, key: "B", explain: "It is interesting for sb to do... = Sb is interested in doing..."},
+            {id: 23, type: 'mcq', q: "Building: People/ enjoy/ live/ villages/ because/ air/ clean/ fresh.", options: {A: "People enjoy to live in villages because the air is clean and fresh.", B: "People enjoy living in the villages because the air is clean and fresh.", C: "People enjoy living in the villages because of the air is clean and fresh.", D: "People can enjoy live in the villages because the air clean and fresh."}, key: "B", explain: "Enjoy + V-ing; Because + Clause."},
+            {id: 24, type: 'mcq', q: "Building: Nowadays / children / adapt/ quick/ technical development/ their parents.", options: {A: "Nowadays, children adapt more quickly to technical development than their parents.", B: "Nowadays, children adapt quicker to technical development than their parents.", C: "Nowadays, children adapted more quickly to technical development than their parents.", D: "Nowadays, children adapts more quickly to technical development than their parents."}, key: "A", explain: "Adapt (động từ) -> Cần trạng từ 'quickly' -> So sánh hơn 'more quickly'."},
+            {id: 25, type: 'mcq', q: "Building: Unless/ you/ careful/ you/ cut/ yourself.", options: {A: "Unless you are careful, you cut yourself.", B: "Unless you are careful, you will cut yourself.", C: "Unless you are careful, you won’t cut yourself.", D: "Unless you are careful, you should cut yourself."}, key: "B", explain: "Cần động từ tobe 'are' cho 'careful'. Vế sau dùng tương lai đơn."},
+
+            // PART 2: WRITING (5 Questions)
+            {id: 26, type: 'writing', q: "The Muong live mainly in Hoa Binh and Thanh Hoa Provinces.\n(Make question for underlined part: Place)", key: "Where do the Muong live mainly?", accept: ["Where do the Muong mainly live?", "Where do the Muong people live mainly?", "Where do the Muong people mainly live?", "Where do Muong people mainly live?", "Where do Muong people live mainly?"], explain: "Hỏi về địa điểm -> Where."},
+            {id: 27, type: 'writing', q: "Their traditional dances are the tung tung and the ya yá.\n(Make question for underlined part: Dances)", key: "What are their traditional dances?", accept: ["What are their traditional dances called?"], explain: "Hỏi về sự vật -> What."},
+            {id: 28, type: 'writing', q: "Jack has a new laptop; however, he never logs on to his account on Facebook.\n(Rewrite using ALTHOUGH)", key: "Although Jack has a new laptop, he never logs on to his account on Facebook.", accept: ["Although Jack has a new laptop, he never logs on to his Facebook account.", "Although Jack has a new laptop, he never logs onto his account on Facebook.", "Jack never logs on to his account on Facebook although he has a new laptop."], explain: "Although + mệnh đề 1, mệnh đề 2."},
+            {id: 29, type: 'writing', q: "If Nam doesn't hurry up, he will be late for the festival.\n(Rewrite using UNLESS)", key: "Unless Nam hurries up, he will be late for the festival.", accept: ["Nam will be late for the festival unless he hurries up."], explain: "Unless = If... not. Bỏ not, chia động từ (hurries)."},
+            {id: 30, type: 'writing', q: "She always arrives at work much earlier than anyone else.\n(Rewrite using 'Anyone else...')", key: "Anyone else arrives at work much later than she does.", accept: ["Anyone else arrives at work much later than her.", "Anyone else arrives at work much later than she."], explain: "Sớm hơn bất kỳ ai = Bất kỳ ai cũng muộn hơn cô ấy."}
+        ];
+
+        // STATE
+        const TEST_SECONDS = 25 * 60;
+        let currentPage = 1;
+        const questionsPerPage = 5;
+        let timeLeft = TEST_SECONDS; // 25 minutes
+        let endAt = 0;           // thời điểm hết giờ theo giờ thật
+        let timerInterval;
+        let isSubmitted = false;
+        let started = false;
+        let userAnswers = {}; // Store MCQ choices
+        let userWriting = {}; // Store Writing answers
+        let wrongSet = new Set();
+
+        // Retry loop state
+        let retryQueue = [];     // id các câu còn sai
+        let retryRound = 0;
+        let retryAnswers = {};
+        let retryFails = {};     // số lần sai trong vòng lặp
+        let retryChecked = false;
+        let retryDone = false;
+        let totalWrongFirst = 0;
+
+        const paginationHTML = document.querySelector('.pagination-controls').innerHTML;
+        const byId = id => questionsData.find(q => q.id === id);
+
+        // FUNCTIONS
+        function startQuiz() {
+            const name = document.getElementById('student-name').value.trim();
+            if(!name) {
+                alert("Vui lòng nhập họ tên trước khi làm bài!");
+                return;
+            }
+            started = true;
+            endAt = Date.now() + TEST_SECONDS * 1000;
+            document.getElementById('welcome-screen').classList.add('hidden');
+            document.getElementById('arena-screen').classList.remove('hidden');
+            renderPage();
+            startTimer();
+            luuTienDoMrThinh();
+        }
+
+        function showTime() {
+            const m = Math.floor(timeLeft / 60);
+            const s = timeLeft % 60;
+            document.getElementById('timer-display').innerText = `${m}:${s < 10 ? '0'+s : s}`;
+        }
+
+        function tick() {
+            timeLeft = Math.max(0, Math.ceil((endAt - Date.now()) / 1000));
+            showTime();
+            if (timeLeft <= 0) submitQuiz();
+        }
+
+        function startTimer() {
+            clearInterval(timerInterval);
+            tick();
+            timerInterval = setInterval(tick, 1000);
+        }
+
+        function renderPage() {
+            const container = document.getElementById('questions-container');
+            container.innerHTML = '';
+
+            const start = (currentPage - 1) * questionsPerPage;
+            const end = Math.min(start + questionsPerPage, questionsData.length);
+            const qs = questionsData.slice(start, end);
+
+            // Render Header for Section (Manual check based on ID)
+            if(start === 0) container.innerHTML += `<div class="box" style="background:#E0F2FE; font-weight:bold;">I. MULTIPLE CHOICE QUESTIONS (25 câu - 8.25 điểm)</div>`;
+            if(start === 25) container.innerHTML += `<div class="box" style="background:#FEF3C7; font-weight:bold;">II. WRITING / SUBJECTIVE QUESTIONS (5 câu - 1.75 điểm)</div>`;
+
+            qs.forEach((q) => {
+                const div = document.createElement('div');
+                div.className = 'box';
+
+                if (q.type === 'mcq') {
+                    div.innerHTML = `
+                        <div class="q-title"><span class="q-number">${q.id}</span> ${q.q}</div>
+                        <div class="options-grid">
+                            ${Object.entries(q.options).map(([k, v]) => `
+                                <label class="option-label ${isSubmitted ? getMCQClass(q, k) : ''}">
+                                    <input type="radio" name="q${q.id}" value="${k}"
+                                        ${userAnswers[q.id] === k ? 'checked' : ''}
+                                        ${isSubmitted ? 'disabled' : ''}
+                                        onchange="saveMCQ(${q.id}, '${k}')">
+                                    <span><b>${k}.</b> ${v}</span>
+                                </label>
+                            `).join('')}
+                        </div>
+                        <div class="feedback-box" id="fb-${q.id}" style="display:${isSubmitted?'block':'none'}">
+                            <p><strong>💡 Giải thích:</strong> ${q.explain}</p>
+                        </div>
+                    `;
+                } else {
+                    div.innerHTML = `
+                        <div class="q-title"><span class="q-number">${q.id}</span> ${q.q}</div>
+                        <textarea class="writing-input" rows="2" placeholder="Nhập câu trả lời của bạn..."
+                            oninput="saveWriting(${q.id}, this.value)" ${isSubmitted ? 'disabled' : ''}>${userWriting[q.id] || ''}</textarea>
+                        <div class="feedback-box" id="fb-${q.id}" style="display:${isSubmitted?'block':'none'}">
+                            <div class="correct-text">✅ Đáp án gợi ý: ${q.key}</div>
+                            <p><strong>💡 Giải thích:</strong> ${q.explain}</p>
+                        </div>
+                    `;
+                }
+                container.appendChild(div);
+            });
+
+            // Pagination Controls
+            const totalPages = Math.ceil(questionsData.length / questionsPerPage);
+            document.getElementById('progress-display').innerText = `PAGE ${currentPage}/${totalPages}`;
+            document.getElementById('btn-prev').classList.toggle('hidden', currentPage === 1);
+
+            if (currentPage === totalPages) {
+                document.getElementById('btn-next').classList.add('hidden');
+                document.getElementById('btn-submit').classList.remove('hidden');
+            } else {
+                document.getElementById('btn-next').classList.remove('hidden');
+                document.getElementById('btn-submit').classList.add('hidden');
+            }
+            window.scrollTo(0, 0);
+        }
+
+        function saveMCQ(id, val) { if(!isSubmitted) { userAnswers[id] = val; luuTienDoMrThinh(); } }
+        function saveWriting(id, val) { if(!isSubmitted) { userWriting[id] = val; luuTienDoMrThinh(); } }
+        function changePage(dir) { currentPage += dir; renderPage(); luuTienDoMrThinh(); }
+
+        function getMCQClass(q, k) {
+            if (k === q.key) return 'correct-choice';
+            if (k === userAnswers[q.id] && k !== q.key) return 'wrong-choice';
+            return '';
+        }
+
+        function cleanText(str) {
+            return str ? str.toLowerCase()
+                .replace(/[’‘`]/g, "'")
+                .replace(/'ll\b/g, ' will')
+                .replace(/[.,?!;:]/g, '')
+                .replace(/\s+/g, ' ')
+                .trim() : "";
+        }
+
+        function isCorrect(q, ans) {
+            if (q.type === 'mcq') return ans === q.key;
+            const u = cleanText(ans);
+            if (!u) return false;
+            return [q.key].concat(q.accept || []).some(k => cleanText(k) === u);
+        }
+
+        function stripTags(s) { return String(s).replace(/<[^>]*>/g, '').replace(/\s+/g, ' ').trim(); }
+
+        function submitQuiz() {
+            if (isSubmitted) return;
+            isSubmitted = true;
+            clearInterval(timerInterval);
+
+            let rawScore = 0;
+            let wrongList = [];
+
+            // Grading MCQ (0.33 pts each)
+            questionsData.filter(q => q.type === 'mcq').forEach(q => {
+                if (isCorrect(q, userAnswers[q.id])) {
+                    rawScore += 0.33;
+                } else {
+                    wrongList.push(q.id);
+                }
+            });
+
+            // Grading Writing (0.35 pts each)
+            questionsData.filter(q => q.type === 'writing').forEach(q => {
+                if (isCorrect(q, userWriting[q.id])) {
+                    rawScore += 0.35;
+                } else {
+                    wrongList.push(q.id);
+                }
+            });
+
+            wrongSet = new Set(wrongList);
+            totalWrongFirst = wrongList.length;
+
+            // Rounding
+            let finalScore = Math.min(10, Math.round(rawScore * 100) / 100);
+
+            // Gửi kết quả lần làm chính lên web của thầy
+            guiKetQua({
+                ten_bai: document.title,
+                diem: finalScore,
+                diem_toi_da: 10,
+                thoi_gian_giay: TEST_SECONDS - timeLeft,
+                cau: questionsData.map(q => {
+                    const mcq = q.type === 'mcq';
+                    const ans = mcq ? (userAnswers[q.id] || "") : (userWriting[q.id] || "").trim();
+                    return {
+                        ma: "c" + q.id,
+                        de: stripTags(q.q),
+                        dang: mcq ? "trac_nghiem" : "viet_lai",
+                        lua_chon: mcq ? Object.entries(q.options).map(([k, v]) => k + ". " + v) : [],
+                        dap_an_dung: q.key,
+                        em_tra_loi: ans,
+                        dung: !wrongSet.has(q.id),
+                        kien_thuc: stripTags(q.explain)
+                    };
+                })
+            });
+
+            // Show Report
+            document.getElementById('arena-screen').classList.add('hidden');
+            document.getElementById('final-screen').classList.remove('hidden');
+
+            document.getElementById('report-name').innerText = document.getElementById('student-name').value;
+
+            const totalSeconds = TEST_SECONDS - timeLeft;
+            const mins = Math.floor(totalSeconds / 60);
+            const secs = totalSeconds % 60;
+            document.getElementById('report-time').innerText = `${mins} phút ${secs} giây`;
+
+            document.getElementById('final-score').innerText = finalScore;
+
+            const wrongContainer = document.getElementById('wrong-items');
+            if (wrongList.length === 0) {
+                wrongContainer.innerHTML = '';
+                document.getElementById('perfect-msg').classList.remove('hidden');
+            } else {
+                document.getElementById('perfect-msg').classList.add('hidden');
+                wrongContainer.innerHTML = wrongList.map(id => `<span class="wrong-badge">Câu ${id}</span>`).join(' ');
+            }
+
+            // Vòng lặp làm lại câu sai: phải sửa hết mới xem đáp án
+            const hasWrong = wrongList.length > 0;
+            document.getElementById('btn-retry').classList.toggle('hidden', !hasWrong);
+            document.getElementById('retry-lock-msg').classList.toggle('hidden', !hasWrong);
+            document.getElementById('btn-review').classList.toggle('hidden', hasWrong);
+            document.getElementById('retry-done-note').classList.add('hidden');
+            window.scrollTo(0, 0);
+        }
+
+        // ---------- VÒNG LẶP LÀM LẠI CÂU SAI ----------
+        function startRetry() {
+            retryQueue = questionsData.filter(q => wrongSet.has(q.id)).map(q => q.id);
+            retryRound = 1;
+            retryFails = {};
+            document.getElementById('final-screen').classList.add('hidden');
+            document.getElementById('retry-screen').classList.remove('hidden');
+            renderRetry();
+        }
+
+        function renderRetry() {
+            retryAnswers = {};
+            retryChecked = false;
+            document.getElementById('retry-head').innerHTML =
+                `🔁 VÒNG ${retryRound} · CÒN ${retryQueue.length} CÂU CẦN SỬA` +
+                `<small>Làm lại các câu em làm sai. Câu nào đúng sẽ được bỏ ra, câu nào còn sai sẽ quay lại ở vòng sau.</small>`;
+            const c = document.getElementById('retry-container');
+            c.innerHTML = '';
+            retryQueue.forEach(id => {
+                const q = byId(id);
+                const div = document.createElement('div');
+                div.className = 'box';
+                div.id = 'rq-' + id;
+                let html = `<div class="q-title"><span class="q-number">${q.id}</span> ${q.q}</div>`;
+                if (q.type === 'mcq') {
+                    html += `<div class="options-grid">${Object.entries(q.options).map(([k, v]) => `
+                        <label class="option-label" data-k="${k}">
+                            <input type="radio" name="r${q.id}" value="${k}" onchange="retryAnswers[${q.id}]='${k}'">
+                            <span><b>${k}.</b> ${v}</span>
+                        </label>`).join('')}</div>`;
+                } else {
+                    html += `<textarea class="writing-input" rows="2" placeholder="Viết lại câu trả lời..." oninput="retryAnswers[${q.id}]=this.value"></textarea>`;
+                }
+                if ((retryFails[id] || 0) >= 1) {
+                    html += `<div class="hint-box">💡 <strong>Gợi ý:</strong> ${q.explain}</div>`;
+                }
+                html += `<div class="retry-res"></div>`;
+                div.innerHTML = html;
+                c.appendChild(div);
+            });
+            const btn = document.getElementById('btn-retry-check');
+            btn.textContent = 'KIỂM TRA ✅';
+            btn.className = 'btn btn-success';
+            window.scrollTo(0, 0);
+        }
+
+        function checkRetry() {
+            if (retryChecked) { nextRetryRound(); return; }
+            retryChecked = true;
+            const stillWrong = [];
+            retryQueue.forEach(id => {
+                const q = byId(id);
+                const box = document.getElementById('rq-' + id);
+                const ok = isCorrect(q, retryAnswers[id]);
+                box.querySelectorAll('input, textarea').forEach(el => el.disabled = true);
+                if (q.type === 'mcq') {
+                    const lab = box.querySelector(`.option-label[data-k="${retryAnswers[id]}"]`);
+                    if (lab) lab.classList.add(ok ? 'correct-choice' : 'wrong-choice');
+                } else {
+                    box.querySelector('textarea').classList.add(ok ? 'ok' : 'no');
+                }
+                const res = box.querySelector('.retry-res');
+                if (ok) {
+                    res.innerHTML = `<div class="retry-msg ok">✅ Đúng rồi!</div><div class="feedback-box" style="display:block">
+                        ${q.type === 'writing' ? `<div class="correct-text">✅ Đáp án: ${q.key}</div>` : ''}
+                        <p><strong>💡 Giải thích:</strong> ${q.explain}</p></div>`;
+                } else {
+                    retryFails[id] = (retryFails[id] || 0) + 1;
+                    stillWrong.push(id);
+                    res.innerHTML = `<div class="retry-msg no">❌ Chưa đúng. Câu này sẽ quay lại ở vòng sau${retryFails[id] === 1 ? ' (kèm gợi ý)' : ''}.</div>`;
+                }
+            });
+            retryQueue = stillWrong;
+            const btn = document.getElementById('btn-retry-check');
+            if (stillWrong.length) {
+                btn.textContent = `VÒNG TIẾP THEO (${stillWrong.length} câu) ➡️`;
+                btn.className = 'btn btn-warning';
+            } else {
+                btn.textContent = 'HOÀN THÀNH 🎉';
+                btn.className = 'btn btn-primary';
+            }
+        }
+
+        function nextRetryRound() {
+            if (retryQueue.length) {
+                retryRound++;
+                renderRetry();
+                return;
+            }
+            // Đã sửa hết
+            retryDone = true;
+            document.getElementById('retry-screen').classList.add('hidden');
+            document.getElementById('final-screen').classList.remove('hidden');
+            const note = document.getElementById('retry-done-note');
+            note.innerHTML = `🎉 Em đã sửa đúng hết ${totalWrongFirst} câu sai sau ${retryRound} vòng!`;
+            note.classList.remove('hidden');
+            document.getElementById('btn-retry').classList.add('hidden');
+            document.getElementById('retry-lock-msg').classList.add('hidden');
+            document.getElementById('btn-review').classList.remove('hidden');
+            window.scrollTo(0, 0);
+        }
+
+        function reviewMode() {
+            // Show all questions in one page
+            document.getElementById('final-screen').classList.add('hidden');
+            document.getElementById('arena-screen').classList.remove('hidden');
+
+            // Override renderPage to show all
+            const container = document.getElementById('questions-container');
+            container.innerHTML = '<h2 style="text-align:center; margin-bottom:20px;">XEM LẠI CHI TIẾT</h2>';
+
+            questionsData.forEach(q => {
+                const div = document.createElement('div');
+                div.className = 'box';
+                let content = `<div class="q-title"><span class="q-number" style="background:${!wrongSet.has(q.id) ? '#4ADE80' : '#F87171'}">${q.id}</span> ${q.q}</div>`;
+
+                if (q.type === 'mcq') {
+                    content += `<div class="options-grid">
+                        ${Object.entries(q.options).map(([k, v]) => `
+                            <label class="option-label ${getMCQClass(q, k)}">
+                                <input type="radio" disabled ${userAnswers[q.id] === k ? 'checked' : ''}>
+                                <span><b>${k}.</b> ${v}</span>
+                            </label>
+                        `).join('')}
+                    </div>`;
+                } else {
+                    content += `<div style="background:#f9f9f9; padding:10px; border:1px solid #ccc; border-radius:4px; margin-bottom:10px;">
+                        <em>Bài làm:</em> ${(userWriting[q.id] || '(Không làm bài)').replace(/</g, '&lt;')}
+                    </div>`;
+                }
+
+                content += `<div class="feedback-box" style="display:block">
+                    ${q.type === 'writing' ? `<div class="correct-text">✅ Đáp án: ${q.key}</div>` : ''}
+                    <p><strong>💡 Giải thích:</strong> ${q.explain}</p>
+                </div>`;
+
+                div.innerHTML = content;
+                container.appendChild(div);
+            });
+
+            document.querySelector('.pagination-controls').innerHTML = `<button class="btn btn-primary" onclick="restartQuiz()">LÀM LẠI BÀI 🔄</button>`;
+            document.querySelector('.sticky-header').style.display = 'none';
+            window.scrollTo(0, 0);
+        }
+
+        function restartQuiz() {
+            batDauLaiMrThinh();
+            clearInterval(timerInterval);
+            currentPage = 1; timeLeft = TEST_SECONDS; endAt = 0;
+            isSubmitted = false; started = false;
+            userAnswers = {}; userWriting = {}; wrongSet = new Set();
+            retryQueue = []; retryRound = 0; retryAnswers = {}; retryFails = {}; retryDone = false; totalWrongFirst = 0;
+            showTime();
+            document.querySelector('.pagination-controls').innerHTML = paginationHTML;
+            document.querySelector('.sticky-header').style.display = '';
+            document.getElementById('student-name').readOnly = false;
+            ['arena-screen', 'final-screen', 'retry-screen'].forEach(id => document.getElementById(id).classList.add('hidden'));
+            document.getElementById('welcome-screen').classList.remove('hidden');
+            window.scrollTo(0, 0);
+        }
+
+        // ---------- GHI NHỚ CHỖ ĐANG LÀM (Chuẩn bài Mr Thinh v2) ----------
+        document.getElementById('student-name').addEventListener('input', () => { if (started) luuTienDoMrThinh(); });
+
+        window.MRTHINH_BAI = {
+            loai: "kiem_tra",
+            layTienDo: function () {
+                if (!started || isSubmitted) return null;
+                return {
+                    ten: document.getElementById('student-name').value,
+                    trang: currentPage,
+                    tn: userAnswers,
+                    viet: userWriting,
+                    het_gio: endAt
+                };
+            },
+            napTienDo: function (d) {
+                if (!d || typeof d !== 'object') return;
+                const totalPages = Math.ceil(questionsData.length / questionsPerPage);
+                document.getElementById('student-name').value = typeof d.ten === 'string' ? d.ten : '';
+                userAnswers = {}; userWriting = {};
+                if (d.tn && typeof d.tn === 'object') {
+                    Object.keys(d.tn).forEach(k => {
+                        const q = byId(+k);
+                        if (q && q.type === 'mcq' && q.options[d.tn[k]]) userAnswers[q.id] = d.tn[k];
+                    });
+                }
+                if (d.viet && typeof d.viet === 'object') {
+                    Object.keys(d.viet).forEach(k => {
+                        const q = byId(+k);
+                        if (q && q.type === 'writing' && typeof d.viet[k] === 'string') userWriting[q.id] = d.viet[k];
+                    });
+                }
+                const p = parseInt(d.trang, 10);
+                currentPage = p >= 1 && p <= totalPages ? p : 1;
+                endAt = Number(d.het_gio) > 0 ? Number(d.het_gio) : Date.now() + TEST_SECONDS * 1000;
+                started = true; isSubmitted = false;
+                document.getElementById('welcome-screen').classList.add('hidden');
+                document.getElementById('final-screen').classList.add('hidden');
+                document.getElementById('retry-screen').classList.add('hidden');
+                document.getElementById('arena-screen').classList.remove('hidden');
+                renderPage();
+                startTimer(); // hết giờ theo giờ thật thì tự nộp
+            }
+        };
+    </script>
+<!-- ===== CHUẨN BÀI MR THINH v2: dán nguyên đoạn này ngay trước </body>, không sửa ===== -->
+<script>
+(function () {
+  var batDau = Date.now(), daNop = false, roiTab = 0, henLuu = null;
+  var trongWeb = window.parent && window.parent !== window;
+  var bai = {}, kieu = 'luyen_tap', coTienDo = false;
+  function docCauHinh() {
+    bai = window.MRTHINH_BAI || {};
+    kieu = bai.loai === 'kiem_tra' ? 'kiem_tra' : 'luyen_tap';
+    coTienDo = typeof bai.layTienDo === 'function' && typeof bai.napTienDo === 'function';
+  }
+  function gui(goi) { if (trongWeb) { try { window.parent.postMessage(goi, '*'); } catch (e) {} } }
+  // Báo cho web: bài theo chuẩn, loại bài, có ghi nhớ chỗ đang làm hay không (đợi bài chạy xong phần khai báo).
+  function baoSanSang() { docCauHinh(); gui({ loai: 'mrthinh-san-sang', phien_ban: 2, kieu: kieu, co_tien_do: coTienDo }); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', baoSanSang); else setTimeout(baoSanSang, 0);
+  function luuNgay(lyDo) {
+    if (!coTienDo || daNop) return;
+    try {
+      var d = bai.layTienDo(); if (d == null) return;
+      gui({ loai: 'mrthinh-tien-do', ly_do: lyDo, kieu: kieu, bat_dau: batDau, da_lam_giay: Math.round((Date.now() - batDau) / 1000), roi_tab: roiTab, du_lieu: JSON.stringify(d) });
+    } catch (e) {}
+  }
+  // Bài gọi hàm này sau mỗi lần học sinh trả lời (web tự lưu chỗ đang làm).
+  window.luuTienDoMrThinh = function () { clearTimeout(henLuu); henLuu = setTimeout(function () { luuNgay('tu_dong'); }, 600); };
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState !== 'hidden') return;
+    if (kieu === 'kiem_tra' && !daNop) roiTab++;
+    luuNgay('roi_trang');
+  });
+  window.addEventListener('pagehide', function () { luuNgay('roi_trang'); });
+  window.addEventListener('message', function (e) {
+    if (!trongWeb || e.source !== window.parent) return;
+    var m = e.data || {};
+    if (m.loai === 'mrthinh-nap-tien-do' && coTienDo) {
+      try {
+        var d = JSON.parse(m.du_lieu);
+        batDau = kieu === 'kiem_tra' && m.bat_dau ? Number(m.bat_dau) : Date.now() - (Number(m.da_lam_giay) || 0) * 1000;
+        roiTab = Number(m.roi_tab) || 0;
+        bai.napTienDo(d);
+        gui({ loai: 'mrthinh-da-nap' });
+      } catch (err) { gui({ loai: 'mrthinh-tien-do-loi', loi: String(err && err.message || err) }); }
+    }
+    if (m.loai === 'mrthinh-tam-dung' && kieu === 'luyen_tap') {
+      try { if (typeof bai.khiTamDung === 'function') bai.khiTamDung(); } catch (err) {}
+      luuNgay('tam_dung');
+      gui({ loai: 'mrthinh-da-tam-dung' });
+    }
+  });
+  // Bài gọi hàm này MỖI LẦN học sinh nộp bài (làm lại thì gọi lại).
+  window.guiKetQua = function (kq) {
+    kq = kq || {};
+    var cau = Array.isArray(kq.cau) ? kq.cau : [];
+    var dung = 0;
+    for (var i = 0; i < cau.length; i++) { if (cau[i] && cau[i].dung === true) dung++; }
+    var goi = {
+      loai: 'mrthinh-ket-qua',
+      phien_ban: 2,
+      kieu: kieu,
+      ten_bai: kq.ten_bai || document.title || '',
+      diem: typeof kq.diem === 'number' ? kq.diem : dung,
+      diem_toi_da: typeof kq.diem_toi_da === 'number' ? kq.diem_toi_da : cau.length,
+      thoi_gian_giay: typeof kq.thoi_gian_giay === 'number' ? kq.thoi_gian_giay : Math.round((Date.now() - batDau) / 1000),
+      roi_tab: roiTab,
+      cau: cau
+    };
+    daNop = true; clearTimeout(henLuu);
+    window.__ketQuaMrThinh = goi;
+    gui(goi);
+    return goi;
+  };
+  // Làm lại: bài gọi hàm này khi học sinh bấm Làm lại.
+  window.batDauLaiMrThinh = function () { batDau = Date.now(); daNop = false; roiTab = 0; };
+})();
+</script>
+<!-- ===== HẾT CHUẨN BÀI MR THINH v2 ===== -->
+</body>
+</html>
