@@ -103,6 +103,19 @@
   }
 
   // ---------- Bảng từng em của một lớp ----------
+  var MAU_MUON = 'background:#FFE2D1;color:#8A3200';
+  function lucChu(s) { // '2026-12-10T18:00:00' -> 'T5 10/12, 18:00'
+    s = String(s || ''); if (!s) return '';
+    return MT.ngayCoThu(s.slice(0, 10)) + (s.length > 11 ? ', ' + s.slice(11, 16) : '');
+  }
+  function thoiLuong(giay) { giay = Math.round(giay); return giay < 60 ? giay + ' giây' : Math.round(giay / 60) + ' phút'; }
+  function oHan(o) { // nhãn đúng hạn / muộn + lúc nộp lần đầu
+    var nhan = '';
+    if (o.dung_han === true) nhan = '<span class="vien-tron vt-xanh" style="font-size:11px">Đúng hạn</span>';
+    else if (o.dung_han === false) nhan = '<span class="vien-tron" style="font-size:11px;' + MAU_MUON + '">' + (o.muon_ngay > 0 ? 'Muộn ' + o.muon_ngay + ' ngày' : 'Muộn, nộp sau giờ học') + '</span>';
+    var luc = o.nop_luc ? '<span style="display:block;font-size:12px;font-weight:700;margin-top:3px">Nộp ' + esc(lucChu(o.nop_luc)) + '</span>' : '';
+    return nhan + luc;
+  }
   async function veBangLop(ma, giuSua) {
     await taiDuLieu();
     var r = await MT.goi('gvBangLop', { ma_lop: ma }, VAI);
@@ -110,19 +123,26 @@
       '<div style="display:flex;gap:6px"><button class="nut" id="cheDoSua" aria-pressed="false">Sửa điểm</button><button class="nut vang" id="chepChua">Chép tên em chưa làm</button><a class="nut chinh" href="#/giao-bai/' + encodeURIComponent(ma) + '">+ Giao bài</a></div></div>';
     if (!r.bai.length) { nd.innerHTML = h + '<p class="the">Lớp này chưa có bài nào.</p>'; return; }
     h += '<p class="nhan-nho an" id="goiYSua" style="margin:0 0 8px;color:var(--tim)">Đang sửa: bấm ✎ Sửa ở ô của em để sửa điểm, đánh dấu đã làm, hoặc bỏ bài cho em. Bấm Xong khi sửa xong.</p>';
-    h += '<div class="the" style="overflow-x:auto"><table class="bang" id="bangLop"><thead><tr><th>Học sinh</th>' + r.bai.map(function (b) { return '<th>' + esc(b.ten_bai) + '<br><span style="font-weight:700">Buổi ' + esc(MT.ngayNgan(b.ngay_buoi)) + '</span></th>'; }).join('') + '</tr></thead><tbody>';
+    h += '<p class="nhan-nho" style="margin:0 0 8px;display:flex;flex-wrap:wrap;gap:6px;align-items:center"><span class="vien-tron vt-xanh">Đúng hạn</span><span class="vien-tron" style="' + MAU_MUON + '">Nộp muộn</span><span class="vien-tron vt-do">Chưa làm, quá hạn</span>' +
+      '<span>Hạn là giờ vào học của buổi hạn nộp' + (r.gio_hoc ? '' : ' (lớp chưa có giờ học nên tính hết ngày hạn)') + '. Ngày giờ ghi trong ô là lúc em nộp lần đầu.</span></p>';
+    h += '<div class="the" style="overflow-x:auto"><table class="bang" id="bangLop"><thead><tr><th>Học sinh</th>' + r.bai.map(function (b) { return '<th>' + esc(b.ten_bai) + '<br><span style="font-weight:700">Buổi ' + esc(MT.ngayNgan(b.ngay_buoi)) + '</span>' + (b.han_luc ? '<br><span style="font-weight:700;color:var(--chu)">Hạn ' + esc(lucChu(b.han_luc)) + '</span>' : '<br><span style="font-weight:700">Không có hạn</span>') + '</th>'; }).join('') + '</tr></thead><tbody>';
     var chuaLam = [];
     r.hang.forEach(function (hs) {
       var coChua = hs.o.some(function (o) { return o.trang_thai === 'chua_lam' || o.trang_thai === 'qua_han'; });
       if (coChua) chuaLam.push(hs.ten);
-      h += '<tr><td' + (coChua ? ' class="o-mau"' : '') + '>' + esc(hs.ten) + '</td>' + hs.o.map(function (o, i) {
+      var dem = { dung: 0, muon: 0, chua: 0 };
+      hs.o.forEach(function (o) { if (o.trang_thai === 'qua_han') dem.chua++; else if (o.trang_thai === 'da_lam') { if (o.dung_han === true) dem.dung++; else if (o.dung_han === false) dem.muon++; } });
+      var tomTat = [dem.dung ? dem.dung + ' đúng hạn' : '', dem.muon ? dem.muon + ' muộn' : '', dem.chua ? dem.chua + ' chưa làm' : ''].filter(Boolean).join(', ');
+      h += '<tr><td' + (coChua ? ' class="o-mau"' : '') + '>' + esc(hs.ten) + (tomTat ? '<span class="nhan-nho" style="display:block;font-weight:700">' + tomTat + '</span>' : '') + '</td>' + hs.o.map(function (o, i) {
         var b = r.bai[i], k = esc(JSON.stringify({ ma_giao: b.ma_giao, ma_hs: hs.ma_hs }));
         var nutDiem = '<br><button class="nut-chu chi-sua" style="font-size:12px" data-diem="' + esc(JSON.stringify({ ma_giao: b.ma_giao, ma_hs: hs.ma_hs, ten: hs.ten, bai: b.ten_bai, thay: !!o.thay_nhap, pt: o.thay_nhap ? o.phan_tram_cao : null, gc: o.ghi_chu_thay || '', tt: o.trang_thai })) + '">✎ Sửa</button>';
         var nhanThay = o.thay_nhap ? '<br><span class="vien-tron vt-xam" style="font-size:10.5px" title="' + esc(o.ghi_chu_thay || '') + '">Thầy sửa' + (o.ghi_chu_thay ? ': ' + esc(o.ghi_chu_thay.slice(0, 24)) : '') + '</span>' : '';
         if (o.trang_thai === 'khong_giao') return '<td style="color:var(--phu)">Không giao</td>';
         if (o.trang_thai === 'da_bo') return '<td><b style="color:var(--phu)">Đã bỏ qua</b><br><button class="nut-chu chi-sua" data-hoan="' + k + '">Hoàn tác</button></td>';
-        if (o.trang_thai === 'da_lam' && o.phan_tram_cao == null) return '<td><b style="color:#1F7A55">Đã làm xong</b>' + nhanThay + (o.luc ? '<br><span class="nhan-nho" style="display:inline">' + esc(MT.ngayNgan(String(o.luc).slice(0, 10)) + ' ' + String(o.luc).slice(11, 16)) + '</span>' : '') + (o.ghi_chu ? '<br>' + (/^https?:\/\//.test(o.ghi_chu) ? '<a href="' + esc(o.ghi_chu) + '" target="_blank" rel="noopener" style="font-weight:800">Xem bài nộp</a>' : '<span style="font-size:12px">' + esc(o.ghi_chu) + '</span>') : '') + (o.so_anh ? '<br><button class="nut nho vang" style="min-height:28px;margin-top:3px;font-size:11.5px" data-xemnop="' + esc(b.ma_giao) + '">Xem ' + o.so_anh + ' ảnh</button>' : '') + nutDiem + '</td>';
-        if (o.trang_thai === 'da_lam') return '<td><b style="color:' + (o.phan_tram_cao >= 80 ? '#1F7A55' : o.phan_tram_cao >= 50 ? '#8A5A00' : '#B42318') + '">' + o.phan_tram_cao + '%</b>' + (o.luot > 1 || (o.thay_nhap && o.luot) ? ' <span class="nhan-nho" style="display:inline">lần đầu ' + o.phan_tram_dau + '%</span>' : '') + (o.luot ? '<br><span class="nhan-nho" style="display:inline">' + (o.thoi_gian_giay ? Math.round(o.thoi_gian_giay / 60) + ' phút, ' : '') + o.luot + ' lần</span>' : '') + (o.roi_tab != null ? '<br><span class="nhan-nho" style="display:inline;color:' + (o.roi_tab ? '#B42318' : '#1F7A55') + '">' + (o.roi_tab ? 'Rời trang ' + o.roi_tab + ' lần' : 'Không rời trang') + '</span>' : '') + nhanThay + nutDiem + '</td>';
+        if (o.trang_thai === 'da_lam' && o.phan_tram_cao == null) return '<td>' + oHan(o) + '<b style="color:#1F7A55">Đã làm xong</b>' + nhanThay + (o.ghi_chu ? '<br>' + (/^https?:\/\//.test(o.ghi_chu) ? '<a href="' + esc(o.ghi_chu) + '" target="_blank" rel="noopener" style="font-weight:800">Xem bài nộp</a>' : '<span style="font-size:12px">' + esc(o.ghi_chu) + '</span>') : '') + (o.so_anh ? '<br><button class="nut nho vang" style="min-height:28px;margin-top:3px;font-size:11.5px" data-xemnop="' + esc(b.ma_giao) + '">Xem ' + o.so_anh + ' ảnh</button>' : '') + nutDiem + '</td>';
+        if (o.trang_thai === 'da_lam') return '<td>' + oHan(o) + '<span style="font-size:12px;font-weight:700">' + (o.luot > 1 || (o.thay_nhap && o.luot) ? 'Điểm cao nhất ' : 'Điểm ') + '</span><b style="color:' + (o.phan_tram_cao >= 80 ? '#1F7A55' : o.phan_tram_cao >= 50 ? '#8A5A00' : '#B42318') + '">' + o.phan_tram_cao + '%</b>' +
+          (o.luot > 1 ? '<br><span class="nhan-nho" style="display:inline">Làm ' + o.luot + ' lần, lần đầu được ' + o.phan_tram_dau + '%</span>' : '') +
+          (o.luot && o.thoi_gian_giay ? '<br><span class="nhan-nho" style="display:inline">Lần đầu làm mất ' + thoiLuong(o.thoi_gian_giay) + '</span>' : '') + (o.roi_tab != null ? '<br><span class="nhan-nho" style="display:inline;color:' + (o.roi_tab ? '#B42318' : '#1F7A55') + '">' + (o.roi_tab ? 'Rời trang ' + o.roi_tab + ' lần' : 'Không rời trang') + '</span>' : '') + nhanThay + nutDiem + '</td>';
         return '<td class="o-mau"><b style="color:#B42318">' + (o.trang_thai === 'qua_han' ? 'Chưa làm, quá hạn' : 'Chưa làm') + '</b>' + nutDiem + '</td>';
       }).join('') + '</tr>';
     });

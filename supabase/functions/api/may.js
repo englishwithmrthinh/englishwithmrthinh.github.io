@@ -660,8 +660,9 @@ var API = {
       var anhCu = cu.length ? ds_(cu[cu.length - 1].anh) : [];
       if (anhCu.length) { try { await nen.xoaAnh(anhCu); } catch (e) {} }
     }
-    var o = { ghi_chu: gc, thoi_diem: bayGio_() }; if (duong) o.anh = duong.join(',');
-    if (!cu.length) them_('KetQua', Object.assign({ ma_giao: g.ma_giao, ma_hs: me.id, luot: 1, diem: '', diem_toi_da: '', phan_tram: '', thoi_gian_giay: '', so_cau: 0 }, o));
+    var o = { ghi_chu: gc }; if (duong) o.anh = duong.join(',');
+    // Nộp lại giữ nguyên lúc nộp lần đầu, để thầy biết em có nộp đúng hạn không.
+    if (!cu.length) them_('KetQua', Object.assign({ thoi_diem: bayGio_(), ma_giao: g.ma_giao, ma_hs: me.id, luot: 1, diem: '', diem_toi_da: '', phan_tram: '', thoi_gian_giay: '', so_cau: 0 }, o));
     else sua_('KetQua', cu[cu.length - 1]._dong, o);
     return { luot: cu.length || 1, ghi_chu: gc };
   },
@@ -749,19 +750,30 @@ var API = {
     var giao = doc_('BaiGiao').filter(function (g) { return !laTrang_(g) && g.ma_lop === yc.ma_lop && g.trang_thai !== 'xoa' && (!yc.ngay_buoi || ngay_(g.ngay_buoi) === yc.ngay_buoi); })
       .sort(function (a, b) { return ngay_(b.ngay_buoi) < ngay_(a.ngay_buoi) ? -1 : 1; }).slice(0, 8);
     var hom = homNay_();
+    var lop = doc_('Lop').filter(function (l) { return l.ma_lop === yc.ma_lop; })[0] || {};
+    var gioHoc = gioBatDau_(lop.gio);
+    function hanLuc(g) { var h = ngay_(g.han_nop); return h ? h + 'T' + (gioHoc || '23:59') + ':00' : ''; }
+    function hanNop(g, luc) { // so lúc nộp lần đầu với hạn (hạn = giờ vào học ngày hạn, lớp chưa có giờ thì hết ngày hạn)
+      var hl = hanLuc(g); luc = String(luc || '').slice(0, 19);
+      if (!hl || !luc) return { nop_luc: luc, dung_han: null, muon_ngay: 0 };
+      if (luc <= hl) return { nop_luc: luc, dung_han: true, muon_ngay: 0 };
+      var n = Math.round((new Date(luc.slice(0, 10) + 'T12:00:00') - new Date(ngay_(g.han_nop) + 'T12:00:00')) / 864e5);
+      return { nop_luc: luc, dung_han: false, muon_ngay: n };
+    }
     return {
-      bai: giao.map(moTaBai_),
+      gio_hoc: gioHoc,
+      bai: giao.map(function (g) { var o = moTaBai_(g); o.han_luc = hanLuc(g); return o; }),
       hang: hsLop.map(function (h) {
         return { ma_hs: h.ma_hs, ten: h.ho_ten, o: giao.map(function (g) {
           if (!apDung_(g, h.ma_hs)) return { trang_thai: 'khong_giao' };
           if (daBo_(g.ma_giao, h.ma_hs)) return { trang_thai: 'da_bo' };
           var kq = doc_('KetQua').filter(function (r) { return r.ma_giao === g.ma_giao && r.ma_hs === h.ma_hs; });
-          if (!kq.length) return { trang_thai: (ngay_(g.han_nop) && ngay_(g.han_nop) < hom) ? 'qua_han' : 'chua_lam' };
-          var tu = kq.filter(function (r) { return !laThay_(r); }), th = kq.filter(laThay_).pop();
-          if (!tu.length) return { trang_thai: 'da_lam', thay_nhap: true, ghi_chu_thay: th.ghi_chu || '', luot: 0, phan_tram_dau: null, phan_tram_cao: pt_(th), thoi_gian_giay: 0, ghi_chu: '', luc: th.thoi_diem, so_anh: 0 };
+          if (!kq.length) return { trang_thai: (hanLuc(g) && hanLuc(g) < bayGio_()) ? 'qua_han' : 'chua_lam' };
+          var tu = kq.filter(function (r) { return !laThay_(r); }).sort(function (a, b) { return String(a.thoi_diem) < String(b.thoi_diem) ? -1 : 1; }), th = kq.filter(laThay_).pop();
+          if (!tu.length) return { trang_thai: 'da_lam', thay_nhap: true, ghi_chu_thay: th.ghi_chu || '', luot: 0, phan_tram_dau: null, phan_tram_cao: pt_(th), thoi_gian_giay: 0, ghi_chu: '', luc: th.thoi_diem, so_anh: 0, nop_luc: '', dung_han: null, muon_ngay: 0 };
           kq = tu.concat(th ? [th] : []);
           var roi = tu.filter(function (r) { return r.roi_tab !== ''; }).map(function (r) { return Number(r.roi_tab) || 0; });
-          return { trang_thai: 'da_lam', roi_tab: roi.length ? roi[roi.length - 1] : null, thay_nhap: !!th, ghi_chu_thay: th ? th.ghi_chu || '' : '', luot: tu.length, phan_tram_dau: pt_(tu[0]), phan_tram_cao: maxPt_(kq), thoi_gian_giay: Number(tu[0].thoi_gian_giay) || 0, ghi_chu: tu[tu.length - 1].ghi_chu || '', luc: tu[tu.length - 1].thoi_diem, so_anh: ds_(tu[tu.length - 1].anh).length };
+          return Object.assign({ trang_thai: 'da_lam', roi_tab: roi.length ? roi[roi.length - 1] : null, thay_nhap: !!th, ghi_chu_thay: th ? th.ghi_chu || '' : '', luot: tu.length, phan_tram_dau: pt_(tu[0]), phan_tram_cao: maxPt_(kq), thoi_gian_giay: Number(tu[0].thoi_gian_giay) || 0, ghi_chu: tu[tu.length - 1].ghi_chu || '', luc: tu[tu.length - 1].thoi_diem, so_anh: ds_(tu[tu.length - 1].anh).length }, hanNop(g, tu[0].thoi_diem));
         }) };
       })
     };
@@ -1041,6 +1053,12 @@ function moTaBai_(g) {
   return { ma_giao: g.ma_giao, ma_bai: g.ma_bai, ten_bai: g.ten_bai, link: g.link, nhan: g.nhan, ma_lop: g.ma_lop,
     rieng: ds_(g.hoc_sinh).length > 0, ngay_buoi: ngay_(g.ngay_buoi), han_nop: ngay_(g.han_nop), cach_cham: g.cach_cham, loi_dan: g.loi_dan, co_noi_dung: !!String(g.noi_dung || ''), thuoc_trang: g.thuoc_trang || '', la_trang: laTrang_(g), nop_anh: g.nop_anh === 'khong' ? 'khong' : '' };
 }
+function gioBatDau_(gio) { // '18:00', '18h', '18h30 - 20h' -> '18:00'
+  var m = String(gio || '').match(/(\d{1,2})\s*(?:[:hg.]\s*(\d{2})?)/i);
+  if (!m || Number(m[1]) > 23) return '';
+  return ('0' + Number(m[1])).slice(-2) + ':' + (m[2] || '00');
+}
+
 function hanMacDinh_(lop, ngayBuoi) {
   // Trước buổi học tiếp theo: tìm thứ học kế tiếp sau ngày buổi.
   var thu = ds_(lop.thu).map(function (t) { t = t.toUpperCase(); return t === 'CN' ? 0 : Number(t) - 1; }).filter(function (n) { return n >= 0 && n <= 6; });
