@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Buổi 4 - Common Structures</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: friendly classroom workbook, same family as "Practice - Common Structures"
+   IDEA: a student's exercise booklet, one coloured tab per step
+   PICTURE: the working exercise itself, cards and chips
+   COLOUR and TYPE: warm paper ground, dark slate, one accent per step; Baloo 2 + Nunito
+   LAYOUT: single column, max 880px, stacks naturally on phones */
+:root{color-scheme:light;
+  --ink:#1f2937; --muted:#6b7280; --line:#e5e7eb; --bg:#f6f4ef; --card:#ffffff;
+  --dark:#1e293b; --ok:#16a34a; --okbg:#f0fdf4; --bad:#dc2626; --badbg:#fef2f2;
+  --acc:#0d9488; --accsoft:#f0fdfa;}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;padding:0}
+body{font-family:'Nunito',system-ui,sans-serif;background:var(--bg);color:var(--ink);font-size:17px;line-height:1.6;overflow-x:clip}
+h1,h2,h3{font-family:'Baloo 2','Nunito',sans-serif;line-height:1.25}
+#progress{position:fixed;top:0;left:0;right:0;height:5px;background:#e7e2d7;z-index:50}
+#bar{height:100%;width:0;background:var(--acc);transition:width .4s ease}
+.wrap{max-width:880px;margin:0 auto;padding:22px 16px 60px}
+header.top{background:var(--dark);color:#fff;border-radius:20px;padding:22px 24px;margin:10px 0 18px;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header.top h1{margin:0;font-size:clamp(24px,4.4vw,34px);font-weight:800}
+header.top .sub{color:#cbd5e1;font-size:14px;font-weight:700;margin-top:2px}
+header.top .who{background:rgba(255,255,255,.12);padding:6px 14px;border-radius:999px;font-weight:700;font-size:14px}
+#gvnav{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 16px}
+.panel{background:var(--card);border-radius:20px;border:1px solid var(--line);box-shadow:0 6px 24px rgba(30,41,59,.06);padding:22px 20px;margin-bottom:18px}
+.sec-head{display:flex;align-items:center;gap:12px;margin-bottom:6px;flex-wrap:wrap}
+.sec-tag{background:var(--acc);color:#fff;font-family:'Baloo 2';font-weight:800;font-size:18px;padding:4px 14px;border-radius:12px}
+.sec-title{font-family:'Baloo 2';font-weight:700;font-size:21px}
+.instr{color:#374151;font-weight:600;margin:4px 0 16px;background:var(--accsoft);border-left:4px solid var(--acc);padding:10px 14px;border-radius:10px}
+.btn{font-family:inherit;font-size:16px;font-weight:800;border-radius:12px;padding:11px 20px;min-height:46px;cursor:pointer;border:2px solid var(--dark);background:var(--dark);color:#fff;transition:transform .1s,opacity .2s}
+.btn:active{transform:scale(.98)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.ghost{background:#fff;color:var(--dark)}
+.btn.small{padding:6px 12px;min-height:38px;font-size:14px}
+.btn:focus-visible,.opt:focus-visible,.chip:focus-visible,.slot:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.right{justify-content:flex-end}.center{text-align:center}.mt{margin-top:16px}
+input[type=text]{font-family:inherit;font-size:17px;padding:10px 12px;border-radius:12px;border:2px solid #d1d5db;min-height:46px;outline:none;background:#fff;color:var(--ink)}
+input[type=text]:focus{border-color:var(--acc)}
+input.okI{border-color:var(--ok);background:var(--okbg)} input.badI{border-color:var(--bad);background:var(--badbg)}
+.namebox{max-width:440px;margin:30px auto;text-align:center}
+.namebox h2{font-size:28px;margin:0 0 6px}.namebox p{color:var(--muted);margin:0 0 18px;font-weight:600}
+.namebox input{width:100%}
+mark{background:#fde68a;color:inherit;padding:0 4px;border-radius:5px;font-weight:800}
+.q{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:12px;background:#fff}
+.q .qt{font-weight:700;margin-bottom:8px}
+.opts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+.opts.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opts.one{grid-template-columns:minmax(0,1fr)}
+.opt{font-family:inherit;font-size:16px;font-weight:700;text-align:left;padding:10px 12px;border-radius:10px;border:2px solid #d1d5db;background:#fff;cursor:pointer;min-height:46px;color:var(--ink)}
+.opt b{color:var(--muted);margin-right:6px}
+.opt.sel{border-color:var(--acc);background:var(--accsoft)}
+.opt:disabled{cursor:default}
+/* matching */
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr);gap:8px;align-items:center;margin-bottom:10px}
+.newp{background:#fff7ed;border:2px solid #fdba74;border-radius:12px;padding:10px 12px;font-weight:800;color:#9a3412}
+.eq{font-family:'Baloo 2';font-weight:800;font-size:22px;text-align:center;color:var(--muted)}
+.slot{font-family:inherit;font-size:15.5px;font-weight:800;text-align:left;min-height:48px;border:2px dashed #cbd5e1;border-radius:12px;background:#fbfaf7;padding:8px 12px;cursor:pointer;color:var(--ink)}
+.slot.on{border-color:var(--acc);border-style:solid;box-shadow:0 0 0 3px rgba(13,148,136,.2)}
+.slot.filled{border-style:solid;background:#fff}
+.slot.x{border-color:var(--bad);background:var(--badbg)}
+.slot.x::before{content:'✗ ';color:var(--bad)}
+.slot.done{border-style:solid;border-color:var(--ok);background:var(--okbg);cursor:default}
+.slot .ph{color:var(--muted);font-weight:700}
+.bank{display:flex;flex-wrap:wrap;gap:8px;border:2px dashed #d6d3cb;border-radius:16px;padding:12px;background:#fbfaf7;margin:6px 0 16px;min-height:64px}
+.chip{font-family:inherit;font-size:15.5px;font-weight:800;background:#fff;border:2px solid #cbd5e1;border-radius:12px;padding:8px 12px;min-height:44px;cursor:pointer;color:var(--ink);box-shadow:0 2px 0 #e2e8f0}
+.sticky-bank{position:sticky;top:8px;z-index:5}
+.msg{font-weight:800;margin-top:12px;padding:10px 14px;border-radius:12px}
+.msg.warn{background:var(--badbg);color:var(--bad)} .msg.good{background:var(--okbg);color:var(--ok)}
+/* key table */
+table.key{width:100%;border-collapse:collapse;font-size:15.5px;margin-top:10px}
+table.key th{text-align:left;background:var(--dark);color:#fff;padding:8px 10px;font-weight:800}
+table.key td{padding:9px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+table.key td:first-child{font-weight:800;color:#9a3412}
+table.key td:nth-child(2){font-weight:700}
+table.key .note{color:var(--muted);font-size:14.5px}
+.opp{display:inline-block;background:var(--badbg);color:var(--bad);font-size:12.5px;font-weight:800;border-radius:999px;padding:0 8px;margin-left:4px}
+/* structure blanks */
+.st{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:12px;background:#fff}
+.st .line{display:flex;flex-wrap:wrap;align-items:center;gap:8px;font-weight:800;font-size:18px}
+.st .line input{width:170px}
+.st .hint{color:var(--muted);font-weight:700;font-size:15px;margin-top:6px}
+/* feedback */
+.fb{border-radius:14px;border:1.5px solid var(--line);margin-bottom:10px;overflow:hidden;background:#fff}
+.fb .fh{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 14px}
+.fb.ok .fh{cursor:pointer;background:var(--okbg)}
+.fb.bad{border-color:#fca5a5}.fb.bad .fh{background:var(--badbg)}
+.fb .ic{font-weight:900;font-size:16px;width:26px;height:26px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;color:#fff}
+.fb.ok .ic{background:var(--ok)}.fb.bad .ic{background:var(--bad)}
+.fb .num{font-weight:800;color:var(--muted);font-size:14px}
+.chip-ans{background:var(--dark);color:#fff;font-weight:800;padding:3px 12px;border-radius:999px;font-size:15px}
+.yours{text-decoration:line-through;color:var(--bad);font-weight:700;font-size:15px}
+.fb .fbody{padding:10px 14px 12px}
+.fb.ok.closed .fbody{display:none}
+.fb.ok .more{margin-left:auto;font-size:13px;color:var(--muted);font-weight:700}
+.chip-key{display:inline-block;background:var(--accsoft);color:var(--acc);border:1.5px solid var(--acc);font-weight:800;padding:2px 12px;border-radius:999px;font-size:15px;margin-bottom:6px}
+.why{margin:2px 0 6px;font-size:16px}.vi{margin:0;color:var(--muted);font-size:14px}
+.sent-static{font-size:16.5px;margin:4px 0 8px}
+.copy{margin-top:16px;border:2px dashed #d6d3cb;border-radius:14px;padding:12px 14px;background:#fbfaf7}
+.copy label{display:flex;gap:10px;align-items:center;font-weight:800;cursor:pointer;min-height:44px}
+.copy input{width:22px;height:22px;accent-color:var(--dark)}
+.scoreline{font-family:'Baloo 2';font-size:22px;font-weight:800;margin:4px 0 14px}
+.rt-item{border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:12px;background:#fff}
+.rt-item .lbl{font-size:13px;font-weight:800;color:var(--muted);margin-bottom:6px}
+.badge{display:inline-block;font-weight:900;padding:2px 10px;border-radius:999px;font-size:14px;margin-left:6px}
+.badge.ok{background:var(--okbg);color:var(--ok)}.badge.bad{background:var(--badbg);color:var(--bad)}
+.sum{max-width:460px;margin:0 auto;background:#fff;border-radius:22px;border:1px solid var(--line);overflow:hidden;box-shadow:0 10px 30px rgba(30,41,59,.1)}
+.sum .sh{background:var(--dark);color:#fff;padding:18px 20px;text-align:center}
+.sum .sh h2{margin:0;font-size:24px}.sum .sh div{color:#cbd5e1;font-weight:700;font-size:14px}
+.sum .big{text-align:center;padding:16px 10px 6px}
+.sum .big .n{font-family:'Baloo 2';font-size:58px;font-weight:800;line-height:1;color:var(--dark)}
+.sum .big .l{color:var(--muted);font-weight:800;font-size:13px}
+.sum table{width:calc(100% - 32px);margin:10px 16px 16px;border-collapse:collapse;font-size:15.5px}
+.sum td{padding:8px 6px;border-bottom:1px solid var(--line)}
+.sum td:last-child{text-align:right;font-weight:800;white-space:nowrap}
+.sum .meta{display:flex;justify-content:space-between;padding:0 18px 16px;color:var(--muted);font-weight:700;font-size:14px}
+.sum td small{display:block;color:var(--muted);font-weight:700;font-size:12.5px;line-height:1.3}
+.sum tr.total td{font-weight:900;border-top:2px solid var(--dark);border-bottom:0}
+.weak{display:flex;flex-wrap:wrap;gap:8px}
+@media (max-width:640px){
+  body{font-size:16px}.wrap{padding:16px 12px 50px}.panel{padding:18px 14px}
+  .opts{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .mrow{grid-template-columns:minmax(0,1fr);gap:4px}.eq{display:none}
+  .mrow .newp::after{content:' ='}
+  table.key thead{display:none} table.key tr{display:grid;padding:8px 0;border-bottom:1px solid var(--line)} table.key td{border:0;padding:2px 4px}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+
+.csg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:10px}
+.csb{border-radius:16px;border:2px solid;padding:12px 16px;background:#fff}
+.csb h4{margin:0 0 6px;font-family:'Baloo 2';font-size:18px}
+.csr{display:flex;justify-content:space-between;gap:10px;padding:5px 0;border-top:1px dashed rgba(0,0,0,.12);font-size:15.5px}
+.csr:first-of-type{border-top:0}.csr b{font-weight:800}.csr span{color:#4b5563;text-align:right}
+.cA{border-color:#fdba74;background:#fff7ed}.cA h4{color:#c2410c}
+.cB{border-color:#93c5fd;background:#eff6ff}.cB h4{color:#1d4ed8}
+.cC{border-color:#c4b5fd;background:#f5f3ff}.cC h4{color:#6d28d9}
+.cD{border-color:#fcd34d;background:#fffbeb}.cD h4{color:#b45309}
+.pics{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px}
+.pic{border:2px solid var(--line);border-radius:16px;background:#fff;padding:12px;display:flex;flex-direction:column;gap:8px}
+.pic .em{font-size:38px;line-height:1.15;text-align:center}
+.pic .cap{font-size:14.5px;font-weight:700;color:#475569;text-align:center;min-height:42px}
+.pic .slot{width:100%}
+.tiles{display:flex;flex-wrap:wrap;gap:8px;min-height:50px}
+.ansline{border:2px dashed #cbd5e1;border-radius:12px;padding:8px;background:#fbfaf7;margin:8px 0}
+.tl{font-family:inherit;font-size:16px;font-weight:800;background:#fff;border:2px solid #cbd5e1;border-radius:10px;padding:6px 11px;min-height:42px;cursor:pointer;color:var(--ink)}
+.ansline .tl{border-color:var(--acc);background:var(--accsoft)}
+.bq{display:grid;grid-template-columns:90px minmax(0,1fr);gap:12px;align-items:start}
+.bq .em{font-size:40px;text-align:center;line-height:1.2}
+.timer{position:sticky;top:8px;z-index:6;background:var(--dark);color:#fff;border-radius:14px;padding:10px 16px;display:flex;justify-content:space-between;align-items:center;font-weight:800;margin-bottom:14px}
+.timer .t{font-family:'Baloo 2';font-size:28px}
+.timer.low{background:var(--bad)}
+@media (max-width:640px){.csg{grid-template-columns:minmax(0,1fr)}.bq{grid-template-columns:minmax(0,1fr)}.pics{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.pic .em{font-size:30px}}
+</style>
+</head>
+<body>
+<div id="progress"><div id="bar"></div></div>
+<div class="wrap">
+  <header class="top">
+    <div><h1>Common Structures - Buổi 4</h1><div class="sub">Englishwithmrthinh • Ôn tập &amp; mở rộng</div></div>
+    <div class="who" id="who" hidden></div>
+  </header>
+  <nav id="gvnav" hidden></nav>
+  <main id="app"></main>
+</div>
+
+<script>
+{
+/* ======================= DATA ======================= */
+const ITEMS = [
+ {id:'n1', neu:'force sb to V', old:'make sb V', s:'My parents <mark>forced me to tidy</mark> my room before I could go out.', opts:['bắt buộc ai làm gì','khuyên ai làm gì','cho phép ai làm gì','nhắc ai làm gì'], ans:'bắt buộc ai làm gì', vi:'Bố mẹ bắt tớ dọn phòng rồi mới được ra ngoài.', note:'force sb TO V · make sb V (không to)'},
+ {id:'n2', neu:'convince sb to V', old:'persuade sb to V', s:"Lan didn't want to enter the contest, but her teacher <mark>convinced her to try</mark>.", opts:['thuyết phục ai làm gì','cấm ai làm gì','cảnh báo ai','chê ai'], ans:'thuyết phục ai làm gì', vi:'Lan không muốn dự thi, nhưng cô giáo đã thuyết phục bạn ấy thử.', note:'convince = persuade, đều + sb + to V'},
+ {id:'n3', neu:'should V', old:'had better V', s:'You have a test tomorrow. You <mark>should go</mark> to bed early.', opts:['nên làm gì','đã từng làm gì','phải ngừng làm gì','vừa mới làm gì'], ans:'nên làm gì', vi:'Mai bạn có bài kiểm tra. Bạn nên đi ngủ sớm.', note:'should / had better + V nguyên thể (không to)'},
+ {id:'n4', neu:'prefer to V rather than V', old:'would rather V than V', s:"It's raining. I <mark>prefer to stay</mark> at home <mark>rather than go</mark> out.", opts:['thích làm gì hơn là làm gì','buộc phải làm gì','quen với việc gì','vừa … vừa …'], ans:'thích làm gì hơn là làm gì', vi:'Trời mưa. Tớ thích ở nhà hơn là ra ngoài.', note:'prefer to V rather than V (sau rather than là V nguyên thể)'},
+ {id:'n5', neu:'spend + time + V-ing', old:'It takes sb + time + to V', s:'Mai <mark>spends</mark> two hours <mark>practising</mark> the piano every day.', opts:['dành thời gian làm gì','tiết kiệm thời gian','lãng phí tiền','chờ đợi'], ans:'dành thời gian làm gì', vi:'Mỗi ngày Mai dành hai tiếng tập đàn piano.', note:'spend + time + V-ing = It takes sb + time + to V'},
+ {id:'n6', neu:'not + adj + enough + to V', old:'too + adj (ngược nghĩa) + to V', flip:true, s:'Tom is only 12. He is <mark>not old enough to drive</mark> a car.', opts:['chưa đủ … để làm gì','quá … để làm gì','rất … nên','càng … càng'], ans:'chưa đủ … để làm gì', vi:'Tom mới 12 tuổi. Cậu ấy chưa đủ tuổi để lái ô tô.', note:'too young to drive = not old enough to drive (đổi tính từ sang nghĩa ngược)'},
+ {id:'n7', neu:'be in charge of', old:'be responsible for', s:'Mr Hai <mark>is in charge of</mark> the school library.', opts:['phụ trách, chịu trách nhiệm','nổi tiếng về','quen thuộc với','lo lắng về'], ans:'phụ trách, chịu trách nhiệm', vi:'Thầy Hải phụ trách thư viện của trường.', note:'in charge OF · responsible FOR (khác giới từ!)'},
+ {id:'n8', neu:'be pleased with', old:'be satisfied with', s:'Mum <mark>was pleased with</mark> my school report, so she bought me a new book.', opts:['hài lòng với','thất vọng về','bận rộn với','sợ'], ans:'hài lòng với', vi:'Mẹ hài lòng với học bạ của tớ nên mua cho tớ một cuốn sách mới.', note:'pleased with = satisfied with'},
+ {id:'n9', neu:'be like / be the same as', old:'be similar to', s:'Your new phone <mark>is the same as</mark> mine. We bought the same model!', opts:['giống (hệt)','khác với','tốt hơn','rẻ hơn'], ans:'giống (hệt)', vi:'Điện thoại mới của bạn giống hệt của tớ. Chúng mình mua cùng một mẫu!', note:'be like (không có to) · the same AS · similar TO'},
+ {id:'n10', neu:'be able to V', old:'be capable of V-ing', s:'My little brother <mark>is able to swim</mark> 100 metres now.', opts:['có thể làm gì','đang cố làm gì','sợ làm gì','thích làm gì'], ans:'có thể làm gì', vi:'Em trai tớ giờ đã có thể bơi được 100 mét.', note:'able TO V · capable OF V-ing'}
+];
+
+const REWRITE = [
+ {orig:'The teacher made us rewrite the essay.', begin:'The teacher forced', rest:'us to rewrite the essay.', dis:'rewriting', kt:'force sb to V'},
+ {orig:'We persuaded Nam to join the club.', begin:'We convinced', rest:'Nam to join the club.', dis:'with', kt:'convince sb to V'},
+ {orig:'You had better wear a helmet.', begin:'You should', rest:'wear a helmet.', dis:'to', kt:'should V'},
+ {orig:'I would rather walk than take the bus.', begin:'I prefer', rest:'to walk rather than take the bus.', dis:'taking', kt:'prefer to V rather than V'},
+ {orig:'It took me two hours to finish the project.', begin:'I spent', rest:'two hours finishing the project.', dis:'to', kt:'spend + time + V-ing'},
+ {orig:'The box is too heavy for me to carry.', begin:"The box isn't", rest:'light enough for me to carry.', dis:'heavy', kt:'not + adj + enough + to V'},
+ {orig:'Who is responsible for the school library?', begin:'Who is in', rest:'charge of the school library?', dis:'for', kt:'be in charge of'},
+ {orig:'This robot is capable of cleaning the house.', begin:'This robot is able', rest:'to clean the house.', dis:'cleaning', kt:'be able to V'}
+];
+
+const MCQ = [
+ {q:'The coach forced us ____ in the rain.', opts:['train','to train','training','trained'], ans:'to train', chip:'force sb to V'},
+ {q:'The coach made us ____ in the rain.', opts:['train','to train','training','trained'], ans:'train', chip:'make sb V (không to)'},
+ {q:'My friends convinced me ____ the drama club.', opts:['join','to join','joining','joined'], ans:'to join', chip:'convince sb to V'},
+ {q:"You ____ drink so much cola. It's bad for your teeth.", opts:["shouldn't","shouldn't to","had better not to","don't should"], ans:"shouldn't", chip:'should (not) V'},
+ {q:'I prefer to read rather than ____ TV.', opts:['watch','to watch','watching','watched'], ans:'watch', chip:'prefer to V rather than V'},
+ {q:'I spent the whole weekend ____ for the exam.', opts:['revise','to revise','revising','revised'], ans:'revising', chip:'spend time V-ing'},
+ {q:'It took me the whole weekend ____ for the exam.', opts:['revise','to revise','revising','revised'], ans:'to revise', chip:'It takes sb time to V'},
+ {q:"The shelf is too high for me to reach. = The shelf isn't ____ for me to reach.", opts:['high enough','low enough','enough low','too low'], ans:'low enough', chip:'too high = not low enough'},
+ {q:"She isn't tall ____ to play volleyball.", opts:['enough','too','so','such'], ans:'enough', chip:'adj + enough + to V'},
+ {q:'Ms Lan is in charge ____ the music club.', opts:['for','of','with','in'], ans:'of', chip:'be in charge of'},
+ {q:'Who is responsible ____ the music club?', opts:['for','of','with','in'], ans:'for', chip:'be responsible for'},
+ {q:"The manager was pleased ____ the team's results.", opts:['with','of','for','about'], ans:'with', chip:'be pleased with'},
+ {q:'My bag is the same ____ yours.', opts:['as','like','to','with'], ans:'as', chip:'the same as'},
+ {q:'Your idea is similar ____ mine.', opts:['to','as','with','like'], ans:'to', chip:'be similar to'},
+ {q:'He looks ____ his father.', opts:['like','as','same','similar'], ans:'like', chip:'be / look like'},
+ {q:'Some birds are able ____ talk.', opts:['to','of','for','in'], ans:'to', chip:'be able to V'},
+ {q:'Some birds are capable ____ talking.', opts:['to','of','for','in'], ans:'of', chip:'be capable of V-ing'},
+ {q:"I'd rather stay at home ____ go out tonight.", opts:['than','to','rather','that'], ans:'than', chip:'would rather V than V'},
+ {q:'It was ____ a boring film that we left early.', opts:['so','such','too','very'], ans:'such', chip:'such a + adj + N + that'},
+ {q:'"Don\'t forget to call Grandma," Mum said. → Mum reminded me ____ Grandma.', opts:['call','to call','calling','called'], ans:'to call', chip:'remind sb to V'}
+];
+const TLIMIT = 7*60;
+const TEN_BAI = 'Common Structures - Buổi 4';
+
+/* ======================= HELPERS ======================= */
+const $ = (s, el=document) => el.querySelector(s);
+const $$ = (s, el=document) => [...el.querySelectorAll(s)];
+const shuffle = a => { a = a.slice(); for (let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; };
+const L = ['A','B','C','D'];
+const SCREENS = ['s1','s2','s3','s4','s5'];
+const COLORS = {s1:['#0d9488','#f0fdfa'], s2:['#ea580c','#fff7ed'], s3:['#2563eb','#eff6ff'], s4:['#7c3aed','#f5f3ff'], s5:['#be185d','#fdf2f8']};
+const LABELS = {s1:'Bước 1', s2:'Bước 2', s3:'Bước 3', s4:'Bước 4', s5:'Bảng điểm'};
+const S = {screen:0, sec:{}, first3:null};
+const app = $('#app');
+let TICK = null;
+const stopTick = () => { if (TICK){ clearInterval(TICK); TICK = null; } };
+const keepY = fn => { const y = window.scrollY; fn(); window.scrollTo(0,y); };
+const esc = s => String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const mmss = t => String(Math.floor(t/60)).padStart(2,'0')+':'+String(t%60).padStart(2,'0');
+const sign = it => it.flip ? '⇄' : '=';
+const save = () => { if (window.luuTienDoMrThinh) window.luuTienDoMrThinh(); };
+const restartMrThinh = () => { if (window.batDauLaiMrThinh) window.batDauLaiMrThinh(); };
+
+function go(i){
+  stopTick();
+  S.screen = i; const k = SCREENS[i];
+  const [c,s] = COLORS[k]; document.documentElement.style.setProperty('--acc',c); document.documentElement.style.setProperty('--accsoft',s);
+  $('#bar').style.width = ((i+1)/SCREENS.length*100)+'%';
+  const nav = $('#gvnav'); nav.hidden = false;
+  nav.innerHTML = SCREENS.map((k,j)=>`<button class="btn small ${i===j?'':'ghost'}" data-go="${j}">${LABELS[k]}</button>`).join('');
+  $$('[data-go]', nav).forEach(b=>b.onclick=()=>go(+b.dataset.go));
+  ({s1:renderS1, s2:renderS2, s3:renderS3, s4:renderS4, s5:renderS5})[k]();
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+const next = () => go(S.screen+1);
+const secHead = (k,t) => `<div class="sec-head"><span class="sec-tag">${LABELS[k]}</span><span class="sec-title">${t}</span></div>`;
+
+/* ======================= SCORES ======================= */
+/* Bước 2 và 3 tính theo LẦN NỘP ĐẦU TIÊN; câu của bước chưa làm tính là bỏ trống */
+function allQuestions(){
+  const s1 = S.sec.s1, s2 = S.sec.s2, s4 = S.sec.s4;
+  const letter = (opts, v) => opts.indexOf(v) < 0 ? '' : L[opts.indexOf(v)];
+  const withL = opts => opts.map((o,i)=>L[i]+'. '+o);
+  const plain = h => h.replace(/<[^>]+>/g,'');
+  const cau = [];
+  const add = (part, o) => cau.push(Object.assign({ma:'c'+(cau.length+1)}, o, {part}));
+  ITEMS.forEach(it=>{ const v = s1 && s1.sub ? s1.ans[it.id] : '';
+    add('s1', {de:'Nghĩa của cụm in đậm trong câu: '+plain(it.s.replace(/<mark>/g,'[').replace(/<\/mark>/g,']')), dang:'trac_nghiem', lua_chon:withL(it.opts), dap_an_dung:letter(it.opts,it.ans), em_tra_loi:letter(it.opts,v), dung:v===it.ans, kien_thuc:it.neu}); });
+  ITEMS.forEach(it=>{ const p = s2 && s2.first ? s2.first[it.id] : null; const f = ITEMS.find(x=>x.id===p);
+    add('s2', {de:'Ghép cụm mới với cấu trúc buổi 3: '+it.neu, dang:'noi', lua_chon:[], dap_an_dung:it.old, em_tra_loi:f?f.old:'', dung:p===it.id, kien_thuc:it.neu}); });
+  REWRITE.forEach((x,i)=>{ const v = S.first3 ? (S.first3[i]||'') : '';
+    add('s3', {de:'Viết lại: '+x.orig+' → '+x.begin+' …', dang:'sap_xep', lua_chon:[], dap_an_dung:x.begin+' '+x.rest, em_tra_loi:v?x.begin+' '+v:'', dung:v===x.rest, kien_thuc:x.kt}); });
+  MCQ.forEach((q,i)=>{ const v = s4 && s4.phase==='done' ? s4.ans[i] : '';
+    add('s4', {de:q.q, dang:'trac_nghiem', lua_chon:withL(q.opts), dap_an_dung:letter(q.opts,q.ans), em_tra_loi:letter(q.opts,v), dung:v===q.ans, kien_thuc:q.chip}); });
+  return cau;
+}
+function partDone(){
+  return { s1: !!(S.sec.s1 && S.sec.s1.sub), s2: !!(S.sec.s2 && S.sec.s2.first), s3: !!S.first3, s4: !!(S.sec.s4 && S.sec.s4.phase==='done') };
+}
+/* Gửi kết quả cho web: khi nộp bài cuối (Bước 4), và nộp lại nếu sau đó làm thêm bước còn thiếu */
+function sendResult(){
+  if (!(S.sec.s4 && S.sec.s4.phase==='done') || !window.guiKetQua) return;
+  const cau = allQuestions().map(({part, ...c})=>c);
+  window.guiKetQua({ ten_bai: TEN_BAI, diem: cau.filter(c=>c.dung).length, diem_toi_da: cau.length, cau: cau });
+}
+
+/* ======================= S1: GUESS MEANING ======================= */
+function renderS1(){
+  const st = S.sec.s1 || (S.sec.s1 = {ans:{}, sub:false, opts:Object.fromEntries(ITEMS.map(it=>[it.id, shuffle(it.opts)]))});
+  const all = ITEMS.every(it=>st.ans[it.id]);
+  let html;
+  if (st.sub){
+    const bad = ITEMS.filter(it=>st.ans[it.id]!==it.ans);
+    html = `<div class="scoreline">Kết quả: ${ITEMS.length-bad.length}/${ITEMS.length} câu đúng</div>
+      ${ITEMS.map((it,i)=>{ const ok = st.ans[it.id]===it.ans;
+        return `<div class="fb ${ok?'ok closed':'bad'}"><div class="fh"><span class="ic">${ok?'✓':'✗'}</span><span class="num">Câu ${i+1}</span><span class="chip-ans">${it.neu}: ${it.ans}</span>${ok?'<span class="more">xem câu ▾</span>':`<span class="yours">${esc(st.ans[it.id]||'')}</span>`}</div>
+          <div class="fbody"><div class="sent-static">${it.s}</div><p class="vi">${it.vi}</p></div></div>`; }).join('')}
+      <div class="row right mt"><button class="btn" id="s1next">Sang Bước 2 →</button></div>`;
+  } else {
+    html = ITEMS.map((it,i)=>`<div class="q"><div class="qt">${i+1}. ${it.s}</div><div class="opts two">${st.opts[it.id].map((o,oi)=>`<button class="opt ${st.ans[it.id]===o?'sel':''}" data-id="${it.id}" data-i="${oi}"><b>${L[oi]}.</b>${o}</button>`).join('')}</div></div>`).join('')
+      + `<div class="row right mt"><button class="btn" id="s1sub" ${all?'':'disabled'}>Nộp bài</button></div>`;
+  }
+  app.innerHTML = `<div class="panel">${secHead('s1','Đoán nghĩa cụm mới')}<div class="instr">Đọc kỹ cả câu, dựa vào ngữ cảnh để đoán nghĩa của phần <mark>tô vàng</mark>. Đây là 10 cụm MỚI.</div>${html}</div>`;
+  if (st.sub){ $$('.fb.ok .fh', app).forEach(h=>h.onclick=()=>h.parentElement.classList.toggle('closed')); $('#s1next').onclick = next; return; }
+  $$('.opt', app).forEach(b=>b.onclick=()=>keepY(()=>{ st.ans[b.dataset.id] = st.opts[b.dataset.id][+b.dataset.i]; renderS1(); }));
+  $('#s1sub').onclick = () => { st.sub = true; sendResult(); renderS1(); window.scrollTo({top:0,behavior:'smooth'}); };
+}
+
+/* ======================= S2: MATCH NEW = OLD ======================= */
+function renderS2(){
+  const st = S.sec.s2 || (S.sec.s2 = {pair:{}, on:ITEMS[0].id, x:new Set(), solved:false, bank:shuffle(ITEMS.map(it=>it.id))});
+  const used = new Set(Object.values(st.pair));
+  const bank = st.bank.filter(id=>!used.has(id));
+  const oldOf = id => ITEMS.find(it=>it.id===id).old;
+  app.innerHTML = `<div class="panel">${secHead('s2','Cụm mới = cụm nào của buổi 3?')}
+    <div class="instr">Chạm vào ô trống bên phải, rồi chạm vào cấu trúc buổi 3 ở khung dưới để ghép. Dấu <b>⇄</b> nghĩa là phải đổi tính từ sang nghĩa ngược lại.</div>
+    ${st.solved ? '' : `<div class="bank sticky-bank">${bank.length ? bank.map(id=>`<button class="chip" data-old="${id}">${oldOf(id)}</button>`).join('') : '<span style="color:var(--muted);font-weight:700;margin:auto">Đã ghép hết. Bấm "Kiểm tra" nhé!</span>'}</div>`}
+    ${ITEMS.map(it=>{
+      const p = st.pair[it.id];
+      const cls = st.solved ? 'done' : [p?'filled':'', st.on===it.id?'on':'', st.x.has(it.id)?'x':''].join(' ');
+      return `<div class="mrow"><div class="newp">${it.neu}<div style="font-weight:700;font-size:13.5px;color:#9a3412;opacity:.8">${it.ans}</div></div><div class="eq">${sign(it)}</div>
+        <button class="slot ${cls}" data-new="${it.id}" ${st.solved?'disabled':''}>${p ? oldOf(p) : '<span class="ph">chạm để chọn…</span>'}</button></div>`;
+    }).join('')}
+    <div id="s2msg"></div>
+    ${st.solved ? '' : `<div class="row right mt"><button class="btn" id="s2sub" ${bank.length?'disabled':''}>Kiểm tra</button></div>`}
+    <div id="s2after"></div></div>`;
+  if (st.solved){
+    $('#s2msg').innerHTML = `<div class="msg good">🎉 Ghép đúng hết rồi!</div>`;
+    $('#s2after').innerHTML = `<h3 style="margin:22px 0 4px">📌 Chốt bài: 10 cặp đồng nghĩa</h3>
+      <table class="key"><thead><tr><th>Cụm mới</th><th>Cấu trúc buổi 3</th><th>Lưu ý</th></tr></thead><tbody>
+      ${ITEMS.map(it=>`<tr><td>${it.neu}</td><td>${sign(it)} ${it.old}</td><td class="note">${it.note}</td></tr>`).join('')}</tbody></table>
+      <div class="copy"><div style="font-weight:700;margin-bottom:6px">✍️ Chép bảng này vào vở nhé.</div>
+      <label><input type="checkbox" id="c2cb" ${st.copied?'checked':''}> Mình đã chép xong</label>
+      <div class="row right mt"><button class="btn" id="c2next" ${st.copied?'':'disabled'}>Sang Bước 3 →</button></div></div>`;
+    const cb=$('#c2cb'), b=$('#c2next'); cb.onchange=()=>{ st.copied = cb.checked; b.disabled=!cb.checked; }; b.onclick=next;
+    return;
+  }
+  if (st.x.size) $('#s2msg').innerHTML = `<div class="msg warn">Còn ${st.x.size} cặp ghép sai (✗). Chạm vào ô sai để gỡ ra rồi ghép lại nhé.</div>`;
+  $$('.slot', app).forEach(s=>s.onclick=()=>keepY(()=>{
+    const id = s.dataset.new;
+    if (st.pair[id] && st.on===id){ delete st.pair[id]; st.x.delete(id); }
+    st.on = id; renderS2();
+  }));
+  $$('.chip', app).forEach(c=>c.onclick=()=>keepY(()=>{
+    if (!st.on) return;
+    st.pair[st.on] = c.dataset.old; st.x.delete(st.on);
+    const empty = ITEMS.find(it=>!st.pair[it.id]); st.on = empty ? empty.id : null; renderS2();
+  }));
+  $('#s2sub').onclick = () => {
+    const wrong = ITEMS.filter(it=>st.pair[it.id]!==it.id).map(it=>it.id);
+    st.x = new Set(wrong); st.on = wrong[0] || null;
+    if (!st.first){ st.first = Object.assign({}, st.pair); sendResult(); }
+    if (!wrong.length) st.solved = true;
+    renderS2(); if (st.solved) window.scrollTo({top:0,behavior:'smooth'});
+  };
+}
+
+/* ======================= S3: REWRITE WITH TILES ======================= */
+function renderS3(){
+  const st = S.sec.s3 || (S.sec.s3 = {built:REWRITE.map(()=>[]), pool:REWRITE.map(x=>shuffle([...x.rest.split(' '), x.dis].map((w,i)=>({w,i})))), sub:false});
+  const need = i => REWRITE[i].rest.split(' ').length;
+  const done = st.built.every((b,i)=>b.length===need(i));
+  const ok = i => st.built[i].map(t=>t.w).join(' ')===REWRITE[i].rest;
+  app.innerHTML = `<div class="panel">${secHead('s3','Viết lại câu bằng cụm mới')}
+    <div class="instr">Viết lại câu sao cho nghĩa không đổi, bắt đầu bằng phần đã cho. Chạm các từ theo đúng thứ tự. ⚠️ Mỗi câu có <b>1 từ thừa</b> để bẫy, đừng dùng nó!</div>
+    ${st.sub ? `<div class="scoreline">Kết quả: ${REWRITE.filter((x,i)=>ok(i)).length}/${REWRITE.length} câu đúng</div>` : ''}
+    ${REWRITE.map((x,i)=>{
+      const usedI = new Set(st.built[i].map(t=>t.i));
+      return `<div class="q"><div class="qt">${i+1}. ${esc(x.orig)} ${st.sub?`<span class="badge ${ok(i)?'ok':'bad'}">${ok(i)?'✓':'✗'}</span>`:''}</div>
+        <div style="font-weight:800;color:var(--acc)">→ ${esc(x.begin)} …</div>
+        <div class="ansline tiles">${st.built[i].map((t,k)=>`<button class="tl" data-q="${i}" data-rm="${k}" ${st.sub?'disabled':''}>${esc(t.w)}</button>`).join('')}</div>
+        ${st.sub ? (ok(i)?'':`<div style="font-weight:800;color:var(--ok)">✓ ${esc(x.begin+' '+x.rest)}</div>`) :
+          `<div class="tiles">${st.pool[i].filter(t=>!usedI.has(t.i)).map(t=>`<button class="tl" data-q="${i}" data-add="${t.i}">${esc(t.w)}</button>`).join('')}</div>`}
+      </div>`;
+    }).join('')}
+    <div class="row right mt">${st.sub
+      ? `<button class="btn ghost" id="s3redo">Làm lại bước này</button><button class="btn" id="s3next">Sang Bước 4 →</button>`
+      : `<button class="btn" id="s3sub" ${done?'':'disabled'}>Nộp bài</button>`}</div></div>`;
+  if (st.sub){
+    $('#s3next').onclick = next;
+    $('#s3redo').onclick = () => { restartMrThinh(); delete S.sec.s3; renderS3(); window.scrollTo({top:0,behavior:'smooth'}); };
+    return;
+  }
+  $$('[data-add]', app).forEach(b=>b.onclick=()=>keepY(()=>{ const i=+b.dataset.q; if (st.built[i].length>=need(i)) return; st.built[i].push(st.pool[i].find(t=>t.i===+b.dataset.add)); renderS3(); }));
+  $$('[data-rm]', app).forEach(b=>b.onclick=()=>keepY(()=>{ st.built[+b.dataset.q].splice(+b.dataset.rm,1); renderS3(); }));
+  $('#s3sub').onclick = () => {
+    st.sub = true;
+    if (!S.first3) S.first3 = st.built.map(b=>b.map(t=>t.w).join(' '));
+    sendResult(); renderS3(); window.scrollTo({top:0,behavior:'smooth'});
+  };
+}
+
+/* ======================= S4: TIMED TEST ======================= */
+const timeLeft = st => st.paused != null ? st.paused : Math.max(0, TLIMIT - Math.floor((Date.now()-st.t0)/1000));
+function renderS4(){
+  const st = S.sec.s4 || (S.sec.s4 = {phase:'start', name:''});
+  if (st.phase==='start'){
+    app.innerHTML = `<div class="panel">${secHead('s4','Kiểm tra nhanh: 20 câu · 7 phút')}
+      <div class="namebox"><h2>Sẵn sàng chưa? ⏱️</h2><p>20 câu trộn cụm mới hôm nay và cấu trúc buổi 3. Thời gian 7 phút, hết giờ bài sẽ tự nộp.</p>
+      <input type="text" id="nm" placeholder="Họ và tên" autocomplete="off" value="${esc(st.name)}">
+      <div class="mt"><button class="btn" id="go4" style="width:100%" disabled>Bắt đầu làm bài</button></div></div></div>`;
+    const nm = $('#nm'), b = $('#go4');
+    const chk = () => b.disabled = !nm.value.trim(); nm.oninput = () => { st.name = nm.value; chk(); }; chk();
+    nm.onkeydown = e => { if (e.key==='Enter' && nm.value.trim()) b.click(); };
+    b.onclick = () => {
+      st.name = nm.value.trim(); st.phase = 'run'; st.ans = {}; st.t0 = Date.now(); st.paused = null;
+      st.order = shuffle(MCQ.map((q,i)=>i)); st.opts = MCQ.map(q=>shuffle(q.opts));
+      renderS4(); window.scrollTo({top:0,behavior:'smooth'});
+    };
+    nm.focus(); return;
+  }
+  if (st.phase==='run'){
+    const left = () => timeLeft(st);
+    app.innerHTML = `<div class="panel">${secHead('s4','Kiểm tra nhanh')}
+      <div class="timer" id="tm"><span>${esc(st.name)} · ${Object.keys(st.ans).length}/20 câu</span><span class="t" id="tt">${mmss(left())}</span></div>
+      ${st.order.map((qi,n)=>{ const q = MCQ[qi];
+        return `<div class="q"><div class="qt">${n+1}. ${esc(q.q)}</div><div class="opts">${st.opts[qi].map((o,oi)=>`<button class="opt ${st.ans[qi]===o?'sel':''}" data-q="${qi}" data-i="${oi}"><b>${L[oi]}.</b>${esc(o)}</button>`).join('')}</div></div>`; }).join('')}
+      <div class="row right mt"><button class="btn" id="s4sub">Nộp bài</button></div></div>`;
+    const finish = () => { stopTick(); st.used = TLIMIT - timeLeft(st); st.paused = null; st.phase = 'done'; st.when = Date.now(); sendResult(); renderS4(); window.scrollTo({top:0,behavior:'smooth'}); };
+    $$('.opt', app).forEach(b=>b.onclick=()=>keepY(()=>{ st.ans[+b.dataset.q] = st.opts[+b.dataset.q][+b.dataset.i]; renderS4(); }));
+    $('#s4sub').onclick = () => {
+      const miss = 20 - Object.keys(st.ans).length;
+      if (miss && !$('#s4sub').dataset.warned){ $('#s4sub').dataset.warned = '1'; $('#s4sub').textContent = `Còn ${miss} câu trống, bấm lần nữa để nộp`; return; }
+      finish();
+    };
+    stopTick();
+    if (st.paused == null) TICK = setInterval(()=>{ const l = left(); const t = $('#tt'); if (!t){ stopTick(); return; } t.textContent = mmss(l); if (l<=60) $('#tm').classList.add('low'); if (l<=0) finish(); }, 500);
+    if (left()<=60) $('#tm').classList.add('low');
+    return;
+  }
+  const right = MCQ.filter((q,i)=>st.ans[i]===q.ans).length;
+  const d = new Date(st.when);
+  const dt = d.toLocaleDateString('vi-VN')+' '+d.toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit'});
+  app.innerHTML = `<div class="sum"><div class="sh"><h2 id="snm"></h2><div>Common Structures · Buổi 4 · Kiểm tra nhanh</div></div>
+      <div class="big"><div class="n">${(right/2).toFixed(1)}</div><div class="l">Điểm thang 10</div></div>
+      <table><tr><td>Số câu đúng</td><td>${right}/20</td></tr><tr><td>Thời gian làm bài</td><td>${mmss(st.used)} / 07:00</td></tr></table>
+      <div class="meta"><span>${st.used>=TLIMIT?'⏰ Hết giờ, tự nộp':'✅ Nộp trước giờ'}</span><span>${dt}</span></div></div>
+    <div class="center mt"><button class="btn" id="toSum">Xem bảng điểm tổng hợp →</button></div>
+    <div class="panel mt"><h3 style="margin-top:0">Chữa bài</h3>
+      ${st.order.map((qi,n)=>{ const q = MCQ[qi], ok = st.ans[qi]===q.ans;
+        return `<div class="fb ${ok?'ok closed':'bad'}"><div class="fh"><span class="ic">${ok?'✓':'✗'}</span><span class="num">Câu ${n+1}</span><span class="chip-ans">${esc(q.ans)}</span>${!ok?`<span class="yours">${esc(st.ans[qi]||'Bỏ trống')}</span>`:''}</div>
+          <div class="fbody"><div class="sent-static">${esc(q.q).replace('____','<b>'+esc(q.ans)+'</b>')}</div><div class="chip-key">${esc(q.chip)}</div></div></div>`; }).join('')}
+      <div class="row right mt"><button class="btn ghost" id="again">↺ Làm lại (người khác làm)</button></div></div>`;
+  $('#snm').textContent = st.name;
+  $$('.fb.ok .fh', app).forEach(h=>h.onclick=()=>h.parentElement.classList.toggle('closed'));
+  $('#toSum').onclick = () => go(4);
+  $('#again').onclick = () => { restartMrThinh(); S.sec.s4 = {phase:'start', name:''}; renderS4(); window.scrollTo({top:0,behavior:'smooth'}); };
+}
+
+/* ======================= S5: FINAL SCOREBOARD ======================= */
+function renderS5(){
+  const cau = allQuestions(), done = partDone();
+  const parts = [
+    ['s1','Bước 1 · Đoán nghĩa',''],
+    ['s2','Bước 2 · Ghép cấu trúc','tính theo lần kiểm tra đầu'],
+    ['s3','Bước 3 · Viết lại câu','tính theo lần nộp đầu'],
+    ['s4','Bước 4 · Kiểm tra 7 phút','']
+  ];
+  const score = k => cau.filter(c=>c.part===k && c.dung).length;
+  const size = k => cau.filter(c=>c.part===k).length;
+  const total = parts.reduce((n,[k])=>n+(done[k]?score(k):0), 0);
+  const missing = parts.filter(([k])=>!done[k]).length;
+  const weak = [...new Set(cau.filter(c=>done[c.part] && !c.dung).map(c=>c.kien_thuc))];
+  const s4 = S.sec.s4;
+  app.innerHTML = `<div class="sum"><div class="sh"><h2 id="snm"></h2><div>Common Structures · Buổi 4 · Bảng điểm tổng hợp</div></div>
+      <div class="big"><div class="n">${(total/cau.length*10).toFixed(1)}</div><div class="l">${missing?'Điểm tạm tính (thang 10)':'Điểm tổng (thang 10)'}</div></div>
+      <table>${parts.map(([k,name,note])=>`<tr><td>${name}${note?`<small>${note}</small>`:''}</td><td>${done[k]?score(k)+'/'+size(k):'Chưa làm'}</td></tr>`).join('')}
+        <tr class="total"><td>Tổng số câu đúng</td><td>${total}/${cau.length}</td></tr></table>
+      <div class="meta"><span>${missing?`⚠️ Còn ${missing} bước chưa làm`:'✅ Đã làm đủ 4 bước'}</span><span>${done.s4?'Bước 4: '+mmss(s4.used):''}</span></div></div>
+    <p class="center" style="color:var(--muted);font-weight:700;margin-top:14px">📸 Chụp màn hình này gửi thầy nhé!</p>
+    <div class="panel mt"><h3 style="margin-top:0">Cấu trúc cần ôn lại</h3>
+      ${weak.length ? `<div class="weak">${weak.map(w=>`<span class="chip-key">${esc(w)}</span>`).join('')}</div>`
+        : `<div style="font-weight:700;color:var(--muted)">${total ? 'Chưa sai cấu trúc nào ở các bước đã làm. Giỏi lắm!' : 'Làm bài rồi quay lại đây nhé.'}</div>`}
+      <div class="row right mt"><button class="btn ghost" id="redoAll">↺ Làm lại cả bài</button></div></div>`;
+  $('#snm').textContent = (s4 && s4.name && s4.name.trim()) || 'Kết quả của em';
+  $('#redoAll').onclick = () => {
+    const b = $('#redoAll');
+    if (!b.dataset.warned){ b.dataset.warned = '1'; b.textContent = 'Xoá hết bài đã làm? Bấm lần nữa'; return; }
+    restartMrThinh(); S.sec = {}; S.first3 = null; go(0);
+  };
+}
+
+/* ======================= GHI NHỚ CHỖ ĐANG LÀM ======================= */
+window.MRTHINH_BAI = {
+  loai: 'luyen_tap',
+  layTienDo: function () {
+    const a = S.sec.s1, b = S.sec.s2, c = S.sec.s3, d = S.sec.s4;
+    const touched = S.screen > 0 || S.first3 || (a && Object.keys(a.ans).length) || (b && Object.keys(b.pair).length) || d;
+    if (!touched) return null;
+    const sec = {};
+    if (a) sec.s1 = a;
+    if (b) sec.s2 = Object.assign({}, b, {x:[...b.x]});
+    if (c) sec.s3 = c;
+    if (d) sec.s4 = Object.assign({}, d, d.phase==='run' ? {left: timeLeft(d), t0: null, paused: null} : {});
+    return {screen:S.screen, first3:S.first3, sec:sec};
+  },
+  napTienDo: function (d) {
+    if (!d || typeof d !== 'object') return;
+    stopTick();
+    const sec = d.sec || {}, out = {};
+    if (sec.s1 && sec.s1.ans && sec.s1.opts) out.s1 = sec.s1;
+    if (sec.s2 && sec.s2.pair && sec.s2.bank) out.s2 = Object.assign({}, sec.s2, {x:new Set(sec.s2.x||[])});
+    if (sec.s3 && sec.s3.built && sec.s3.pool && sec.s3.built.length===REWRITE.length) out.s3 = sec.s3;
+    const t = sec.s4;
+    if (t && t.phase==='start') out.s4 = {phase:'start', name:t.name||''};
+    else if (t && t.ans && t.order && t.opts && t.order.length===MCQ.length){
+      out.s4 = Object.assign({}, t);
+      if (t.phase==='run'){ const left = typeof t.left==='number' ? t.left : TLIMIT; out.s4.t0 = Date.now() - (TLIMIT-left)*1000; out.s4.paused = null; }
+    }
+    S.sec = out; S.first3 = Array.isArray(d.first3) ? d.first3 : null;
+    const i = Number(d.screen);
+    go(i >= 0 && i < SCREENS.length ? i : 0);
+  },
+  khiTamDung: function () {
+    const t = S.sec.s4;
+    if (t && t.phase==='run' && t.paused == null){ t.paused = timeLeft(t); stopTick(); }
+  }
+};
+/* Đang tạm dừng thì chạm lại vào bài là đồng hồ chạy tiếp */
+document.addEventListener('pointerdown', () => {
+  const t = S.sec.s4;
+  if (t && t.phase==='run' && t.paused != null){
+    t.t0 = Date.now() - (TLIMIT-t.paused)*1000; t.paused = null;
+    if (SCREENS[S.screen]==='s4') setTimeout(()=>keepY(renderS4), 250);
+  }
+});
+['click','input','change'].forEach(ev => document.addEventListener(ev, save));
+
+go(0);
+}
+</script>
+<!-- ===== CHUẨN BÀI MR THINH v2: dán nguyên đoạn này ngay trước </body>, không sửa ===== -->
+<script>
+(function () {
+  var batDau = Date.now(), daNop = false, roiTab = 0, henLuu = null;
+  var trongWeb = window.parent && window.parent !== window;
+  var bai = {}, kieu = 'luyen_tap', coTienDo = false;
+  function docCauHinh() {
+    bai = window.MRTHINH_BAI || {};
+    kieu = bai.loai === 'kiem_tra' ? 'kiem_tra' : 'luyen_tap';
+    coTienDo = typeof bai.layTienDo === 'function' && typeof bai.napTienDo === 'function';
+  }
+  function gui(goi) { if (trongWeb) { try { window.parent.postMessage(goi, '*'); } catch (e) {} } }
+  // Báo cho web: bài theo chuẩn, loại bài, có ghi nhớ chỗ đang làm hay không (đợi bài chạy xong phần khai báo).
+  function baoSanSang() { docCauHinh(); gui({ loai: 'mrthinh-san-sang', phien_ban: 2, kieu: kieu, co_tien_do: coTienDo }); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', baoSanSang); else setTimeout(baoSanSang, 0);
+  function luuNgay(lyDo) {
+    if (!coTienDo || daNop) return;
+    try {
+      var d = bai.layTienDo(); if (d == null) return;
+      gui({ loai: 'mrthinh-tien-do', ly_do: lyDo, kieu: kieu, bat_dau: batDau, da_lam_giay: Math.round((Date.now() - batDau) / 1000), roi_tab: roiTab, du_lieu: JSON.stringify(d) });
+    } catch (e) {}
+  }
+  // Bài gọi hàm này sau mỗi lần học sinh trả lời (web tự lưu chỗ đang làm).
+  window.luuTienDoMrThinh = function () { clearTimeout(henLuu); henLuu = setTimeout(function () { luuNgay('tu_dong'); }, 600); };
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState !== 'hidden') return;
+    if (kieu === 'kiem_tra' && !daNop) roiTab++;
+    luuNgay('roi_trang');
+  });
+  window.addEventListener('pagehide', function () { luuNgay('roi_trang'); });
+  window.addEventListener('message', function (e) {
+    if (!trongWeb || e.source !== window.parent) return;
+    var m = e.data || {};
+    if (m.loai === 'mrthinh-nap-tien-do' && coTienDo) {
+      try {
+        var d = JSON.parse(m.du_lieu);
+        batDau = kieu === 'kiem_tra' && m.bat_dau ? Number(m.bat_dau) : Date.now() - (Number(m.da_lam_giay) || 0) * 1000;
+        roiTab = Number(m.roi_tab) || 0;
+        bai.napTienDo(d);
+        gui({ loai: 'mrthinh-da-nap' });
+      } catch (err) { gui({ loai: 'mrthinh-tien-do-loi', loi: String(err && err.message || err) }); }
+    }
+    if (m.loai === 'mrthinh-tam-dung' && kieu === 'luyen_tap') {
+      try { if (typeof bai.khiTamDung === 'function') bai.khiTamDung(); } catch (err) {}
+      luuNgay('tam_dung');
+      gui({ loai: 'mrthinh-da-tam-dung' });
+    }
+  });
+  // Bài gọi hàm này MỖI LẦN học sinh nộp bài (làm lại thì gọi lại).
+  window.guiKetQua = function (kq) {
+    kq = kq || {};
+    var cau = Array.isArray(kq.cau) ? kq.cau : [];
+    var dung = 0;
+    for (var i = 0; i < cau.length; i++) { if (cau[i] && cau[i].dung === true) dung++; }
+    var goi = {
+      loai: 'mrthinh-ket-qua',
+      phien_ban: 2,
+      kieu: kieu,
+      ten_bai: kq.ten_bai || document.title || '',
+      diem: typeof kq.diem === 'number' ? kq.diem : dung,
+      diem_toi_da: typeof kq.diem_toi_da === 'number' ? kq.diem_toi_da : cau.length,
+      thoi_gian_giay: typeof kq.thoi_gian_giay === 'number' ? kq.thoi_gian_giay : Math.round((Date.now() - batDau) / 1000),
+      roi_tab: roiTab,
+      cau: cau
+    };
+    daNop = true; clearTimeout(henLuu);
+    window.__ketQuaMrThinh = goi;
+    gui(goi);
+    return goi;
+  };
+  // Làm lại: bài gọi hàm này khi học sinh bấm Làm lại.
+  window.batDauLaiMrThinh = function () { batDau = Date.now(); daNop = false; roiTab = 0; };
+})();
+</script>
+<!-- ===== HẾT CHUẨN BÀI MR THINH v2 ===== -->
+</body>
+</html>
