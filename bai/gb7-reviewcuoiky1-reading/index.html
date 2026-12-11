@@ -1,0 +1,930 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GS7 Unit 4 Reading | Englishwithmrthinh</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#fdf6e6; --ink:#2b2a26; --muted:#7b746a; --card:#ffffff; --line:#eadfc2;
+  --ok:#1f9d55; --ok-l:#e3f6ea; --bad:#dc3545; --bad-l:#fde8ea; --note:#fff4d6; --note-line:#f1dc9b;
+  --kw:#ffe28a; --ac:#2563eb; --r:20px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;color:var(--ink);font-family:"Lora",Georgia,"Times New Roman",serif;font-size:17px;line-height:1.55;
+  background:var(--paper);background-image:radial-gradient(#efe3c3 1.2px,transparent 1.2px);background-size:22px 22px}
+button,input{font-family:inherit;font-size:inherit;color:inherit}
+.wrap{max-width:720px;margin:0 auto;padding:0 16px 70px}
+/* top bar */
+.top{display:flex;align-items:center;gap:10px;padding:14px 0 10px}
+.brand{font-weight:700;font-size:14px;color:var(--muted);letter-spacing:.02em;flex:0 0 auto}
+.dots{flex:1;display:flex;gap:6px;justify-content:center}
+.dot{width:12px;height:12px;border-radius:50%;background:#e3d8bb}
+.dot.done{background:var(--c)}
+.dot.now{background:#fff;border:3px solid var(--c);box-shadow:0 0 0 3px #fff6}
+.mini{border:0;background:transparent;color:var(--muted);cursor:pointer;font-size:13px;padding:6px 8px;border-radius:8px}
+.mini:hover{background:#0000000d}
+/* home */
+.hero{text-align:center;padding:18px 0 8px}
+.hero h1{margin:0 0 6px;font-size:32px;line-height:1.2}
+.hero p{margin:0;color:var(--muted)}
+.choose{display:grid;gap:14px;margin-top:22px}
+.pick{display:flex;align-items:center;gap:16px;text-align:left;border:0;cursor:pointer;color:#fff;border-radius:22px;padding:22px;background:var(--c);box-shadow:0 8px 0 var(--d);transition:transform .15s}
+.pick:hover{transform:translateY(-3px)}
+.pick:active{transform:translateY(4px);box-shadow:0 3px 0 var(--d)}
+.pick .em{font-size:42px}
+.pick b{display:block;font-size:21px}
+.pick span{font-size:14px;opacity:.92}
+/* section banner */
+.banner{display:flex;align-items:center;gap:14px;background:var(--ac);color:#fff;border-radius:var(--r) var(--r) 0 0;padding:14px 18px}
+.num{flex:0 0 40px;height:40px;border-radius:50%;background:#fff;color:var(--ac);font-weight:700;font-size:20px;display:flex;align-items:center;justify-content:center}
+.bt{flex:1;min-width:0}
+.bn{font-weight:700;font-size:19px;line-height:1.25}
+.bi{font-size:14px;opacity:.95}
+.pill{flex:0 0 auto;background:#ffffff2e;border-radius:999px;padding:3px 12px;font-weight:700;font-size:14px}
+.card{background:var(--card);border:2px solid var(--line);border-top:0;border-radius:0 0 var(--r) var(--r);padding:20px 18px;box-shadow:0 8px 18px #0000000d}
+.fade{animation:fadein .3s ease}
+@keyframes fadein{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* buttons */
+.btn{border:0;background:var(--ink);color:#fff;font-weight:700;border-radius:14px;padding:12px 22px;cursor:pointer}
+.btn:hover{background:#000}
+.btn.out{background:#fff;color:var(--ink);border:2px solid var(--ink)}
+.btn.out:hover{background:#f3eee2}
+.btn[disabled]{opacity:.35;cursor:default}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:18px}
+.nav.end{justify-content:flex-end}
+/* vocab */
+.vrow{display:flex;gap:14px;align-items:flex-start}
+.vmain{flex:1;min-width:0}
+.vimg{margin-bottom:12px}
+.vimg img{display:block;width:100%;max-width:260px;height:auto;border-radius:16px;border:2px solid var(--line);margin:0 auto}
+.vw{font-size:30px;font-weight:700;color:var(--ac);line-height:1.2}
+.pos{display:inline-block;font-size:13px;font-weight:700;background:var(--ac);color:#fff;border-radius:8px;padding:0 9px;margin-left:8px;vertical-align:middle;font-style:italic}
+.vm{font-size:19px;margin:6px 0 12px;font-weight:600}
+.vex{background:#fbf7ea;border-left:5px solid var(--ac);border-radius:0 12px 12px 0;padding:10px 14px}
+.vex b{background:var(--kw);border-radius:4px;padding:0 3px}
+.vex .vn{color:var(--muted);font-style:italic;margin-top:4px}
+.tick{flex:0 0 74px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:12px;text-align:center;color:var(--muted);cursor:pointer;user-select:none}
+.tick input{width:34px;height:34px;accent-color:var(--ok);cursor:pointer}
+/* question */
+.qt{font-size:19px;font-weight:600;margin:0 0 14px}
+.qt.sent{background:#fbf7ea;border-left:5px solid var(--ac);border-radius:0 12px 12px 0;padding:10px 14px;font-weight:500}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;background:#fff;border:2px solid var(--line);border-radius:14px;padding:11px 14px;cursor:pointer;transition:.12s}
+.opt:hover:not(:disabled){border-color:var(--ac);background:#fffdf6}
+.opt .l{flex:0 0 24px;font-weight:700;color:var(--ac)}
+.opt.ok{border-color:var(--ok);background:var(--ok-l)}
+.opt.bad{border-color:var(--bad);background:var(--bad-l)}
+.opt:disabled{cursor:default}
+.exp{margin-top:14px;border-radius:14px;padding:12px 14px;font-size:15.5px;background:var(--note);border:1px solid var(--note-line)}
+.exp .tag{font-weight:700;margin-right:6px}
+.exp.good{background:var(--ok-l);border-color:#a9dfbb}.exp.good .tag{color:var(--ok)}
+.exp.wrong .tag{color:var(--bad)}
+/* passage */
+.passage{background:#fffaf0;border:2px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:6px}
+.passage p{margin:0 0 10px;text-align:justify}
+.passage p:last-child{margin:0}
+.passage mark{background:var(--kw);border-radius:4px;padding:0 3px;color:inherit}
+details.rev{margin-bottom:14px}
+details.rev summary{cursor:pointer;font-weight:700;color:var(--ac);padding:6px 0}
+/* colloc */
+.cgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px 18px}
+.col{display:grid;gap:10px;align-content:start}
+.cb{border:2px solid var(--line);background:#fff;border-radius:14px;padding:12px 8px;font-weight:700;cursor:pointer;text-align:center}
+.cb:hover:not(.done){border-color:var(--ac)}
+.cb.sel{border-color:var(--ac);background:#fffaf0;box-shadow:0 0 0 3px #0000000f}
+.cb.done{border-color:var(--ok);background:var(--ok-l);color:var(--ok);cursor:default}
+.cb.shake{animation:sh .35s;border-color:var(--bad);background:var(--bad-l)}
+@keyframes sh{25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+.hint{min-height:24px;margin:12px 0 0;font-size:15px;font-weight:600;color:var(--bad)}
+.cres .row{background:var(--ok-l);border:1px solid #a9dfbb;border-radius:12px;padding:8px 12px;margin-top:8px;font-size:15.5px}
+.cres .row span{color:var(--muted)}
+/* order */
+.ovn{font-weight:700;font-size:19px;margin:0 0 14px;background:#fbf7ea;border-left:5px solid var(--ac);border-radius:0 12px 12px 0;padding:10px 14px}
+.ans{min-height:58px;border:2px dashed var(--ac);border-radius:14px;padding:8px;display:flex;flex-wrap:wrap;gap:8px;background:#fffdf7;margin-bottom:12px}
+.ans.ok{border-style:solid;border-color:var(--ok);background:var(--ok-l)}
+.ans.bad{border-style:solid;border-color:var(--bad);background:var(--bad-l)}
+.bank{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.tok{border:2px solid var(--line);background:#fff;border-radius:12px;padding:7px 13px;cursor:pointer;font-weight:600}
+.tok:hover{border-color:var(--ac)}
+.ans .tok{border-color:var(--ac);background:#fff}
+.btns{display:flex;gap:10px;flex-wrap:wrap}
+/* done / final */
+.done-box{text-align:center;padding:10px 0 4px}
+.done-box .big{font-size:56px;line-height:1}
+.done-box h2{margin:8px 0 4px;font-size:26px}
+.done-box p{margin:0 0 18px;color:var(--muted)}
+.final .line{display:flex;justify-content:space-between;gap:10px;padding:9px 2px;border-bottom:1px dashed var(--line)}
+.final .line b{color:var(--ink)}
+.final .line:last-of-type{border-bottom:0}
+[hidden]{display:none!important}
+.gin{width:120px;max-width:40vw;border:0;border-bottom:2px solid var(--ac);background:#fff6d8;border-radius:6px 6px 0 0;padding:2px 6px;font:inherit;font-weight:700;text-align:center;outline:none}
+.gin.ok{background:var(--ok-l);border-color:var(--ok);color:#14532d}.gin.bad{background:var(--bad-l);border-color:var(--bad);color:#7f1d1d}
+.round{border-radius:var(--r);border:2px solid var(--line);background:#fff;padding:20px 18px;box-shadow:0 8px 18px #0000000d}
+
+.ipa{margin:6px 0 2px;font-size:16px;color:var(--ink);display:flex;flex-wrap:wrap;gap:4px 14px;align-items:center}
+.lg{display:inline-block;font-size:11px;font-weight:700;letter-spacing:.04em;background:#e9e1cb;color:#5b5444;border-radius:6px;padding:1px 7px;margin-right:5px}
+.namebox{background:#fff;border:2px solid var(--line);border-radius:18px;padding:14px 16px;margin-top:20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.namebox label{font-weight:700}
+.namebox input{flex:1;min-width:160px;border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:#fffdf7;outline:none}
+.namebox input:focus{border-color:var(--ink)}
+.namebox.shake{animation:sh .35s}
+.tip{margin:0 0 14px;font-size:14.5px;color:var(--muted);background:#fffaf0;border:1px dashed var(--line);border-radius:12px;padding:8px 12px}
+.tip .g{color:var(--ok);font-weight:700}.tip .r{color:var(--bad);font-weight:700}
+.ans .tok.ok{border-color:var(--ok);background:var(--ok-l);color:#14532d}
+.ans .tok.bad{border-color:var(--bad);background:var(--bad-l);color:#7f1d1d}
+.ans.mark{border-style:solid;border-color:var(--line);background:#fffdf7}
+.teacher{font-size:12px;font-weight:700;background:var(--ink);color:#fff;border-radius:8px;padding:2px 8px}
+.dot.jump{cursor:pointer}
+.hintv{font-size:14px;color:var(--muted);margin:0 0 12px}
+@media(max-width:520px){
+  body{font-size:16px}
+  .hero h1{font-size:26px}
+  .vw{font-size:26px}
+  .bn{font-size:17px}
+  .vrow{flex-direction:column}
+  .tick{flex-direction:row;flex:none;width:auto}
+}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+/* ================== DỮ LIỆU ==================
+   mc(câu hỏi, đáp án ĐÚNG, [3 đáp án sai], giải thích)
+   Đáp án đúng luôn đặt đầu tiên; web sẽ tự xáo trộn khi hiển thị. */
+const mc=(q,c,w,e)=>({q,opts:[c,...w],ans:0,exp:e});
+
+const DATA={
+/* ----------------------------------------------------------------- */
+A:{
+  tab:"Bài 1 · Healthy Food",
+  kw:/\b(nutrients?|variety|fibre|protect|diseases?|sources?|protein|diets?|sugary|avoided)\b/gi,
+  passage:[
+   "Healthy food is food that gives you all the nutrients you need to stay healthy and have plenty of energy. The best way to ensure you’re eating healthily is to eat a variety of different kinds of food.",
+   "• Have vegetables, salad or fruit with every meal – they have lots of vitamins, minerals and fibre that are good for your health and protect you from diseases.",
+   "• Cereals, rice, pasta, potatoes and bread are great sources of energy. It’s best to eat wholegrain types of these because they contain fibre to keep you healthy.",
+   "• Milk, yoghurt and cheese provide calcium and protein. Calcium is needed for healthy bones throughout life. Choose types of these foods with lower fat and fewer calories.",
+   "• Meat, poultry, fish, eggs, beans and nuts are good ways to get protein in your diet. Have fish at least twice a week. Your body needs protein to support growth and keep a healthy body, so it is needed every day.",
+   "• Beans and eggs are good choices for meat-free days.",
+   "• It’s easy to forget that drinks are a big part of our diets. Water and milk are the healthiest choices, and sugary drinks are best avoided."
+  ],
+  vocab:[
+   {w:"nutrient",pos:"n",vn:"chất dinh dưỡng",en:"Fruit and vegetables are full of <b>nutrients</b>.",ex:"Rau quả chứa rất nhiều chất dinh dưỡng."},
+   {w:"variety",pos:"n",vn:"sự đa dạng, nhiều loại khác nhau",en:"Try to eat a <b>variety</b> of food every day.",ex:"Hãy cố gắng ăn nhiều loại thực phẩm khác nhau mỗi ngày."},
+   {w:"fibre",pos:"n",vn:"chất xơ",en:"Brown rice has more <b>fibre</b> than white rice.",ex:"Gạo lứt có nhiều chất xơ hơn gạo trắng."},
+   {w:"protect",pos:"v",vn:"bảo vệ",en:"Vegetables help <b>protect</b> you from diseases.",ex:"Rau giúp bảo vệ bạn khỏi bệnh tật."},
+   {w:"disease",pos:"n",vn:"bệnh, bệnh tật",en:"Washing your hands can stop many <b>diseases</b>.",ex:"Rửa tay có thể ngăn ngừa nhiều bệnh."},
+   {w:"source",pos:"n",vn:"nguồn",en:"Rice is a great <b>source</b> of energy.",ex:"Cơm là một nguồn năng lượng tuyệt vời."},
+   {w:"protein",pos:"n",vn:"chất đạm",en:"Eggs and fish give us <b>protein</b>.",ex:"Trứng và cá cung cấp chất đạm cho chúng ta."},
+   {w:"diet",pos:"n",vn:"chế độ ăn uống",en:"A healthy <b>diet</b> has lots of vegetables.",ex:"Một chế độ ăn lành mạnh có nhiều rau."},
+   {w:"sugary",pos:"adj",vn:"có nhiều đường",en:"<b>Sugary</b> drinks are bad for your teeth.",ex:"Đồ uống nhiều đường có hại cho răng."},
+   {w:"avoid",pos:"v",vn:"tránh",en:"You should <b>avoid</b> fast food.",ex:"Bạn nên tránh đồ ăn nhanh."}
+  ],
+  ru:[
+   mc("<b>nutrient</b> nghĩa là gì?","chất dinh dưỡng",["chất béo","đồ uống","bữa ăn"],"<b>nutrient</b> (n) = chất dinh dưỡng. Ví dụ: full of nutrients = giàu chất dinh dưỡng."),
+   mc("<b>variety</b> nghĩa là gì?","sự đa dạng, nhiều loại",["một loại duy nhất","bữa sáng","món tráng miệng"],"<b>a variety of</b> + danh từ = nhiều loại … khác nhau."),
+   mc("<b>fibre</b> nghĩa là gì?","chất xơ",["chất đạm","đường","muối"],"<b>fibre</b> (n) = chất xơ, có nhiều trong rau, trái cây, ngũ cốc nguyên hạt."),
+   mc("<b>protect</b> nghĩa là gì?","bảo vệ",["làm hại","nấu ăn","lựa chọn"],"<b>protect</b> sb <b>from</b> sth = bảo vệ ai khỏi cái gì."),
+   mc("<b>disease</b> nghĩa là gì?","bệnh, bệnh tật",["sức khỏe","năng lượng","xương"],"<b>disease</b> (n) = bệnh. Trái nghĩa gần: <i>health</i> = sức khỏe."),
+   mc("Từ nào có nghĩa là “nguồn”?","source",["diet","fibre","variety"],"<b>source</b> (n) = nguồn. Ví dụ: a source of energy = nguồn năng lượng."),
+   mc("Từ nào có nghĩa là “chất đạm”?","protein",["fibre","diet","source"],"<b>protein</b> (n) = chất đạm, có nhiều trong thịt, cá, trứng, đậu."),
+   mc("Từ nào có nghĩa là “chế độ ăn uống”?","diet",["disease","source","variety"],"<b>diet</b> (n) = chế độ ăn uống. Ví dụ: a healthy diet."),
+   mc("Từ nào có nghĩa là “có nhiều đường”?","sugary",["healthy","fresh","salty"],"<b>sugary</b> (adj) = nhiều đường. Gốc từ: <i>sugar</i> (n) = đường + đuôi <i>-y</i>."),
+   mc("Từ nào có nghĩa là “tránh”?","avoid",["protect","provide","choose"],"<b>avoid</b> (v) = tránh. Ví dụ: avoid sugary drinks = tránh đồ uống có đường."),
+   mc("Từ nào viết ĐÚNG chính tả?","nutrient",["nutrent","nutriant","nuttrient"],"Viết đúng: <b>nu-tri-ent</b> (1 chữ t, đuôi <b>-ent</b>)."),
+   mc("Từ nào viết ĐÚNG chính tả?","disease",["desease","diseace","disseas"],"Viết đúng: <b>d<u>i</u>-s<u>ea</u>se</b> (bắt đầu bằng <b>di</b>, giữa là <b>ea</b>)."),
+   mc("Chọn chữ cái còn thiếu: vari_ty","e",["i","a","y"],"Viết đúng: <b>variety</b> (vari-<b>e</b>-ty)."),
+   mc("Chọn chữ cái còn thiếu: prot_in","e",["a","i","o"],"Viết đúng: <b>protein</b> (prot-<b>e</b>-in, có <b>ei</b>)."),
+   mc("Chọn chữ cái còn thiếu: sug_ry","a",["e","o","u"],"Viết đúng: <b>sugary</b> (sug-<b>a</b>-ry, từ <i>sugar</i>).")
+  ],
+  ap:[
+   mc("Fruit and vegetables are full of ___.","nutrients",["diseases","avoid","sugary"],"<b>be full of nutrients</b> = giàu chất dinh dưỡng."),
+   mc("Try to eat a ___ of food, not only rice.","variety",["source","protein","disease"],"<b>a variety of food</b> = nhiều loại thực phẩm khác nhau."),
+   mc("Brown bread has more ___ than white bread.","fibre",["disease","avoid","sugary"],"<b>more fibre</b> = nhiều chất xơ hơn."),
+   mc("Vegetables help ___ you from diseases.","protect",["avoid","source","diet"],"<b>protect sb from sth</b> = bảo vệ ai khỏi cái gì."),
+   mc("Washing your hands can stop many ___.","diseases",["nutrients","sources","diets"],"Rửa tay ngăn ngừa nhiều <b>diseases</b> (bệnh)."),
+   mc("Rice and bread are good ___ of energy.","sources",["diseases","protect","sugary"],"<b>sources of energy</b> = nguồn năng lượng."),
+   mc("Fish, eggs and beans give us ___.","protein",["disease","avoid","sugary"],"Cá, trứng, đậu cung cấp <b>protein</b> (chất đạm)."),
+   mc("A healthy ___ has lots of fruit and vegetables.","diet",["disease","protect","avoid"],"<b>a healthy diet</b> = chế độ ăn lành mạnh."),
+   mc("Fizzy drinks are very ___. They are bad for your teeth.","sugary",["healthy","fibre","protein"],"Sau <i>are very</i> cần tính từ: <b>sugary</b> = nhiều đường."),
+   mc("You should ___ fast food and sweets.","avoid",["protect","source","nutrient"],"<b>should + V</b>: should <b>avoid</b> = nên tránh."),
+   mc("Have vegetables ___ every meal.","with",["in","at","of"],"<b>with every meal</b> = trong mọi bữa ăn (ăn kèm với bữa ăn)."),
+   mc("Vegetables protect you ___ diseases.","from",["of","with","to"],"<b>protect … from</b> = bảo vệ … khỏi."),
+   mc("Have fish at least twice ___ week.","a",["the","in","on"],"<b>twice a week</b> = hai lần một tuần."),
+   mc("Water and milk are the ___ choices.","healthiest",["healthier","healthy","most healthy"],"So sánh nhất của tính từ ngắn: <b>the + adj-est</b> → the health<b>iest</b> (y → i)."),
+   mc("The best way to stay healthy is ___ a variety of food.","to eat",["eat","eats","ate"],"<b>The best way to … is to V</b> = cách tốt nhất để … là làm gì.")
+  ],
+  colloc:[
+   {l:"stay",r:"healthy",p:"stay healthy",vn:"giữ sức khỏe"},
+   {l:"plenty of",r:"energy",p:"plenty of energy",vn:"nhiều năng lượng"},
+   {l:"a variety",r:"of food",p:"a variety of food",vn:"nhiều loại thực phẩm"},
+   {l:"with every",r:"meal",p:"with every meal",vn:"trong mọi bữa ăn"},
+   {l:"protect you",r:"from diseases",p:"protect you from diseases",vn:"bảo vệ bạn khỏi bệnh tật"},
+   {l:"great sources",r:"of energy",p:"great sources of energy",vn:"nguồn năng lượng tuyệt vời"},
+   {l:"lower",r:"fat",p:"lower fat",vn:"ít chất béo hơn"},
+   {l:"at least",r:"twice a week",p:"at least twice a week",vn:"ít nhất hai lần một tuần"},
+   {l:"meat-free",r:"days",p:"meat-free days",vn:"những ngày không ăn thịt"},
+   {l:"are best",r:"avoided",p:"are best avoided",vn:"tốt nhất nên tránh"}
+  ],
+  read:[
+   {n:1,q:"True or False? “Vegetables, salad, and fruit are rich in vitamins, minerals, and fibre.”",opts:["True","False"],ans:0,
+    exp:"<b>True</b>: “they have lots of vitamins, minerals and fibre”. <i>rich in</i> = có nhiều."},
+   {n:2,q:"True or False? “Cereals, rice, pasta, potatoes and bread are great sources of energy.”",opts:["True","False"],ans:0,
+    exp:"<b>True</b>: “Cereals, rice, pasta, potatoes and bread are great sources of energy.”"},
+   {n:3,q:"True or False? “Milk, yoghurt, and cheese are poor sources of calcium and protein.”",opts:["True","False"],ans:1,
+    exp:"<b>False</b>: “Milk, yoghurt and cheese <i>provide</i> calcium and protein.” Chúng là nguồn tốt, không phải nguồn kém (poor)."},
+   {n:4,q:"True or False? “Meat, fish, eggs, and beans are necessary for your growth and body.”",opts:["True","False"],ans:0,
+    exp:"<b>True</b>: chúng cung cấp protein, và “Your body needs protein to support growth and keep a healthy body”."},
+   {n:5,q:"True or False? “Sugary drinks are the best choices for a healthy diet.”",opts:["True","False"],ans:1,
+    exp:"<b>False</b>: “Water and milk are the healthiest choices, and sugary drinks are best avoided.”"},
+   {n:6,q:"What is the best way to eat healthily?",opts:["Eat only vegetables.","Eat a variety of different kinds of food.","Eat a lot of meat every day.","Drink lots of milk."],ans:1,
+    exp:"<b>B đúng</b>: “The best way to ensure you’re eating healthily is to eat a variety of different kinds of food.”"},
+   {n:7,q:"How often should you have fish?",opts:["Every day.","Once a month.","At least twice a week.","Only on meat-free days."],ans:2,
+    exp:"<b>C đúng</b>: “Have fish at least twice a week.”"},
+   {n:8,q:"What are good choices for meat-free days?",opts:["Beans and eggs.","Fish and poultry.","Bread and pasta.","Milk and cheese."],ans:0,
+    exp:"<b>A đúng</b>: “Beans and eggs are good choices for meat-free days.”"},
+   {n:9,q:"Which drinks are the healthiest?",opts:["Fizzy drinks and juice.","Tea and coffee.","Sugary drinks.","Water and milk."],ans:3,
+    exp:"<b>D đúng</b>: “Water and milk are the healthiest choices.”"}
+  ],
+  trans:[
+   mc("The best way to ensure you’re eating healthily is to eat a variety of different kinds of food.",
+    "Cách tốt nhất để chắc chắn bạn đang ăn uống lành mạnh là ăn nhiều loại thực phẩm khác nhau.",
+    ["Cách tốt nhất để ăn uống lành mạnh là chỉ ăn một loại thực phẩm.","Cách tốt nhất để ăn uống lành mạnh là ăn thật nhiều thức ăn.","Một cách để ăn uống lành mạnh là ăn ít loại thực phẩm."],
+    "Bẫy: <i>a variety of different kinds</i> = nhiều <b>loại</b> khác nhau (không phải ăn nhiều về lượng); <i>the best way</i> = cách tốt nhất."),
+   mc("Have vegetables, salad or fruit with every meal.",
+    "Hãy ăn rau, salad hoặc trái cây trong mọi bữa ăn.",
+    ["Hãy ăn rau, salad và trái cây thay cho bữa ăn.","Hãy ăn rau, salad hoặc trái cây một lần mỗi ngày.","Đừng ăn rau, salad hoặc trái cây trong bữa ăn."],
+    "Bẫy: <i>with every meal</i> = trong mọi bữa (không phải thay bữa, không phải một lần/ngày); câu mệnh lệnh khẳng định, không phải “đừng”."),
+   mc("It’s best to eat wholegrain types of these because they contain fibre.",
+    "Tốt nhất nên ăn loại nguyên hạt của những thực phẩm này vì chúng có chứa chất xơ.",
+    ["Tốt nhất nên ăn loại nguyên hạt vì chúng không có chất xơ.","Tốt nhất không nên ăn loại nguyên hạt vì chúng chứa chất xơ.","Tốt nhất nên ăn loại nguyên hạt vì chúng có nhiều đường."],
+    "Bẫy: <i>it’s best to eat</i> = tốt nhất nên ăn; <i>contain fibre</i> = có chứa chất xơ (không phải không có, không phải đường)."),
+   mc("Calcium is needed for healthy bones throughout life.",
+    "Canxi cần thiết cho xương chắc khỏe suốt cuộc đời.",
+    ["Canxi chỉ cần thiết cho trẻ em.","Canxi cần thiết cho răng trắng suốt cuộc đời.","Canxi không tốt cho xương."],
+    "Bẫy: <i>throughout life</i> = suốt cuộc đời (không phải chỉ trẻ em); <i>bones</i> = xương (không phải răng)."),
+   mc("Have fish at least twice a week.",
+    "Hãy ăn cá ít nhất hai lần một tuần.",
+    ["Hãy ăn cá nhiều nhất hai lần một tuần.","Hãy ăn cá ít nhất hai lần một ngày.","Hãy ăn cá ít nhất hai tuần một lần."],
+    "Bẫy: <i>at least</i> = ít nhất (không phải nhiều nhất); <i>twice a week</i> = hai lần một tuần."),
+   mc("Water and milk are the healthiest choices, and sugary drinks are best avoided.",
+    "Nước lọc và sữa là lựa chọn tốt cho sức khỏe nhất, còn đồ uống có đường thì tốt nhất nên tránh.",
+    ["Nước lọc và sữa là lựa chọn tốt nhất, và đồ uống có đường cũng rất tốt.","Đồ uống có đường là lựa chọn tốt cho sức khỏe nhất.","Nước lọc và sữa nên tránh, còn đồ uống có đường thì tốt."],
+    "Bẫy: <i>the healthiest</i> = tốt cho sức khỏe nhất (nói về nước và sữa); <i>best avoided</i> = tốt nhất nên tránh (nói về đồ uống có đường).")
+  ],
+  orderEasy:[
+   {vn:"Đồ ăn lành mạnh cho chúng ta năng lượng.",ch:["Healthy food","gives","us","energy."],note:"<i>Healthy food</i> là chủ ngữ số ít nên dùng <i>gives</i>."},
+   {vn:"Hãy ăn rau trong mọi bữa ăn.",ch:["Have","vegetables","with","every meal."],note:"Câu mệnh lệnh bắt đầu bằng động từ <i>Have</i>; <i>with every meal</i>."},
+   {vn:"Cơm là một nguồn năng lượng tuyệt vời.",ch:["Rice","is","a great source","of energy."],note:"<i>a source of</i> + danh từ = nguồn …"},
+   {vn:"Cơ thể bạn cần chất đạm mỗi ngày.",ch:["Your body","needs","protein","every day."],note:"<i>Your body</i> số ít → <i>needs</i>; <i>every day</i> đứng cuối câu."},
+   {vn:"Hãy ăn cá ít nhất hai lần một tuần.",ch:["Have fish","at least","twice","a week."],note:"<i>at least</i> = ít nhất; <i>twice a week</i> = hai lần một tuần."}
+  ],
+  orderHard:[
+   {vn:"Rau bảo vệ bạn khỏi bệnh tật.",en:"Vegetables protect you from diseases.",note:"<i>protect sb from sth</i> = bảo vệ ai khỏi cái gì."},
+   {vn:"Đậu và trứng là lựa chọn tốt cho những ngày không ăn thịt.",en:"Beans and eggs are good choices for meat-free days.",note:"Chủ ngữ số nhiều <i>Beans and eggs</i> → <i>are</i>."},
+   {vn:"Nước lọc và sữa là những lựa chọn tốt cho sức khỏe nhất.",en:"Water and milk are the healthiest choices.",note:"So sánh nhất: <i>the healthiest</i>."},
+   {vn:"Bạn nên tránh đồ uống có đường.",en:"You should avoid sugary drinks.",note:"<i>should + V</i>; tính từ <i>sugary</i> đứng trước danh từ <i>drinks</i>."},
+   {vn:"Chúng ta nên ăn nhiều loại thực phẩm khác nhau.",en:"We should eat a variety of different foods.",note:"<i>a variety of</i> + danh từ số nhiều = nhiều loại …"}
+  ]
+},
+
+/* ----------------------------------------------------------------- */
+B:{
+  tab:"Bài 2 · Pianos in the Street",
+  kw:/\b(strangers?|local|beginners?|crowd|gathers?|sings? along|courage|damage|impressive|professionals?)\b/gi,
+  passage:[
+   "Imagine you are walking to school one morning and you suddenly hear beautiful music. You look around and see a colourful piano in the middle of the street. A stranger is playing it! In many cities around the world, you can find street pianos like this one.",
+   "The idea is simple. People give away their old pianos, and local artists paint them in bright colours. Then the city puts them in parks, train stations and markets. On each piano, there is a short message: “Play me!” Anyone can sit down and play. You don’t need to be a talented musician. Beginners are welcome too.",
+   "Street pianos often bring people together. Strangers usually walk past each other without a word, but near a street piano, they stop, listen and start to chat. Sometimes a big crowd gathers and everyone sings along. Some shy children feel nervous on the school stage, but in the street they find the courage to play.",
+   "However, not everyone likes street pianos. Some neighbours say the music is too loud at night. Rain can also damage the pianos. So many cities only keep them outside for a few weeks in summer.",
+   "A street piano is not as impressive as a big piano in a concert hall. But it teaches us an important lesson: music is not only for professionals. It is for everyone."
+  ],
+  vocab:[
+   {w:"stranger",pos:"n",vn:"người lạ",en:"A <b>stranger</b> asked me the way to the station.",ex:"Một người lạ hỏi mình đường đến nhà ga."},
+   {w:"local",pos:"adj",vn:"(thuộc) địa phương",en:"We buy fresh fruit at the <b>local</b> market.",ex:"Nhà mình mua trái cây tươi ở chợ địa phương."},
+   {w:"beginner",pos:"n",vn:"người mới bắt đầu, người mới tập",en:"I’m a <b>beginner</b>, so I can only play easy songs.",ex:"Mình mới tập nên chỉ chơi được bài dễ."},
+   {w:"crowd",pos:"n",vn:"đám đông",en:"There was a big <b>crowd</b> at the concert.",ex:"Có một đám đông lớn ở buổi hòa nhạc."},
+   {w:"gather",pos:"v",vn:"tụ tập, tập trung lại",en:"People <b>gather</b> in the park to watch the show.",ex:"Mọi người tụ tập ở công viên để xem biểu diễn."},
+   {w:"sing along",pos:"v",vn:"hát theo",en:"Everyone likes to <b>sing along</b> to this song.",ex:"Ai cũng thích hát theo bài này."},
+   {w:"courage",pos:"n",vn:"lòng can đảm, sự dũng cảm",en:"It takes <b>courage</b> to sing in front of the whole school.",ex:"Cần can đảm mới dám hát trước cả trường."},
+   {w:"damage",pos:"v",vn:"làm hỏng, gây hư hại",en:"Rain can <b>damage</b> old books.",ex:"Mưa có thể làm hỏng sách cũ."},
+   {w:"impressive",pos:"adj",vn:"ấn tượng, gây ấn tượng",en:"Her performance was very <b>impressive</b>.",ex:"Màn biểu diễn của cô ấy rất ấn tượng."},
+   {w:"professional",pos:"n",vn:"người chuyên nghiệp",en:"He plays the piano like a <b>professional</b>.",ex:"Anh ấy chơi piano như dân chuyên nghiệp."}
+  ],
+  ru:[
+   mc("<b>stranger</b> nghĩa là gì?","người lạ",["người hàng xóm","bạn thân","người họ hàng"],"<b>stranger</b> (n) = người lạ, người mình không quen. Gốc từ: <i>strange</i> = lạ."),
+   mc("<b>local</b> nghĩa là gì?","(thuộc) địa phương",["nước ngoài","hiện đại","nổi tiếng"],"<b>local</b> (adj) = địa phương. Ví dụ: local artists = họa sĩ địa phương."),
+   mc("<b>beginner</b> nghĩa là gì?","người mới bắt đầu",["người chuyên nghiệp","giáo viên","khán giả"],"<b>beginner</b> (n) = người mới bắt đầu. Gốc từ: <i>begin</i> = bắt đầu + đuôi <i>-ner</i>."),
+   mc("<b>crowd</b> nghĩa là gì?","đám đông",["ca sĩ","sân khấu","nhà ga"],"<b>crowd</b> (n) = đám đông. Ví dụ: a big crowd = một đám đông lớn."),
+   mc("<b>courage</b> nghĩa là gì?","lòng can đảm",["nỗi sợ hãi","kỹ năng","tiếng ồn"],"<b>courage</b> (n) = lòng can đảm. Ví dụ: find the courage to play = có đủ can đảm để chơi đàn."),
+   mc("Từ nào có nghĩa là “tụ tập, tập trung lại”?","gather",["damage","paint","sing along"],"<b>gather</b> (v) = tụ tập. Ví dụ: a crowd gathers = một đám đông tụ tập lại."),
+   mc("Từ nào có nghĩa là “hát theo”?","sing along",["gather","give away","walk past"],"<b>sing along</b> = hát theo. Trong bài: everyone sings along = mọi người cùng hát theo."),
+   mc("Từ nào có nghĩa là “làm hỏng”?","damage",["gather","paint","impressive"],"<b>damage</b> (v) = làm hỏng. Ví dụ: Rain can damage the pianos."),
+   mc("Từ nào có nghĩa là “ấn tượng”?","impressive",["local","nervous","shy"],"<b>impressive</b> (adj) = ấn tượng. Gốc từ: <i>impress</i> (v) = gây ấn tượng."),
+   mc("Từ nào có nghĩa là “người chuyên nghiệp”?","professional",["beginner","stranger","crowd"],"<b>professional</b> (n) = người chuyên nghiệp, trái nghĩa với <i>beginner</i> (người mới tập)."),
+   mc("Từ nào viết ĐÚNG chính tả?","courage",["corage","courrage","curage"],"Viết đúng: <b>c-<u>ou</u>-r-age</b> (có <b>ou</b>, chỉ 1 chữ r)."),
+   mc("Từ nào viết ĐÚNG chính tả?","professional",["proffessional","profesional","professionnal"],"Viết đúng: <b>pro-<u>f</u>-e-<u>ss</u>-ional</b> (1 chữ f, 2 chữ s, 1 chữ n ở cuối)."),
+   mc("Chọn chữ cái còn thiếu: impre_sive","s",["c","z","t"],"Viết đúng: <b>impressive</b> (2 chữ s: impre<b>ss</b>ive)."),
+   mc("Chọn chữ cái còn thiếu: begin_er","n",["m","r","e"],"Viết đúng: <b>beginner</b> (begin + <b>n</b> + er, nhân đôi chữ n)."),
+   mc("Chọn chữ cái còn thiếu: stran_er","g",["j","d","c"],"Viết đúng: <b>stranger</b> (chữ <b>g</b> đọc là /dʒ/).")
+  ],
+  ap:[
+   mc("Don’t open the door to a ___.","stranger",["crowd","courage","beginner"],"Không mở cửa cho <b>người lạ</b>: a <b>stranger</b>."),
+   mc("We buy vegetables at the ___ market near my house.","local",["impressive","professional","courage"],"<b>the local market</b> = chợ địa phương (chợ gần nhà)."),
+   mc("I’m a ___. I started learning the guitar last week.","beginner",["professional","stranger","crowd"],"Mới học từ tuần trước → <b>beginner</b> = người mới tập."),
+   mc("There was a big ___ in front of the stage.","crowd",["courage","damage","professional"],"<b>a big crowd</b> = một đám đông lớn."),
+   mc("People often ___ in the park to watch street shows.","gather",["damage","impressive","crowd"],"Sau chủ ngữ <i>People often</i> cần động từ: <b>gather</b> = tụ tập."),
+   mc("This song is easy, so everyone can ___.","sing along",["courage","impressive","stranger"],"Sau <i>can</i> cần động từ: <b>sing along</b> = hát theo."),
+   mc("It takes ___ to sing in front of the whole school.","courage",["crowd","damage","local"],"<b>It takes courage to V</b> = cần can đảm để làm gì."),
+   mc("Heavy rain can ___ the old piano.","damage",["gather","sing along","courage"],"<b>damage</b> the piano = làm hỏng cây đàn."),
+   mc("Wow! Your painting is really ___.","impressive",["beginner","courage","crowd"],"Sau <i>is really</i> cần tính từ: <b>impressive</b> = ấn tượng."),
+   mc("He plays the piano like a ___. He’s really good!","professional",["beginner","stranger","crowd"],"Chơi rất giỏi → như <b>a professional</b> (người chuyên nghiệp)."),
+   mc("You can find street pianos ___ parks and train stations.","in",["on","of","to"],"<b>in</b> parks, <b>in</b> train stations = ở trong công viên, nhà ga."),
+   mc("Strangers walk ___ each other without a word.","past",["pass","on","of"],"<b>walk past</b> = đi ngang qua. <i>past</i> là giới từ; <i>pass</i> là động từ nên không đứng sau <i>walk</i>."),
+   mc("A street piano is not as impressive ___ a big piano.","as",["than","like","so"],"So sánh bằng: <b>(not) as + adj + as</b>."),
+   mc("Some neighbours say the music is too ___ at night.","loud",["loudly","louder","loudness"],"Sau <i>is too</i> cần tính từ: <b>loud</b> = ồn, to."),
+   mc("Anyone can sit ___ and play.","down",["up","on","in"],"<b>sit down</b> = ngồi xuống.")
+  ],
+  colloc:[
+   {l:"in the middle",r:"of the street",p:"in the middle of the street",vn:"ở giữa đường"},
+   {l:"local",r:"artists",p:"local artists",vn:"họa sĩ địa phương"},
+   {l:"paint the pianos",r:"in bright colours",p:"paint the pianos in bright colours",vn:"sơn đàn bằng màu sáng"},
+   {l:"give away",r:"old pianos",p:"give away old pianos",vn:"cho đi những cây đàn cũ"},
+   {l:"bring people",r:"together",p:"bring people together",vn:"gắn kết mọi người"},
+   {l:"start",r:"chatting",p:"start chatting",vn:"bắt đầu trò chuyện"},
+   {l:"find",r:"the courage",p:"find the courage",vn:"có đủ can đảm"},
+   {l:"rain can",r:"damage the pianos",p:"rain can damage the pianos",vn:"mưa có thể làm hỏng đàn"},
+   {l:"a big",r:"crowd",p:"a big crowd",vn:"một đám đông lớn"},
+   {l:"sing",r:"along",p:"sing along",vn:"hát theo"}
+  ],
+  read:[
+   {n:1,q:"What does the writer see in the middle of the street?",opts:["A music teacher.","A colourful piano.","A big crowd.","A train station."],ans:1,
+    exp:"<b>B đúng</b>: đoạn 1: “You look around and see a colourful piano in the middle of the street.”"},
+   {n:2,q:"Who paints the old pianos?",opts:["Children.","The city.","Local artists.","Professional musicians."],ans:2,
+    exp:"<b>C đúng</b>: đoạn 2: “local artists paint them in bright colours.” Thành phố chỉ đặt đàn ra ngoài đường."},
+   {n:3,q:"Where can you find street pianos?",opts:["In parks, train stations and markets.","Only in concert halls.","In schools and hospitals.","Only in big shopping centres."],ans:0,
+    exp:"<b>A đúng</b>: đoạn 2: “the city puts them in parks, train stations and markets.”"},
+   {n:4,q:"True or False? “You need to be a talented musician to play a street piano.”",opts:["True","False"],ans:1,
+    exp:"<b>False</b>: đoạn 2: “You don’t need to be a talented musician. Beginners are welcome too.”"},
+   {n:5,q:"What do strangers often do near a street piano?",opts:["They walk past without a word.","They complain about the noise.","They stop, listen and start to chat.","They paint the piano."],ans:2,
+    exp:"<b>C đúng</b>: đoạn 3: “near a street piano, they stop, listen and start to chat.” Bình thường họ mới đi ngang qua nhau mà không nói gì."},
+   {n:6,q:"True or False? “Some shy children find the courage to play in the street.”",opts:["True","False"],ans:0,
+    exp:"<b>True</b>: đoạn 3: “in the street they find the courage to play.”"},
+   {n:7,q:"Why do many cities keep the pianos outside only for a few weeks in summer?",opts:["Because the pianos are too expensive.","Because of loud music at night and rain.","Because nobody plays them.","Because artists need to paint them again."],ans:1,
+    exp:"<b>B đúng</b>: đoạn 4: hàng xóm phàn nàn nhạc quá to vào ban đêm, và mưa có thể làm hỏng đàn → “<i>So</i> many cities only keep them outside for a few weeks in summer.”"},
+   {n:8,q:"True or False? “A street piano is more impressive than a big piano in a concert hall.”",opts:["True","False"],ans:1,
+    exp:"<b>False</b>: đoạn 5: “A street piano is <i>not as impressive as</i> a big piano in a concert hall.”"},
+   {n:9,q:"What is the main idea of the passage?",opts:["Street pianos are bad for cities.","How to become a professional pianist.","Street pianos bring music to everyone.","How to paint an old piano."],ans:2,
+    exp:"<b>C đúng</b>: câu cuối tóm ý cả bài: “music is not only for professionals. It is for everyone.”"}
+  ],
+  trans:[
+   mc("In many cities around the world, you can find street pianos like this one.",
+    "Ở nhiều thành phố trên thế giới, bạn có thể thấy những cây đàn piano đường phố giống như cây đàn này.",
+    ["Ở mọi thành phố trên thế giới đều có đàn piano đường phố giống cây đàn này.","Ở nhiều thành phố trên thế giới, bạn có thể mua những cây đàn piano giống cây đàn này.","Ở nhiều thành phố, bạn có thể thấy những cây đàn piano khác hẳn cây đàn này."],
+    "Bẫy: <i>many</i> = nhiều (không phải mọi); <i>find</i> = tìm thấy (không phải mua); <i>like</i> = giống (không phải khác)."),
+   mc("People give away their old pianos, and local artists paint them in bright colours.",
+    "Mọi người cho đi những cây đàn piano cũ của họ, và các họa sĩ địa phương sơn chúng bằng màu sáng.",
+    ["Mọi người bán những cây đàn piano cũ, và các họa sĩ địa phương sơn chúng bằng màu sáng.","Các họa sĩ địa phương cho đi những cây đàn piano mới của họ.","Mọi người cho đi những cây đàn piano cũ, và các họa sĩ nước ngoài sơn chúng bằng màu tối."],
+    "Bẫy: <i>give away</i> = cho đi (không phải bán); <i>old</i> = cũ; <i>local</i> = địa phương (không phải nước ngoài); <i>bright</i> = sáng."),
+   mc("You don’t need to be a talented musician. Beginners are welcome too.",
+    "Bạn không cần phải là một nhạc công tài năng. Người mới tập cũng được chào đón.",
+    ["Bạn cần phải là một nhạc công tài năng. Người mới tập không được chơi.","Bạn không cần là nhạc công tài năng, nhưng người mới tập thì không được chào đón.","Bạn không cần một cây đàn tốt. Người mới tập cũng được chào đón."],
+    "Bẫy: <i>don’t need to be</i> = không cần phải là; <i>welcome too</i> = cũng được chào đón; <i>musician</i> = nhạc công (người), không phải cây đàn."),
+   mc("Strangers usually walk past each other without a word.",
+    "Những người lạ thường đi ngang qua nhau mà không nói một lời.",
+    ["Những người bạn thường đi ngang qua nhau mà không nói một lời.","Những người lạ thường dừng lại và nói chuyện với nhau.","Những người lạ thỉnh thoảng đi cùng nhau và nói rất nhiều."],
+    "Bẫy: <i>strangers</i> = người lạ (không phải bạn); <i>usually</i> = thường (không phải thỉnh thoảng); <i>walk past … without a word</i> = đi ngang qua mà không nói gì."),
+   mc("Some shy children feel nervous on the school stage, but in the street they find the courage to play.",
+    "Một số bạn nhỏ nhút nhát thấy hồi hộp trên sân khấu ở trường, nhưng ở ngoài đường các bạn lại có đủ can đảm để chơi đàn.",
+    ["Tất cả trẻ em nhút nhát đều hồi hộp khi chơi đàn ngoài đường.","Một số bạn nhỏ nhút nhát thấy tự tin trên sân khấu ở trường, nhưng ngoài đường lại sợ chơi đàn.","Một số bạn nhỏ nhút nhát thấy hồi hộp ngoài đường nên chỉ chơi đàn ở trường."],
+    "Bẫy: <i>some</i> = một số (không phải tất cả); hồi hộp ở <i>trường</i>, còn can đảm ở <i>ngoài đường</i> (không đảo ngược)."),
+   mc("A street piano is not as impressive as a big piano in a concert hall.",
+    "Một cây đàn piano đường phố không ấn tượng bằng một cây đàn piano lớn trong phòng hòa nhạc.",
+    ["Một cây đàn piano đường phố ấn tượng hơn một cây đàn piano lớn trong phòng hòa nhạc.","Một cây đàn piano đường phố ấn tượng như một cây đàn piano lớn trong phòng hòa nhạc.","Một cây đàn piano đường phố không lớn bằng một cây đàn piano trong phòng hòa nhạc."],
+    "Bẫy: <i>not as … as</i> = không … bằng (không phải hơn, không phải như nhau); <i>impressive</i> = ấn tượng (không phải lớn).")
+  ],
+  orderEasy:[
+   {vn:"Một người lạ đang chơi đàn piano.",ch:["A stranger","is","playing","the piano."],note:"Thì hiện tại tiếp diễn: <i>is + V-ing</i>."},
+   {vn:"Ai cũng có thể ngồi xuống và chơi đàn.",ch:["Anyone","can","sit down","and play."],note:"<i>can + V</i>; <i>sit down</i> = ngồi xuống."},
+   {vn:"Người mới tập cũng được chào đón.",ch:["Beginners","are","welcome","too."],note:"<i>Beginners</i> số nhiều nên dùng <i>are</i>; <i>too</i> = cũng, đứng cuối câu."},
+   {vn:"Thỉnh thoảng mọi người cùng hát theo.",ch:["Sometimes","everyone","sings","along."],note:"<i>everyone</i> đi với động từ số ít: <i>sings</i>; <i>sing along</i> = hát theo."},
+   {vn:"Mưa có thể làm hỏng những cây đàn.",ch:["Rain","can","damage","the pianos."],note:"<i>can + V nguyên mẫu</i>: can damage."}
+  ],
+  orderHard:[
+   {vn:"Bạn nhìn quanh và thấy một cây đàn piano đầy màu sắc.",en:"You look around and see a colourful piano.",note:"<i>look around</i> = nhìn quanh; tính từ <i>colourful</i> đứng trước danh từ <i>piano</i>."},
+   {vn:"Các họa sĩ địa phương sơn chúng bằng màu sáng.",en:"Local artists paint them in bright colours.",note:"<i>Local artists</i> là chủ ngữ; <i>paint sth in + màu</i> = sơn cái gì bằng màu …"},
+   {vn:"Đôi khi một đám đông lớn tụ tập và mọi người cùng hát theo.",en:"Sometimes a big crowd gathers and everyone sings along.",note:"<i>a big crowd</i> số ít → <i>gathers</i>; <i>everyone</i> → <i>sings</i>."},
+   {vn:"Một số người hàng xóm nói rằng tiếng nhạc quá to vào ban đêm.",en:"Some neighbours say the music is too loud at night.",note:"<i>too + adj</i> = quá …; <i>at night</i> = vào ban đêm."},
+   {vn:"Âm nhạc không chỉ dành cho người chuyên nghiệp.",en:"Music is not only for professionals.",note:"<i>not only for</i> = không chỉ dành cho."}
+  ]
+}
+};
+
+/* ================== CÁCH ĐỌC (IPA) ==================
+   [UK, US]. Nếu chỉ có 1 phần tử = hai giọng đọc giống nhau. */
+const IPA={
+ "nutrient":["/ˈnjuːtriənt/","/ˈnuːtriənt/"],
+ "variety":["/vəˈraɪəti/"],
+ "fibre":["/ˈfaɪbə(r)/","/ˈfaɪbər/"],
+ "protect":["/prəˈtekt/"],
+ "disease":["/dɪˈziːz/"],
+ "source":["/sɔːs/","/sɔːrs/"],
+ "protein":["/ˈprəʊtiːn/","/ˈproʊtiːn/"],
+ "diet":["/ˈdaɪət/"],
+ "sugary":["/ˈʃʊɡəri/"],
+ "avoid":["/əˈvɔɪd/"],
+ "stranger":["/ˈstreɪndʒə(r)/","/ˈstreɪndʒər/"],
+ "local":["/ˈləʊkl/","/ˈloʊkl/"],
+ "beginner":["/bɪˈɡɪnə(r)/","/bɪˈɡɪnər/"],
+ "crowd":["/kraʊd/"],
+ "gather":["/ˈɡæðə(r)/","/ˈɡæðər/"],
+ "sing along":["/ˌsɪŋ əˈlɒŋ/","/ˌsɪŋ əˈlɔːŋ/"],
+ "courage":["/ˈkʌrɪdʒ/","/ˈkɜːrɪdʒ/"],
+ "damage":["/ˈdæmɪdʒ/"],
+ "impressive":["/ɪmˈpresɪv/"],
+ "professional":["/prəˈfeʃənl/"]
+};
+
+/* Tên giáo viên: nhập một trong các tên này (không phân biệt hoa/thường, dấu, khoảng trắng) → mở khóa toàn bộ các mục.
+   Muốn thêm tên khác thì thêm vào mảng dưới đây (viết thường, không dấu, không cách). */
+const TEACHER_NAMES=["gv","gvthinh","thinhgv","thaythinh","thaythinhgv","mrthinh","congthinh","giaovien","teacher","gvct"];
+const normName=s=>(s||"").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/đ/g,"d").replace(/[^a-z0-9]/g,"");
+
+/* ================== ỨNG DỤNG ================== */
+const SECS=[
+ {id:"vocab",type:"vocab",name:"Từ vựng",ins:"Học từ mới. Xem từng từ một, tick “Em biết rồi” khi đã nhớ từ đó.",color:"#2563eb",emoji:"📘"},
+ {id:"ru",type:"mcq",name:"Nghĩa và chính tả",ins:"Chọn nghĩa đúng, từ đúng hoặc cách viết đúng.",color:"#ea7a1a",emoji:"🧠"},
+ {id:"ap",type:"mcq",name:"Điền từ vào câu",ins:"Chọn từ hoặc giới từ còn thiếu trong câu.",color:"#7c3aed",emoji:"✏️"},
+ {id:"colloc",type:"colloc",name:"Nối cụm từ",ins:"Bấm một từ bên trái, rồi bấm từ đi cùng nó bên phải.",color:"#0d9488",emoji:"🔗"},
+ {id:"read",type:"mcq",name:"Bài đọc",ins:"Đọc bài rồi trả lời từng câu hỏi.",color:"#c026d3",emoji:"📖"},
+ {id:"trans",type:"mcq",name:"Chọn bản dịch đúng",ins:"Chỉ một bản dịch hoàn toàn đúng. Đọc thật kỹ từng chi tiết!",color:"#ca8a04",emoji:"🔍",sent:true},
+ {id:"orderEasy",type:"order",name:"Sắp xếp câu (dễ)",ins:"Sắp xếp các cụm thành câu tiếng Anh. Cứ xếp xong rồi bấm “Nộp bài”, sai cũng không sao!",color:"#0891b2",emoji:"🧩"},
+ {id:"orderHard",type:"order",name:"Sắp xếp câu (khó)",ins:"Câu dài hơn, từ được chia nhỏ hơn. Xếp xong cứ bấm “Nộp bài”, chỗ sai sẽ hiện màu đỏ để em sửa.",color:"#4f46e5",emoji:"🏆",hard:true},
+ {id:"read2",type:"mcq",name:"Làm lại bài đọc",ins:"Luyện xong rồi! Giờ làm lại bài đọc ở Mục 5 xem em còn sai câu nào không.",color:"#be123c",emoji:"🔁"}
+];
+const PICKS={A:{c:"#16a34a",d:"#0f7a35",em:"🥗"},B:{c:"#0d9488",d:"#0a6e64",em:"🎹"}};
+const KEY="rs4u4b_";
+const $=(s,r=document)=>r.querySelector(s);
+const root=$("#app");
+const h=html=>{const d=document.createElement("div");d.innerHTML=html.trim();return d.firstElementChild;};
+function shuffle(a){const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]];}return b;}
+/* Bộ nhớ trong trang. Web của thầy ghi nhớ chỗ đang làm qua MRTHINH_BAI. */
+const MEM={};
+function luu(){if(typeof window.luuTienDoMrThinh==="function")window.luuTienDoMrThinh();}
+function lsGet(k){return Object.prototype.hasOwnProperty.call(MEM,k)?MEM[k]:null;}
+function lsSet(k,v){MEM[k]=String(v);luu();}
+const newState=()=>({sec:0,i:0,ans:{},resp:{},known:[],seen:0,seen2:0,sent:0});
+function loadState(k){try{const o=JSON.parse(lsGet(KEY+k)||"null");if(o&&typeof o.sec==="number")return Object.assign(newState(),o);}catch(e){}return null;}
+let cur=null, st=null, myName=lsGet(KEY+"name")||"";
+const isTeacher=()=>TEACHER_NAMES.includes(normName(myName));
+function save(){if(cur)lsSet(KEY+cur,JSON.stringify(st));}
+/* ghi điểm (1/0) và câu trả lời của học sinh cho câu i của mục id */
+function rec(id,i,ok,r){(st.ans[id]=st.ans[id]||{})[i]=ok?1:0;st.resp=st.resp||{};(st.resp[id]=st.resp[id]||{})[i]=r;save();}
+const rightOf=id=>Object.values(st.ans[id]||{}).filter(Boolean).length;
+function go(sec,i){st.sec=sec;st.i=i;save();render();window.scrollTo({top:0});}
+
+function renderTop(){
+  const t=h(`<div class="top"><div class="brand">Englishwithmrthinh</div><div class="dots"></div><div style="display:flex;align-items:center;gap:2px"></div></div>`);
+  if(cur){
+    const dots=$(".dots",t), tch=isTeacher();
+    SECS.forEach((S,k)=>{
+      const d=document.createElement("span");d.className="dot"+(k<st.sec?" done":(k===st.sec?" now":""))+(tch?" jump":"");
+      d.style.setProperty("--c",S.color);
+      if(tch){d.title="Mục "+(k+1)+": "+S.name;d.onclick=()=>{st.known=st.known;go(k,0);};}
+      dots.appendChild(d);
+    });
+    const right=t.lastElementChild;
+    if(tch) right.appendChild(h(`<span class="teacher">Giáo viên</span>`));
+    const r=h(`<button class="mini">↺ Làm lại</button>`), o=h(`<button class="mini">⇄ Đổi bài</button>`);
+    r.onclick=()=>{if(confirm("Làm lại bài này từ đầu?")){st=newState();save();if(typeof batDauLaiMrThinh==="function")batDauLaiMrThinh();render();window.scrollTo({top:0});}};
+    o.onclick=()=>{cur=null;st=null;luu();render();};
+    right.append(o,r);
+  }
+  root.appendChild(t);
+}
+function home(){
+  const v=h(`<div class="fade"><div class="hero"><h1>Reading Self-Study · GS7 Unit 4</h1><p>Nhập tên rồi chọn một bài đọc. Em làm lần lượt từng mục, xong mục này mới sang mục sau nhé.</p></div>
+   <div class="namebox" id="nb"><label for="nm">Em tên là gì?</label><input id="nm" autocomplete="off" placeholder="Nhập tên của em" value="${myName.replace(/"/g,"&quot;")}"></div>
+   <div class="choose"></div></div>`);
+  const nm=$("#nm",v);
+  nm.oninput=()=>{myName=nm.value.trim();lsSet(KEY+"name",myName);};
+  Object.keys(DATA).forEach(k=>{
+    const s=loadState(k), P=PICKS[k];
+    const msg=s?(s.sec>=SECS.length?"Đã hoàn thành · bấm để xem lại":`Đang học: Mục ${s.sec+1}/${SECS.length} · bấm để tiếp tục`):"9 mục: từ vựng, bài đọc, luyện câu, làm lại bài đọc";
+    const b=h(`<button class="pick" style="--c:${P.c};--d:${P.d}"><span class="em">${P.em}</span><div><b>${DATA[k].tab}</b><span>${msg}</span></div></button>`);
+    b.onclick=()=>{
+      if(!myName.trim()){const nb=$("#nb",v);nb.classList.remove("shake");void nb.offsetWidth;nb.classList.add("shake");nm.focus();return;}
+      cur=k;st=s||newState();if(st.sec<SECS.length&&typeof batDauLaiMrThinh==="function")batDauLaiMrThinh();luu();render();window.scrollTo({top:0});
+    };
+    $(".choose",v).appendChild(b);
+  });
+  root.appendChild(v);
+}
+function banner(S,k,pill){
+  return `<div class="banner"><span class="num">${k+1}</span><div class="bt"><div class="bn">Mục ${k+1}</div><div class="bi">${S.ins}</div></div>${pill?`<span class="pill">${pill}</span>`:""}</div>`;
+}
+function passageHTML(D){return `<div class="passage">${D.passage.map(p=>"<p>"+p.replace(D.kw,"<mark>$1</mark>")+"</p>").join("")}</div>`;}
+function nextSec(){
+  if(st.sec+1>=SECS.length){st.sec=SECS.length;st.sent=1;guiKetQuaBai();}
+  go(st.sec+1>SECS.length?SECS.length:st.sec+1,0);
+}
+
+function render(){
+  root.innerHTML="";
+  renderTop();
+  if(!cur) return home();
+  const D=DATA[cur];
+  if(st.sec>=SECS.length) return finalView(D);
+  const S=SECS[st.sec];
+  document.documentElement.style.setProperty("--ac",S.color);
+  const v=h(`<div class="fade"></div>`); root.appendChild(v);
+  ({vocab:vocabView,mcq:mcqView,colloc:collocView,order:orderView})[S.type](v,S,D);
+}
+
+function doneView(v,S,total,label){
+  const right=S.type==="vocab"?st.known.length:rightOf(S.id);
+  const r=right/total;
+  const em=S.type==="vocab"?"🎉":(r>=.8?"🎉":(r>=.5?"👍":"💪"));
+  const head=S.type==="vocab"?"Em đã biết hết các từ!":(r>=.8?"Tuyệt vời!":(r>=.5?"Khá tốt!":"Cố gắng thêm nhé!"));
+  const sub=S.type==="vocab"?`Em đã tick biết cả ${total} từ.`:`Em làm đúng ${right}/${total} ${label||"câu"}.`;
+  v.innerHTML=banner(S,st.sec)+`<div class="card"><div class="done-box"><div class="big">${em}</div><h2>${head}</h2><p>${sub}</p><button class="btn" id="nx">${st.sec===SECS.length-1?"Xem kết quả →":"Sang Mục "+(st.sec+2)+" →"}</button></div></div>`;
+  $("#nx",v).onclick=nextSec;
+}
+
+/* ---- Mục 1: từ vựng. Tick "biết rồi" thì thẻ ẩn đi; hết thẻ thì sang Mục 2 ---- */
+function vocabView(v,S,D){
+  const items=D.vocab;
+  const U=items.map((_,i)=>i).filter(i=>!st.known.includes(i));
+  if(!U.length) return doneView(v,S,items.length);
+  if(!U.includes(st.i)){st.i=U.find(i=>i>st.i)??U[0];save();}
+  const it=items[st.i], n=String(st.i+1).padStart(2,"0"), pos=U.indexOf(st.i);
+  const ip=IPA[it.w]||[];
+  const ipaHTML=ip.length===2?`<span><span class="lg">UK</span>${ip[0]}</span><span><span class="lg">US</span>${ip[1]}</span>`:(ip.length===1?`<span><span class="lg">UK · US</span>${ip[0]}</span>`:"");
+  v.innerHTML=banner(S,st.sec,`Còn ${U.length} từ`)+`<div class="card">
+    <p class="hintv">Tick “Em biết rồi” khi em đã nhớ từ này. Tick hết các từ thì em sẽ sang Mục 2.</p>
+    <div class="vimg"><img src="images/${cur}_${n}.png" alt="" onerror="this.closest('.vimg').remove()"></div>
+    <div class="vrow"><div class="vmain">
+      <div><span class="vw">${it.w}</span><span class="pos">${it.pos}</span></div>
+      <div class="ipa">${ipaHTML}</div>
+      <div class="vm">${it.vn}</div>
+      <div class="vex"><div>${it.en}</div><div class="vn">${it.ex}</div></div></div>
+      <label class="tick"><input type="checkbox">Em biết rồi</label></div>
+    <div class="nav"><button class="btn out" id="pv" ${U.length<2?"disabled":""}>← Trước</button><button class="btn" id="nx" ${U.length<2?"disabled":""}>Từ khác →</button></div></div>`;
+  $("input",v).onchange=e=>{
+    if(!e.target.checked)return;
+    st.known=[...new Set([...st.known,st.i])];
+    const rest=U.filter(i=>i!==st.i); st.i=rest.find(i=>i>st.i)??rest[0]??0; save();
+    setTimeout(()=>{render();window.scrollTo({top:0});},250);
+  };
+  $("#pv",v).onclick=()=>go(st.sec,U[(pos-1+U.length)%U.length]);
+  $("#nx",v).onclick=()=>go(st.sec,U[(pos+1)%U.length]);
+}
+
+/* ---- trắc nghiệm: từng câu một ---- */
+function mcqView(v,S,D){
+  const items=S.id==="read2"?D.read:D[S.id], isRead=S.id==="read"||S.id==="read2", sk=S.id==="read2"?"seen2":"seen";
+  if(isRead&&!st[sk]&&D.box) return gapView(v,S,D,items,sk);
+  if(isRead&&!st[sk]){
+    v.innerHTML=banner(S,st.sec,"Đọc bài")+`<div class="card">${passageHTML(D)}<div class="nav end"><button class="btn" id="go">Mình đọc xong rồi →</button></div></div>`;
+    $("#go",v).onclick=()=>{st[sk]=1;save();render();window.scrollTo({top:0});};
+    return;
+  }
+  if(st.i>=items.length) return doneView(v,S,items.length);
+  const it=items[st.i];
+  if(it.fill) return fillView(v,S,D,items,it);
+  let opts=it.opts.map((t,i)=>({t,ok:i===it.ans}));
+  if(!isRead||(S.id==="read2"&&opts.length>2)) opts=shuffle(opts);
+  v.innerHTML=banner(S,st.sec,`${st.i+1}/${items.length}`)+`<div class="card">
+    ${isRead?`<details class="rev"><summary>📖 Xem lại bài đọc</summary>${passageHTML(D)}</details>`:""}
+    <p class="qt ${S.sent?"sent":""}">${it.n?"Question "+it.n+". ":""}${it.q}</p>
+    <div class="opts"></div><div class="exp" hidden></div>
+    <div class="nav end" hidden><button class="btn" id="nx">${st.i===items.length-1?"Hoàn thành →":"Câu tiếp theo →"}</button></div></div>`;
+  const wrap=$(".opts",v), ex=$(".exp",v), nav=$(".nav",v);
+  opts.forEach((o,oi)=>{
+    const b=document.createElement("button"); b.className="opt";
+    b.innerHTML=`<span class="l">${"ABCD"[oi]}.</span><span>${o.t}</span>`;
+    b.onclick=()=>{
+      wrap.querySelectorAll(".opt").forEach((x,xi)=>{x.disabled=true;if(opts[xi].ok)x.classList.add("ok");});
+      rec(S.id,st.i,o.ok,{a:"ABCD"[oi],o:opts.map(x=>x.t)});
+      if(o.ok){ex.className="exp good";ex.innerHTML=`<span class="tag">✔ Chính xác!</span>${it.exp}`;}
+      else{b.classList.add("bad");ex.className="exp wrong";ex.innerHTML=`<span class="tag">✘ Chưa đúng.</span>${it.exp}`;}
+      ex.hidden=false; nav.hidden=false; nav.scrollIntoView({block:"nearest",behavior:"smooth"});
+    };
+    wrap.appendChild(b);
+  });
+  $("#nx",v).onclick=()=>go(st.sec,st.i+1);
+}
+
+
+
+/* ---- Bài đọc có chỗ trống: HS gõ từ trực tiếp vào bài ---- */
+function gapView(v,S,D,items,sk){
+  const gi=items.map((it,k)=>it.fill?k:-1).filter(k=>k>=0);
+  const html=passageHTML(D).replace(/<b>\((\d+)\) _+<\/b>/g,(m,n)=>`<b>(${n})</b> <input class="gin" data-n="${n}" autocomplete="off" autocapitalize="off" spellcheck="false">`);
+  v.innerHTML=banner(S,st.sec,"Điền từ")+`<div class="card">
+    <p class="hintv">Đọc bài và gõ một từ trong khung vào mỗi chỗ trống (1)–(5). Mỗi từ dùng một lần. Điền xong bấm <b>Nộp bài</b>.</p>
+    <div class="bank">${D.box.map(w=>`<span class="tok" style="cursor:default">${w}</span>`).join("")}</div>
+    ${html}
+    <div class="btns" style="margin-top:14px"><button class="btn" id="chk">Nộp bài</button></div>
+    <div class="exp" hidden></div>
+    <div class="nav end" hidden><button class="btn" id="nx">Sang câu hỏi đọc hiểu →</button></div></div>`;
+  const ins=[...v.querySelectorAll(".gin")], ex=$(".exp",v), nav=$(".nav",v), chk=$("#chk",v);
+  const norm=x=>x.toLowerCase().replace(/[^a-z]/g,"");
+  ins.forEach((x,i)=>x.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();(ins[i+1]||chk).focus();}}));
+  chk.onclick=()=>{
+    const empty=ins.filter(x=>!x.value.trim()).length;
+    if(empty){ex.hidden=false;ex.className="exp wrong";ex.innerHTML=`<span class="tag">Còn ${empty} chỗ trống chưa điền.</span>Em điền hết rồi nộp nhé.`;return;}
+    let right=0; const rows=[];
+    ins.forEach(x=>{
+      const n=+x.dataset.n, k=gi.find(k=>items[k].n===n), it=items[k], ok=norm(x.value)===norm(it.fill);
+      if(ok)right++; rec(S.id,k,ok,x.value.trim());
+      x.disabled=true; x.classList.add(ok?"ok":"bad"); if(!ok)x.insertAdjacentHTML("afterend",` <b style="color:var(--ok)">→ ${it.fill}</b>`);
+      rows.push(`<div style="margin-top:6px">${ok?"✔":"✘"} <b>(${n})</b> ${it.exp}</div>`);
+    });
+    st[sk]=1; st.i=Math.max(...gi)+1; save();
+    chk.disabled=true; ex.hidden=false; ex.className="exp "+(right===ins.length?"good":"wrong");
+    ex.innerHTML=`<span class="tag">Em đúng ${right}/${ins.length} chỗ trống.</span>${rows.join("")}`;
+    nav.hidden=false; ex.scrollIntoView({block:"start",behavior:"smooth"});
+  };
+  $("#nx",v).onclick=()=>{render();window.scrollTo({top:0});};
+}
+
+/* ---- điền từ vào chỗ trống (gõ từ) ---- */
+function fillView(v,S,D,items,it){
+  const used=Object.keys(st.ans[S.id]||{}).map(Number).filter(k=>items[k]&&items[k].fill&&st.ans[S.id][k]!==undefined).map(k=>items[k].fill);
+  const box=(D.box||[]).map(w=>`<span class="tok" style="cursor:default;${used.includes(w)?'text-decoration:line-through;opacity:.45':''}">${w}</span>`).join("");
+  v.innerHTML=banner(S,st.sec,`${st.i+1}/${items.length}`)+`<div class="card">
+    <details class="rev" open><summary>📖 Xem lại bài đọc</summary>${passageHTML(D)}</details>
+    ${box?`<p class="hintv" style="margin-bottom:6px">Chọn một từ trong khung để điền (mỗi từ dùng một lần):</p><div class="bank">${box}</div>`:""}
+    <p class="qt">Question ${it.n}. ${it.q}</p>
+    <div style="display:flex;gap:10px;flex-wrap:wrap"><input id="fi" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="Gõ từ vào đây" style="flex:1;min-width:160px;border:2px solid var(--line);border-radius:12px;padding:10px 12px;background:#fffdf7;font-size:17px"><button class="btn" id="chk">Kiểm tra</button></div>
+    <div class="exp" hidden></div>
+    <div class="nav end" hidden><button class="btn" id="nx">${st.i===items.length-1?"Hoàn thành →":"Câu tiếp theo →"}</button></div></div>`;
+  const fi=$("#fi",v),ex=$(".exp",v),nav=$(".nav",v),chk=$("#chk",v);
+  const norm=x=>x.toLowerCase().replace(/[^a-z]/g,"");
+  const check=()=>{
+    if(!nav.hidden)return;
+    if(!fi.value.trim()){ex.hidden=false;ex.className="exp wrong";ex.innerHTML=`<span class="tag">Em chưa điền từ.</span>Gõ một từ trong khung rồi bấm Kiểm tra nhé.`;return;}
+    const ok=norm(fi.value)===norm(it.fill);
+    rec(S.id,st.i,ok,fi.value.trim());
+    fi.disabled=true;chk.disabled=true;
+    fi.style.borderColor=ok?"var(--ok)":"var(--bad)";fi.style.background=ok?"var(--ok-l)":"var(--bad-l)";
+    ex.hidden=false;ex.className="exp "+(ok?"good":"wrong");
+    ex.innerHTML=ok?`<span class="tag">✔ Chính xác!</span>${it.exp}`:`<span class="tag">✘ Chưa đúng.</span>Đáp án: <b>${it.fill}</b>. ${it.exp}`;
+    nav.hidden=false;nav.scrollIntoView({block:"nearest",behavior:"smooth"});
+  };
+  chk.onclick=check;
+  fi.addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();check();}});
+  $("#nx",v).onclick=()=>go(st.sec,st.i+1);
+}
+
+/* ---- nối cụm từ: mỗi lượt 5 cặp ---- */
+function collocView(v,S,D){
+  const P=D.colloc, size=5, rounds=Math.ceil(P.length/size);
+  if(st.i>=rounds) return doneView(v,S,P.length,"cụm");
+  const base=st.i*size, part=P.slice(base,base+size);
+  v.innerHTML=banner(S,st.sec,`Lượt ${st.i+1}/${rounds}`)+`<div class="card"><div class="cgrid"><div class="col" id="cL"></div><div class="col" id="cR"></div></div>
+    <div class="hint" id="hint"></div><div class="cres" id="cres"></div><div class="nav end" hidden><button class="btn" id="nx">${st.i===rounds-1?"Hoàn thành →":"Lượt tiếp theo →"}</button></div></div>`;
+  const L=$("#cL",v),R=$("#cR",v),hint=$("#hint",v);
+  let sel=null,matched=0; const wrong=new Set(), firstWrong={};
+  part.forEach((p,i)=>{const b=document.createElement("button");b.className="cb";b.textContent=p.l;b.dataset.i=i;L.appendChild(b);});
+  shuffle(part.map((p,i)=>i)).forEach(i=>{const b=document.createElement("button");b.className="cb";b.textContent=part[i].r;b.dataset.i=i;R.appendChild(b);});
+  L.querySelectorAll(".cb").forEach(b=>b.onclick=()=>{
+    if(b.classList.contains("done"))return;
+    L.querySelectorAll(".cb").forEach(x=>x.classList.remove("sel")); b.classList.add("sel"); sel=b; hint.textContent="";
+  });
+  R.querySelectorAll(".cb").forEach(b=>b.onclick=()=>{
+    if(b.classList.contains("done"))return;
+    if(!sel){hint.style.color="var(--muted)";hint.textContent="Chọn một từ ở cột trái trước nhé.";return;}
+    const li=+sel.dataset.i;
+    if(li===+b.dataset.i){
+      const p=part[li];
+      sel.classList.remove("sel");sel.classList.add("done");b.classList.add("done");sel=null;matched++;hint.textContent="";
+      rec("colloc",base+li,!wrong.has(li),wrong.has(li)?(p.l+" "+firstWrong[li]):p.p);
+      $("#cres",v).appendChild(h(`<div class="row">✔ <b>${p.p}</b> <span>= ${p.vn}</span></div>`));
+      if(matched===part.length) $(".nav",v).hidden=false;
+    }else{
+      if(!wrong.has(li))firstWrong[li]=b.textContent; wrong.add(li); b.classList.add("shake");setTimeout(()=>b.classList.remove("shake"),400);
+      hint.style.color="var(--bad)";hint.textContent=`Chưa đúng: “${sel.textContent}” không đi với “${b.textContent}”. Thử lại nhé!`;
+    }
+  });
+  $("#nx",v).onclick=()=>go(st.sec,st.i+1);
+}
+
+/* ---- sắp xếp câu: nộp bài, từ đúng vị trí = xanh, sai = đỏ ---- */
+function orderView(v,S,D){
+  const items=D[S.id];
+  if(st.i>=items.length) return doneView(v,S,items.length);
+  const it=items[st.i], toks=S.hard?it.en.split(" "):it.ch, en=toks.join(" ");
+  let order=shuffle(toks.map((t,i)=>({t,i})));
+  if(toks.length>1) while(order.map(o=>o.t).join(" ")===en) order=shuffle(order);
+  let bank=order.slice(),ans=[],marks=null,tries=0,finished=false,firstSub="";
+  v.innerHTML=banner(S,st.sec,`${st.i+1}/${items.length}`)+`<div class="card"><p class="ovn">${it.vn}</p>
+    <p class="tip">💡 Cứ xếp xong rồi bấm “Nộp bài” nhé. Từ <span class="g">màu xanh</span> là đúng vị trí, từ <span class="r">màu đỏ</span> là chưa đúng. Em bấm vào từ đỏ để bỏ ra, xếp lại rồi nộp tiếp.</p>
+    <div class="ans"></div><div class="bank"></div>
+    <div class="btns"><button class="btn" id="chk">Nộp bài</button><button class="btn out" id="rst">Xếp lại từ đầu</button><button class="btn out" id="show" hidden>Xem đáp án</button></div>
+    <div class="exp" hidden></div><div class="nav end" hidden><button class="btn" id="nx">${st.i===items.length-1?"Hoàn thành →":"Câu tiếp theo →"}</button></div></div>`;
+  const A=$(".ans",v),B=$(".bank",v),ex=$(".exp",v),nav=$(".nav",v);
+  function draw(){
+    A.innerHTML="";B.innerHTML="";A.className="ans"+(marks?" mark":"");
+    ans.forEach((o,idx)=>{const b=document.createElement("button");b.className="tok"+(marks?(marks[idx]?" ok":" bad"):"");b.textContent=o.t;
+      b.onclick=()=>{if(finished)return;ans=ans.filter(x=>x!==o);bank.push(o);marks=null;draw();};A.appendChild(b);});
+    bank.forEach(o=>{const b=document.createElement("button");b.className="tok";b.textContent=o.t;
+      b.onclick=()=>{if(finished)return;bank=bank.filter(x=>x!==o);ans.push(o);marks=null;draw();};B.appendChild(b);});
+  }
+  function finish(first){
+    finished=true;rec(S.id,st.i,first,firstSub);
+    nav.hidden=false;$("#chk",v).disabled=true;$("#rst",v).disabled=true;$("#show",v).hidden=true;
+  }
+  $("#chk",v).onclick=()=>{
+    if(finished)return; ex.hidden=false;
+    if(!ans.length){ex.className="exp wrong";ex.innerHTML=`<span class="tag">Em chưa xếp từ nào.</span>Bấm các từ bên dưới để xếp thành câu rồi nộp nhé.`;return;}
+    marks=ans.map((o,idx)=>o.t===toks[idx]);
+    if(!tries)firstSub=ans.map(o=>o.t).join(" ");
+    const okN=marks.filter(Boolean).length, missing=toks.length-ans.length;
+    draw();
+    if(!missing&&okN===toks.length){
+      tries++; finish(tries===1);
+      ex.className="exp good";ex.innerHTML=`<span class="tag">✔ Chính xác!</span><b>${en}</b><br>${it.note}`;
+    }else{
+      tries++;
+      ex.className="exp wrong";
+      ex.innerHTML=`<span class="tag">✘ Chưa đúng hết.</span>Em đúng ${okN}/${toks.length} từ`+(missing>0?`, còn ${missing} từ chưa xếp`:"")+`. Sửa các từ <b style="color:var(--bad)">màu đỏ</b> rồi nộp lại nhé.<br>Gợi ý: ${it.note}`;
+      if(tries>=3) $("#show",v).hidden=false;
+    }
+  };
+  $("#show",v).onclick=()=>{
+    ans=toks.map((t,i)=>({t,i}));bank=[];marks=toks.map(()=>true);draw();finish(false);
+    ex.hidden=false;ex.className="exp wrong";ex.innerHTML=`<span class="tag">Đáp án:</span><b>${en}</b><br>${it.note}`;
+  };
+  $("#rst",v).onclick=()=>{if(finished)return;bank=shuffle(bank.concat(ans));ans=[];marks=null;ex.hidden=true;draw();};
+  $("#nx",v).onclick=()=>go(st.sec,st.i+1);
+  draw();
+}
+
+/* ---- kết quả ---- */
+function finalView(D){
+  const total={vocab:D.vocab.length,ru:D.ru.length,ap:D.ap.length,colloc:D.colloc.length,read:D.read.length,trans:D.trans.length,orderEasy:D.orderEasy.length,orderHard:D.orderHard.length,read2:D.read.length};
+  const lines=SECS.map((S,k)=>{
+    const val=S.type==="vocab"?`${st.known.length}/${total.vocab} từ đã biết`:`${rightOf(S.id)}/${total[S.id]}`;
+    return `<div class="line"><span>Mục ${k+1} · ${S.name}</span><b>${val}</b></div>`;
+  }).join("");
+  const nm=myName?(", "+myName.replace(/</g,"&lt;")):"";
+  const r1=rightOf("read"), r2=rightOf("read2"), tt=D.read.length, sc=x=>String(Math.round(x/tt*100)/10).replace(".",",");
+  const msg=r2>r1?"Em đã tiến bộ sau khi luyện tập! 🎉":(r2===tt?"Lần 2 em đúng hết rồi! 🎉":(r2===r1?"Điểm giữ nguyên, em xem lại các câu sai nhé.":"Lần 2 điểm thấp hơn, em đọc lại bài thật kỹ nhé."));
+  const cmp=`<div style="display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:4px 0 8px">
+    <div style="background:#fbf7ea;border:2px solid var(--line);border-radius:16px;padding:12px;text-align:center"><div style="font-size:14px;color:var(--muted)">Bài đọc · Lần 1 (Mục 5)</div><div style="font-size:34px;font-weight:700">${sc(r1)}</div><div style="font-size:14px">${r1}/${tt} câu đúng</div></div>
+    <div style="background:#fbf7ea;border:2px solid #be123c;border-radius:16px;padding:12px;text-align:center"><div style="font-size:14px;color:var(--muted)">Bài đọc · Lần 2 (Mục 9)</div><div style="font-size:34px;font-weight:700;color:#be123c">${sc(r2)}</div><div style="font-size:14px">${r2}/${tt} câu đúng</div></div></div>
+    <p style="text-align:center;font-weight:700;margin:0 0 12px">${msg}</p>`;
+  const v=h(`<div class="fade"><div class="round final"><div class="done-box"><div class="big">🎓</div><h2>Hoàn thành ${DATA[cur].tab.replace(/^Bài /,"bài ")}!</h2><p>Em đã đi hết 9 mục. Giỏi lắm${nm}!</p></div>${cmp}${lines}
+    <div class="btns" style="margin-top:18px;justify-content:center"><button class="btn out" id="again">↺ Làm lại</button><button class="btn" id="other">Chọn bài khác</button></div></div></div>`);
+  root.appendChild(v);
+  $("#again",v).onclick=()=>{st=newState();save();if(typeof batDauLaiMrThinh==="function")batDauLaiMrThinh();render();window.scrollTo({top:0});};
+  $("#other",v).onclick=()=>{cur=null;st=null;luu();render();window.scrollTo({top:0});};
+}
+
+
+/* ================== CHUẨN BÀI MR THINH: gửi kết quả & ghi nhớ ================== */
+const stripTag=x=>String(x||"").replace(/<[^>]+>/g,"").replace(/\s+/g," ").trim();
+function buildCau(D,S0){
+  const out=[]; let n=0;
+  SECS.forEach(S=>{
+    if(S.type==="vocab")return;
+    const A=(S0.ans||{})[S.id]||{}, R=((S0.resp||{})[S.id])||{};
+    if(S.type==="mcq"){
+      const items=S.id==="read2"?D.read:D[S.id];
+      items.forEach((it,i)=>{
+        const done=A[i]!==undefined, r=R[i];
+        if(it.fill){
+          out.push({ma:"c"+(++n),de:"["+S.name+"] "+stripTag(it.q),dang:"dien_tu",lua_chon:(D.box||[]).slice(),
+            dap_an_dung:it.fill,em_tra_loi:typeof r==="string"?r:"",dung:A[i]===1,kien_thuc:"Đọc hiểu: điền từ"});
+          return;
+        }
+        const right=it.opts[it.ans], ord=(r&&Array.isArray(r.o))?r.o:it.opts;
+        const tf=it.opts.length===2;
+        out.push({ma:"c"+(++n),de:"["+S.name+"] "+stripTag(it.q),dang:tf?"dung_sai":"trac_nghiem",
+          lua_chon:ord.map((t,k)=>"ABCD"[k]+". "+stripTag(t)),
+          dap_an_dung:"ABCD"[Math.max(0,ord.indexOf(right))],
+          em_tra_loi:done&&r&&r.a?r.a:"",dung:A[i]===1,
+          kien_thuc:S.id==="read"||S.id==="read2"?"Đọc hiểu":(S.id==="trans"?"Dịch câu":S.name)});
+      });
+    }else if(S.type==="colloc"){
+      D.colloc.forEach((p,i)=>out.push({ma:"c"+(++n),de:"["+S.name+"] "+p.l+" + ?",dang:"noi",lua_chon:[],
+        dap_an_dung:p.p,em_tra_loi:typeof R[i]==="string"?R[i]:"",dung:A[i]===1,kien_thuc:"Cụm từ: "+p.p}));
+    }else if(S.type==="order"){
+      D[S.id].forEach((it,i)=>{const toks=S.hard?it.en.split(" "):it.ch;
+        out.push({ma:"c"+(++n),de:"["+S.name+"] "+it.vn,dang:"sap_xep",lua_chon:toks.slice(),
+          dap_an_dung:toks.join(" "),em_tra_loi:typeof R[i]==="string"?R[i]:"",dung:A[i]===1,kien_thuc:stripTag(it.note)});});
+    }
+  });
+  return out;
+}
+function guiKetQuaBai(){
+  if(typeof guiKetQua!=="function"||!cur)return;
+  const cau=buildCau(DATA[cur],st);
+  guiKetQua({ten_bai:"GS7 Unit 4 Reading · "+DATA[cur].tab,diem:cau.filter(c=>c.dung).length,diem_toi_da:cau.length,cau});
+}
+window.MRTHINH_BAI={
+  loai:"luyen_tap",
+  layTienDo:function(){
+    const hasLesson=Object.keys(DATA).some(k=>MEM[KEY+k]!=null);
+    if(!hasLesson&&!cur)return null;
+    return {v:2,cur:cur,mem:Object.assign({},MEM)};
+  },
+  napTienDo:function(d){
+    if(!d||typeof d!=="object")return;
+    const m=d.mem&&typeof d.mem==="object"?d.mem:{};
+    Object.keys(m).forEach(k=>{if(k.indexOf(KEY)===0&&typeof m[k]==="string")MEM[k]=m[k];});
+    if(MEM[KEY+"name"])myName=MEM[KEY+"name"];
+    cur=(d.cur&&DATA[d.cur])?d.cur:null;
+    st=cur?(loadState(cur)||newState()):null;
+    if(st){st.sec=Math.max(0,Math.min(st.sec,SECS.length));if(typeof st.i!=="number"||st.i<0)st.i=0;}
+    render();window.scrollTo({top:0});
+  },
+  khiTamDung:function(){}
+};
+
+render();
+</script>
+<!-- ===== CHUẨN BÀI MR THINH v2: dán nguyên đoạn này ngay trước </body>, không sửa ===== -->
+<script>
+(function () {
+  var batDau = Date.now(), daNop = false, roiTab = 0, henLuu = null;
+  var trongWeb = window.parent && window.parent !== window;
+  var bai = {}, kieu = 'luyen_tap', coTienDo = false;
+  function docCauHinh() {
+    bai = window.MRTHINH_BAI || {};
+    kieu = bai.loai === 'kiem_tra' ? 'kiem_tra' : 'luyen_tap';
+    coTienDo = typeof bai.layTienDo === 'function' && typeof bai.napTienDo === 'function';
+  }
+  function gui(goi) { if (trongWeb) { try { window.parent.postMessage(goi, '*'); } catch (e) {} } }
+  // Báo cho web: bài theo chuẩn, loại bài, có ghi nhớ chỗ đang làm hay không (đợi bài chạy xong phần khai báo).
+  function baoSanSang() { docCauHinh(); gui({ loai: 'mrthinh-san-sang', phien_ban: 2, kieu: kieu, co_tien_do: coTienDo }); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', baoSanSang); else setTimeout(baoSanSang, 0);
+  function luuNgay(lyDo) {
+    if (!coTienDo || daNop) return;
+    try {
+      var d = bai.layTienDo(); if (d == null) return;
+      gui({ loai: 'mrthinh-tien-do', ly_do: lyDo, kieu: kieu, bat_dau: batDau, da_lam_giay: Math.round((Date.now() - batDau) / 1000), roi_tab: roiTab, du_lieu: JSON.stringify(d) });
+    } catch (e) {}
+  }
+  // Bài gọi hàm này sau mỗi lần học sinh trả lời (web tự lưu chỗ đang làm).
+  window.luuTienDoMrThinh = function () { clearTimeout(henLuu); henLuu = setTimeout(function () { luuNgay('tu_dong'); }, 600); };
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState !== 'hidden') return;
+    if (kieu === 'kiem_tra' && !daNop) roiTab++;
+    luuNgay('roi_trang');
+  });
+  window.addEventListener('pagehide', function () { luuNgay('roi_trang'); });
+  window.addEventListener('message', function (e) {
+    if (!trongWeb || e.source !== window.parent) return;
+    var m = e.data || {};
+    if (m.loai === 'mrthinh-nap-tien-do' && coTienDo) {
+      try {
+        var d = JSON.parse(m.du_lieu);
+        batDau = kieu === 'kiem_tra' && m.bat_dau ? Number(m.bat_dau) : Date.now() - (Number(m.da_lam_giay) || 0) * 1000;
+        roiTab = Number(m.roi_tab) || 0;
+        bai.napTienDo(d);
+        gui({ loai: 'mrthinh-da-nap' });
+      } catch (err) { gui({ loai: 'mrthinh-tien-do-loi', loi: String(err && err.message || err) }); }
+    }
+    if (m.loai === 'mrthinh-tam-dung' && kieu === 'luyen_tap') {
+      try { if (typeof bai.khiTamDung === 'function') bai.khiTamDung(); } catch (err) {}
+      luuNgay('tam_dung');
+      gui({ loai: 'mrthinh-da-tam-dung' });
+    }
+  });
+  // Bài gọi hàm này MỖI LẦN học sinh nộp bài (làm lại thì gọi lại).
+  window.guiKetQua = function (kq) {
+    kq = kq || {};
+    var cau = Array.isArray(kq.cau) ? kq.cau : [];
+    var dung = 0;
+    for (var i = 0; i < cau.length; i++) { if (cau[i] && cau[i].dung === true) dung++; }
+    var goi = {
+      loai: 'mrthinh-ket-qua',
+      phien_ban: 2,
+      kieu: kieu,
+      ten_bai: kq.ten_bai || document.title || '',
+      diem: typeof kq.diem === 'number' ? kq.diem : dung,
+      diem_toi_da: typeof kq.diem_toi_da === 'number' ? kq.diem_toi_da : cau.length,
+      thoi_gian_giay: typeof kq.thoi_gian_giay === 'number' ? kq.thoi_gian_giay : Math.round((Date.now() - batDau) / 1000),
+      roi_tab: roiTab,
+      cau: cau
+    };
+    daNop = true; clearTimeout(henLuu);
+    window.__ketQuaMrThinh = goi;
+    gui(goi);
+    return goi;
+  };
+  // Làm lại: bài gọi hàm này khi học sinh bấm Làm lại.
+  window.batDauLaiMrThinh = function () { batDau = Date.now(); daNop = false; roiTab = 0; };
+})();
+</script>
+<!-- ===== HẾT CHUẨN BÀI MR THINH v2 ===== -->
+</body>
+</html>
