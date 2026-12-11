@@ -1,0 +1,891 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Listening: Angela &amp; Liam — Films | Englishwithmrthinh</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+--bg:#f5f6fa;--card:#fff;--ink:#1a1d2b;--mut:#6b7186;--line:#e4e7ef;
+--acc:#4f46e5;--acc2:#eef0ff;--ok:#15803d;--okbg:#dcfce7;--no:#b91c1c;--nobg:#fee2e2;
+--key:#fde68a;--par:#bbf7d0;--trap:#fecaca;--warn:#92400e;--warnbg:#fef3c7;
+}
+body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;
+background:var(--bg);color:var(--ink);line-height:1.6;padding:16px;font-size:16px}
+.wrap{max-width:860px;margin:0 auto}
+header{background:linear-gradient(135deg,#4f46e5,#7c3aed);color:#fff;border-radius:16px;padding:22px 24px;margin-bottom:16px}
+header .brand{font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.85;font-weight:700}
+header h1{font-size:23px;margin:6px 0 4px;line-height:1.3}
+header p{font-size:14px;opacity:.9}
+.steps{display:flex;gap:6px;margin-bottom:18px;flex-wrap:wrap}
+.step{flex:1;min-width:150px;background:var(--card);border:1px solid var(--line);border-radius:10px;
+padding:9px 12px;font-size:13px;font-weight:600;color:var(--mut);display:flex;gap:8px;align-items:center}
+.step.on{border-color:var(--acc);color:var(--acc);background:var(--acc2)}
+.step.done{border-color:#86efac;color:var(--ok);background:var(--okbg)}
+.step .n{width:21px;height:21px;border-radius:50%;background:var(--line);color:#fff;display:flex;
+align-items:center;justify-content:center;font-size:12px;flex:0 0 auto}
+.step.on .n{background:var(--acc)}.step.done .n{background:var(--ok)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:22px;margin-bottom:16px}
+.card h2{font-size:19px;margin-bottom:4px}
+.card .sub{font-size:14px;color:var(--mut);margin-bottom:16px}
+.rubric{background:#f8f9fc;border-left:4px solid var(--acc);padding:12px 14px;border-radius:0 10px 10px 0;
+font-size:15px;margin-bottom:18px}
+.rubric .hd{display:block;font-weight:700;margin-bottom:3px}
+.player{background:#101223;color:#fff;border-radius:14px;padding:14px 16px;display:flex;align-items:center;
+gap:12px;margin-bottom:18px;flex-wrap:wrap}
+.pbtn{background:#fff;color:#101223;border:0;width:44px;height:44px;border-radius:50%;font-size:17px;
+cursor:pointer;flex:0 0 auto;display:flex;align-items:center;justify-content:center}
+.pbtn:active{transform:scale(.94)}
+.bar{flex:1;min-width:140px;height:7px;background:#32364d;border-radius:4px;cursor:pointer;position:relative}
+.bar>i{display:block;height:100%;width:0;background:#8b8ff5;border-radius:4px}
+.time{font-size:13px;font-variant-numeric:tabular-nums;opacity:.8;flex:0 0 auto}
+.hint{font-size:12.5px;color:var(--mut);margin-top:-8px;margin-bottom:16px}
+table.match{width:100%;border-collapse:collapse}
+table.match td{padding:7px 4px;vertical-align:middle}
+.film{font-weight:600;font-size:15.5px}
+.film .num{display:inline-flex;width:24px;height:24px;border-radius:7px;background:var(--acc2);color:var(--acc);
+align-items:center;justify-content:center;font-size:13px;margin-right:9px}
+select.pick{font:inherit;font-weight:700;padding:8px 10px;border:2px solid var(--line);border-radius:9px;
+background:#fff;min-width:170px;cursor:pointer;color:var(--ink)}
+select.pick:focus{outline:0;border-color:var(--acc)}
+select.pick.filled{border-color:var(--acc);background:var(--acc2)}
+select.pick.ok{border-color:var(--ok);background:var(--okbg);color:var(--ok)}
+select.pick.no{border-color:var(--no);background:var(--nobg);color:var(--no)}
+.opts{background:#f8f9fc;border:1px dashed var(--line);border-radius:12px;padding:14px 16px;margin-bottom:18px}
+.opts h4{font-size:13px;color:var(--mut);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px}
+.opts ul{list-style:none;display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:6px 14px}
+.opts li{font-size:15px}
+.opts li b{color:var(--acc);margin-right:6px}
+.opts li.used{opacity:.38;text-decoration:line-through}
+.btn{font:inherit;font-weight:700;border:0;border-radius:11px;padding:12px 22px;cursor:pointer;
+background:var(--acc);color:#fff;font-size:15px}
+.btn:disabled{background:#c9ccd9;cursor:not-allowed}
+.btn.ghost{background:#fff;color:var(--acc);border:2px solid var(--acc)}
+.btn.sm{padding:7px 13px;font-size:13.5px;border-radius:9px}
+.btn.gray{background:#eceef5;color:var(--mut)}
+.mini{background:#101223;color:#fff;border:0;border-radius:7px;padding:5px 11px;font-size:12.5px;
+cursor:pointer;font-weight:600;white-space:nowrap}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-top:8px}
+.hidden{display:none!important}
+.slim #matchTbl,.slim .opts,.slim .rubric,.slim #rowSub,.slim .sub{display:none}
+.slim h2{margin-bottom:12px}
+.res{border-radius:13px;border:1px solid var(--line);padding:14px 16px;margin-bottom:11px}
+.res.ok{border-color:#86efac;background:#f4fdf7}
+.res.no{border-color:#fca5a5;background:#fff6f6}
+.res .top{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:7px}
+.res .top .ttl{font-weight:700;font-size:15.5px;flex:1;min-width:160px}
+.tag{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px}
+.tag.ok{background:var(--okbg);color:var(--ok)}.tag.no{background:var(--nobg);color:var(--no)}
+.why{font-size:14.5px;color:#3a3f54}
+.why em{font-style:normal;background:var(--key);padding:1px 4px;border-radius:4px;font-weight:600}
+.scorebar{display:flex;gap:10px;align-items:baseline;margin-bottom:14px}
+.scorebar .big{font-size:33px;font-weight:800;color:var(--acc)}
+.tr{background:#fbfbfd;border:1px solid var(--line);border-radius:13px;padding:16px 18px;font-size:15.5px}
+.tr .ln{display:flex;gap:10px;margin-bottom:9px;align-items:flex-start}
+.tr .sp{font-weight:700;font-size:12.5px;padding:2px 8px;border-radius:6px;flex:0 0 auto;margin-top:3px}
+.tr .sp.A{background:#ede9fe;color:#6d28d9}.tr .sp.L{background:#e0f2fe;color:#0369a1}
+.tr .sp.N{background:#f1f5f9;color:#64748b}
+.tr .tx{flex:1}
+.k{background:var(--key);padding:1px 3px;border-radius:4px;font-weight:600}
+.p{background:var(--par);padding:1px 3px;border-radius:4px}
+.t{background:var(--trap);padding:1px 3px;border-radius:4px;text-decoration:underline dotted}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;color:var(--mut);margin-bottom:12px}
+.legend span{display:flex;gap:5px;align-items:center}
+.legend i{width:15px;height:15px;border-radius:4px;display:inline-block}
+.lv{border:1px solid var(--line);border-radius:14px;margin-bottom:14px;overflow:hidden}
+.lv>.hd{padding:14px 17px;background:#f8f9fc;display:flex;gap:11px;align-items:center;flex-wrap:wrap}
+.lv>.hd .nm{font-weight:700;font-size:16px;flex:1;min-width:150px}
+.lv>.hd .ct{font-size:13px;color:var(--mut);font-variant-numeric:tabular-nums}
+.lv.lock>.bd{display:none}
+.lv.lock>.hd{opacity:.55}
+.lv>.bd{padding:16px 17px}
+.q{border-top:1px solid var(--line);padding:15px 0}
+.q:first-child{border-top:0;padding-top:0}
+.q .qh{display:flex;gap:9px;align-items:center;margin-bottom:9px;flex-wrap:wrap}
+.q .qn{font-size:12.5px;font-weight:700;color:var(--mut)}
+.sent{font-size:16.5px;line-height:2.1}
+.sent input{font:inherit;font-size:15.5px;font-weight:600;border:0;border-bottom:2px solid var(--acc);
+background:var(--acc2);padding:3px 8px;border-radius:6px 6px 0 0;width:118px;text-align:center}
+.sent input.wide{width:260px}
+.sent input:focus{outline:0;background:#e0e3ff}
+.sent input.ok{border-color:var(--ok);background:var(--okbg);color:var(--ok)}
+.sent input.no{border-color:var(--no);background:var(--nobg);color:var(--no)}
+.full{width:100%;font:inherit;font-size:15.5px;border:2px solid var(--line);border-radius:10px;padding:11px 13px;
+resize:vertical;min-height:62px;line-height:1.6}
+.full:focus{outline:0;border-color:var(--acc)}
+.full.ok{border-color:var(--ok);background:#f4fdf7}.full.no{border-color:var(--no);background:#fff6f6}
+.fb{font-size:14px;margin-top:9px;padding:9px 12px;border-radius:9px}
+.fb.ok{background:var(--okbg);color:var(--ok)}
+.fb.no{background:var(--nobg);color:var(--no)}
+.fb.sol{background:#f1f5f9;color:#334155}
+.fb .sol-tx{font-weight:700;color:var(--ink)}
+.diff .g{color:var(--ok);font-weight:600}
+.diff .b{color:var(--no);text-decoration:line-through}
+.diff .m{background:var(--key);border-radius:3px;padding:0 3px}
+.note{background:var(--warnbg);border:1px solid #fcd34d;color:var(--warn);border-radius:11px;
+padding:11px 14px;font-size:14px;margin-bottom:14px}
+.done-box{text-align:center;padding:10px 0}
+.done-box .pct{font-size:50px;font-weight:800;color:var(--acc);line-height:1.1}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:18px 0}
+.grid3 div{background:#f8f9fc;border:1px solid var(--line);border-radius:11px;padding:12px;text-align:center}
+.grid3 b{display:block;font-size:22px;color:var(--acc)}
+.grid3 span{font-size:12.5px;color:var(--mut)}
+.gatef{display:grid;grid-template-columns:2fr 1fr;gap:12px;margin-bottom:16px}
+.gatef label{display:block;font-size:13px;font-weight:700;color:var(--mut)}
+.gatef input{width:100%;font:inherit;font-size:16px;margin-top:5px;padding:11px 13px;
+border:2px solid var(--line);border-radius:10px}
+.gatef input:focus{outline:0;border-color:var(--acc)}
+#gvPanel{border:2px solid #f59e0b;background:#fffdf5}
+#gvPanel h2{color:#b45309}
+.gvbox{border:2px dashed #f59e0b;background:#fffdf5;border-radius:12px;padding:13px 15px;margin:16px 0;
+display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.gvbox b{color:#b45309}
+.idcard{background:#f8f9fc;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:16px}
+.idcard table{width:100%;border-collapse:collapse;font-size:15px}
+.idcard td{padding:5px 0}
+.idcard td:first-child{color:var(--mut);width:42%}
+.idcard td:last-child{font-weight:700;text-align:right}
+.verdict{font-size:15px;font-weight:800;padding:4px 12px;border-radius:999px}
+.verdict.dat{background:var(--okbg);color:var(--ok)}
+.verdict.chua{background:var(--nobg);color:var(--no)}
+.keytbl{width:100%;border-collapse:collapse;font-size:14.5px;margin-bottom:14px}
+.keytbl td,.keytbl th{border:1px solid var(--line);padding:6px 9px;text-align:left}
+.keytbl th{background:#f1f5f9;font-size:12.5px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut)}
+footer{text-align:center;font-size:12.5px;color:var(--mut);padding:18px 0 6px}
+@media(max-width:600px){
+.gatef{grid-template-columns:1fr}
+body{padding:10px;font-size:15px}.card{padding:17px}header{padding:18px}
+header h1{font-size:19px}.sent{font-size:15.5px}.sent input{width:100px}.sent input.wide{width:170px}
+table.match td{display:block;padding:3px 0}select.pick{width:100%}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div class="brand">Englishwithmrthinh · Listening Practice</div>
+  <h1>Angela &amp; Liam — Talking about films</h1>
+  <p>Nghe hiểu → Chữa bài → Dictation 3 mức. Làm lần lượt từng phần, không bỏ qua.</p>
+</header>
+
+<section class="card" id="gate">
+  <h2>Nhập tên trước khi làm bài</h2>
+  <p class="sub">Tên sẽ hiện trên bảng điểm cuối bài và được gửi về cho thầy cùng kết quả.</p>
+  <div class="gatef">
+    <label>Họ và tên <span style="color:var(--no)">*</span>
+      <input id="gName" placeholder="VD: Nguyễn Minh An" autocomplete="off"></label>
+    <label>Lớp
+      <input id="gCls" placeholder="VD: 9A" autocomplete="off"></label>
+  </div>
+  <div class="row">
+    <button class="btn" id="gGo">Bắt đầu làm bài</button>
+    <span class="hint" id="gErr" style="margin:0;color:var(--no);font-weight:600"></span>
+  </div>
+</section>
+
+<div class="steps hidden" id="steps">
+  <div class="step on" id="st1"><span class="n">1</span>Nghe &amp; nối</div>
+  <div class="step" id="st2"><span class="n">2</span>Chữa bài</div>
+  <div class="step" id="st3"><span class="n">3</span>Dictation</div>
+  <div class="step" id="st4"><span class="n">4</span>Tổng kết</div>
+</div>
+
+<!-- ================= STAGE 1 ================= -->
+<section class="card hidden" id="gvPanel">
+  <h2>🔑 Chế độ giáo viên</h2>
+  <p class="sub">Mọi mức đã mở khoá — nhảy tới phần nào cũng được, không phải làm tuần tự. Học sinh nhập tên thật sẽ không thấy phần này.</p>
+  <div class="row">
+    <b style="font-size:13.5px;color:#b45309">Nhảy tới:</b>
+    <button class="btn sm ghost" data-go="1">Phần 1 · Nghe &amp; nối</button>
+    <button class="btn sm ghost" data-go="2">Phần 2 · Chữa bài</button>
+    <button class="btn sm ghost" data-go="3">Phần 3 · Dictation</button>
+    <button class="btn sm ghost" data-go="4">Phần 4 · Tổng kết</button>
+  </div>
+  <div class="row">
+    <button class="btn sm" id="gvScript">Hiện đáp án + transcript</button>
+    <button class="btn sm gray" id="gvOff">Thoát chế độ GV</button>
+  </div>
+  <div class="hidden" id="gvTr" style="margin-top:16px"></div>
+</section>
+
+<section class="card hidden" id="s1">
+  <h2>Phần 1 — Listen and match</h2>
+  <p class="sub">Nghe và chọn ý đúng cho từng bộ phim. Audio được phát <b>2 lần liên tiếp</b> trong file.</p>
+
+  <div class="rubric">
+    <span class="hd">You will hear Angela talking to her friend Liam about some films she's watched.</span>
+    What does <b>she</b> say about each film? Có <b>8 lựa chọn</b> cho <b>6 câu hỏi</b> — 2 lựa chọn là thừa.
+  </div>
+
+  <div class="player">
+    <button class="pbtn" id="pBtn">▶</button>
+    <div class="bar" id="pBar"><i id="pFill"></i></div>
+    <div class="time" id="pTime">0:00 / 0:00</div>
+    <button class="mini" id="pRst">⟲ Từ đầu</button>
+  </div>
+  <p class="hint">Lần 1 bắt đầu ở 0:06, lần 2 bắt đầu ở 1:37.</p>
+
+  <div class="opts">
+    <h4>Lựa chọn</h4>
+    <ul id="optList"></ul>
+  </div>
+
+  <table class="match" id="matchTbl"></table>
+
+  <div class="row" id="rowSub">
+    <button class="btn" id="sub1" disabled>Nộp bài &amp; xem đáp án</button>
+    <span class="hint" id="cnt1" style="margin:0">Đã chọn 0/6</span>
+  </div>
+</section>
+
+<!-- ================= STAGE 2 ================= -->
+<section class="card hidden" id="s2">
+  <h2>Phần 2 — Chữa bài &amp; giải thích</h2>
+  <p class="sub">Xem mình sai ở đâu, vì sao, và nghe lại đúng đoạn chứa đáp án.</p>
+
+  <div class="scorebar"><span class="big" id="sc1">0/6</span><span class="hint" style="margin:0" id="sc1n"></span></div>
+
+  <div id="resBox"></div>
+
+  <h2 style="margin-top:24px;font-size:17px">Transcript</h2>
+  <p class="sub">Đọc kỹ phần tô màu — đó là kỹ thuật nghe cần nhớ.</p>
+  <div class="legend">
+    <span><i style="background:var(--key)"></i>Chỗ chứa đáp án</span>
+    <span><i style="background:var(--par)"></i>Paraphrase / báo hiệu</span>
+    <span><i style="background:var(--trap)"></i>Bẫy — từ nghe quen nhưng sai</span>
+  </div>
+  <div class="tr" id="trBox"></div>
+
+  <div class="note" style="margin-top:18px">⚠️ Sang Phần 3, transcript sẽ <b>bị ẩn</b> để không lộ đáp án dictation. Đọc kỹ trước khi bấm tiếp nhé.</div>
+  <button class="btn" id="go3">Tôi đã đọc xong → Sang Dictation</button>
+</section>
+
+<!-- ================= STAGE 3 ================= -->
+<section class="card hidden" id="s3">
+  <h2>Phần 3 — Dictation</h2>
+  <p class="sub">Nghe từng câu và viết lại. Mỗi câu nghe lại thoải mái. Làm xong Mức 1 mới mở Mức 2.</p>
+  <div class="note">Mỗi câu chỉ xuất hiện ở <b>một mức duy nhất</b> — không có câu nào lặp lại giữa các mức.</div>
+  <div id="lvBox"></div>
+  <button class="btn hidden" id="go4">Xem tổng kết</button>
+</section>
+
+<!-- ================= STAGE 4 ================= -->
+<section class="card hidden" id="s4">
+  <h2>Phần 4 — Tổng kết</h2>
+  <div class="idcard" id="idCard"></div>
+  <div class="done-box"><div class="pct" id="finPct">0%</div><p class="sub" id="finMsg"></p></div>
+  <div class="grid3" id="finGrid"></div>
+  <div class="gvbox hidden" id="gvMark">
+    <b>Đánh giá của giáo viên:</b>
+    <button class="btn sm" data-pass="dat">✓ Đạt</button>
+    <button class="btn sm gray" data-pass="chua">✗ Chưa đạt</button>
+    <span id="passNow"></span>
+  </div>
+  <h2 style="font-size:17px;margin-top:10px">Transcript đầy đủ</h2>
+  <p class="sub">Giờ đã làm xong, đọc lại thoải mái.</p>
+  <div class="tr" id="trBox2"></div>
+  <div class="row" style="margin-top:18px">
+    <button class="btn ghost" id="again">Làm lại từ đầu</button>
+  </div>
+</section>
+
+<footer>Englishwithmrthinh · Listening + Dictation</footer>
+</div>
+
+<audio id="aud" preload="auto" src="tep/1-w8r7dx.mp3"></audio>
+
+<script>
+/* ---------- data (đóng gói base64 để không lộ ngay trong source) ---------- */
+const TIMES = [{"start": 6.0, "end": 12.63}, {"start": 12.63, "end": 16.03}, {"start": 16.03, "end": 20.37}, {"start": 20.37, "end": 23.12}, {"start": 23.12, "end": 24.99}, {"start": 24.99, "end": 26.67}, {"start": 26.67, "end": 28.91}, {"start": 28.91, "end": 30.54}, {"start": 30.54, "end": 32.13}, {"start": 32.13, "end": 38.95}, {"start": 38.95, "end": 39.86}, {"start": 39.86, "end": 42.38}, {"start": 42.38, "end": 42.38}, {"start": 42.38, "end": 46.66}, {"start": 46.66, "end": 48.45}, {"start": 48.45, "end": 49.1}, {"start": 49.94, "end": 52.82}, {"start": 52.82, "end": 57.54}, {"start": 57.54, "end": 60.5}, {"start": 60.5, "end": 63.12}, {"start": 63.12, "end": 65.15}, {"start": 65.15, "end": 68.26}, {"start": 68.26, "end": 70.83}, {"start": 70.83, "end": 73.33}, {"start": 73.33, "end": 74.86}, {"start": 74.86, "end": 77.32}, {"start": 77.32, "end": 80.28}, {"start": 80.28, "end": 85.44}, {"start": 85.44, "end": 85.44}, {"start": 85.44, "end": 87.39}];
+const PACK  = "eyJmaWxtcyI6IFt7Im5hbWUiOiAiTG9zdCBhbmQgRm91bmQiLCAiYW5zIjogIkQiLCAiYSI6IDIzLjEyLCAiYiI6IDI4LjkxLCAicXVvdGUiOiAiSXQgaGFzIHNvbWUgZ3JlYXQgc29uZ3MgdG9vLiIsICJ3aHkiOiAiPGI+c29uZ3Mg4oaSIG11c2ljLjwvYj4gQW5nZWxhIGPDsyBuw7NpIOKAnEl0J3MgYW1hemluZ+KAnSBuaMawbmcgPGk+YW1hemluZzwvaT4ga2jDtG5nIG7hurFtIHRyb25nIDggbOG7sWEgY2jhu41uIOKAlCB0aMO0bmcgdGluIMSRxrDhu6NjIGNo4bqlbSBsw6AgPGk+Z3JlYXQgc29uZ3M8L2k+LiJ9LCB7Im5hbWUiOiAiSGFwcHkgUGxhY2UiLCAiYW5zIjogIkMiLCAiYSI6IDMyLjEzLCAiYiI6IDM4Ljk1LCAicXVvdGUiOiAidGhlIGFjdG9ycyBhcmUgZ3JlYXQsIGVzcGVjaWFsbHkgdGhlIHlvdW5nIGdpcmwiLCAid2h5IjogIjxiPmFjdG9ycyBhcmUgZ3JlYXQg4oaSIGdvb2QgYWN0aW5nLjwvYj4gQuG6q3k6IOKAnHRoZSBmaWxtIGlzbid0IGFueXRoaW5nIHNwZWNpYWzigJ0gZOG7hSBrw6lvIGVtIHNhbmcgRyAoYm9yaW5nKS4gTmjGsG5nIDxpPmtow7RuZyBjw7MgZ8OsIMSR4bq3YyBiaeG7h3Q8L2k+IOKJoCA8aT5jaMOhbjwvaT4sIHbDoCDDvSBBbmdlbGEgbmjhuqVuIG3huqFuaCBsw6AgZGnhu4VuIHh14bqldC4ifSwgeyJuYW1lIjogIktpZHMgUm9jayIsICJhbnMiOiAiRSIsICJhIjogNDIuMzgsICJiIjogNDguNDUsICJxdW90ZSI6ICJleGNlcHQgZm9yIHRoZSBsYXN0IHBhcnQuIEl0IHdhcyByZWFsbHkgc3RyYW5nZS4iLCAid2h5IjogIjxiPnRoZSBsYXN0IHBhcnQgPSBlbmRpbmc7IHN0cmFuZ2UgPSB1bnVzdWFsLjwvYj4gPGk+ZXhjZXB0IGZvcjwvaT4gbMOgIHThu6sgYsOhbyBoaeG7h3Ug4oCUIHRow7RuZyB0aW4gxJHGsOG7o2MgaOG7j2kgbHXDtG4gbuG6sW0gbmdheSBzYXUgbsOzLiJ9LCB7Im5hbWUiOiAiRGFuZ2Vyb3VzIFBlb3BsZSIsICJhbnMiOiAiQiIsICJhIjogNTIuODIsICJiIjogNTcuNTQsICJxdW90ZSI6ICJJIHRoaW5rIGFkdmVudHVyZSBmaWxtcyBhcmUgaG9ycmlibGUiLCAid2h5IjogIjxiPmhvcnJpYmxlID0gdGVycmlibGUuPC9iPiBC4bqreTogbmdheSBzYXUgxJHDsyBMaWFtIG7Ds2kg4oCceW91J3JlIHNjYXJlZOKAnSDihpIgcuG6pXQgZOG7hSBjaOG7jW4gRiAoc2NhcnkpLiBOaMawbmcgPGk+c2NhcmVkPC9pPiBuw7NpIHbhu4EgPGI+QW5nZWxhPC9iPiwga2jDtG5nIHBo4bqjaSB24buBIGLhu5kgcGhpbS4ifSwgeyJuYW1lIjogIlN1bm55IFN1bW1lciIsICJhbnMiOiAiSCIsICJhIjogNjUuMTUsICJiIjogNzAuODMsICJxdW90ZSI6ICJpdCB3aWxsIGhhdmUgeW91IGxhdWdoaW5nIGFsbCBkYXkuIFRoZSBzdGFyIGlzIHNvIGZ1bm55LiIsICJ3aHkiOiAiPGI+bGF1Z2hpbmcgYWxsIGRheSArIHNvIGZ1bm55IOKGkiBILjwvYj4gQ8OidSBkdXkgbmjhuqV0IGPDsyBoYWkgdMOtbiBoaeG7h3UgY8O5bmcgY2hp4buBdSwgbsOqbiBk4buFIMSDbiDEkWnhu4NtIG5o4bqldC4ifSwgeyJuYW1lIjogIlRoZSBQb3AgU3RhciIsICJhbnMiOiAiQSIsICJhIjogNzcuMzIsICJiIjogODUuNDQsICJxdW90ZSI6ICJJdCdzIGEgY2xldmVyIGZpbG0gd2l0aCBsb3RzIG9mIGV4Y2l0aW5nIGZhY3RzIGFib3V0IHRoZSBzaW5nZXIncyBsaWZlLiIsICJ3aHkiOiAiPGI+YSBjbGV2ZXIgZmlsbSArIGV4Y2l0aW5nIGZhY3RzIGFib3V0IHRoZSBzaW5nZXIncyBsaWZlIOKGkiBt4buZdCBjw6J1IGNodXnhu4duIHRow7ogduG7iy48L2I+IELhuqt5IGvDqXA6IDxpPmJvcmluZzwvaT4gY8OzIHh14bqldCBoaeG7h24gbmjGsG5nIHRyb25nIGPDonUgcGjhu6cgxJHhu4tuaCBj4bunYSBMaWFtLCBjw7JuIDxpPnRlZW4gY29tZWR5PC9pPiBsw6AgbOG7nWkgTGlhbSBjaMOqLCBraMO0bmcgcGjhuqNpIG5o4bqtbiB4w6l0IGPhu6dhIEFuZ2VsYS4ifV0sICJvcHRpb25zIjogW3siayI6ICJBIiwgInQiOiAiaW50ZXJlc3Rpbmcgc3RvcnkifSwgeyJrIjogIkIiLCAidCI6ICJ0ZXJyaWJsZSJ9LCB7ImsiOiAiQyIsICJ0IjogImdvb2QgYWN0aW5nIn0sIHsiayI6ICJEIiwgInQiOiAiZ29vZCBtdXNpYyJ9LCB7ImsiOiAiRSIsICJ0IjogInVudXN1YWwgZW5kaW5nIn0sIHsiayI6ICJGIiwgInQiOiAic2NhcnkifSwgeyJrIjogIkciLCAidCI6ICJib3JpbmcifSwgeyJrIjogIkgiLCAidCI6ICJmdW5ueSJ9XSwgImV4dHJhIjogIjxiPkYgKHNjYXJ5KTwvYj4gdsOgIDxiPkcgKGJvcmluZyk8L2I+IGzDoCAyIHBoxrDGoW5nIMOhbiB0aOG7q2EuIEPhuqMgaGFpIMSR4buBdSBjw7MgbeG6t3QgdHJvbmcgYsOgaSBkxrDhu5tpIGThuqFuZyBi4bqreSB04burIHbhu7FuZzogPGVtPnNjYXJlZDwvZW0+IChz4bujIOKAlCBuw7NpIHbhu4EgQW5nZWxhLCBraMO0bmcgcGjhuqNpIHBoaW0pIHbDoCA8ZW0+Ym9yaW5nPC9lbT4gKG7hurFtIHRyb25nIGPDonUgcGjhu6cgxJHhu4tuaCBj4bunYSBMaWFtOiA8ZW0+ZG9lc24ndCBzb3VuZCBib3Jpbmc8L2VtPikuPGJyPjxicj48Yj5L4bu5IHRodeG6rXQgY+G6p24gbmjhu5s6PC9iPiBuZ2hlIHRo4bqleSB04burIGdp4buRbmcgaOG7h3QgbOG7sWEgY2jhu41uIOKJoCDEkcOzIGzDoCDEkcOhcCDDoW4uIEx1w7RuIGtp4buDbSB0cmEgMiDEkWnhu4F1OiA8Yj5haSBuw7NpPC9iPiB2w6AgPGI+a2jhurNuZyDEkeG7i25oIGhheSBwaOG7pyDEkeG7i25oPC9iPi4iLCAic2NyaXB0IjogW3sicyI6ICJOIiwgImgiOiAiWW91IHdpbGwgaGVhciBBbmdlbGEgdGFsa2luZyB0byBoZXIgZnJpZW5kIExpYW0gYWJvdXQgc29tZSBmaWxtcyBzaGUncyB3YXRjaGVkLiBXaGF0IGRvZXMgc2hlIHNheSBhYm91dCBlYWNoIGZpbG0/In0sIHsicyI6ICJMIiwgImgiOiAiSGkgQW5nZWxhLCBoYXZlIHlvdSB3YXRjaGVkIGFueSBnb29kIGZpbG1zIHRoZXNlIGRheXM/IEknZCBsb3ZlIHRvIHJlbnQgYSBEVkQgdG9uaWdodC4ifSwgeyJzIjogIkEiLCAiaCI6ICJZb3Ugc2hvdWxkIGdldCA8Yj5Mb3N0IGFuZCBGb3VuZDwvYj4uIEl0J3MgYW1hemluZy4gPHNwYW4gY2xhc3M9J2snPkl0IGhhcyBzb21lIGdyZWF0IHNvbmdzIHRvby48L3NwYW4+In0sIHsicyI6ICJMIiwgImgiOiAiV2hhdCBhYm91dCA8Yj5IYXBweSBQbGFjZTwvYj4/IEkndmUgaGVhcmQgaXQncyByZWFsbHkgZ29vZC4ifSwgeyJzIjogIkEiLCAiaCI6ICJXZWxsLCA8c3BhbiBjbGFzcz0ndCc+dGhlIGZpbG0gaXNuJ3QgYW55dGhpbmcgc3BlY2lhbDwvc3Bhbj4sIGJ1dCA8c3BhbiBjbGFzcz0nayc+dGhlIGFjdG9ycyBhcmUgZ3JlYXQ8L3NwYW4+LCA8c3BhbiBjbGFzcz0ncCc+ZXNwZWNpYWxseSB0aGUgeW91bmcgZ2lybDwvc3Bhbj4uIn0sIHsicyI6ICJMIiwgImgiOiAiSSBzZWUuIERpZG4ndCB5b3UgYWxzbyB3YXRjaCA8Yj5LaWRzIFJvY2s8L2I+PyJ9LCB7InMiOiAiQSIsICJoIjogIkkgZGlkLiBJIHJlYWxseSBlbmpveWVkIGl0LCA8c3BhbiBjbGFzcz0ncCc+ZXhjZXB0IGZvcjwvc3Bhbj4gPHNwYW4gY2xhc3M9J2snPnRoZSBsYXN0IHBhcnQuIEl0IHdhcyByZWFsbHkgc3RyYW5nZS48L3NwYW4+In0sIHsicyI6ICJMIiwgImgiOiAiT2gsIG9rYXkuIENsYXJhIHN1Z2dlc3RlZCB3YXRjaGluZyA8Yj5EYW5nZXJvdXMgUGVvcGxlPC9iPi4ifSwgeyJzIjogIkEiLCAiaCI6ICJZb3UgY291bGQsIGJ1dCB5b3Uga25vdyA8c3BhbiBjbGFzcz0nayc+SSB0aGluayBhZHZlbnR1cmUgZmlsbXMgYXJlIGhvcnJpYmxlPC9zcGFuPi4ifSwgeyJzIjogIkwiLCAiaCI6ICI8c3BhbiBjbGFzcz0ndCc+VGhhdCdzIGJlY2F1c2UgeW91J3JlIHNjYXJlZCB0byB3YXRjaCBzb21ldGhpbmcgbmV3Ljwvc3Bhbj4gQnV0IHlvdSB3YXRjaGVkIDxiPlN1bm55IFN1bW1lcjwvYj4gdG9vLiBJc24ndCB0aGF0IGFuIGFkdmVudHVyZSBmaWxtPyJ9LCB7InMiOiAiQSIsICJoIjogIlllcywgYnV0IDxzcGFuIGNsYXNzPSdrJz5pdCB3aWxsIGhhdmUgeW91IGxhdWdoaW5nIGFsbCBkYXkuIFRoZSBzdGFyIGlzIHNvIGZ1bm55Ljwvc3Bhbj4ifSwgeyJzIjogIkEiLCAiaCI6ICJPaCwgSSBhbG1vc3QgZm9yZ290LiA8Yj5UaGUgUG9wIFN0YXI8L2I+IGlzIG9uLiJ9LCB7InMiOiAiTCIsICJoIjogIjxzcGFuIGNsYXNzPSd0Jz5Ob3QgYW5vdGhlciB0ZWVuIGNvbWVkeS48L3NwYW4+In0sIHsicyI6ICJBIiwgImgiOiAiV2VsbCwgPHNwYW4gY2xhc3M9J3AnPml0J3Mgbm90IHRoZSB1c3VhbCBsb3ZlIHN0b3J5PC9zcGFuPi4gPHNwYW4gY2xhc3M9J2snPkl0J3MgYSBjbGV2ZXIgZmlsbSB3aXRoIGxvdHMgb2YgZXhjaXRpbmcgZmFjdHMgYWJvdXQgdGhlIHNpbmdlcidzIGxpZmUuPC9zcGFuPiJ9LCB7InMiOiAiTCIsICJoIjogIkhtbS4gPHNwYW4gY2xhc3M9J3QnPlRoYXQgZG9lc24ndCBzb3VuZCBib3JpbmcuPC9zcGFuPiJ9XSwgImRpY3QiOiBbeyJubyI6IDEsICJsdiI6IDAsICJjbGlwIjogMywgImh0bWwiOiAiSSYjeDI3O2QgbG92ZSB0byA8aW5wdXQgZGF0YS1xPVwiMFwiIGRhdGEtYj1cIjBcIiBhdXRvY29tcGxldGU9XCJvZmZcIiBzcGVsbGNoZWNrPVwiZmFsc2VcIj4gYSBEVkQgPGlucHV0IGRhdGEtcT1cIjBcIiBkYXRhLWI9XCIxXCIgYXV0b2NvbXBsZXRlPVwib2ZmXCIgc3BlbGxjaGVjaz1cImZhbHNlXCI+LiIsICJhbnMiOiBbInJlbnQiLCAidG9uaWdodCJdLCAiZnVsbCI6ICJJJ2QgbG92ZSB0byByZW50IGEgRFZEIHRvbmlnaHQuIiwgImRlIjogIkRpY3RhdGlvbiBt4bupYyAxIOKAkyBjw6J1IDE6IEknZCBsb3ZlIHRvIF9fX19fXyBhIERWRCBfX19fX18uIn0sIHsibm8iOiAyLCAibHYiOiAwLCAiY2xpcCI6IDYsICJodG1sIjogIkl0IGhhcyBzb21lIDxpbnB1dCBkYXRhLXE9XCIxXCIgZGF0YS1iPVwiMFwiIGF1dG9jb21wbGV0ZT1cIm9mZlwiIHNwZWxsY2hlY2s9XCJmYWxzZVwiPiA8aW5wdXQgZGF0YS1xPVwiMVwiIGRhdGEtYj1cIjFcIiBhdXRvY29tcGxldGU9XCJvZmZcIiBzcGVsbGNoZWNrPVwiZmFsc2VcIj4gdG9vLiIsICJhbnMiOiBbImdyZWF0IiwgInNvbmdzIl0sICJmdWxsIjogIkl0IGhhcyBzb21lIGdyZWF0IHNvbmdzIHRvby4iLCAiZGUiOiAiRGljdGF0aW9uIG3hu6ljIDEg4oCTIGPDonUgMjogSXQgaGFzIHNvbWUgX19fX19fIF9fX19fXyB0b28uIn0sIHsibm8iOiAzLCAibHYiOiAwLCAiY2xpcCI6IDgsICJodG1sIjogIkkmI3gyNzt2ZSA8aW5wdXQgZGF0YS1xPVwiMlwiIGRhdGEtYj1cIjBcIiBhdXRvY29tcGxldGU9XCJvZmZcIiBzcGVsbGNoZWNrPVwiZmFsc2VcIj4gaXQmI3gyNztzIHJlYWxseSA8aW5wdXQgZGF0YS1xPVwiMlwiIGRhdGEtYj1cIjFcIiBhdXRvY29tcGxldGU9XCJvZmZcIiBzcGVsbGNoZWNrPVwiZmFsc2VcIj4uIiwgImFucyI6IFsiaGVhcmQiLCAiZ29vZCJdLCAiZnVsbCI6ICJJJ3ZlIGhlYXJkIGl0J3MgcmVhbGx5IGdvb2QuIiwgImRlIjogIkRpY3RhdGlvbiBt4bupYyAxIOKAkyBjw6J1IDM6IEkndmUgX19fX19fIGl0J3MgcmVhbGx5IF9fX19fXy4ifSwgeyJubyI6IDQsICJsdiI6IDAsICJjbGlwIjogMTEsICJodG1sIjogIkRpZG4mI3gyNzt0IHlvdSA8aW5wdXQgZGF0YS1xPVwiM1wiIGRhdGEtYj1cIjBcIiBhdXRvY29tcGxldGU9XCJvZmZcIiBzcGVsbGNoZWNrPVwiZmFsc2VcIj4gPGlucHV0IGRhdGEtcT1cIjNcIiBkYXRhLWI9XCIxXCIgYXV0b2NvbXBsZXRlPVwib2ZmXCIgc3BlbGxjaGVjaz1cImZhbHNlXCI+IEtpZHMgUm9jaz8iLCAiYW5zIjogWyJhbHNvIiwgIndhdGNoIl0sICJmdWxsIjogIkRpZG4ndCB5b3UgYWxzbyB3YXRjaCBLaWRzIFJvY2s/IiwgImRlIjogIkRpY3RhdGlvbiBt4bupYyAxIOKAkyBjw6J1IDQ6IERpZG4ndCB5b3UgX19fX19fIF9fX19fXyBLaWRzIFJvY2s/In0sIHsibm8iOiA1LCAibHYiOiAwLCAiY2xpcCI6IDE0LCAiaHRtbCI6ICJJdCA8aW5wdXQgZGF0YS1xPVwiNFwiIGRhdGEtYj1cIjBcIiBhdXRvY29tcGxldGU9XCJvZmZcIiBzcGVsbGNoZWNrPVwiZmFsc2VcIj4gcmVhbGx5IDxpbnB1dCBkYXRhLXE9XCI0XCIgZGF0YS1iPVwiMVwiIGF1dG9jb21wbGV0ZT1cIm9mZlwiIHNwZWxsY2hlY2s9XCJmYWxzZVwiPi4iLCAiYW5zIjogWyJ3YXMiLCAic3RyYW5nZSJdLCAiZnVsbCI6ICJJdCB3YXMgcmVhbGx5IHN0cmFuZ2UuIiwgImRlIjogIkRpY3RhdGlvbiBt4bupYyAxIOKAkyBjw6J1IDU6IEl0IF9fX19fXyByZWFsbHkgX19fX19fLiJ9LCB7Im5vIjogNiwgImx2IjogMCwgImNsaXAiOiAyMiwgImh0bWwiOiAiVGhlIDxpbnB1dCBkYXRhLXE9XCI1XCIgZGF0YS1iPVwiMFwiIGF1dG9jb21wbGV0ZT1cIm9mZlwiIHNwZWxsY2hlY2s9XCJmYWxzZVwiPiBpcyBzbyA8aW5wdXQgZGF0YS1xPVwiNVwiIGRhdGEtYj1cIjFcIiBhdXRvY29tcGxldGU9XCJvZmZcIiBzcGVsbGNoZWNrPVwiZmFsc2VcIj4uIiwgImFucyI6IFsic3RhciIsICJmdW5ueSJdLCAiZnVsbCI6ICJUaGUgc3RhciBpcyBzbyBmdW5ueS4iLCAiZGUiOiAiRGljdGF0aW9uIG3hu6ljIDEg4oCTIGPDonUgNjogVGhlIF9fX19fXyBpcyBzbyBfX19fX18uIn0sIHsibm8iOiA3LCAibHYiOiAwLCAiY2xpcCI6IDI1LCAiaHRtbCI6ICJOb3QgPGlucHV0IGRhdGEtcT1cIjZcIiBkYXRhLWI9XCIwXCIgYXV0b2NvbXBsZXRlPVwib2ZmXCIgc3BlbGxjaGVjaz1cImZhbHNlXCI+IDxpbnB1dCBkYXRhLXE9XCI2XCIgZGF0YS1iPVwiMVwiIGF1dG9jb21wbGV0ZT1cIm9mZlwiIHNwZWxsY2hlY2s9XCJmYWxzZVwiPiBjb21lZHkuIiwgImFucyI6IFsiYW5vdGhlciIsICJ0ZWVuIl0sICJmdWxsIjogIk5vdCBhbm90aGVyIHRlZW4gY29tZWR5LiIsICJkZSI6ICJEaWN0YXRpb24gbeG7qWMgMSDigJMgY8OidSA3OiBOb3QgX19fX19fIF9fX19fXyBjb21lZHkuIn0sIHsibm8iOiA4LCAibHYiOiAxLCAiY2xpcCI6IDIsICJodG1sIjogIkhpIEFuZ2VsYSwgaGF2ZSB5b3Ugd2F0Y2hlZCA8aW5wdXQgZGF0YS1xPVwiN1wiIGRhdGEtYj1cIjBcIiBjbGFzcz1cIndpZGVcIiBhdXRvY29tcGxldGU9XCJvZmZcIiBzcGVsbGNoZWNrPVwiZmFsc2VcIj4gdGhlc2UgZGF5cz8iLCAiYW5zIjogWyJhbnkgZ29vZCBmaWxtcyJdLCAiZnVsbCI6ICJIaSBBbmdlbGEsIGhhdmUgeW91IHdhdGNoZWQgYW55IGdvb2QgZmlsbXMgdGhlc2UgZGF5cz8iLCAiZGUiOiAiRGljdGF0aW9uIG3hu6ljIDIg4oCTIGPDonUgODogSGkgQW5nZWxhLCBoYXZlIHlvdSB3YXRjaGVkIF9fX19fXyB0aGVzZSBkYXlzPyJ9LCB7Im5vIjogOSwgImx2IjogMSwgImNsaXAiOiA0LCAiaHRtbCI6ICJZb3Ugc2hvdWxkIDxpbnB1dCBkYXRhLXE9XCI4XCIgZGF0YS1iPVwiMFwiIGNsYXNzPVwid2lkZVwiIGF1dG9jb21wbGV0ZT1cIm9mZlwiIHNwZWxsY2hlY2s9XCJmYWxzZVwiPi4iLCAiYW5zIjogWyJnZXQgTG9zdCBhbmQgRm91bmQiXSwgImZ1bGwiOiAiWW91IHNob3VsZCBnZXQgTG9zdCBhbmQgRm91bmQuIiwgImRlIjogIkRpY3RhdGlvbiBt4bupYyAyIOKAkyBjw6J1IDk6IFlvdSBzaG91bGQgX19fX19fLiJ9LCB7Im5vIjogMTAsICJsdiI6IDEsICJjbGlwIjogMTMsICJodG1sIjogIkkgcmVhbGx5IGVuam95ZWQgaXQsIDxpbnB1dCBkYXRhLXE9XCI5XCIgZGF0YS1iPVwiMFwiIGNsYXNzPVwid2lkZVwiIGF1dG9jb21wbGV0ZT1cIm9mZlwiIHNwZWxsY2hlY2s9XCJmYWxzZVwiPi4iLCAiYW5zIjogWyJleGNlcHQgZm9yIHRoZSBsYXN0IHBhcnQiXSwgImZ1bGwiOiAiSSByZWFsbHkgZW5qb3llZCBpdCwgZXhjZXB0IGZvciB0aGUgbGFzdCBwYXJ0LiIsICJkZSI6ICJEaWN0YXRpb24gbeG7qWMgMiDigJMgY8OidSAxMDogSSByZWFsbHkgZW5qb3llZCBpdCwgX19fX19fLiJ9LCB7Im5vIjogMTEsICJsdiI6IDEsICJjbGlwIjogMTYsICJodG1sIjogIkNsYXJhIDxpbnB1dCBkYXRhLXE9XCIxMFwiIGRhdGEtYj1cIjBcIiBjbGFzcz1cIndpZGVcIiBhdXRvY29tcGxldGU9XCJvZmZcIiBzcGVsbGNoZWNrPVwiZmFsc2VcIj4uIiwgImFucyI6IFsic3VnZ2VzdGVkIHdhdGNoaW5nIERhbmdlcm91cyBQZW9wbGUiXSwgImZ1bGwiOiAiQ2xhcmEgc3VnZ2VzdGVkIHdhdGNoaW5nIERhbmdlcm91cyBQZW9wbGUuIiwgImRlIjogIkRpY3RhdGlvbiBt4bupYyAyIOKAkyBjw6J1IDExOiBDbGFyYSBfX19fX18uIn0sIHsibm8iOiAxMiwgImx2IjogMSwgImNsaXAiOiAxOCwgImh0bWwiOiAiVGhhdCYjeDI3O3MgYmVjYXVzZSB5b3UmI3gyNztyZSBzY2FyZWQgPGlucHV0IGRhdGEtcT1cIjExXCIgZGF0YS1iPVwiMFwiIGNsYXNzPVwid2lkZVwiIGF1dG9jb21wbGV0ZT1cIm9mZlwiIHNwZWxsY2hlY2s9XCJmYWxzZVwiPi4iLCAiYW5zIjogWyJ0byB3YXRjaCBzb21ldGhpbmcgbmV3Il0sICJmdWxsIjogIlRoYXQncyBiZWNhdXNlIHlvdSdyZSBzY2FyZWQgdG8gd2F0Y2ggc29tZXRoaW5nIG5ldy4iLCAiZGUiOiAiRGljdGF0aW9uIG3hu6ljIDIg4oCTIGPDonUgMTI6IFRoYXQncyBiZWNhdXNlIHlvdSdyZSBzY2FyZWQgX19fX19fLiJ9LCB7Im5vIjogMTMsICJsdiI6IDEsICJjbGlwIjogMTksICJodG1sIjogIkJ1dCB5b3UgPGlucHV0IGRhdGEtcT1cIjEyXCIgZGF0YS1iPVwiMFwiIGNsYXNzPVwid2lkZVwiIGF1dG9jb21wbGV0ZT1cIm9mZlwiIHNwZWxsY2hlY2s9XCJmYWxzZVwiPiB0b28uIiwgImFucyI6IFsid2F0Y2hlZCBTdW5ueSBTdW1tZXIiXSwgImZ1bGwiOiAiQnV0IHlvdSB3YXRjaGVkIFN1bm55IFN1bW1lciB0b28uIiwgImRlIjogIkRpY3RhdGlvbiBt4bupYyAyIOKAkyBjw6J1IDEzOiBCdXQgeW91IF9fX19fXyB0b28uIn0sIHsibm8iOiAxNCwgImx2IjogMSwgImNsaXAiOiAyMSwgImh0bWwiOiAiWWVzLCBidXQgaXQgd2lsbCA8aW5wdXQgZGF0YS1xPVwiMTNcIiBkYXRhLWI9XCIwXCIgY2xhc3M9XCJ3aWRlXCIgYXV0b2NvbXBsZXRlPVwib2ZmXCIgc3BlbGxjaGVjaz1cImZhbHNlXCI+LiIsICJhbnMiOiBbImhhdmUgeW91IGxhdWdoaW5nIGFsbCBkYXkiXSwgImZ1bGwiOiAiWWVzLCBidXQgaXQgd2lsbCBoYXZlIHlvdSBsYXVnaGluZyBhbGwgZGF5LiIsICJkZSI6ICJEaWN0YXRpb24gbeG7qWMgMiDigJMgY8OidSAxNDogWWVzLCBidXQgaXQgd2lsbCBfX19fX18uIn0sIHsibm8iOiAxNSwgImx2IjogMiwgImNsaXAiOiA5LCAiaHRtbCI6ICIiLCAiYW5zIjogWyJXZWxsLCB0aGUgZmlsbSBpc24ndCBhbnl0aGluZyBzcGVjaWFsLCBidXQgdGhlIGFjdG9ycyBhcmUgZ3JlYXQsIGVzcGVjaWFsbHkgdGhlIHlvdW5nIGdpcmwuIl0sICJmdWxsIjogIldlbGwsIHRoZSBmaWxtIGlzbid0IGFueXRoaW5nIHNwZWNpYWwsIGJ1dCB0aGUgYWN0b3JzIGFyZSBncmVhdCwgZXNwZWNpYWxseSB0aGUgeW91bmcgZ2lybC4iLCAiZGUiOiAiRGljdGF0aW9uIG3hu6ljIDMg4oCTIGPDonUgMTU6IG5naGUgdsOgIHZp4bq/dCBs4bqhaSBD4bqiIEPDglUuIn0sIHsibm8iOiAxNiwgImx2IjogMiwgImNsaXAiOiAxNywgImh0bWwiOiAiIiwgImFucyI6IFsiWW91IGNvdWxkLCBidXQgeW91IGtub3cgSSB0aGluayBhZHZlbnR1cmUgZmlsbXMgYXJlIGhvcnJpYmxlLiJdLCAiZnVsbCI6ICJZb3UgY291bGQsIGJ1dCB5b3Uga25vdyBJIHRoaW5rIGFkdmVudHVyZSBmaWxtcyBhcmUgaG9ycmlibGUuIiwgImRlIjogIkRpY3RhdGlvbiBt4bupYyAzIOKAkyBjw6J1IDE2OiBuZ2hlIHbDoCB2aeG6v3QgbOG6oWkgQ+G6oiBDw4JVLiJ9LCB7Im5vIjogMTcsICJsdiI6IDIsICJjbGlwIjogMjAsICJodG1sIjogIiIsICJhbnMiOiBbIklzbid0IHRoYXQgYW4gYWR2ZW50dXJlIGZpbG0/Il0sICJmdWxsIjogIklzbid0IHRoYXQgYW4gYWR2ZW50dXJlIGZpbG0/IiwgImRlIjogIkRpY3RhdGlvbiBt4bupYyAzIOKAkyBjw6J1IDE3OiBuZ2hlIHbDoCB2aeG6v3QgbOG6oWkgQ+G6oiBDw4JVLiJ9LCB7Im5vIjogMTgsICJsdiI6IDIsICJjbGlwIjogMjQsICJodG1sIjogIiIsICJhbnMiOiBbIlRoZSBQb3AgU3RhciBpcyBvbi4iXSwgImZ1bGwiOiAiVGhlIFBvcCBTdGFyIGlzIG9uLiIsICJkZSI6ICJEaWN0YXRpb24gbeG7qWMgMyDigJMgY8OidSAxODogbmdoZSB2w6Agdmnhur90IGzhuqFpIEPhuqIgQ8OCVS4ifSwgeyJubyI6IDE5LCAibHYiOiAyLCAiY2xpcCI6IDI2LCAiaHRtbCI6ICIiLCAiYW5zIjogWyJXZWxsLCBpdCdzIG5vdCB0aGUgdXN1YWwgbG92ZSBzdG9yeS4iXSwgImZ1bGwiOiAiV2VsbCwgaXQncyBub3QgdGhlIHVzdWFsIGxvdmUgc3RvcnkuIiwgImRlIjogIkRpY3RhdGlvbiBt4bupYyAzIOKAkyBjw6J1IDE5OiBuZ2hlIHbDoCB2aeG6v3QgbOG6oWkgQ+G6oiBDw4JVLiJ9LCB7Im5vIjogMjAsICJsdiI6IDIsICJjbGlwIjogMjcsICJodG1sIjogIiIsICJhbnMiOiBbIkl0J3MgYSBjbGV2ZXIgZmlsbSB3aXRoIGxvdHMgb2YgZXhjaXRpbmcgZmFjdHMgYWJvdXQgdGhlIHNpbmdlcidzIGxpZmUuIl0sICJmdWxsIjogIkl0J3MgYSBjbGV2ZXIgZmlsbSB3aXRoIGxvdHMgb2YgZXhjaXRpbmcgZmFjdHMgYWJvdXQgdGhlIHNpbmdlcidzIGxpZmUuIiwgImRlIjogIkRpY3RhdGlvbiBt4bupYyAzIOKAkyBjw6J1IDIwOiBuZ2hlIHbDoCB2aeG6v3QgbOG6oWkgQ+G6oiBDw4JVLiJ9XX0=";
+const DATA  = JSON.parse(decodeURIComponent(escape(atob(PACK))));
+const AUD   = document.getElementById('aud');
+const $     = s => document.querySelector(s);
+const $$    = s => [...document.querySelectorAll(s)];
+
+/* ---------- audio slice engine ---------- */
+let sliceEnd = null, curBtn = null;
+function stopSlice(){ AUD.pause(); sliceEnd=null; if(curBtn){curBtn.textContent=curBtn.dataset.lbl; curBtn=null;} }
+function playSlice(i, btn){
+  const t = TIMES[i];
+  if(curBtn===btn && !AUD.paused){ stopSlice(); return; }
+  stopSlice();
+  AUD.currentTime = Math.max(0, t.start - 0.25);
+  sliceEnd = t.end + 0.30;
+  curBtn = btn; btn.dataset.lbl = btn.dataset.lbl || btn.textContent; btn.textContent = '■ Dừng';
+  AUD.play();
+}
+function playRange(a, b, btn){
+  if(curBtn===btn && !AUD.paused){ stopSlice(); return; }
+  stopSlice();
+  AUD.currentTime = Math.max(0, a - 0.25); sliceEnd = b + 0.30;
+  curBtn = btn; btn.dataset.lbl = btn.dataset.lbl || btn.textContent; btn.textContent='■ Dừng';
+  AUD.play();
+}
+AUD.addEventListener('timeupdate', () => {
+  if(sliceEnd !== null && AUD.currentTime >= sliceEnd) stopSlice();
+  const d = AUD.duration || 1;
+  $('#pFill').style.width = (AUD.currentTime/d*100) + '%';
+  $('#pTime').textContent = fmt(AUD.currentTime) + ' / ' + fmt(d);
+});
+AUD.addEventListener('ended', () => { $('#pBtn').textContent='▶'; stopSlice(); });
+AUD.addEventListener('pause', () => { $('#pBtn').textContent='▶'; });
+AUD.addEventListener('play',  () => { $('#pBtn').textContent='❚❚'; });
+function fmt(s){ s=Math.floor(s||0); return Math.floor(s/60)+':'+String(s%60).padStart(2,'0'); }
+$('#pBtn').onclick = () => { if(AUD.paused){ sliceEnd=null; AUD.play(); } else AUD.pause(); };
+$('#pRst').onclick = () => { sliceEnd=null; AUD.currentTime=0; AUD.play(); };
+$('#pBar').onclick = e => { const r=e.currentTarget.getBoundingClientRect();
+  sliceEnd=null; AUD.currentTime=(e.clientX-r.left)/r.width*(AUD.duration||0); };
+
+/* ---------- text normalise ---------- */
+const CONTR = [[/\bi'd\b/g,'i would'],[/\bit's\b/g,'it is'],[/\bthat's\b/g,'that is'],
+ [/\bi've\b/g,'i have'],[/\bdidn't\b/g,'did not'],[/\bisn't\b/g,'is not'],
+ [/\byou're\b/g,'you are'],[/\bdoesn't\b/g,'does not'],[/\bdon't\b/g,'do not'],
+ [/\bcan't\b/g,'cannot'],[/\bwon't\b/g,'will not'],[/\bsinger's\b/g,'singers'],
+ [/\bshe's\b/g,'she has'],[/\bwe're\b/g,'we are'],[/\bi'm\b/g,'i am']];
+function norm(s){
+  s = (s||'').toLowerCase().replace(/[’`´]/g,"'").replace(/[^a-z' ]+/g,' ');
+  CONTR.forEach(([a,b]) => s = s.replace(a,b));
+  return s.replace(/\s+/g,' ').trim();
+}
+const same = (a,b) => norm(a) === norm(b);
+const esc = s => String(s==null?'':s).replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+
+/* ---------- state (chỉ nằm trong bộ nhớ, ghi nhớ qua MRTHINH_BAI) ---------- */
+let S = { name:'', cls:'', picks:{}, s1done:false, s1score:0, dict:{}, stage:1,
+           gvUsed:false, pass:null };
+let GV = false;   // bật khi ô Họ và tên nhập đúng chữ "GV" (không lưu vào tiến độ)
+const save = () => { if(window.luuTienDoMrThinh) window.luuTienDoMrThinh(); };
+function qState(qi){ if(!S.dict[qi]) S.dict[qi] = {tries:0, done:false, score:0, typed:[]}; return S.dict[qi]; }
+
+/* ---------- cổng nhập tên ---------- */
+function moBai(){
+  $('#gate').classList.add('hidden');
+  $('#steps').classList.remove('hidden');
+  $('#s1').classList.remove('hidden');
+}
+$('#gGo').onclick = () => {
+  const n = $('#gName').value.trim();
+  if(/^gv$/i.test(n)){                       // nhập "GV" = vào thẳng chế độ giáo viên
+    S.name = 'GV'; S.cls = $('#gCls').value.trim();
+    $('#gErr').textContent = ''; moBai(); batGV(); save(); return;
+  }
+  if(n.length < 2){ $('#gErr').textContent = 'Em nhập họ tên đầy đủ nhé.'; $('#gName').focus(); return; }
+  S.name = n; S.cls = $('#gCls').value.trim();
+  $('#gErr').textContent = ''; moBai(); save();
+};
+$('#gName').addEventListener('keydown', e => { if(e.key==='Enter') $('#gGo').click(); });
+$('#gCls').addEventListener('keydown', e => { if(e.key==='Enter') $('#gGo').click(); });
+
+/* ---------- stage 1 ---------- */
+function buildS1(){
+  $('#optList').innerHTML = DATA.options.map(o =>
+    `<li data-k="${o.k}"><b>${o.k}</b>${o.t}</li>`).join('');
+  $('#matchTbl').innerHTML = DATA.films.map((f,i) => `
+    <tr>
+      <td class="film"><span class="num">${i+1}</span>${f.name}</td>
+      <td style="text-align:right">
+        <select class="pick" data-i="${i}">
+          <option value="">— chọn —</option>
+          ${DATA.options.map(o => `<option value="${o.k}">${o.k} · ${o.t}</option>`).join('')}
+        </select>
+      </td>
+    </tr>`).join('');
+  $$('.pick').forEach(sel => {
+    const i = sel.dataset.i;
+    sel.onchange = () => {
+      const v = sel.value;
+      if(v) for(const k in S.picks) if(S.picks[k]===v && k!==i){ S.picks[k]=''; $(`.pick[data-i="${k}"]`).value=''; }
+      S.picks[i] = v; save(); refreshS1();
+    };
+  });
+  refreshS1();
+}
+function refreshS1(){
+  const used = Object.values(S.picks).filter(Boolean);
+  $$('#optList li').forEach(li => li.classList.toggle('used', used.includes(li.dataset.k)));
+  $$('.pick').forEach(s => s.classList.toggle('filled', !!s.value && !s.disabled));
+  $('#cnt1').textContent = `Đã chọn ${used.length}/6`;
+  $('#sub1').disabled = used.length !== 6;
+}
+function markS1(){
+  DATA.films.forEach((f,i) => {
+    const sel = $(`.pick[data-i="${i}"]`), ok = S.picks[i] === f.ans;
+    sel.value = S.picks[i] || '';
+    sel.classList.remove('filled'); sel.classList.add(ok?'ok':'no'); sel.disabled = true;
+  });
+  $('#sub1').disabled = true;
+}
+$('#sub1').onclick = () => {
+  let n = 0;
+  DATA.films.forEach((f,i) => { if(S.picks[i] === f.ans) n++; });
+  S.s1score = n; S.s1done = true; S.stage = 2;
+  markS1(); showS2(); save();
+  $('#s2').scrollIntoView({behavior:'smooth',block:'start'});
+};
+
+/* ---------- stage 2 ---------- */
+function trHtml(){
+  return DATA.script.map(l =>
+    `<div class="ln"><span class="sp ${l.s}">${l.s==='A'?'Angela':l.s==='L'?'Liam':'Intro'}</span><span class="tx">${l.h}</span></div>`
+  ).join('');
+}
+function showS2(){
+  $('#sc1').textContent = S.s1score + '/6';
+  $('#sc1n').textContent = S.s1score === 6 ? 'Tuyệt đối! 🎯'
+    : S.s1score >= 4 ? 'Khá tốt — xem lại mấy câu sai nhé.' : 'Cần nghe lại kỹ phần tô màu bên dưới.';
+  $('#resBox').innerHTML = DATA.films.map((f,i) => {
+    const mine = S.picks[i], ok = mine === f.ans;
+    const lbl = k => { const o = DATA.options.find(x=>x.k===k); return o ? k+' · '+o.t : '(trống)'; };
+    return `<div class="res ${ok?'ok':'no'}">
+      <div class="top">
+        <span class="ttl">${i+1}. ${f.name}</span>
+        <span class="tag ${ok?'ok':'no'}">${ok?'Đúng':'Sai'}</span>
+        <button class="mini" onclick="playRange(${f.a},${f.b},this)">▶ Nghe lại</button>
+      </div>
+      <div class="why">
+        ${ok?`<div style="margin-bottom:5px">Đáp án: <b style="color:var(--ok)">${lbl(f.ans)}</b></div>`
+            :`<div style="margin-bottom:5px">Em chọn: <b style="color:var(--no)">${lbl(mine)}</b> → Đáp án: <b style="color:var(--ok)">${lbl(f.ans)}</b></div>`}
+        <div>Angela nói: <em>${f.quote}</em></div>
+        <div style="margin-top:5px">${f.why}</div>
+      </div></div>`;
+  }).join('')
+  + `<div class="res"><div class="top"><span class="ttl">2 lựa chọn thừa</span></div>
+     <div class="why">${DATA.extra}</div></div>`;
+  $('#trBox').innerHTML = trHtml(); $('#trBox2').innerHTML = trHtml();
+  $('#s2').classList.remove('hidden');
+  step(2);
+}
+
+/* ---------- stage 3 ---------- */
+const LVL = [
+  {id:0, nm:'Mức 1 — Điền 2 từ còn thiếu', n:7},
+  {id:1, nm:'Mức 2 — Điền cụm 3–5 từ còn thiếu', n:7},
+  {id:2, nm:'Mức 3 — Viết lại cả câu', n:6}
+];
+function buildS3(){
+  $('#lvBox').innerHTML = LVL.map(L => `
+    <div class="lv ${L.id===0?'':'lock'}" id="lv${L.id}">
+      <div class="hd"><span class="nm">${L.id===0?'🔓':'🔒'} ${L.nm}</span>
+        <span class="ct" id="ct${L.id}">0/${L.n}</span></div>
+      <div class="bd" id="bd${L.id}"></div>
+    </div>`).join('');
+  DATA.dict.forEach((q, qi) => {
+    const box = $('#bd' + q.lv);
+    const d = document.createElement('div');
+    d.className = 'q'; d.id = 'q' + qi;
+    const body = q.lv < 2
+      ? `<div class="sent">${q.html}</div>`
+      : `<textarea class="full" data-q="${qi}" placeholder="Nghe và viết lại cả câu..." spellcheck="false"></textarea>`;
+    d.innerHTML = `<div class="qh">
+        <span class="qn">Câu ${q.no}</span>
+        <button class="mini" onclick="playSlice(${q.clip},this)">▶ Nghe câu</button>
+      </div>${body}
+      <div class="row"><button class="btn sm" data-ck="${qi}">Kiểm tra</button>
+        <button class="btn sm gray hidden" data-sol="${qi}">Xem đáp án</button></div>
+      <div class="fb hidden" id="fb${qi}"></div>`;
+    box.appendChild(d);
+  });
+  $$('[data-ck]').forEach(b => b.onclick = () => check(+b.dataset.ck));
+  $$('[data-sol]').forEach(b => b.onclick = () => reveal(+b.dataset.sol));
+  $$('.q input,.q textarea').forEach(el => {
+    el.addEventListener('input', () => {
+      const qi = +el.dataset.q, st = qState(qi);
+      st.typed = st.typed || [];
+      st.typed[el.tagName === 'INPUT' ? +el.dataset.b : 0] = el.value;
+      save();
+    });
+    el.addEventListener('keydown', e => {
+      if(e.key==='Enter' && el.tagName==='INPUT'){ e.preventDefault(); check(+el.dataset.q); }
+    });
+  });
+  renderCounts();
+}
+function check(qi){
+  const q = DATA.dict[qi], st = qState(qi);
+  if(st.done) return;
+  const fb = $('#fb'+qi);
+  let good = 0, tot;
+  if(q.lv < 2){
+    const ins = $$(`input[data-q="${qi}"]`);
+    tot = q.ans.length;
+    ins.forEach((el,bi) => {
+      const ok = same(el.value, q.ans[bi]);
+      el.classList.remove('ok','no'); el.classList.add(ok?'ok':'no');
+      if(ok) good++;
+    });
+  } else {
+    const ta = $(`textarea[data-q="${qi}"]`);
+    tot = 1;
+    const ok = same(ta.value, q.ans[0]);
+    ta.classList.remove('ok','no'); ta.classList.add(ok?'ok':'no');
+    if(ok) good = 1;
+  }
+  st.tries++;
+  fb.classList.remove('hidden','ok','no','sol');
+  if(good === tot){
+    st.done = true; st.score = 1;
+    fb.classList.add('ok'); fb.innerHTML = '✅ Chính xác!';
+    $(`[data-ck="${qi}"]`).disabled = true;
+    $(`[data-sol="${qi}"]`).classList.add('hidden');
+  } else if(st.tries === 1){
+    fb.classList.add('no');
+    fb.innerHTML = q.lv<2 ? `Chưa đúng ${tot-good}/${tot} chỗ. Nghe lại rồi thử lần nữa nhé.`
+      : 'Chưa khớp. Nghe lại và để ý từ nhỏ (a / the / is / to).';
+  } else {
+    fb.classList.add('no');
+    fb.innerHTML = (q.lv===2 ? diff($(`textarea[data-q="${qi}"]`).value, q.ans[0]) + '<br>' : '')
+      + 'Vẫn chưa đúng — bấm <b>Xem đáp án</b> để đi tiếp.';
+    $(`[data-sol="${qi}"]`).classList.remove('hidden');
+  }
+  save(); renderCounts();
+}
+function reveal(qi){
+  const q = DATA.dict[qi], st = qState(qi);
+  st.done = true; st.score = 0;
+  paintDone(qi); save(); renderCounts();
+}
+function paintDone(qi){
+  const q = DATA.dict[qi], st = qState(qi), fb = $('#fb'+qi);
+  if(q.lv < 2){
+    $$(`input[data-q="${qi}"]`).forEach((el,bi) => {
+      el.value = q.ans[bi]; el.classList.remove('no'); el.classList.add('ok'); el.disabled = true; });
+  } else {
+    $(`textarea[data-q="${qi}"]`).disabled = true;
+  }
+  fb.className = st.score ? 'fb ok' : 'fb sol';
+  fb.innerHTML = st.score ? '✅ Chính xác!' : 'Đáp án: <span class="sol-tx">' + q.full + '</span>';
+  $(`[data-ck="${qi}"]`).disabled = true;
+  $(`[data-sol="${qi}"]`).classList.add('hidden');
+}
+function diff(mine, ans){
+  const a = norm(mine).split(' ').filter(Boolean), b = norm(ans).split(' ');
+  let out = [], i = 0;
+  b.forEach(w => { if(a[i] === w){ out.push(`<span class="g">${w}</span>`); i++; }
+                   else { out.push(`<span class="m">${w}</span>`); if(a[i]) i++; } });
+  return '<span class="diff">So sánh: ' + out.join(' ') + '</span>';
+}
+function renderCounts(){
+  LVL.forEach(L => {
+    const done = DATA.dict.filter((q,i) => q.lv===L.id && S.dict[i] && S.dict[i].done).length;
+    $('#ct'+L.id).textContent = `${done}/${L.n}`;
+    if(GV) return;
+    if(done === L.n && L.id < 2){
+      const nx = $('#lv'+(L.id+1));
+      if(nx.classList.contains('lock')){
+        nx.classList.remove('lock');
+        nx.querySelector('.nm').textContent = '🔓 ' + LVL[L.id+1].nm;
+      }
+    }
+  });
+  const allDone = GV || DATA.dict.every((q,i) => S.dict[i] && S.dict[i].done);
+  $('#go4').classList.toggle('hidden', !allDone);
+}
+function toS3(){
+  $('#s2').classList.add('hidden');
+  $('#s1').classList.add('slim');
+  $('#s1 h2').textContent = 'Audio (nghe lại bất cứ lúc nào)';
+  $('#s3').classList.remove('hidden');
+  step(3);
+}
+$('#go3').onclick = () => { S.stage = 3; toS3(); save(); window.scrollTo({top:0, behavior:'smooth'}); };
+
+/* ---------- stage 4 + nộp bài ---------- */
+function tally(){
+  const d = [0,0,0];
+  DATA.dict.forEach((q,i) => { if(S.dict[i] && S.dict[i].score) d[q.lv]++; });
+  return {d1:d[0], d2:d[1], d3:d[2], tot:S.s1score+d[0]+d[1]+d[2], max:26};
+}
+function showFinal(){
+  const t = tally(), pct = Math.round(t.tot/t.max*100);
+  const now = new Date();
+  const hh = String(now.getHours()).padStart(2,'0') + ':' + String(now.getMinutes()).padStart(2,'0');
+  const dd = now.toLocaleDateString('vi-VN');
+  $('#idCard').innerHTML = `<table>
+    <tr><td>Họ và tên</td><td>${esc(S.name) || '(chưa nhập)'}</td></tr>
+    ${S.cls ? `<tr><td>Lớp</td><td>${esc(S.cls)}</td></tr>` : ''}
+    <tr><td>Bài</td><td>Listening – Angela &amp; Liam (Films)</td></tr>
+    <tr><td>Nộp lúc</td><td>${hh} · ${dd}</td></tr>
+    <tr><td>Tổng điểm</td><td>${t.tot}/${t.max}</td></tr>
+    ${S.pass ? `<tr><td>Đánh giá của GV</td><td><span class="verdict ${S.pass}">${S.pass==='dat'?'ĐẠT':'CHƯA ĐẠT'}</span></td></tr>` : ''}
+    ${S.gvUsed ? `<tr><td>Ghi chú</td><td style="color:var(--warn)">Có mở chế độ GV</td></tr>` : ''}
+  </table>`;
+  if(!$('#trBox2').innerHTML.trim()) $('#trBox2').innerHTML = trHtml();
+  $('#gvMark').classList.toggle('hidden', !GV);
+  $('#passNow').innerHTML = S.pass ? `<span class="verdict ${S.pass}">${S.pass==='dat'?'ĐẠT':'CHƯA ĐẠT'}</span>` : '';
+  $('#finPct').textContent = pct + '%';
+  $('#finMsg').textContent = pct>=85 ? 'Xuất sắc! Nghe chi tiết rất chắc.'
+    : pct>=65 ? 'Tốt. Luyện thêm phần nghe từ chức năng (a, the, to, is).'
+    : 'Cần luyện lại — nghe lại cả bài một lượt nữa nhé.';
+  $('#finGrid').innerHTML = `
+    <div><b>${S.s1score}/6</b><span>Matching</span></div>
+    <div><b>${t.d1}/7</b><span>Dictation M1</span></div>
+    <div><b>${t.d2}/7</b><span>Dictation M2</span></div>
+    <div><b>${t.d3}/6</b><span>Dictation M3</span></div>`;
+  $('#s3').classList.add('hidden'); $('#s4').classList.remove('hidden');
+  step(4);
+}
+function dsCau(){
+  const cau = [];
+  DATA.films.forEach((f,i) => {
+    const mine = S.picks[i] || '';
+    cau.push({
+      ma: 'c' + (i+1),
+      de: `Listening matching – câu ${i+1}: “${f.name}” – What does Angela say about this film?`,
+      dang: 'trac_nghiem',
+      lua_chon: DATA.options.map(o => o.k + '. ' + o.t),
+      dap_an_dung: f.ans,
+      em_tra_loi: mine,
+      dung: mine === f.ans,
+      kien_thuc: 'Nghe chi tiết – paraphrase & bẫy từ vựng'
+    });
+  });
+  DATA.dict.forEach((q, qi) => {
+    const st = S.dict[qi] || {typed:[], score:0};
+    const typed = (st.typed || []).map(x => (x||'').trim());
+    cau.push({
+      ma: 'c' + (7 + qi),
+      de: q.de,
+      dang: q.lv < 2 ? 'dien_tu' : 'viet_lai',
+      lua_chon: [],
+      dap_an_dung: q.lv < 2 ? q.ans.join(' | ') : q.full,
+      em_tra_loi: typed.filter(x => x !== '').length ? typed.join(' | ') : '',
+      dung: st.score === 1,
+      kien_thuc: q.lv === 0 ? 'Dictation mức 1 – nghe 2 từ (gồm từ chức năng)'
+               : q.lv === 1 ? 'Dictation mức 2 – nghe cụm 3–5 từ'
+                            : 'Dictation mức 3 – nghe & viết lại cả câu'
+    });
+  });
+  return cau;
+}
+$('#go4').onclick = () => {
+  S.stage = 4; showFinal();
+  const t = tally();
+  nopKetQua();
+  window.scrollTo({top:0, behavior:'smooth'});
+};
+function tenBai(){
+  let s = 'Listening: Angela & Liam — Films (Matching + Dictation)';
+  if(S.name) s += ' | HS: ' + S.name + (S.cls ? ' – ' + S.cls : '');
+  if(S.pass) s += ' | GV: ' + (S.pass === 'dat' ? 'Đạt' : 'Chưa đạt');
+  if(S.gvUsed) s += ' | ⚠ có mở chế độ GV';
+  return s;
+}
+function nopKetQua(){
+  const t = tally();
+  if(window.guiKetQua) window.guiKetQua({
+    ten_bai: tenBai(), diem: t.tot, diem_toi_da: t.max, cau: dsCau()
+  });
+}
+$('#again').onclick = () => {
+  if(window.batDauLaiMrThinh) window.batDauLaiMrThinh();
+  S = { name:S.name, cls:S.cls, picks:{}, s1done:false, s1score:0, dict:{}, stage:1,
+        gvUsed:S.gvUsed, pass:null };
+  buildS1(); buildS3();
+  $('#s2').classList.add('hidden'); $('#s3').classList.add('hidden'); $('#s4').classList.add('hidden');
+  $('#s1').classList.remove('slim'); $('#s1 h2').textContent = 'Phần 1 — Listen and match';
+  step(1); save(); window.scrollTo({top:0, behavior:'smooth'});
+};
+function step(n){
+  [1,2,3,4].forEach(i => { const e = $('#st'+i);
+    e.classList.toggle('on', i===n); e.classList.toggle('done', i<n); });
+}
+
+/* ---------- chế độ giáo viên ---------- */
+function moKhoaHet(){
+  LVL.forEach(L => { const el = $('#lv'+L.id);
+    el.classList.remove('lock'); el.querySelector('.nm').textContent = '🔓 ' + L.nm; });
+  $('#go4').classList.remove('hidden');
+}
+function batGV(){
+  GV = true; S.gvUsed = true;
+  $('#gvPanel').classList.remove('hidden');
+  moKhoaHet();
+  if(!$('#s4').classList.contains('hidden')) $('#gvMark').classList.remove('hidden');
+  save();
+}
+function tatGV(){
+  GV = false;
+  $('#gvPanel').classList.add('hidden'); $('#gvTr').classList.add('hidden');
+  $('#gvMark').classList.add('hidden');
+  renderCounts();
+}
+$('#gvOff').onclick = tatGV;
+function toiPhan(n){
+  if($('#s1').classList.contains('hidden')) moBai();
+  $('#s2').classList.add('hidden'); $('#s3').classList.add('hidden'); $('#s4').classList.add('hidden');
+  if(n === 1){
+    $('#s1').classList.remove('slim'); $('#s1 h2').textContent = 'Phần 1 — Listen and match';
+    step(1);
+  } else {
+    $('#s1').classList.add('slim'); $('#s1 h2').textContent = 'Audio (nghe lại bất cứ lúc nào)';
+  }
+  if(n === 2) showS2();
+  if(n === 3){ $('#s3').classList.remove('hidden'); step(3); moKhoaHet(); }
+  if(n === 4) showFinal();
+  S.stage = Math.max(S.stage, n);
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+$$('#gvPanel [data-go]').forEach(b => b.onclick = () => toiPhan(+b.dataset.go));
+$('#gvScript').onclick = () => {
+  const box = $('#gvTr');
+  if(!box.classList.contains('hidden')){ box.classList.add('hidden'); return; }
+  const rows = DATA.films.map((f,i) => {
+    const o = DATA.options.find(x => x.k === f.ans);
+    return `<tr><td>${i+1}. ${esc(f.name)}</td><td><b>${f.ans}</b> · ${esc(o.t)}</td></tr>`;
+  }).join('');
+  const dict = DATA.dict.map(q =>
+    `<tr><td>Câu ${q.no} · M${q.lv+1}</td><td>${esc(q.full)}</td></tr>`).join('');
+  box.innerHTML = `<table class="keytbl"><tr><th>Matching</th><th>Đáp án</th></tr>${rows}</table>
+    <table class="keytbl"><tr><th>Dictation</th><th>Câu đầy đủ</th></tr>${dict}</table>
+    <div class="tr">${trHtml()}</div>`;
+  box.classList.remove('hidden');
+};
+$$('#gvMark [data-pass]').forEach(b => b.onclick = () => {
+  S.pass = b.dataset.pass;
+  $('#passNow').innerHTML = `<span class="verdict ${S.pass}">${S.pass==='dat'?'ĐẠT':'CHƯA ĐẠT'}</span>`;
+  showFinal(); nopKetQua(); save();
+});
+
+/* ---------- khôi phục giao diện từ S ---------- */
+function applyState(){
+  if(S.name){ $('#gName').value = S.name; $('#gCls').value = S.cls || ''; moBai();
+              if(/^gv$/i.test(S.name)) batGV(); }
+  $$('.pick').forEach((sel,i) => { sel.disabled = false; sel.classList.remove('ok','no');
+    sel.value = S.picks[i] || ''; });
+  refreshS1();
+  if(S.s1done){ markS1(); showS2(); }
+  DATA.dict.forEach((q, qi) => {
+    const st = S.dict[qi]; if(!st) return;
+    const typed = st.typed || [];
+    if(q.lv < 2) $$(`input[data-q="${qi}"]`).forEach((el,bi) => { el.value = typed[bi] || ''; });
+    else $(`textarea[data-q="${qi}"]`).value = typed[0] || '';
+    if(st.done){ paintDone(qi); }
+    else if(st.tries >= 1){
+      const fb = $('#fb'+qi); fb.className = 'fb no';
+      fb.innerHTML = 'Chưa đúng — nghe lại rồi thử tiếp nhé.';
+      if(st.tries >= 2) $(`[data-sol="${qi}"]`).classList.remove('hidden');
+    }
+  });
+  renderCounts();
+  if(S.stage >= 3) toS3();
+  if(S.stage >= 4) showFinal();
+}
+
+/* ---------- ghi nhớ chỗ đang làm (Chuẩn bài Mr Thinh v2) ---------- */
+window.MRTHINH_BAI = {
+  loai: 'luyen_tap',
+  layTienDo: function(){
+    const coChon = Object.values(S.picks || {}).some(Boolean);
+    if(!S.name && !coChon && !S.s1done && !Object.keys(S.dict || {}).length) return null;
+    return { v:2, name:S.name, cls:S.cls, picks:S.picks, s1done:S.s1done, s1score:S.s1score,
+             dict:S.dict, stage:S.stage, gvUsed:S.gvUsed, pass:S.pass };
+  },
+  napTienDo: function(d){
+    if(!d || typeof d !== 'object') return;
+    S.name   = typeof d.name === 'string' ? d.name : '';
+    S.cls    = typeof d.cls === 'string' ? d.cls : '';
+    S.gvUsed = !!d.gvUsed;
+    S.pass   = (d.pass === 'dat' || d.pass === 'chua') ? d.pass : null;
+    S.picks  = (d.picks && typeof d.picks === 'object') ? d.picks : {};
+    S.s1done = !!d.s1done;
+    S.s1score = Number(d.s1score) || 0;
+    S.dict   = (d.dict && typeof d.dict === 'object') ? d.dict : {};
+    S.stage  = Number(d.stage) || 1;
+    Object.keys(S.dict).forEach(k => { const v = S.dict[k];
+      if(!v || typeof v !== 'object'){ delete S.dict[k]; return; }
+      v.typed = Array.isArray(v.typed) ? v.typed : [];
+      v.tries = Number(v.tries) || 0; v.done = !!v.done; v.score = v.score ? 1 : 0; });
+    buildS1(); buildS3();
+    $('#s2').classList.add('hidden'); $('#s3').classList.add('hidden'); $('#s4').classList.add('hidden');
+    $('#s1').classList.remove('slim'); $('#s1 h2').textContent = 'Phần 1 — Listen and match';
+    step(1);
+    applyState();
+  },
+  khiTamDung: function(){ try{ stopSlice(); AUD.pause(); }catch(e){} }
+};
+
+/* ---------- init ---------- */
+buildS1(); buildS3();
+</script>
+
+<!-- ===== CHUẨN BÀI MR THINH v2: dán nguyên đoạn này ngay trước </body>, không sửa ===== -->
+<script>
+(function () {
+  var batDau = Date.now(), daNop = false, roiTab = 0, henLuu = null;
+  var trongWeb = window.parent && window.parent !== window;
+  var bai = {}, kieu = 'luyen_tap', coTienDo = false;
+  function docCauHinh() {
+    bai = window.MRTHINH_BAI || {};
+    kieu = bai.loai === 'kiem_tra' ? 'kiem_tra' : 'luyen_tap';
+    coTienDo = typeof bai.layTienDo === 'function' && typeof bai.napTienDo === 'function';
+  }
+  function gui(goi) { if (trongWeb) { try { window.parent.postMessage(goi, '*'); } catch (e) {} } }
+  // Báo cho web: bài theo chuẩn, loại bài, có ghi nhớ chỗ đang làm hay không (đợi bài chạy xong phần khai báo).
+  function baoSanSang() { docCauHinh(); gui({ loai: 'mrthinh-san-sang', phien_ban: 2, kieu: kieu, co_tien_do: coTienDo }); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', baoSanSang); else setTimeout(baoSanSang, 0);
+  function luuNgay(lyDo) {
+    if (!coTienDo || daNop) return;
+    try {
+      var d = bai.layTienDo(); if (d == null) return;
+      gui({ loai: 'mrthinh-tien-do', ly_do: lyDo, kieu: kieu, bat_dau: batDau, da_lam_giay: Math.round((Date.now() - batDau) / 1000), roi_tab: roiTab, du_lieu: JSON.stringify(d) });
+    } catch (e) {}
+  }
+  // Bài gọi hàm này sau mỗi lần học sinh trả lời (web tự lưu chỗ đang làm).
+  window.luuTienDoMrThinh = function () { clearTimeout(henLuu); henLuu = setTimeout(function () { luuNgay('tu_dong'); }, 600); };
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState !== 'hidden') return;
+    if (kieu === 'kiem_tra' && !daNop) roiTab++;
+    luuNgay('roi_trang');
+  });
+  window.addEventListener('pagehide', function () { luuNgay('roi_trang'); });
+  window.addEventListener('message', function (e) {
+    if (!trongWeb || e.source !== window.parent) return;
+    var m = e.data || {};
+    if (m.loai === 'mrthinh-nap-tien-do' && coTienDo) {
+      try {
+        var d = JSON.parse(m.du_lieu);
+        batDau = kieu === 'kiem_tra' && m.bat_dau ? Number(m.bat_dau) : Date.now() - (Number(m.da_lam_giay) || 0) * 1000;
+        roiTab = Number(m.roi_tab) || 0;
+        bai.napTienDo(d);
+        gui({ loai: 'mrthinh-da-nap' });
+      } catch (err) { gui({ loai: 'mrthinh-tien-do-loi', loi: String(err && err.message || err) }); }
+    }
+    if (m.loai === 'mrthinh-tam-dung' && kieu === 'luyen_tap') {
+      try { if (typeof bai.khiTamDung === 'function') bai.khiTamDung(); } catch (err) {}
+      luuNgay('tam_dung');
+      gui({ loai: 'mrthinh-da-tam-dung' });
+    }
+  });
+  // Bài gọi hàm này MỖI LẦN học sinh nộp bài (làm lại thì gọi lại).
+  window.guiKetQua = function (kq) {
+    kq = kq || {};
+    var cau = Array.isArray(kq.cau) ? kq.cau : [];
+    var dung = 0;
+    for (var i = 0; i < cau.length; i++) { if (cau[i] && cau[i].dung === true) dung++; }
+    var goi = {
+      loai: 'mrthinh-ket-qua',
+      phien_ban: 2,
+      kieu: kieu,
+      ten_bai: kq.ten_bai || document.title || '',
+      diem: typeof kq.diem === 'number' ? kq.diem : dung,
+      diem_toi_da: typeof kq.diem_toi_da === 'number' ? kq.diem_toi_da : cau.length,
+      thoi_gian_giay: typeof kq.thoi_gian_giay === 'number' ? kq.thoi_gian_giay : Math.round((Date.now() - batDau) / 1000),
+      roi_tab: roiTab,
+      cau: cau
+    };
+    daNop = true; clearTimeout(henLuu);
+    window.__ketQuaMrThinh = goi;
+    gui(goi);
+    return goi;
+  };
+  // Làm lại: bài gọi hàm này khi học sinh bấm Làm lại.
+  window.batDauLaiMrThinh = function () { batDau = Date.now(); daNop = false; roiTab = 0; };
+})();
+</script>
+<!-- ===== HẾT CHUẨN BÀI MR THINH v2 ===== -->
+
+</body>
+</html>
