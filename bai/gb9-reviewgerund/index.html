@@ -1,0 +1,373 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Luyện tập: to V hay V-ing?</title>
+<meta name="claude:search" content="Bài luyện tập to V, V-ing, V nguyên mẫu và giới từ + V-ing cho học sinh lớp 9. Part 1 có 25 câu chọn nhanh kèm đồng hồ bấm giờ, Part 2 có 20 câu nâng cao; nộp bài để xem đúng sai và giải thích, làm lại câu sai, có điểm tổng ở cuối. Giao diện trắng, chữ Lora, hai tab Part 1 và Part 2.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* VOICE: quick-fire drill  IDEA: a timed answer sheet  PICTURE: the question list with big tap targets and a running timer
+   COLOUR: white, navy ink, teal for class, plum for homework  TYPE: Lora  LAYOUT: tabs, one column */
+:root{color-scheme:light dark;--bg:light-dark(#f6f8fb,#11151c);--card:light-dark(#fff,#1a202a);--ink:light-dark(#1b2433,#e6ebf2);--mute:light-dark(#5b6676,#9aa6b6);--line:light-dark(#d9dfe8,#2d3644);--navy:light-dark(#1f3b73,#9db8f0);--cls:#0e7c86;--hw:#7a3e8c;--ok:#1e8e4f;--okbg:light-dark(#e5f6ec,#173326);--bad:#c62828;--badbg:light-dark(#fde8e8,#3a1d1d)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Lora,Georgia,serif;overflow-x:clip}
+button,input{font-family:inherit}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.wrap{max-width:860px;margin:0 auto;padding:24px 16px 60px}
+.brand{text-align:right;color:var(--navy);font-style:italic;font-size:14px;border-bottom:1px solid var(--line);padding-bottom:6px}
+h1{font-size:clamp(28px,5vw,40px);line-height:1.1;color:var(--navy);text-align:center;margin:22px 0 6px;text-wrap:balance}
+.sub{text-align:center;color:var(--mute);margin:0 0 18px}
+.who{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-bottom:18px}
+.who input{font-size:16px;padding:10px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);color:var(--ink);width:min(320px,100%)}
+.tabs{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:20px}
+.tab{font-size:17px;font-weight:700;padding:10px 20px;border-radius:999px;border:2px solid var(--tc);background:transparent;color:var(--tc);cursor:pointer;min-height:44px}
+.tab.on{background:var(--tc);color:#fff}
+.btn{font-size:16px;font-weight:600;padding:11px 22px;border-radius:10px;border:2px solid var(--navy);background:var(--navy);color:light-dark(#fff,#11151c);cursor:pointer;min-height:44px}
+.btn.out{background:transparent;color:var(--navy)}
+.btn:disabled{opacity:.4;cursor:default}
+.card{background:var(--card);border:2px solid var(--c);border-radius:16px;overflow:hidden;margin-bottom:24px}
+.card>header{background:var(--c);color:#fff;padding:12px 20px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.card>header b{font-size:21px}
+.timer{font-size:20px;font-weight:700;font-variant-numeric:tabular-nums;background:rgba(255,255,255,.18);padding:2px 12px;border-radius:8px}
+.body{padding:16px 20px}
+.inst{font-weight:700;margin:0 0 6px}
+.part{color:var(--c);font-size:19px;margin:18px 0 4px}
+.q{padding:12px 0;border-top:1px dashed var(--line)}
+.q:first-of-type{border-top:0}
+.stem{margin:0 0 8px}.stem .n{font-weight:700;color:var(--c)}
+.gap{display:inline-block;min-width:90px;border-bottom:2px solid var(--c);text-align:center;font-weight:700;color:var(--c);padding:0 4px}
+.opts{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:8px}
+.opt{font-size:16px;padding:9px 12px;border:1.5px solid var(--line);border-radius:10px;background:transparent;color:var(--ink);cursor:pointer;min-height:44px;text-align:left}
+.opt b{margin-right:6px}
+.opt.sel{border-color:var(--navy);background:light-dark(#eef2fa,#1f2a3d)}
+.opt.ok{border-color:var(--ok);background:var(--okbg)}
+.opt.bad{border-color:var(--bad);background:var(--badbg)}
+.why{display:none;margin-top:8px;font-size:15px;color:var(--mute)}
+.q.done .why{display:block}
+.q.fixed{opacity:.55}
+.foot{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin-top:16px}
+.score{font-weight:700;color:var(--navy)}
+.tot-row{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-bottom:1px dashed var(--line);font-size:18px}
+.tot-big{margin-top:14px;text-align:center;font-size:18px;color:var(--mute)}
+.tot-big.on{font-size:clamp(30px,7vw,44px);font-weight:700;color:var(--navy)}
+.tot-big small{display:block;font-size:16px;font-weight:400;color:var(--mute)}
+.hide{display:none}
+</style>
+<div class="wrap">
+  <div class="brand">Englishwithmrthinh - 0374553406</div>
+  <style>
+  .hero{margin:22px 0 22px;border-radius:20px;background:linear-gradient(135deg,var(--navy),#0e7c86);color:#fff;padding:clamp(22px,4vw,40px);text-align:center}
+  .hero h1{color:#fff;margin:0 0 10px}
+  .forms{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:0 0 22px}
+  .forms span{background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.35);border-radius:999px;padding:4px 14px;font-size:15px}
+  .modes{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:12px;margin:0 auto 22px;max-width:560px}
+  .mode{background:rgba(255,255,255,.12);border-radius:14px;padding:14px;text-align:left}
+  .mode b{display:block;font-size:19px}
+  .mode small{font-size:14px;opacity:.85}
+  .hero .who{margin:0}
+  .hero .who input{border:0;font-size:17px;padding:12px 16px}
+  .hero .btn{background:#fff;color:var(--navy);border-color:#fff}
+  .hint{font-size:13px;opacity:.75;margin:10px 0 0}
+  .hero.mini{padding:14px 20px;text-align:left;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+  .hero.mini h1{font-size:22px;margin:0}
+  .hero.mini .forms,.hero.mini .modes,.hero.mini .who,.hero.mini .hint{display:none}
+  .gvtag{display:none;background:#fff;color:var(--navy);font-weight:700;border-radius:8px;padding:2px 10px;font-size:14px}
+  .hero.mini .gvtag.on{display:inline-block}
+  .stu{display:none;font-size:15px;opacity:.9}.hero.mini .stu{display:block}
+  </style>
+  <div class="hero" id="hero">
+    <h1>Luyện tập: to V hay V-ing?</h1>
+    <div class="forms"><span>to V</span><span>V-ing</span><span>V nguyên mẫu</span><span>giới từ + V-ing</span></div>
+    <div class="modes">
+      <div class="mode"><b>Part 1</b><small>25 câu chọn nhanh, mục tiêu 12 phút</small></div>
+      <div class="mode"><b>Part 2</b><small>20 câu nâng cao, làm lại câu sai đến khi đúng hết</small></div>
+    </div>
+    <div class="who"><input id="nm" placeholder="Nhập họ tên và lớp" autocomplete="off"><button class="btn" id="go">Bắt đầu</button></div>
+    <p class="hint">Điểm tính ở lần nộp đầu tiên của mỗi Part. Nộp đủ 2 Part để xem điểm tổng.</p>
+    <span class="stu" id="stu"></span><span class="gvtag" id="gvtag">Chế độ giáo viên: có đáp án và giải thích</span>
+  </div>
+  <div class="tabs hide" id="tabs">
+    <button class="tab on" data-t="cls" style="--tc:var(--cls)">Part 1 (25 câu)</button>
+    <button class="tab" data-t="hw" style="--tc:var(--hw)">Part 2 (20 câu)</button>
+  </div>
+  <section class="card hide" id="cls" style="--c:var(--cls)">
+    <header><b>Part 1: chọn nhanh</b><span class="timer" id="tm">00:00</span></header>
+    <div class="body">
+      <p class="inst">Choose the correct form to complete each sentence. Mục tiêu: xong 25 câu trong khoảng 12 phút!</p>
+      <div id="qc"></div>
+      <div class="foot"><button class="btn" id="sc">Nộp bài</button><button class="btn out hide" id="rc">Làm lại câu sai</button><span class="score" id="oc"></span></div>
+    </div>
+  </section>
+  <section class="card hide" id="hw" style="--c:var(--hw)">
+    <header><b>Part 2: nâng cao</b></header>
+    <div class="body">
+      <div id="qh"></div>
+      <div class="foot"><button class="btn" id="sh">Nộp bài</button><button class="btn out hide" id="rh">Làm lại câu sai</button><span class="score" id="oh"></span></div>
+    </div>
+  </section>
+  <section class="card hide" id="tong" style="--c:#1f3b73">
+    <header><b>Tổng điểm</b></header>
+    <div class="body">
+      <div class="tot-row"><span>Part 1</span><b id="t1">chưa nộp</b></div>
+      <div class="tot-row"><span>Part 2</span><b id="t2">chưa nộp</b></div>
+      <div class="tot-big" id="tt">Nộp cả Part 1 và Part 2 để xem điểm tổng</div>
+    </div>
+  </section>
+  <p style="text-align:center"><button class="btn out hide" id="reset">Làm lại từ đầu</button></p>
+</div>
+
+<script>
+{
+// [sentence with ___, options, correct index, explanation]
+const CLS=[
+["After hours of trying, the firefighters finally managed ___ the fire.",["to put out","putting out"],0,"manage + to V: xoay xở làm được."],
+["My family can’t afford ___ a new car this year.",["buying","to buy"],1,"afford + to V: đủ khả năng (việc chưa làm)."],
+["Don’t hesitate ___ me if you need any help.",["to ask","asking"],0,"hesitate + to V: ngần ngại (chưa dám làm)."],
+["The thief pretended ___ a customer in the shop.",["being","to be"],1,"pretend + to V: giả vờ."],
+["Teenagers tend ___ up late at weekends.",["to stay","staying"],0,"tend + to V: có xu hướng."],
+["Over 50 students volunteered ___ the school yard after the storm.",["cleaning","to clean"],1,"volunteer + to V: tình nguyện (sẽ làm)."],
+["The boy finally admitted ___ the classroom window.",["breaking","to break"],0,"admit + V-ing: thừa nhận việc ĐÃ làm."],
+["She denied ___ her best friend’s secret.",["to tell","telling"],1,"deny + V-ing: phủ nhận việc đã làm."],
+["I really regret not ___ to my teacher’s advice.",["listening","to listen"],0,"regret + V-ing: hối hận vì việc đã (không) làm."],
+["Would you mind ___ the door? It’s cold in here.",["to close","closing"],1,"mind + V-ing."],
+["When he heard the joke, he couldn’t help ___.",["laughing","to laugh"],0,"can’t help + V-ing: không nhịn được."],
+["We are looking forward to ___ you next summer.",["see","to see","seeing"],2,"look forward to + V-ing (to là giới từ)."],
+["My grandmother isn’t used to ___ a smartphone.",["use","using","to use"],1,"be used to + V-ing: quen với (to là giới từ)."],
+["My parents persuaded me ___ a summer English course.",["to take","taking","take"],0,"persuade + sb + to V."],
+["Please remind your brother ___ off the lights before leaving.",["turn","turning","to turn"],2,"remind + sb + to V."],
+["The doctor warned him ___ too much fast food.",["not to eat","not eating","don’t eat"],0,"warn + sb + (not) to V."],
+["Heavy rain forced the organisers ___ the concert.",["cancel","to cancel","cancelling"],1,"force + sb + to V."],
+["Our teacher made us ___ the essay again.",["rewrite","to rewrite","rewriting"],0,"make + sb + V nguyên mẫu."],
+["Mum had the mechanic ___ her motorbike yesterday.",["to check","checking","check"],2,"have + sb + V nguyên mẫu: nhờ ai làm."],
+["It’s raining heavily. I’d rather ___ at home tonight.",["stay","to stay","staying"],0,"would rather + V nguyên mẫu."],
+["The new rule prevents students ___ phones in class.",["to use","from using","using"],1,"prevent + sb + from V-ing."],
+["Our coach congratulated us ___ the final match.",["for win","to win","on winning"],2,"congratulate + sb + on V-ing."],
+["The teacher accused Nam ___ during the test.",["of cheating","for cheating","to cheat"],0,"accuse + sb + of V-ing."],
+["I remember ___ my keys on the table, but now they’re gone.",["to put","putting"],1,"remember + V-ing: nhớ ĐÃ làm."],
+["On the way home, he stopped ___ some bread for breakfast.",["buying","to buy"],1,"stop + to V: dừng lại ĐỂ làm việc khác."]
+];
+const HW=[
+["Part A","Choose the verb (A, B, C or D) that best fits each sentence."],
+["She ___ to lend me her notes, so I had to ask someone else.",["refused","kept","denied","minded"],0,"refuse + to V. (keep / deny / mind + V-ing)"],
+["He ___ stealing the money, but the camera showed the truth.",["pretended","denied","failed","refused"],1,"deny + V-ing. (pretend / fail / refuse + to V)"],
+["The shy girl ___ to answer the teacher’s question.",["avoided","kept","hesitated","admitted"],2,"hesitate + to V."],
+["I really ___ your helping me with the project.",["appreciate","hope","agree","manage"],0,"appreciate + V-ing."],
+["The students ___ the teacher to explain the rule again.",["made","asked","let","suggested"],1,"ask + sb + to V. (make / let + sb + V; suggest không đi với sb + to V)"],
+["The teacher ___ us leave early because we had finished.",["allowed","persuaded","let","encouraged"],2,"let + sb + V nguyên mẫu."],
+["Our parents always ___ us from staying up too late.",["encourage","advise","force","discourage"],3,"discourage + sb + from V-ing."],
+["I can’t ___ waiting in long queues at the supermarket.",["stand","afford","tend","manage"],0,"can’t stand + V-ing."],
+["The company ___ to build a new factory next year.",["considers","intends","avoids","enjoys"],1,"intend + to V. (consider / avoid / enjoy + V-ing)"],
+["He ___ to call me back, but he forgot.",["finished","kept","promised","denied"],2,"promise + to V."],
+["Part B","Choose the correct form (A, B or C)."],
+["I’ll never forget ___ the Eiffel Tower for the first time.",["to see","seeing","see"],1,"forget + V-ing: (không quên) việc ĐÃ làm."],
+["Remember ___ in your homework before Friday.",["handing","hand","to hand"],2,"remember + to V: nhớ PHẢI làm."],
+["I tried ___ the box, but it was too heavy.",["to lift","lifting","lift"],0,"try + to V: cố gắng."],
+["The museum bans visitors ___ photos inside.",["to take","from taking","taking"],1,"ban + sb + from V-ing."],
+["Thank you ___ me with my English.",["for helping","to help","helping"],0,"thank + sb + for V-ing."],
+["This new app enables users ___ words faster.",["learn","learning","to learn"],2,"enable + sb + to V."],
+["She insisted ___ the bill for everyone.",["to pay","on paying","paying"],1,"insist + on V-ing."],
+["He finally succeeded ___ the driving test.",["in passing","to pass","passing"],0,"succeed + in V-ing."],
+["After a month in Ha Noi, he got used to ___ the traffic noise.",["hear","to hear","hearing"],2,"get used to + V-ing."],
+["The police urged people ___ calm during the storm.",["to stay","staying","stay"],0,"urge + sb + to V."]
+];
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const TEN_BAI="Luyện tập: to V hay V-ing?";
+let isGV=false,started=false,name="",curTab="cls",P1=null,P2=null,sent=false;
+const luu=()=>{if(typeof window.luuTienDoMrThinh==="function")window.luuTienDoMrThinh()};
+
+/* Đồng hồ Part 1: đếm giây đã làm, dừng khi nộp Part 1 lần đầu */
+let t0=0,tick=null,sec=0,timerDone=false;
+const fmt=s=>String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0');
+function nowSec(){return tick?Math.floor((Date.now()-t0)/1000):sec}
+function startTimer(from){clearInterval(tick);sec=from||0;t0=Date.now()-sec*1000;$('#tm').textContent=fmt(sec);
+  tick=setInterval(()=>{sec=Math.floor((Date.now()-t0)/1000);$('#tm').textContent=fmt(sec)},1000)}
+function stopTimer(){sec=nowSec();clearInterval(tick);tick=null;$('#tm').textContent=fmt(sec)}
+
+function make(box,data,sub,res,redo,key){
+  const st={ans:{},first:null,firstAns:{},fixed:new Set(),locked:false};let n=0;
+  box.innerHTML=data.map((q,i)=>{
+    if(typeof q[1]==='string')return `<p class="part">${esc(q[0])}</p><p class="inst">${esc(q[1])}</p>`;
+    n++;return `<div class="q" data-i="${i}"><p class="stem"><span class="n">${n}.</span> ${esc(q[0]).replace('___','<span class="gap">______</span>')}</p>
+    <div class="opts">${q[1].map((o,j)=>`<button class="opt" data-j="${j}"><b>${"ABCD"[j]}.</b>${esc(o)}</button>`).join('')}</div><div class="why">💡 ${esc(q[3])}</div></div>`}).join('');
+  const qs=[...box.querySelectorAll('.q')],total=qs.length,idx=qs.map(q=>+q.dataset.i);
+  function foot(){
+    const left=total-st.fixed.size;delete sub.dataset.w;
+    if(st.first===null){res.textContent='';sub.textContent='Nộp bài';sub.classList.remove('hide');redo.classList.add('hide');return}
+    res.innerHTML=`Điểm lần đầu: ${st.first}/${total}`+(key==='cls'?`<br>Thời gian: ${$('#tm').textContent}`:'')+(left?`<br>Còn ${left} câu sai cần làm lại`:'<br>Đã đúng hết! 🎉');
+    if(st.locked){sub.classList.add('hide');redo.classList.toggle('hide',!left)}
+    else{sub.textContent='Nộp lại';sub.classList.remove('hide');redo.classList.add('hide')}
+  }
+  function paint(){
+    qs.forEach(qd=>{const i=+qd.dataset.i,c=data[i][2],a=st.ans[i],opt=j=>qd.querySelector(`.opt[data-j="${j}"]`);
+      qd.classList.remove('done','fixed');qd.querySelectorAll('.opt').forEach(b=>b.classList.remove('sel','ok','bad'));
+      qd.querySelector('.gap').textContent=a===undefined?'______':data[i][1][a];
+      if(st.fixed.has(i)){qd.classList.add('done');opt(c).classList.add('ok');if(!st.locked)qd.classList.add('fixed')}
+      else if(st.locked){qd.classList.add('done');if(a!==undefined)opt(a).classList.add('bad')}
+      else if(a!==undefined)opt(a).classList.add('sel');
+      if(isGV){opt(c).classList.add('ok');qd.classList.add('done')}});
+    foot();
+  }
+  qs.forEach(qd=>{const i=+qd.dataset.i;qd.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{
+    if(st.locked||st.fixed.has(i))return;st.ans[i]=+b.dataset.j;qd.querySelectorAll('.opt').forEach(x=>x.classList.toggle('sel',x===b));
+    qd.querySelector('.gap').textContent=data[i][1][st.ans[i]];
+    if(key==='cls'&&!timerDone&&!tick)startTimer(sec);
+    luu()})});
+  sub.onclick=()=>{
+    const open=idx.filter(i=>!st.fixed.has(i));
+    const miss=open.filter(i=>st.ans[i]===undefined).length;
+    if(miss&&!sub.dataset.w){sub.dataset.w=1;res.textContent=`Còn ${miss} câu chưa chọn — bấm lần nữa nếu vẫn nộp.`;return}
+    st.locked=true;let right=0;
+    open.forEach(i=>{if(st.ans[i]===data[i][2]){right++;st.fixed.add(i)}});
+    if(st.first===null){st.first=right;idx.forEach(i=>st.firstAns[i]=st.ans[i]===undefined?null:st.ans[i]);if(key==='cls'){stopTimer();timerDone=true}}
+    paint();afterSubmit();
+  };
+  redo.onclick=()=>{st.locked=false;idx.forEach(i=>{if(!st.fixed.has(i))delete st.ans[i]});paint();luu();
+    const f=qs.find(qd=>!st.fixed.has(+qd.dataset.i));if(f)f.scrollIntoView({behavior:'smooth',block:'center'})};
+  paint();
+  return {st,total,paint,
+    get(){return {ans:st.ans,first:st.first,firstAns:st.firstAns,fixed:[...st.fixed],locked:st.locked}},
+    set(d){if(!d||typeof d!=='object')return;
+      const okAns=(i,v)=>data[i]&&Array.isArray(data[i][1])&&Number.isInteger(v)&&v>=0&&v<data[i][1].length;
+      st.ans={};Object.keys(d.ans||{}).forEach(k=>{const i=+k,v=d.ans[k];if(idx.includes(i)&&okAns(i,v))st.ans[i]=v});
+      st.first=typeof d.first==='number'&&d.first>=0&&d.first<=total?d.first:null;
+      st.firstAns={};Object.keys(d.firstAns||{}).forEach(k=>{const i=+k,v=d.firstAns[k];if(idx.includes(i))st.firstAns[i]=okAns(i,v)?v:null});
+      st.fixed=new Set((Array.isArray(d.fixed)?d.fixed:[]).map(Number).filter(i=>idx.includes(i)&&st.first!==null));
+      st.locked=!!d.locked&&st.first!==null;paint()},
+    cau(pre){let m=0;return idx.map(i=>{m++;const q=data[i],a=st.firstAns[i],has=a!==undefined&&a!==null;
+      return {ma:pre+'c'+m,de:q[0].replace('___','____'),dang:'trac_nghiem',lua_chon:q[1].map((o,j)=>"ABCD"[j]+'. '+o),
+        dap_an_dung:"ABCD"[q[2]],em_tra_loi:has?"ABCD"[a]:"",dung:has&&a===q[2],kien_thuc:q[3].split(/[:(]/)[0].trim().replace(/\.$/,'')}})}};
+}
+
+function updateTotal(){
+  const f1=P1?P1.st.first:null,f2=P2?P2.st.first:null,tt=$('#tt');
+  $('#t1').textContent=f1===null?'chưa nộp':`${f1}/${P1.total}`;
+  $('#t2').textContent=f2===null?'chưa nộp':`${f2}/${P2.total}`;
+  if(f1!==null&&f2!==null){const sum=f1+f2,max=P1.total+P2.total;
+    tt.classList.add('on');tt.innerHTML=`${sum}/${max}<small>Thang 10: ${(Math.round(sum/max*100)/10).toString().replace('.',',')} điểm</small>`;
+    $('#reset').classList.remove('hide')}
+  else{tt.classList.remove('on');tt.textContent='Nộp cả Part 1 và Part 2 để xem điểm tổng'}
+}
+function afterSubmit(){
+  updateTotal();
+  if(!sent&&P1.st.first!==null&&P2.st.first!==null){
+    sent=true;
+    if(typeof window.guiKetQua==='function')window.guiKetQua({ten_bai:TEN_BAI,diem:P1.st.first+P2.st.first,diem_toi_da:P1.total+P2.total,cau:P1.cau('p1').concat(P2.cau('p2'))});
+    $('#tong').scrollIntoView({behavior:'smooth',block:'center'});
+  } else luu();
+  if(P1.st.fixed.size===P1.total||P2.st.fixed.size===P2.total)$('#reset').classList.remove('hide');
+}
+function show(t){curTab=t==='hw'?'hw':'cls';document.querySelectorAll('.tab').forEach(b=>b.classList.toggle('on',b.dataset.t===curTab));$('#cls').classList.toggle('hide',curTab!=='cls');$('#hw').classList.toggle('hide',curTab!=='hw')}
+document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{show(b.dataset.t);luu()});
+function build(){sent=false;timerDone=false;
+  P1=make($('#qc'),CLS,$('#sc'),$('#oc'),$('#rc'),'cls');P2=make($('#qh'),HW,$('#sh'),$('#oh'),$('#rh'),'hw');
+  $('#reset').classList.add('hide');updateTotal()}
+function begin(n){
+  name=n;started=true;isGV=/^gv/i.test(n);$('#nm').value=n;$('#nm').disabled=true;$('#go').disabled=true;$('#hero').classList.add('mini');$('#stu').textContent=n;$('#gvtag').classList.toggle('on',isGV);
+  $('#tabs').classList.remove('hide');$('#tong').classList.remove('hide');build();
+}
+$('#go').onclick=()=>{const n=$('#nm').value.trim();if(!n){$('#nm').focus();return}
+  begin(n);show(/^#(bai-ve-nha|part-2)$/.test(location.hash)?'hw':'cls');startTimer(0);luu()};
+$('#reset').onclick=()=>{if(typeof window.batDauLaiMrThinh==='function')window.batDauLaiMrThinh();
+  build();show('cls');startTimer(0);window.scrollTo({top:0,behavior:'smooth'});luu()};
+
+window.MRTHINH_BAI={
+  loai:"luyen_tap",
+  layTienDo(){if(!started)return null;
+    return {v:1,name,tab:curTab,sec:nowSec(),timerDone,sent,cls:P1.get(),hw:P2.get()}},
+  napTienDo(d){if(!d||typeof d.name!=='string'||!d.name.trim())return;
+    if(!started)begin(d.name.trim());
+    P1.set(d.cls);P2.set(d.hw);sent=!!d.sent&&P1.st.first!==null&&P2.st.first!==null;
+    const s=Math.max(0,Number(d.sec)||0);
+    timerDone=P1.st.first!==null;
+    if(timerDone){clearInterval(tick);tick=null;sec=s;$('#tm').textContent=fmt(s);P1.paint()}else startTimer(s);
+    show(d.tab);updateTotal();
+    if(P1.st.fixed.size===P1.total||P2.st.fixed.size===P2.total)$('#reset').classList.remove('hide')},
+  khiTamDung(){if(tick&&!timerDone)stopTimer()}
+};
+}
+</script>
+<!-- ===== CHUẨN BÀI MR THINH v2: dán nguyên đoạn này ngay trước </body>, không sửa ===== -->
+<script>
+(function () {
+  var batDau = Date.now(), daNop = false, roiTab = 0, henLuu = null;
+  var trongWeb = window.parent && window.parent !== window;
+  var bai = {}, kieu = 'luyen_tap', coTienDo = false;
+  function docCauHinh() {
+    bai = window.MRTHINH_BAI || {};
+    kieu = bai.loai === 'kiem_tra' ? 'kiem_tra' : 'luyen_tap';
+    coTienDo = typeof bai.layTienDo === 'function' && typeof bai.napTienDo === 'function';
+  }
+  function gui(goi) { if (trongWeb) { try { window.parent.postMessage(goi, '*'); } catch (e) {} } }
+  // Báo cho web: bài theo chuẩn, loại bài, có ghi nhớ chỗ đang làm hay không (đợi bài chạy xong phần khai báo).
+  function baoSanSang() { docCauHinh(); gui({ loai: 'mrthinh-san-sang', phien_ban: 2, kieu: kieu, co_tien_do: coTienDo }); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', baoSanSang); else setTimeout(baoSanSang, 0);
+  function luuNgay(lyDo) {
+    if (!coTienDo || daNop) return;
+    try {
+      var d = bai.layTienDo(); if (d == null) return;
+      gui({ loai: 'mrthinh-tien-do', ly_do: lyDo, kieu: kieu, bat_dau: batDau, da_lam_giay: Math.round((Date.now() - batDau) / 1000), roi_tab: roiTab, du_lieu: JSON.stringify(d) });
+    } catch (e) {}
+  }
+  // Bài gọi hàm này sau mỗi lần học sinh trả lời (web tự lưu chỗ đang làm).
+  window.luuTienDoMrThinh = function () { clearTimeout(henLuu); henLuu = setTimeout(function () { luuNgay('tu_dong'); }, 600); };
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState !== 'hidden') return;
+    if (kieu === 'kiem_tra' && !daNop) roiTab++;
+    luuNgay('roi_trang');
+  });
+  window.addEventListener('pagehide', function () { luuNgay('roi_trang'); });
+  window.addEventListener('message', function (e) {
+    if (!trongWeb || e.source !== window.parent) return;
+    var m = e.data || {};
+    if (m.loai === 'mrthinh-nap-tien-do' && coTienDo) {
+      try {
+        var d = JSON.parse(m.du_lieu);
+        batDau = kieu === 'kiem_tra' && m.bat_dau ? Number(m.bat_dau) : Date.now() - (Number(m.da_lam_giay) || 0) * 1000;
+        roiTab = Number(m.roi_tab) || 0;
+        bai.napTienDo(d);
+        gui({ loai: 'mrthinh-da-nap' });
+      } catch (err) { gui({ loai: 'mrthinh-tien-do-loi', loi: String(err && err.message || err) }); }
+    }
+    if (m.loai === 'mrthinh-tam-dung' && kieu === 'luyen_tap') {
+      try { if (typeof bai.khiTamDung === 'function') bai.khiTamDung(); } catch (err) {}
+      luuNgay('tam_dung');
+      gui({ loai: 'mrthinh-da-tam-dung' });
+    }
+  });
+  // Bài gọi hàm này MỖI LẦN học sinh nộp bài (làm lại thì gọi lại).
+  window.guiKetQua = function (kq) {
+    kq = kq || {};
+    var cau = Array.isArray(kq.cau) ? kq.cau : [];
+    var dung = 0;
+    for (var i = 0; i < cau.length; i++) { if (cau[i] && cau[i].dung === true) dung++; }
+    var goi = {
+      loai: 'mrthinh-ket-qua',
+      phien_ban: 2,
+      kieu: kieu,
+      ten_bai: kq.ten_bai || document.title || '',
+      diem: typeof kq.diem === 'number' ? kq.diem : dung,
+      diem_toi_da: typeof kq.diem_toi_da === 'number' ? kq.diem_toi_da : cau.length,
+      thoi_gian_giay: typeof kq.thoi_gian_giay === 'number' ? kq.thoi_gian_giay : Math.round((Date.now() - batDau) / 1000),
+      roi_tab: roiTab,
+      cau: cau
+    };
+    daNop = true; clearTimeout(henLuu);
+    window.__ketQuaMrThinh = goi;
+    gui(goi);
+    return goi;
+  };
+  // Làm lại: bài gọi hàm này khi học sinh bấm Làm lại.
+  window.batDauLaiMrThinh = function () { batDau = Date.now(); daNop = false; roiTab = 0; };
+})();
+</script>
+<!-- ===== HẾT CHUẨN BÀI MR THINH v2 ===== -->
+</body>
+</html>
