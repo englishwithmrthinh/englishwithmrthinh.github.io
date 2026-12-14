@@ -1,0 +1,348 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Đề thi thử số 2 – Cuối kỳ 1 – Global Success 7</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#1f3a52;--blue:#336b8f;--soft:#eef4f8;--red:#c0392b;--green:#1e8449}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Lora',serif;background:#dfe9f1;color:#222;line-height:1.6;
+ -webkit-user-select:none;user-select:none}
+input,textarea{-webkit-user-select:text;user-select:text}
+.wrap{max-width:860px;margin:0 auto;padding:20px 16px 120px}
+.paper{background:#fff;padding:36px 48px;border-radius:10px;box-shadow:0 4px 20px rgba(0,0,0,.08)}
+.hero{background:linear-gradient(120deg,var(--navy),var(--blue));color:#fff;padding:26px 30px;border-radius:8px}
+.hero .tag{background:#111;display:inline-block;padding:3px 10px;font-size:12px;letter-spacing:2px;font-weight:700}
+.hero h1{margin:10px 0 4px;font-size:30px}
+.hero p{margin:0;font-size:13px;letter-spacing:2px;opacity:.85}
+.info{display:flex;gap:14px;flex-wrap:wrap;margin:18px 0}
+.info label{flex:1;min-width:180px;font-size:15px}
+.info input{width:100%;padding:8px;border:1px solid #bbb;border-radius:6px;font-family:inherit;font-size:15px}
+.section{background:var(--navy);color:#fff;display:inline-block;padding:8px 18px;letter-spacing:3px;font-weight:700;margin:28px 0 8px;box-shadow:4px 4px 0 var(--blue)}
+.section small{letter-spacing:0;font-style:italic;font-weight:400;margin-left:12px;opacity:.85}
+.task{margin:22px 0 8px;font-weight:700;text-align:justify}
+.task .n{border:1.5px solid var(--navy);padding:0 6px;margin-right:8px;font-size:13px}
+.task em{display:block;font-weight:400;color:var(--blue);font-size:13px}
+.q{margin:12px 0;text-align:justify}
+.q .stem{margin-bottom:4px}
+.opts{display:grid;grid-template-columns:repeat(4,1fr);gap:4px 10px}
+.opts label{cursor:pointer;padding:4px 8px;border-radius:6px;border:1px solid transparent}
+.opts label:hover{background:var(--soft)}
+.opts input{margin-right:6px}
+.opts label.correct{background:#d5f5e3;border-color:var(--green)}
+.opts label.wrong{background:#fadbd8;border-color:var(--red)}
+.fill{border:none;border-bottom:1.5px solid #555;font-family:inherit;font-size:15px;padding:2px 6px;width:170px;background:#fafcfe}
+.long{width:100%;margin-top:4px}
+.passage{background:var(--soft);border-left:4px solid var(--blue);padding:16px 22px;text-align:justify;margin:10px 0}
+.passage h3{text-align:center;margin:0 0 8px}
+.passage p{text-indent:22px;margin:6px 0}
+u{text-decoration-thickness:1px}
+.fb{font-size:13px;margin-top:3px}
+.fb.ok{color:var(--green)}.fb.no{color:var(--red)}
+.bar{position:fixed;top:0;left:0;right:0;background:var(--navy);color:#fff;display:flex;justify-content:space-between;align-items:center;padding:8px 18px;z-index:10;font-size:15px}
+.timer{font-size:22px;font-weight:700;font-variant-numeric:tabular-nums}
+.timer.low{color:#ff8a80}
+.btn{background:#e67e22;color:#fff;border:none;padding:10px 26px;border-radius:6px;font-family:inherit;font-size:16px;font-weight:700;cursor:pointer}
+.btn:disabled{background:#999;cursor:default}
+#start{position:fixed;inset:0;background:rgba(20,40,60,.92);display:flex;align-items:center;justify-content:center;z-index:20}
+#start .box{background:#fff;padding:30px;border-radius:10px;max-width:480px;text-align:justify}
+#result{display:none;margin-top:24px;padding:20px;border:2px solid var(--navy);border-radius:8px;background:var(--soft)}
+#warn{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:var(--red);color:#fff;padding:12px 20px;border-radius:8px;display:none;z-index:30}
+@media(max-width:640px){.paper{padding:20px}.opts{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body oncopy="return false" oncut="return false" onpaste="return false" oncontextmenu="return false">
+
+<div id="start"><div class="box">
+<h2 style="margin-top:0;color:var(--navy)">Đề thi thử số 2 – Cuối kỳ 1<br>Global Success 7</h2>
+<p>⏱ Thời gian làm bài: <b>30 phút</b>. Hết giờ bài sẽ tự nộp.</p>
+<p>⚠️ Không được sao chép / dán. Mỗi lần <b>thoát màn hình</b> (chuyển tab, ẩn trình duyệt) sẽ bị <b>trừ 0,5 điểm</b>.</p>
+<p>Điểm tối đa: 10 (50 câu, mỗi câu 0,2 điểm). Phần tự luận không tính sai khi thừa/thiếu dấu cách, dấu câu, viết hoa – nhưng sai nội dung là sai.</p>
+<label>Họ và tên: <input id="sname" class="fill" style="width:100%"></label><br><br>
+<label>Lớp: <input id="sclass" class="fill" style="width:100%"></label><br><br>
+<div style="text-align:center"><button class="btn" onclick="begin()">Bắt đầu làm bài</button></div>
+</div></div>
+
+<div class="bar"><span id="who">Đề thi thử số 2 – CK1 – Global Success 7</span>
+<span>Thoát màn hình: <b id="leaves">0</b></span>
+<span class="timer" id="timer">30:00</span></div>
+
+<div class="wrap" style="margin-top:50px"><div class="paper">
+<div class="hero"><span class="tag">ĐỀ 02</span><h1>Đề thi thử số 2 – Cuối kỳ 1</h1><p>GLOBAL SUCCESS 7 · TIẾNG ANH 7 · 13 BÀI · 50 CÂU</p></div>
+<div id="exam"></div>
+<div style="text-align:center;margin-top:30px"><button class="btn" id="submitBtn" onclick="submitExam(false)">Nộp bài</button></div>
+<div id="result"></div>
+<div style="text-align:center;margin-top:16px"><button class="btn" id="redoBtn" style="display:none;background:var(--blue)" onclick="redo()">Làm lại</button></div>
+</div></div>
+<div id="warn"></div>
+
+<script>
+const MC=(n,stem,opts,ans,kt)=>({t:'mc',n,stem,opts,ans,kt});
+const FI=(n,stem,ans,kt)=>({t:'fi',n,stem,ans,kt});
+const OP=(n,stem,ans,kt,prefix)=>({t:'op',n,stem,ans,kt,prefix});
+const E=[
+{sec:'A · PRONUNCIATION & STRESS',vi:'Phát âm · trọng âm'},
+{task:'01',en:'Choose the word whose underlined part differs from the others in pronunciation.',vi:'Chọn từ có phần gạch chân được phát âm khác với các từ còn lại.'},
+MC(1,'',['sport<u>y</u>','comed<u>y</u>','rec<u>y</u>cle','beaut<u>y</u>'],2,'Phát âm "y"'),
+MC(2,'',['lea<u>f</u>','o<u>f</u>','o<u>ff</u>','li<u>f</u>e'],1,'Phát âm "f"'),
+MC(3,'',['laugh<u>ed</u>','borrow<u>ed</u>','sail<u>ed</u>','prepar<u>ed</u>'],0,'Phát âm đuôi -ed'),
+{task:'02',en:'Choose the word that differs from the other three in the position of primary stress.',vi:'Chọn từ có trọng âm chính rơi vào vị trí khác với ba từ còn lại.'},
+MC(4,'',['remote','landmark','appear','surround'],1,'Trọng âm 2 âm tiết'),
+MC(5,'',['visitor','elegant','atmosphere','automatic'],3,'Trọng âm từ nhiều âm tiết'),
+{sec:'B · USE OF LANGUAGE',vi:'Từ vựng · ngữ pháp'},
+{task:'03',en:'Choose the correct answer A, B, C or D to complete each sentence.',vi:'Chọn đáp án đúng để hoàn thành câu.'},
+MC(6,'She might have a new smart phone ______ the Internet.',['surf','to surf','surfing','surfs'],2,'surf the Internet / V-ing'),
+MC(7,'My future house will be ______ from my house now.',['different','same','similar','as'],0,'different from'),
+MC(8,'______ a huge robot!',['How','What','Where','Which'],1,'Câu cảm thán What a/an'),
+MC(9,'Home robots can do many things ______ repairing things or cooking meals.',['for','such','like','with'],2,'like = such as'),
+MC(10,'You can give old clothes to the people ______.',['needed','to need','need','in need'],3,'people in need'),
+MC(11,'My mother will take me to school if she ______ time tomorrow.',['has','will have','have','having'],0,'Câu điều kiện loại 1'),
+MC(12,'The people on the Moon will wear oxygen masks when they leave ______ homes.',['them','their','they','theirs'],1,'Tính từ sở hữu'),
+MC(13,'This robot is the ______ one in my house.',['cheap','cheaper','cheapest','most cheap'],2,'So sánh nhất'),
+MC(14,'______ drop litter around or you will make our school dirty.',["Let's","Don't",'Do','Not'],1,'Câu mệnh lệnh phủ định'),
+MC(15,'We might have a ______ TV to watch films from space.',['wires','wired','wire','wireless'],3,'Từ vựng: wireless TV'),
+{task:'04',en:'Put the verbs in brackets in the correct form.',vi:'Chia động từ trong ngoặc ở dạng đúng.'},
+FI(16,'A hi-tech robot might <b>(help)</b> ___ us cook meals.',[['help']],'might + V nguyên thể'),
+FI(17,'Hurry up or we <b>(be)</b> ___ late for the film.',[['will be']],'Tương lai đơn'),
+FI(18,'Trang <b>(buy)</b> ___ lots of souvenirs for her friends yesterday.',[['bought']],'Quá khứ đơn'),
+FI(19,'What <b>(happen)</b> ___ if we stop polluting the water?',[['will happen']],'Câu điều kiện loại 1'),
+FI(20,'If I <b>(reuse)</b> ___ things more, I <b>(make)</b> ___ the world greener.',[['reuse'],['will make']],'Câu điều kiện loại 1'),
+FI(21,"I don't think she <b>(get)</b> ___ good marks because she's lazy.",[['will get']],'think + tương lai đơn'),
+FI(22,'People should <b>(recycle)</b> ___ used cans and bottles.',[['recycle']],'should + V nguyên thể'),
+FI(23,'My sister always <b>(hang)</b> ___ clothes in the morning.',[['hangs']],'Hiện tại đơn'),
+{task:'05',en:'Choose the underlined part that needs correction in each sentence.',vi:'Chọn phần gạch chân cần sửa trong mỗi câu.'},
+MC(24,"We <u>didn't</u> visit the Opera House <u>because</u> we <u>don't have</u> enough <u>time</u>.",["don't have","didn't",'because','time'],0,'Hoà hợp thì quá khứ'),
+MC(25,'Da Nang <u>is</u> one of the <u>more attractive</u> <u>cities</u> in <u>Southeast</u> Asia.',['Southeast','is','cities','more attractive'],3,'one of the + so sánh nhất'),
+{task:'06',en:'Choose the word(s) OPPOSITE in meaning to the underlined word(s).',vi:'Chọn từ/cụm từ TRÁI NGHĨA với phần gạch chân.'},
+MC(26,'The beaches in Nha Trang are <u>clean</u> and beautiful.',['spacious','fresh','dirty','clear'],2,'Trái nghĩa'),
+MC(27,'My children are <u>excited about</u> their trip next week.',['relaxed','bored with','happy about','happy about'],1,'Trái nghĩa'),
+{task:'07',en:'Choose the word(s) CLOSEST in meaning to the underlined word(s).',vi:'Chọn từ/cụm từ ĐỒNG NGHĨA với phần gạch chân.'},
+MC(28,'My robot will <u>take care of</u> the house when we are away.',['take after','look for','look after','take up'],2,'Đồng nghĩa: look after'),
+MC(29,"It's <u>very</u> hot on Mars.",['quite','pretty','a bit','extremely'],3,'Đồng nghĩa: extremely'),
+{task:'08',en:'Give the correct form of the words in brackets.',vi:'Viết dạng đúng của từ trong ngoặc.'},
+FI(30,'His new house has a lot of modern ___ . <b>(apply)</b>',[['appliances']],'Từ loại: danh từ số nhiều'),
+FI(31,'I was really ___ by the beauty of Phu Quoc. <b>(impress)</b>',[['impressed']],'Từ loại: tính từ -ed'),
+{task:'09',en:'Choose the most suitable response to complete each exchange.',vi:'Chọn câu đáp lại phù hợp nhất.'},
+MC(32,'Hai: "I\'m going on a holiday tomorrow night."<br>San: "______"',['Be careful!','Have a good time!',"I don't think so.",'Sure!'],1,'Giao tiếp: chúc'),
+MC(33,'Binh: "How much time do you spend cleaning your house?"<br>Yen: "______"',['Twice a day.',"I'm tired.",'About 2 hours.',"It's interesting."],2,'Giao tiếp: hỏi thời lượng'),
+{sec:'C · READING',vi:'Đọc hiểu'},
+{task:'10',en:'Read the passage and choose the word or phrase that best fits each numbered blank.',vi:'Đọc đoạn văn và chọn từ/cụm từ phù hợp nhất cho mỗi chỗ trống.'},
+{html:`<div class="passage"><h3>Healthy Habits for Teenagers</h3><p>How do you keep fit? Many teenagers today spend too much time <b>(34)</b> ______ computer games and watching TV, and this is not good for their health. Doctors say that we should <b>(35)</b> ______ exercise for at least one hour every day. You can go cycling, play football or simply walk to school. Regular exercise makes your body stronger and helps you feel happier, too. Eating well is also important. You should eat a lot of fresh fruit and vegetables and avoid <b>(36)</b> ______ food such as chips and fizzy drinks. Remember to drink plenty of water instead of sugary drinks. Sleep is another key to good health. Teenagers need about eight to ten hours of sleep a night, so try not to go to bed too <b>(37)</b> ______ . Finally, remember to wash your hands often to avoid getting <b>(38)</b> ______ . Small changes in your daily habits can make a big difference!</p></div>`},
+MC(34,'(34) spend time ______ computer games',['play','playing','to play','played'],1,'spend time + V-ing'),
+MC(35,'(35) we should ______ exercise',['do','make','have','give'],0,'do exercise'),
+MC(36,'(36) avoid ______ food',['healthy','fresh','junk','useful'],2,'junk food'),
+MC(37,'(37) go to bed too ______',['early','late','soon','fast'],1,'Đọc hiểu: go to bed late'),
+MC(38,'(38) avoid getting ______',['sick','fit','strong','healthy'],0,'get sick'),
+{task:'11',en:'Read the following passage and then answer the questions.',vi:'Đọc đoạn văn rồi trả lời câu hỏi.'},
+{html:`<div class="passage"><p>There are two things that make humans different from all other animals. They are language and music. Music is clearly different from language. However, people can use it to communicate – especially their emotions. Like reading, writing and speaking, music can express ideas, thoughts and feelings. It can express one's anger, love, hate or friendship; it can also convey one's hopes and dreams.</p><p>Music is very much an integral part of our life. It is played during almost all important events and on special occasions and sets the tone for them. It adds joyfulness to the atmosphere of a festival and makes a funeral more solemn and mournful. Music lulls babies to sleep at night and wakes students up in the morning.</p><p>Above all, music entertains. It makes people happy and excited. It delights the senses. In fact, music as entertainment has always been a big business. It is a billion-dollar industry. It is difficult to imagine what our lives would be like without music.</p></div>`},
+OP(39,'What are the two things that make humans different from other animals?',['They are language and music.','Language and music.','They are music and language.','Music and language.','The two things are language and music.','The two things that make humans different from other animals are language and music.','Language and music are the two things.','Language and music make humans different from other animals.'],'Đọc hiểu: chi tiết'),
+OP(40,'Why is music a powerful means of communication?',['Because it can express ideas, thoughts and feelings.','Because music can express ideas, thoughts and feelings.','It can express ideas, thoughts and feelings.','Music can express ideas, thoughts and feelings.','Because people can use it to communicate their emotions.','Because people can use it to communicate, especially their emotions.','Because it can express ideas, thoughts, feelings and emotions.'],'Đọc hiểu: chi tiết'),
+OP(41,'How can music set the tone for events and special occasions?',['It adds joyfulness to the atmosphere of a festival and makes a funeral more solemn and mournful.','Music adds joyfulness to the atmosphere of a festival and makes a funeral more solemn and mournful.','It adds joyfulness to a festival and makes a funeral more solemn and mournful.','It is played during almost all important events and on special occasions.','It is played during almost all important events and on special occasions and sets the tone for them.'],'Đọc hiểu: chi tiết'),
+OP(42,'How can music entertain?',['It makes people happy and excited.','Music makes people happy and excited.','It makes people happy and excited. It delights the senses.','It makes people happy and excited and delights the senses.','It delights the senses.','Music makes people happy and excited and it delights the senses.'],'Đọc hiểu: chi tiết'),
+OP(43,'Why has music always been a big business?',['Because it is a billion-dollar industry.','Because music is a billion-dollar industry.','It is a billion-dollar industry.','Music is a billion-dollar industry.','Because it is a billion dollar industry.'],'Đọc hiểu: chi tiết'),
+{sec:'D · WRITING',vi:'Viết'},
+{task:'12',en:'Combine each pair of sentences below to make a complete sentence, using the word in brackets.',vi:'Nối mỗi cặp câu thành một câu hoàn chỉnh, dùng từ trong ngoặc.'},
+OP(44,"Security robots can listen to certain noises. They can send signals for help if there's trouble or danger. <b>(and)</b>",["Security robots can listen to certain noises and send signals for help if there's trouble or danger.","Security robots can listen to certain noises and they can send signals for help if there's trouble or danger.","Security robots can listen to certain noises and can send signals for help if there's trouble or danger.","Security robots can listen to certain noises and send signals for help if there is trouble or danger."],'Nối câu với and'),
+OP(45,"This task is too complicated. Her robot can't do it. <b>(such)</b>",["It is such a complicated task that her robot can't do it.","This is such a complicated task that her robot can't do it.","It's such a complicated task that her robot can't do it.","It is such a complicated task that her robot cannot do it."],'such ... that'),
+OP(46,"Robots are smart and modern. They can't read our moods. <b>(although)</b>",["Although robots are smart and modern, they can't read our moods.","Robots can't read our moods although they are smart and modern.","Although robots are smart and modern, they cannot read our moods."],'Although + mệnh đề'),
+{task:'13',en:'Do as directed.',vi:'Làm theo yêu cầu.'},
+OP(47,'I will have to go to the dentist tomorrow <u>because I have a toothache</u>. <i>(Make a question for the underlined part.)</i>',['Why will you have to go to the dentist tomorrow?'],'Câu hỏi Why'),
+OP(48,'What is the height of a worker robot? <i>(Rewrite the sentence without changing its meaning.)</i>',['How tall is a worker robot?','How high is a worker robot?'],'How tall/high'),
+OP(49,'Please / throw / might / away / not / they / recycled. / do / used / be / because / things <i>(Put the words in the correct order.)</i>',['Please do not throw away used things because they might be recycled.','Please do not throw used things away because they might be recycled.'],'Sắp xếp câu'),
+OP(50,'How strong his home robot is! <i>(Rewrite the sentence beginning with the word given.)</i>',['What a strong home robot he has!'],'Câu cảm thán What','What'),
+];
+const L='ABCD';
+// Chấm lỏng: bỏ qua hoa/thường, dấu cách, dấu câu; chấp nhận dạng viết tắt (can't = cannot...). Sai nội dung là sai.
+const norm=s=>(' '+String(s||'').toLowerCase().replace(/[’‘`´]/g,"'")+' ')
+ .replace(/can't|cannot/g,'can not').replace(/won't/g,'will not').replace(/n't/g,' not')
+ .replace(/\bit's\b/g,'it is').replace(/\bthere's\b/g,'there is').replace(/\bi'm\b/g,'i am')
+ .replace(/'ll\b/g,' will').replace(/'re\b/g,' are').replace(/[^a-z0-9]/g,'');
+const QS=E.filter(x=>x.t);
+let h='';
+E.forEach(x=>{
+ if(x.sec)h+=`<div class="section">${x.sec}<small>${x.vi}</small></div>`;
+ else if(x.task)h+=`<div class="task"><span class="n">${x.task}</span>${x.en}<em>${x.vi}</em></div>`;
+ else if(x.html)h+=x.html;
+ else if(x.t==='mc'){const st=x.n>=34&&x.n<=38?'':x.stem;h+=`<div class="q" id="q${x.n}"><div class="stem"><b>${x.n}.</b> ${st}</div><div class="opts">`+
+   x.opts.map((o,i)=>`<label><input type="radio" name="r${x.n}" value="${i}">${L[i]}. ${o}</label>`).join('')+`</div><div class="fb"></div></div>`;}
+ else if(x.t==='fi'){let k=0;h+=`<div class="q" id="q${x.n}"><b>${x.n}.</b> `+x.stem.replace(/___/g,()=>`<input class="fill" data-k="${k++}" autocomplete="off" spellcheck="false">`)+`<div class="fb"></div></div>`;}
+ else{h+=`<div class="q" id="q${x.n}"><div class="stem"><b>${x.n}.</b> ${x.stem}</div>→ ${x.prefix?x.prefix+' ':''}<input class="fill long" style="width:${x.prefix?'88%':'95%'}" autocomplete="off" spellcheck="false"><div class="fb"></div></div>`;}
+});
+document.getElementById('exam').innerHTML=h;
+const ex=document.getElementById('exam');
+ex.addEventListener('change',()=>window.luuTienDoMrThinh&&luuTienDoMrThinh());
+ex.addEventListener('input',()=>window.luuTienDoMrThinh&&luuTienDoMrThinh());
+
+const DUR=1800,PEN=0.5;
+let deadline=0,left=DUR,leaves=0,started=false,done=false,iv,sName='',sClass='';
+const $=id=>document.getElementById(id);
+function startClock(){clearInterval(iv);tick();iv=setInterval(tick,1000);}
+function tick(){left=Math.max(0,Math.round((deadline-Date.now())/1000));show();if(left<=0&&!done)submitExam(true);}
+function setWho(){$('who').textContent=sName+(sClass?' – '+sClass:'');}
+function begin(){
+ sName=$('sname').value.trim();sClass=$('sclass').value.trim();
+ if(!sName){alert('Vui lòng nhập họ và tên.');return;}
+ setWho();$('start').style.display='none';started=true;deadline=Date.now()+DUR*1000;startClock();
+ window.luuTienDoMrThinh&&luuTienDoMrThinh();
+}
+function show(){const m=String(Math.floor(left/60)).padStart(2,'0'),s=String(left%60).padStart(2,'0');
+ const t=$('timer');t.textContent=m+':'+s;t.classList.toggle('low',left<=180);}
+function warn(msg){const w=$('warn');w.textContent=msg;w.style.display='block';setTimeout(()=>w.style.display='none',4000);}
+let lastLeave=0;
+function leave(){if(!started||done)return;const now=Date.now();if(now-lastLeave<1500)return;lastLeave=now;
+ leaves++;$('leaves').textContent=leaves;
+ setTimeout(()=>warn(`⚠️ Bạn đã thoát màn hình ${leaves} lần – bị trừ ${(leaves*PEN).toFixed(1)} điểm!`),300);
+ window.luuTienDoMrThinh&&luuTienDoMrThinh();}
+document.addEventListener('visibilitychange',()=>{if(document.hidden)leave();});
+window.addEventListener('blur',leave);
+document.addEventListener('keydown',e=>{const k=(e.key||'').toLowerCase();
+ if((e.ctrlKey||e.metaKey)&&['c','v','x','a','u','s','p'].includes(k)){e.preventDefault();warn('🚫 Không được sao chép / dán trong bài thi!');}
+ if(k==='f12')e.preventDefault();});
+['copy','cut','paste','drop','dragstart'].forEach(ev=>document.addEventListener(ev,e=>e.preventDefault()));
+
+function getAns(x){const box=$('q'+x.n);
+ if(x.t==='mc'){const c=box.querySelector('input:checked');return c?+c.value:null;}
+ return [...box.querySelectorAll('input.fill')].map(i=>i.value);}
+function setAns(x,v){const box=$('q'+x.n);if(v==null)return;
+ if(x.t==='mc'){const r=box.querySelector(`input[value="${v}"]`);if(r)r.checked=true;}
+ else{const ins=box.querySelectorAll('input.fill');if(Array.isArray(v))v.forEach((s,i)=>{if(ins[i])ins[i].value=String(s||'');});}}
+
+window.MRTHINH_BAI={
+ loai:'kiem_tra',
+ layTienDo:function(){if(!started)return null;const a={};QS.forEach(x=>a[x.n]=getAns(x));
+  return {ten:sName,lop:sClass,het_gio:deadline,roi:leaves,dap_an:a};},
+ napTienDo:function(d){if(!d||typeof d!=='object')return;
+  sName=d.ten||sName||'Học sinh';sClass=d.lop||'';setWho();
+  const a=d.dap_an||{};QS.forEach(x=>{try{setAns(x,a[x.n]);}catch(e){}});
+  leaves=Number(d.roi)||0;$('leaves').textContent=leaves;
+  deadline=Number(d.het_gio)||Date.now()+DUR*1000;
+  $('start').style.display='none';started=true;done=false;startClock();},
+ khiTamDung:function(){}
+};
+
+function submitExam(auto){
+ if(done)return;
+ if(!auto&&!confirm('Bạn chắc chắn muốn nộp bài?'))return;
+ done=true;clearInterval(iv);$('submitBtn').disabled=true;
+ let correct=0;const cau=[];
+ QS.forEach(x=>{
+  const box=$('q'+x.n),fb=box.querySelector('.fb');let ok=false,em='',dd='';
+  if(x.t==='mc'){const c=box.querySelector('input:checked');const labs=box.querySelectorAll('label');
+   labs[x.ans].classList.add('correct');if(c&&+c.value===x.ans)ok=true;else if(c)labs[c.value].classList.add('wrong');
+   em=c?L[c.value]:'';dd=L[x.ans];fb.innerHTML=ok?'✔ Đúng':`✘ Đáp án: ${dd}`;}
+  else if(x.t==='fi'){const ins=[...box.querySelectorAll('input.fill')];
+   ok=ins.every((inp,i)=>inp.value.trim()&&x.ans[i].some(a=>norm(a)===norm(inp.value)));
+   em=ins.map(i=>i.value.trim()).join(' / ');if(!em.replace(/[ \/]/g,''))em='';dd=x.ans.map(a=>a[0]).join(' / ');
+   fb.innerHTML=ok?'✔ Đúng':'✘ Đáp án: '+dd;}
+  else{const v=box.querySelector('input.fill').value.trim();em=v?((x.prefix?x.prefix+' ':'')+v):'';
+   ok=!!v&&x.ans.some(a=>norm(a)===norm((x.prefix||'')+' '+v));dd=x.ans[0];
+   fb.innerHTML=(ok?'✔ Đúng':'✘ Chưa đúng')+` – Đáp án: <i>${dd}</i>`;}
+  fb.className='fb '+(ok?'ok':'no');if(ok)correct++;
+  const plain=s=>String(s).replace(/<br>/g,' ').replace(/<[^>]+>/g,'');
+  cau.push({ma:'c'+x.n,de:plain(x.t==='mc'&&!x.stem?x.opts.join(' | '):x.stem).replace(/___/g,'____')+(x.prefix?' → '+x.prefix+' ...':''),
+   dang:x.t==='mc'?'trac_nghiem':(x.n>=39&&x.n<=43?'khac':(x.t==='fi'?'dien_tu':(x.n===49?'sap_xep':'viet_lai'))),
+   lua_chon:x.t==='mc'?x.opts.map((o,i)=>L[i]+'. '+plain(o)):[],dap_an_dung:dd,em_tra_loi:em,dung:ok,kien_thuc:x.kt});
+ });
+ document.querySelectorAll('#exam input').forEach(i=>i.disabled=true);
+ const raw=correct*0.2,pen=leaves*PEN,final=Math.max(0,raw-pen),used=DUR-left;
+ const r=$('result');r.style.display='block';
+ r.innerHTML=`<h2 style="margin-top:0;color:var(--navy)">KẾT QUẢ ${auto?'(Hết giờ – tự động nộp)':''}</h2>
+ <p>Học sinh: <b>${$('who').textContent}</b></p>
+ <p>Số câu đúng: <b>${correct}/50</b> → ${raw.toFixed(1)} điểm</p>
+ <p>Thoát màn hình: <b>${leaves}</b> lần → trừ <b>${pen.toFixed(1)}</b> điểm</p>
+ <p>Thời gian làm: ${Math.floor(used/60)} phút ${used%60} giây</p>
+ <p style="font-size:26px">ĐIỂM CUỐI: <b style="color:var(--red)">${final.toFixed(1)}/10</b></p>`;
+ $('redoBtn').style.display='inline-block';
+ r.scrollIntoView({behavior:'smooth'});
+ guiKetQua({ten_bai:'Đề thi thử số 2 – Cuối kỳ 1 – Global Success 7',diem:Math.round(final*10)/10,diem_toi_da:10,thoi_gian_giay:used,cau:cau});
+}
+function redo(){
+ batDauLaiMrThinh();
+ done=false;started=false;leaves=0;left=DUR;$('leaves').textContent=0;show();
+ document.querySelectorAll('#exam input').forEach(i=>{i.disabled=false;if(i.type==='radio')i.checked=false;else i.value='';});
+ document.querySelectorAll('#exam label').forEach(l=>l.classList.remove('correct','wrong'));
+ document.querySelectorAll('#exam .fb').forEach(f=>{f.innerHTML='';f.className='fb';});
+ $('result').style.display='none';$('redoBtn').style.display='none';$('submitBtn').disabled=false;
+ window.scrollTo(0,0);$('start').style.display='flex';
+}
+</script>
+
+<!-- ===== CHUẨN BÀI MR THINH v2: dán nguyên đoạn này ngay trước </body>, không sửa ===== -->
+<script>
+(function () {
+  var batDau = Date.now(), daNop = false, roiTab = 0, henLuu = null;
+  var trongWeb = window.parent && window.parent !== window;
+  var bai = {}, kieu = 'luyen_tap', coTienDo = false;
+  function docCauHinh() {
+    bai = window.MRTHINH_BAI || {};
+    kieu = bai.loai === 'kiem_tra' ? 'kiem_tra' : 'luyen_tap';
+    coTienDo = typeof bai.layTienDo === 'function' && typeof bai.napTienDo === 'function';
+  }
+  function gui(goi) { if (trongWeb) { try { window.parent.postMessage(goi, '*'); } catch (e) {} } }
+  // Báo cho web: bài theo chuẩn, loại bài, có ghi nhớ chỗ đang làm hay không (đợi bài chạy xong phần khai báo).
+  function baoSanSang() { docCauHinh(); gui({ loai: 'mrthinh-san-sang', phien_ban: 2, kieu: kieu, co_tien_do: coTienDo }); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', baoSanSang); else setTimeout(baoSanSang, 0);
+  function luuNgay(lyDo) {
+    if (!coTienDo || daNop) return;
+    try {
+      var d = bai.layTienDo(); if (d == null) return;
+      gui({ loai: 'mrthinh-tien-do', ly_do: lyDo, kieu: kieu, bat_dau: batDau, da_lam_giay: Math.round((Date.now() - batDau) / 1000), roi_tab: roiTab, du_lieu: JSON.stringify(d) });
+    } catch (e) {}
+  }
+  // Bài gọi hàm này sau mỗi lần học sinh trả lời (web tự lưu chỗ đang làm).
+  window.luuTienDoMrThinh = function () { clearTimeout(henLuu); henLuu = setTimeout(function () { luuNgay('tu_dong'); }, 600); };
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState !== 'hidden') return;
+    if (kieu === 'kiem_tra' && !daNop) roiTab++;
+    luuNgay('roi_trang');
+  });
+  window.addEventListener('pagehide', function () { luuNgay('roi_trang'); });
+  window.addEventListener('message', function (e) {
+    if (!trongWeb || e.source !== window.parent) return;
+    var m = e.data || {};
+    if (m.loai === 'mrthinh-nap-tien-do' && coTienDo) {
+      try {
+        var d = JSON.parse(m.du_lieu);
+        batDau = kieu === 'kiem_tra' && m.bat_dau ? Number(m.bat_dau) : Date.now() - (Number(m.da_lam_giay) || 0) * 1000;
+        roiTab = Number(m.roi_tab) || 0;
+        bai.napTienDo(d);
+        gui({ loai: 'mrthinh-da-nap' });
+      } catch (err) { gui({ loai: 'mrthinh-tien-do-loi', loi: String(err && err.message || err) }); }
+    }
+    if (m.loai === 'mrthinh-tam-dung' && kieu === 'luyen_tap') {
+      try { if (typeof bai.khiTamDung === 'function') bai.khiTamDung(); } catch (err) {}
+      luuNgay('tam_dung');
+      gui({ loai: 'mrthinh-da-tam-dung' });
+    }
+  });
+  // Bài gọi hàm này MỖI LẦN học sinh nộp bài (làm lại thì gọi lại).
+  window.guiKetQua = function (kq) {
+    kq = kq || {};
+    var cau = Array.isArray(kq.cau) ? kq.cau : [];
+    var dung = 0;
+    for (var i = 0; i < cau.length; i++) { if (cau[i] && cau[i].dung === true) dung++; }
+    var goi = {
+      loai: 'mrthinh-ket-qua',
+      phien_ban: 2,
+      kieu: kieu,
+      ten_bai: kq.ten_bai || document.title || '',
+      diem: typeof kq.diem === 'number' ? kq.diem : dung,
+      diem_toi_da: typeof kq.diem_toi_da === 'number' ? kq.diem_toi_da : cau.length,
+      thoi_gian_giay: typeof kq.thoi_gian_giay === 'number' ? kq.thoi_gian_giay : Math.round((Date.now() - batDau) / 1000),
+      roi_tab: roiTab,
+      cau: cau
+    };
+    daNop = true; clearTimeout(henLuu);
+    window.__ketQuaMrThinh = goi;
+    gui(goi);
+    return goi;
+  };
+  // Làm lại: bài gọi hàm này khi học sinh bấm Làm lại.
+  window.batDauLaiMrThinh = function () { batDau = Date.now(); daNop = false; roiTab = 0; };
+})();
+</script>
+<!-- ===== HẾT CHUẨN BÀI MR THINH v2 ===== -->
+</body>
+</html>
