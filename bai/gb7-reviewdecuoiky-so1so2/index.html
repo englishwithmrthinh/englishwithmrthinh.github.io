@@ -1,0 +1,577 @@
+<!DOCTYPE html>
+<html lang="vi" translate="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="google" content="notranslate">
+<title>GB7 : Test Unit 5 - Part 3</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --nen:#F7F6FA; --giay:#FFFFFF; --muc:#241B2B; --nhat:#665C70; --vien:#DDD7E4;
+  --chinh:#5A2A66; --chinh-nhat:#F0E7F3; --dung:#1B6E43; --dung-nhat:#E6F3EC; --sai:#B0261F; --sai-nhat:#FBEBEA;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--nen);color:var(--muc);font-family:'Lora',Georgia,'Times New Roman',serif;font-size:18px;line-height:1.75}
+button{font:inherit;color:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+button:focus-visible,summary:focus-visible{outline:3px solid #B48AC0;outline-offset:3px}
+h1,h2,h3,p{margin:0}
+.khoa{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+.ipa{font-family:'Noto Serif','Times New Roman','DejaVu Serif',serif;font-style:normal;white-space:nowrap}
+.khung{max-width:780px;margin:0 auto;padding:0 20px}
+.nut{min-height:52px;padding:10px 26px;border-radius:12px;border:1.5px solid var(--chinh);background:var(--chinh);color:#fff;font-weight:600;line-height:1.4}
+.nut:hover{background:#482052}
+.nut.phu{background:#fff;color:var(--chinh);border-color:#C9B5D0}
+.nut.phu:hover{background:var(--chinh-nhat)}
+.nut:disabled{opacity:.35;cursor:default}
+
+/* Mở đầu */
+#manDau{padding-top:64px;padding-bottom:72px}
+#manDau h1{font-size:clamp(30px,6.4vw,46px);line-height:1.25;font-weight:700;color:var(--chinh);text-wrap:balance}
+#manDau .phuDe{margin-top:14px;font-size:20px;color:var(--nhat)}
+.luat{margin:40px 0 44px;padding:0;list-style:none;border-top:1px solid var(--vien)}
+.luat li{padding:20px 0;border-bottom:1px solid var(--vien)}
+.luat b{display:block;font-size:19px;margin-bottom:4px}
+.luat .manh b{color:var(--sai)}
+
+/* Thanh trên */
+#thanhTren{position:sticky;top:0;z-index:20;background:var(--giay);border-bottom:1px solid var(--vien)}
+#thanhTren .khung{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:60px;padding-top:8px;padding-bottom:8px}
+#thanhTren .ten{font-weight:600;line-height:1.35;font-size:17px;text-wrap:balance}
+#soRoi{flex:none;font-size:15px;line-height:1.35;color:var(--nhat);text-align:right}
+#soRoi.co{color:var(--sai);font-weight:600}
+
+/* Nội dung phần */
+#manBai{padding-top:40px;padding-bottom:150px}
+.phanSo{color:var(--nhat);font-size:16px}
+.yeuCau{margin-top:6px;font-size:21px;line-height:1.6;font-weight:600;text-wrap:pretty}
+.baiDoc{margin-top:32px;padding:28px 30px;background:var(--giay);border:1px solid var(--vien);border-radius:14px;line-height:1.95}
+.baiDoc p+p{margin-top:18px}
+.baiDoc h3{font-size:21px;text-align:center;margin-bottom:16px}
+.cho{display:inline;font-weight:600;color:var(--chinh)}
+.cho .trong{display:inline-block;width:72px;border-bottom:1.5px solid var(--chinh);margin-left:6px}
+.cho .chu{padding:1px 6px;border-radius:5px;background:var(--chinh-nhat);-webkit-box-decoration-break:clone;box-decoration-break:clone}
+.cau{padding:38px 0 42px;border-bottom:1px solid var(--vien);scroll-margin-top:76px}
+.cau:last-child{border-bottom:0}
+.soCau{font-size:17px;font-weight:700;color:var(--chinh)}
+.de{margin-top:8px;font-size:20px;line-height:1.75}
+.de .dong{display:block;margin-top:8px}
+.gach{display:inline-block;width:86px;border-bottom:1.5px solid currentColor}
+.luaChon{display:grid;gap:14px;margin-top:22px}
+.luaChon.ngan{grid-template-columns:1fr 1fr}
+.lc{display:flex;align-items:center;gap:14px;width:100%;min-height:58px;padding:12px 16px;text-align:left;line-height:1.5;background:var(--giay);border:1.5px solid var(--vien);border-radius:12px;overflow-wrap:anywhere}
+.lc .chuCai{flex:none;width:32px;height:32px;border-radius:50%;border:1.5px solid #BDB2C6;display:grid;place-items:center;font-size:16px;font-weight:600;line-height:1}
+.lc:hover{border-color:#B48AC0}
+.lc[aria-checked=true]{border-color:var(--chinh);background:var(--chinh-nhat)}
+.lc[aria-checked=true] .chuCai{background:var(--chinh);border-color:var(--chinh);color:#fff}
+.lc u{text-underline-offset:4px;text-decoration-thickness:2px}
+.bien{margin-top:20px;padding:24px;background:#FFFDE0;border:2px solid #2A34A8;border-radius:10px;text-align:center;font-size:20px;line-height:1.7}
+.bienCam{display:block;width:150px;margin-top:20px}
+
+/* Thanh dưới */
+#thanhDuoi{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--giay);border-top:1px solid var(--vien);padding-bottom:env(safe-area-inset-bottom)}
+#thanhDuoi .khung{display:flex;justify-content:space-between;align-items:center;gap:12px;padding-top:12px;padding-bottom:12px}
+#thanhDuoi .nut{padding:8px 18px;white-space:nowrap}
+#nutBang{border:0;background:none;min-height:52px;padding:4px 10px;line-height:1.35;font-size:16px;text-decoration:underline;text-underline-offset:4px}
+
+/* Hộp thoại, màn che */
+.lop{position:fixed;inset:0;z-index:50;display:grid;place-items:safe center;padding:20px;background:rgba(36,27,43,.6);overflow:auto}
+.hop{width:100%;max-width:520px;background:var(--giay);border-radius:16px;padding:32px 30px}
+.hop h2{font-size:24px;line-height:1.4}
+.hop .nd{margin-top:14px}
+.hop .nd p+p{margin-top:12px}
+.hop .hang{display:flex;flex-wrap:wrap;gap:14px;margin-top:28px}
+.hop .hang .nut{flex:1 1 150px}
+#che{z-index:90;background:var(--nen);text-align:center}
+#che h2{font-size:26px;line-height:1.4;margin-bottom:24px}
+.bang{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:22px}
+.bang button{min-height:48px;border:1.5px solid var(--vien);border-radius:10px;background:#fff;font-weight:600;padding:0}
+.bang button.roi{background:var(--chinh);border-color:var(--chinh);color:#fff}
+
+/* Kết quả */
+#manKq{padding-top:52px;padding-bottom:88px}
+#manKq h1{font-size:24px;line-height:1.4}
+.diem{margin-top:18px;font-size:72px;line-height:1.15;font-weight:700;color:var(--chinh);font-variant-numeric:lining-nums}
+.diem small{font-size:28px;font-weight:500;color:var(--nhat)}
+.tinh{margin:26px 0 0;border-top:1px solid var(--vien)}
+.tinh div{display:flex;justify-content:space-between;gap:20px;padding:13px 0;border-bottom:1px solid var(--vien)}
+.tinh dt,.tinh dd{margin:0}
+.tinh dd{font-weight:600;text-align:right;white-space:nowrap}
+.tinh .tru dd{color:var(--sai)}
+.chuaBai{margin-top:60px}
+.chuaBai>h2{font-size:28px;line-height:1.4}
+.chuaBai>p{margin-top:10px;color:var(--nhat)}
+.nhom{margin-top:48px}
+.nhom>h3{font-size:20px;line-height:1.5;padding-bottom:12px;border-bottom:2px solid var(--chinh);color:var(--chinh)}
+details{margin-top:20px}
+summary{cursor:pointer;color:var(--chinh);font-weight:600;padding:8px 0}
+details .baiDoc{margin-top:12px}
+.sua{padding:34px 0 38px;border-bottom:1px solid var(--vien)}
+.sua:last-child{border-bottom:0}
+.sua .de{margin-bottom:22px}
+.tl{padding:14px 18px;border-radius:10px;margin-top:12px;line-height:1.6}
+.tl b{display:block;font-size:15px;font-weight:600}
+.tl.s{background:var(--sai-nhat)} .tl.s b{color:var(--sai)}
+.tl.d{background:var(--dung-nhat);font-weight:600} .tl.d b{color:var(--dung)}
+.gt{margin-top:22px}
+.gt b,.nho b{color:var(--chinh)}
+.nho{margin-top:14px}
+#nutLai{margin-top:56px}
+
+@media(max-width:520px){
+  #manDau{padding-top:40px}
+  .baiDoc{padding:22px 18px}
+  .lc{padding:12px;gap:11px}
+  .luaChon.ngan{gap:12px}
+  .hop{padding:26px 22px}
+  .luaChon.ngan.vua{grid-template-columns:1fr}
+  #thanhDuoi .khung{padding-left:14px;padding-right:14px;gap:6px}
+  #thanhDuoi .nut{padding:8px 14px;font-size:17px}
+}
+@media print{body.dangLam *{display:none!important}}
+</style>
+</head>
+<body>
+<main id="manDau" class="khung">
+  <h1>GB7 : Test Unit 5 - Part 3</h1>
+  <p class="phuDe">Unit 5: Food and Drink. 40 câu, mỗi câu 0.25 điểm.</p>
+  <ul class="luat">
+    <li class="manh"><b>Không thoát tab</b>Mỗi lần em chuyển tab, sang ứng dụng khác hoặc tải lại trang khi chưa nộp, bài bị trừ 0.5 điểm.</li>
+    <li class="manh"><b>Không chụp màn hình khi đang làm</b>Mỗi lần web phát hiện phím chụp màn hình, bài cũng bị trừ 0.5 điểm.</li>
+    <li><b>Làm xong mới bấm Nộp bài</b>Sau khi nộp, em sẽ thấy đáp án và lời giải của các câu sai. Em chép phần chữa vào vở.</li>
+  </ul>
+  <button class="nut" id="nutBatDau">Bắt đầu làm bài</button>
+</main>
+
+<div id="vungBai" class="khoa" hidden>
+  <header id="thanhTren"><div class="khung"><div class="ten">GB7 : Test Unit 5 - Part 3</div><div id="soRoi"></div></div></header>
+  <main id="manBai" class="khung"></main>
+  <nav id="thanhDuoi"><div class="khung">
+    <button class="nut phu" id="nutTruoc">Phần trước</button>
+    <button id="nutBang"></button>
+    <button class="nut" id="nutSau"></button>
+  </div></nav>
+</div>
+
+<main id="manKq" class="khung" hidden></main>
+
+<div id="lopHop" class="lop" hidden><div class="hop" role="dialog" aria-modal="true" aria-labelledby="hopTen"><h2 id="hopTen"></h2><div class="nd" id="hopNd"></div><div class="hang" id="hopNut"></div></div></div>
+<div id="che" class="lop" hidden><div><h2>Đề đang được che</h2><button class="nut" id="nutChe">Bấm để làm tiếp</button></div></div>
+
+<script>
+(function(){
+'use strict';
+var TEN='GB7 : Test Unit 5 - Part 3';
+var TRU_MOI_LAN=0.5;   // số điểm trừ mỗi lần thoát tab / chụp màn hình
+var THANG=10;
+var G='<span class="gach"></span>';
+function ipa(s){return '<span class="ipa">/'+s+'/</span>';}
+
+/* d: đề hiện trên bài, t: đề đầy đủ gửi cho thầy (nếu khác d), l: lựa chọn, a: đáp án, k: kiến thức, g: giải thích, n: ghi nhớ */
+var PHAN=[
+{ten:'Phát âm',yc:'Choose the word whose underlined part differs from the other three in pronunciation.',cau:[
+ {so:1,t:'Choose the word whose underlined part (a) is pronounced differently.',l:['m<u>a</u>ke','t<u>a</u>ste','sh<u>a</u>re','l<u>a</u>te'],a:'C',k:'Pronunciation: a',
+  g:'Trong <i>share</i> '+ipa('ʃeə(r)')+', chữ "a" đọc là '+ipa('eə')+'. Ba từ còn lại đọc là '+ipa('eɪ')+': <i>make</i> '+ipa('meɪk')+', <i>taste</i> '+ipa('teɪst')+', <i>late</i> '+ipa('leɪt')+'.',
+  n:'Đuôi "-are" thường đọc là '+ipa('eə(r)')+': share, care, prepare.'},
+ {so:2,t:'Choose the word whose underlined part (a) is pronounced differently.',l:['s<u>a</u>lt','sug<u>a</u>r','miner<u>a</u>l','popul<u>a</u>r'],a:'A',k:'Pronunciation: a',
+  g:'Trong <i>salt</i> '+ipa('sɔːlt')+', chữ "a" đọc là '+ipa('ɔː')+'. Ba từ còn lại có "a" nằm ở âm tiết không nhấn nên đọc là '+ipa('ə')+': <i>sugar</i> '+ipa('ˈʃʊɡə(r)')+', <i>mineral</i> '+ipa('ˈmɪnərəl')+', <i>popular</i> '+ipa('ˈpɒpjələ(r)')+'.',
+  n:'Chữ "a" ở âm tiết không nhấn thường đọc là '+ipa('ə')+'.'}
+]},
+{ten:'Trọng âm',yc:'Choose the word that differs from the other three in the position of primary stress.',cau:[
+ {so:3,t:'Choose the word with a different stress position.',l:['instant','order','minute','allow'],a:'D',k:'Word stress: 2 syllables',
+  g:'<i>allow</i> '+ipa('əˈlaʊ')+' nhấn âm tiết thứ 2. Ba từ còn lại nhấn âm tiết thứ 1: <i>instant</i> '+ipa('ˈɪnstənt')+', <i>order</i> '+ipa('ˈɔːdə(r)')+', <i>minute</i> '+ipa('ˈmɪnɪt')+'.',
+  n:'Âm '+ipa('ə')+' không nhận trọng âm. Từ <i>allow</i> bắt đầu bằng '+ipa('ə')+' nên trọng âm rơi vào âm tiết sau.'},
+ {so:4,t:'Choose the word with a different stress position.',l:['together','important','confident','exciting'],a:'C',k:'Word stress: 3 syllables',
+  g:'<i>confident</i> '+ipa('ˈkɒnfɪdənt')+' nhấn âm tiết thứ 1. Ba từ còn lại nhấn âm tiết thứ 2: <i>together</i> '+ipa('təˈɡeðə(r)')+', <i>important</i> '+ipa('ɪmˈpɔːtnt')+', <i>exciting</i> '+ipa('ɪkˈsaɪtɪŋ')+'.',
+  n:'Đuôi "-ing" không làm đổi trọng âm: ex<b>cite</b>, ex<b>cit</b>ing.'}
+]},
+{ten:'Từ vựng và ngữ pháp',yc:'Choose the correct answer to each of the following questions.',cau:[
+ {so:5,d:'He '+G+' as a photographer. He likes '+G+' photos very much.',l:['works/taking','writes/taking','plays/drawing','works/drawing'],a:'A',k:'work as, like + V-ing, take photos',
+  g:'Nói về nghề nghiệp dùng <i>work as + a/an + nghề</i>. Chụp ảnh là <i>take photos</i>, sau <i>like</i> dùng V-ing nên là <i>taking</i>. Câu nghĩa là: Anh ấy làm nhiếp ảnh gia. Anh ấy rất thích chụp ảnh.',
+  n:'work as + a/an + nghề nghiệp; take photos = chụp ảnh; like + V-ing.'},
+ {so:6,d:'You put chicken bones and two '+G+' of water in the pot and boil.',l:['tablespoons','kilos','cans','liters'],a:'D',k:'Units of measurement',
+  g:'Nước đo bằng lít: <i>two liters of water</i> là hai lít nước, đủ để ninh xương gà. <i>Tablespoons</i> (thìa canh) quá ít để ninh, <i>kilos</i> dùng đo khối lượng, <i>cans</i> (lon) dùng cho đồ đóng lon.',
+  n:'a liter of + chất lỏng; a kilo of + thịt, gạo...; a can of + đồ đóng lon.'},
+ {so:7,d:'Your paintings are '+G+' his.',l:['as beautiful so','as beautiful as','more beautiful as','so beautiful than'],a:'B',k:'Comparison: as...as',
+  g:'So sánh bằng dùng <i>as + tính từ + as</i>. Câu nghĩa là: Những bức tranh của bạn đẹp như tranh của anh ấy. Các lựa chọn còn lại đều sai cấu trúc.',
+  n:'Bằng nhau: as + adj + as. Hơn (tính từ dài): more + adj + than.'},
+ {so:8,d:'I want to make lemonade but there isn’t '+G+' sugar in the jar.',l:['lots of','much','some','any'],a:'D',k:'Quantifiers: some, any',
+  g:'<i>Not any</i> nghĩa là không có chút nào. Vế sau "but" nêu lý do chưa làm được nước chanh: trong lọ không còn chút đường nào. <i>Some</i> và <i>lots of</i> thường dùng trong câu khẳng định. <i>Not much</i> chỉ có nghĩa là không nhiều, tức là vẫn còn đường, nên không hợp ý bằng.',
+  n:'Khẳng định dùng some; phủ định và câu hỏi thường dùng any.'},
+ {so:9,d:'Can I '+G+' your order now, sir?',l:['receive','ask','take','beg'],a:'C',k:'Collocation: take an order',
+  g:'<i>Take someone’s order</i> là cụm cố định, nghĩa là ghi món khách gọi. Câu nghĩa là: Thưa ông, bây giờ tôi ghi món cho ông được chưa ạ?',
+  n:'take an order = ghi món (người phục vụ); order food = gọi món (khách).'},
+ {so:10,d:'We enjoy <i>Banh mi</i> for a late night '+G+'.',l:['appetizer','course','meal','snack'],a:'D',k:'Vocabulary: meals',
+  g:'<i>A late night snack</i> là món ăn nhẹ vào đêm muộn. <i>Appetizer</i> là món khai vị, <i>course</i> là một món trong bữa ăn nhiều món, <i>meal</i> là bữa ăn chính.',
+  n:'snack = đồ ăn nhẹ, ăn giữa hoặc ngoài các bữa chính.'},
+ {so:11,d:'I like coffee with '+G+' of milk.',l:['many','lot','lots','many'],a:'C',k:'Quantifiers: lots of',
+  g:'Sau chỗ trống có <i>of</i>, cụm đúng là <i>lots of + danh từ</i>. Nếu dùng <i>lot</i> thì phải có "a": <i>a lot of milk</i>. <i>Many</i> chỉ đi với danh từ đếm được số nhiều, mà <i>milk</i> không đếm được.',
+  n:'lots of = a lot of, dùng được với cả danh từ đếm được và không đếm được.'},
+ {so:12,d:'<b>A:</b> How often do you have fizzy drinks? <span class="dong"><b>B:</b> “'+G+'”</span>',l:['I sometimes drink them.','I think they’re not good.','I buy them at the store.','I’m drinking it now.'],a:'A',k:'How often + adverbs of frequency',
+  g:'<i>How often</i> hỏi về mức độ thường xuyên, nên câu trả lời cần có trạng từ tần suất: <i>I <b>sometimes</b> drink them</i> (Thỉnh thoảng mình uống). B nêu ý kiến, C trả lời cho "Where", D nói việc đang làm.',
+  n:'How often...? trả lời bằng always, usually, often, sometimes, never, once a week...'}
+]},
+{ten:'Thông báo',yc:'Read the announcement and choose the option that best fits each blank from 13 to 16.',
+ bai:'<h3>📢 Food and Drink Day!</h3><p>Come and enjoy our Food and Drink Day this Saturday at the school canteen! There will be a variety of delicious dishes [13] beef noodle soup, eel soup, roast chicken, fried vegetables, spring rolls, omelettes, and pancakes. You can also try shrimp, fish with fish sauce, fried tofu, and hot soup with fresh [14] like onions, pepper, chili, and more.</p><p>For drinks, we will have milk, green tea, lemonade, winter melon juice, mineral water, and coffee. Everything is [15] prepared and cooked with love. You can order your food and enjoy it with a fork, teaspoon, or tablespoon. Don’t miss this chance to taste amazing food [16] refreshing drinks!</p><p>🕙 Time: 10:00 AM – 12:30 PM</p><p>📍 Place: School Canteen</p><p>Everyone is welcome! Come hungry and leave happy! 🍽️🥤</p>',cau:[
+ {so:13,t:'There will be a variety of delicious dishes (13) ____ beef noodle soup, eel soup, roast chicken...',l:['so','such','such as','consist of'],a:'C',k:'such as + examples',
+  g:'Sau chỗ trống là một loạt món ăn làm ví dụ, nên dùng <i>such as</i> (chẳng hạn như). <i>Such</i> đứng một mình không dùng để liệt kê. <i>Consist of</i> là động từ, mà câu đã có động từ chính "will be".',
+  n:'such as + danh từ = chẳng hạn như; nghĩa gần với like.'},
+ {so:14,t:'...hot soup with fresh (14) ____ like onions, pepper, chili, and more.',l:['materials','component','element','ingredients'],a:'D',k:'Vocabulary: ingredients',
+  g:'Hành, tiêu, ớt là nguyên liệu nấu ăn, nên dùng <i>ingredients</i>. <i>Materials</i> là vật liệu (gỗ, vải...), <i>component</i> là bộ phận của máy móc hoặc hệ thống, <i>element</i> là yếu tố.',
+  n:'ingredient = nguyên liệu nấu ăn; material = vật liệu, chất liệu.'},
+ {so:15,t:'Everything is (15) ____ prepared and cooked with love.',l:['care','careful','careless','carefully'],a:'D',k:'Adverbs of manner',
+  g:'Chỗ trống bổ nghĩa cho động từ <i>prepared</i> nên cần trạng từ <i>carefully</i>. Câu nghĩa là: Mọi thứ được chuẩn bị cẩn thận và nấu bằng cả tình yêu. <i>Care</i> là danh từ hoặc động từ, <i>careful</i> và <i>careless</i> là tính từ.',
+  n:'be + trạng từ + V3/ed: is carefully prepared.'},
+ {so:16,t:'Don’t miss this chance to taste amazing food (16) ____ refreshing drinks!',l:['or','and','but','so that'],a:'B',k:'Conjunctions: and',
+  g:'<i>Amazing food</i> và <i>refreshing drinks</i> là hai thứ cùng loại ý, khách được thưởng thức cả hai, nên nối bằng <i>and</i>. <i>Or</i> là hoặc, <i>but</i> nối hai ý trái ngược, <i>so that</i> (để mà) đi với một mệnh đề.',
+  n:'and nối hai ý cùng chiều; but nối hai ý trái ngược.'}
+]},
+{ten:'Sắp xếp hội thoại',yc:'Choose the correct answer to questions 17 and 18.',
+ bai:'<p>a. A: That’s great! What fruits do you like best?</p><p>b. B: I love apples, bananas, and mangoes.</p><p>c. A: How often do you eat fruits?</p><p>d. B: I eat fruits every day.</p>',tenBai:'Xem lại các câu a, b, c, d',cau:[
+ {so:17,d:'Put the sentences in the correct order.',t:'Put the sentences in order. a. A: That’s great! What fruits do you like best? b. B: I love apples, bananas, and mangoes. c. A: How often do you eat fruits? d. B: I eat fruits every day.',dang:'sap_xep',l:['a-d-c-b','c-d-a-b','b-a-d-c','c-a-d-b'],a:'B',k:'Ordering a conversation',
+  g:'Mở đầu là câu hỏi c (Bạn ăn trái cây thường xuyên không?), d trả lời "every day". Sau đó a khen "That’s great!" và hỏi tiếp loại quả yêu thích, b trả lời câu hỏi đó. Thứ tự đúng: c-d-a-b.',
+  n:'Ghép từng cặp hỏi và đáp trước: How often đi với every day, What fruits đi với apples, bananas.'},
+ {so:18,d:'Choose the sentence that can end the text (in Question 17) most suitably.',l:['I’d love fruits','Oh. It’s tasty','I like eating them','Me too! Fruits are healthy and tasty.'],a:'D',k:'Ending a conversation',
+  g:'B vừa kể các loại quả mình thích, A đáp lại <i>Me too!</i> (Mình cũng vậy!) rồi nhận xét chung về trái cây là hợp nhất. Câu B dùng "It" trong khi đang nói về nhiều loại quả. Câu A và C không đáp lại lời của bạn.',
+  n:'Me too! dùng để đồng tình với một câu khẳng định.'}
+]},
+{ten:'Đọc điền từ',yc:'Read the passage and choose the option that best fits each blank from 19 to 24.',
+ bai:'<p>Rice is [19] by Vietnamese people every day. It often grows in tropical countries such as Vietnam, Thailand or Malaysia. The Chinese have also been growing rice for [20] years. The seeds are planted in special beds to grow into young rice plants. Then they are taken to fields covered [21] muddy water called paddies. The fields of rice look very [22]. After 3 or 5 months, the rice is ready to be picked. People often drain away water before collecting rice. Eating rice is a special action in the world. They don’t use spoons or forks to enjoy bowls of rice. [23], they use two short sticks known as chopsticks to put rice into their mouths. China and Vietnam are two countries [24] people use chopsticks very well.</p>',cau:[
+ {so:19,t:'Rice is (19) ____ by Vietnamese people every day.',l:['used','eaten','taken','boiled'],a:'B',k:'Passive voice: present simple',
+  g:'Câu bị động: <i>is + V3 + by</i>. Với cơm, nghĩa hợp nhất là được ăn mỗi ngày: <i>Rice is eaten by Vietnamese people every day.</i>',
+  n:'Bị động hiện tại đơn: S + am/is/are + V3/ed + (by...). eat, ate, eaten.'},
+ {so:20,t:'The Chinese have also been growing rice for (20) ____ years.',l:['thousand','thousands','thousand of','thousands of'],a:'D',k:'thousands of + plural noun',
+  g:'Khi không có con số cụ thể, dùng <i>thousands of + danh từ số nhiều</i>: hàng nghìn năm. Phải có đủ cả "s" và "of".',
+  n:'thousands of years = hàng nghìn năm; two thousand years = hai nghìn năm (có số thì không thêm s, không có of).'},
+ {so:21,t:'Then they are taken to fields covered (21) ____ muddy water called paddies.',l:['in','by','with','of'],a:'C',k:'Preposition: covered with',
+  g:'Cụm <i>covered with + danh từ</i> nghĩa là được phủ đầy bởi. <i>Fields covered with muddy water</i> là những cánh đồng ngập nước bùn. (<i>Covered in</i> cũng có trong tiếng Anh, nhưng đề này lấy cụm quen thuộc <i>covered with</i>.)',
+  n:'be covered with = được bao phủ bởi.'},
+ {so:22,t:'The fields of rice look very (22) ____.',l:['beauty','beautifully','beautiful','the beauty'],a:'C',k:'Linking verb + adjective',
+  g:'<i>Look</i> ở đây nghĩa là "trông có vẻ", là động từ nối nên theo sau là tính từ: <i>look very beautiful</i> (trông rất đẹp).',
+  n:'look, feel, taste, smell, sound + tính từ, không dùng trạng từ.'},
+ {so:23,t:'They don’t use spoons or forks to enjoy bowls of rice. (23) ____, they use two short sticks known as chopsticks...',l:['Instead','Moreover','Besides','However'],a:'A',k:'Linking words: Instead',
+  g:'Câu trước nói họ không dùng thìa, dĩa. Câu sau nói thứ họ dùng để thay thế là đũa, nên chọn <i>Instead</i> (thay vào đó). <i>Moreover</i> và <i>Besides</i> dùng để bổ sung ý, <i>However</i> (tuy nhiên) nêu ý trái ngược.',
+  n:'Not A. Instead, B = Không A. Thay vào đó là B.'},
+ {so:24,t:'China and Vietnam are two countries (24) ____ people use chopsticks very well.',l:['which','in which','when','who'],a:'B',k:'Relative clauses: in which = where',
+  g:'Phía sau là câu đủ chủ ngữ và tân ngữ (<i>people use chopsticks</i>), phía trước là nơi chốn (<i>two countries</i>), nên dùng <i>in which</i>, tương đương <i>where</i>. <i>Which</i> và <i>who</i> phải làm chủ ngữ hoặc tân ngữ trong mệnh đề, <i>when</i> dùng cho thời gian.',
+  n:'Nơi chốn + in which (= where) + S + V.'}
+]},
+{ten:'Câu đồng nghĩa',yc:'Choose the sentence that is closest in meaning to the original sentence.',cau:[
+ {so:25,d:'How much is a bag of popcorn?',l:['How much does a bag of popcorn?','How much is the price of popcorn?','How much does a bag of popcorn cost?','How much does the price of popcorn?'],a:'C',k:'Asking about prices',
+  g:'Hỏi giá có hai cách tương đương: <i>How much is + N?</i> và <i>How much does + N + cost?</i> Câu A và D có "does" nhưng thiếu động từ chính. Câu B sai vì hỏi "the price" phải dùng <i>What is the price of...?</i>, và cũng thiếu "a bag of".',
+  n:'How much is it? = How much does it cost? = What is the price of it?'},
+ {so:26,d:'Mr Long wants a cold drink.',l:['Mr. Long would like a cold drink','Mr. Long would like drinking a cold drink','Mr. Long would like to want a cold drink','Mr. Long want to drink a cold drink'],a:'A',k:'want = would like',
+  g:'<i>Want + N</i> tương đương <i>would like + N</i>: Ông Long muốn một đồ uống lạnh. Câu B sai vì <i>would like</i> đi với to V, không đi với V-ing. Câu C thừa "to want". Câu D thiếu "s" ở <i>wants</i>.',
+  n:'would like + N hoặc would like + to V.'}
+]},
+{ten:'Viết câu từ gợi ý',yc:'Choose the sentence that is made from the given cues.',cau:[
+ {so:27,d:'How much/ water/ should/ I/ pour/ pot?',l:['How much should water I pour into the pot?','How much water should I pour into the pot?','How much I should pour water into the pot?','Should I pour how much water the pot into?'],a:'B',k:'How much + uncountable noun',
+  g:'<i>How much</i> đứng ngay trước danh từ không đếm được <i>water</i>, sau đó đảo <i>should</i> lên trước chủ ngữ. Câu nghĩa là: Tôi nên đổ bao nhiêu nước vào nồi?',
+  n:'How much + N không đếm được + should + S + V?'},
+ {so:28,d:'Banh Chung/ be/ Vietnamese/ traditional/ dish/ that/ must/ part/ Tet meals.',l:['Banh Chung is Vietnamese dish traditional must that part be of Tet meals.','Banh Chung a traditional Vietnamese dish is that must be part of Tet meals.','Banh Chung be Vietnamese traditional dish must that a part of Tet meals.','Banh Chung is a traditional Vietnamese dish that must be part of Tet meals.'],a:'D',k:'Adjective order, relative clause with that',
+  g:'Câu đúng có động từ <i>is</i>, mạo từ <i>a</i>, tính từ đứng trước danh từ (<i>traditional Vietnamese dish</i>), rồi mệnh đề <i>that must be part of</i>. Câu nghĩa là: Bánh chưng là món ăn truyền thống của Việt Nam không thể thiếu trong bữa cơm ngày Tết.',
+  n:'Tính từ chung đứng trước tính từ chỉ quốc gia: a traditional Vietnamese dish.'}
+]},
+{ten:'Biển báo và thông báo',yc:'Read the sign or notice and choose the correct answer.',cau:[
+ {so:29,d:'What should you do with your ID card?',hinh:'<div class="bien">Remember to bring your ID card when you enter the building. You will need it to go through security.</div>',t:'Notice: "Remember to bring your ID card when you enter the building. You will need it to go through security." What should you do with your ID card?',l:['Leave your ID card at home','Bring your ID card for security check','No ID card required','Show your ID card upon entry'],a:'B',k:'Reading notices',
+  g:'Thông báo nhắc <i>bring your ID card</i> và nêu lý do <i>to go through security</i> (để qua khu vực kiểm tra an ninh). Câu B có đủ cả hai ý. Câu D chỉ nói xuất trình thẻ khi vào, không nhắc việc mang thẻ để kiểm tra an ninh.',
+  n:'Remember to + V = nhớ làm gì; go through security = đi qua kiểm tra an ninh.'},
+ {so:30,d:'What is the meaning of the sign below?',hinh:'<svg class="bienCam" viewBox="0 0 150 184" role="img" aria-label="No Smoking Area"><rect x="2" y="2" width="146" height="180" rx="14" fill="#fff" stroke="#CFCAD4" stroke-width="2"/><rect x="33" y="66" width="66" height="13" fill="#C0271F"/><path d="M103 66v13M110 66v13" stroke="#C0271F" stroke-width="4"/><path d="M110 58c0-12-18-5-18-15 0-7 8-7 8-13M100 58c0-6-14-3-16-11" fill="none" stroke="#C0271F" stroke-width="4" stroke-linecap="round"/><circle cx="75" cy="69" r="52" fill="none" stroke="#C0271F" stroke-width="9"/><path d="M38 32l74 74" stroke="#C0271F" stroke-width="9"/><text x="75" y="149" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="18" fill="#C0271F">No Smoking</text><text x="75" y="170" text-anchor="middle" font-family="Arial,sans-serif" font-weight="700" font-size="18" fill="#C0271F">Area</text></svg>',t:'Sign: "No Smoking Area". What is the meaning of the sign?',l:['Smoking is allowed anywhere you like without restrictions.','Smoking is not permitted in this area.','Only certain types of smoking are allowed in this area.','Smoking is only permitted in special rooms designed for it.'],a:'B',k:'Reading signs',
+  g:'<i>No Smoking Area</i> là khu vực cấm hút thuốc, bằng nghĩa với <i>Smoking is not permitted in this area</i>. Các câu còn lại đều cho phép hút thuốc ở mức nào đó.',
+  n:'be not permitted = be not allowed = không được phép.'}
+]},
+{ten:'Đọc hiểu',yc:'Read the passage and choose the correct answer to questions 31 to 36.',
+ bai:'<p>Vietnamese food culture varies by regions from the north to the south. In Northern Vietnam, food is characterized by light and balanced. Northern Vietnam is seen to be the <b><u>cradle</u></b> of Vietnamese cuisine with many notable dishes like Pho, Bun Rieu, Bun Thang, Bun Cha, Banh Cuon, etc. Then, food culture in Northern Vietnam became popular in Central and Southern Vietnam with suitable flavors in each regions.</p><p>The regional cuisine of Central Vietnam is famous for its spicy food. Hue cuisine is typical Central Vietnam’s food culture. Food in the region is often used with chili peppers and shrimp sauces, namely, Bun Bo Hue, Banh Khoai, Banh Beo, etc.</p><p>In Southern Vietnam, the warm weather and fertile soil create an ideal condition for planting a variety of fruit, vegetables and livestock. Thus, food in the region is often added with garlic, shallots and fresh herbs. Particularly, Southerners are favored of sugar; they add sugar in almost dishes. Some signature dishes from Southern Vietnam include Banh Khot and Bun Mam.</p>',cau:[
+ {so:31,d:'What is the main idea of the passage?',l:['Vietnamese food is mostly sweet and spicy.','Vietnamese people grow all their food at home.','Food in Vietnam is the same in every region.','Vietnamese food culture is different in each region.'],a:'D',k:'Reading: main idea',
+  g:'Câu đầu bài nêu ý chính: <i>Vietnamese food culture varies by regions</i>. Ba đoạn sau lần lượt tả món ăn miền Bắc, miền Trung và miền Nam. <i>Vary</i> nghĩa là khác nhau, trùng ý với <i>different in each region</i>.',
+  n:'Ý chính thường nằm ở câu đầu bài. vary = be different.'},
+ {so:32,d:'Why is Southern Vietnamese food often full of fresh ingredients?',l:['Because of the cold weather.','Because people in the South prefer to eat raw food.','Because the warm weather and rich soil are good for farming.','Because the South imports food from other countries.'],a:'C',k:'Reading: reasons',
+  g:'Đoạn 3 viết <i>the warm weather and fertile soil create an ideal condition for planting</i>, tức là thời tiết ấm và đất màu mỡ rất thuận lợi để trồng trọt. <i>Fertile soil</i> được viết lại thành <i>rich soil</i>.',
+  n:'fertile soil = rich soil = đất màu mỡ.'},
+ {so:33,d:'Which of the following is NOT mentioned in the passage?',l:['Southern Vietnamese people like to add sugar to their food.','Central Vietnamese food often uses chili and shrimp sauce.','Northern Vietnamese food is often sweet and spicy.','Some famous dishes from the North include Pho and Bun Rieu.'],a:'C',k:'Reading: NOT mentioned',
+  g:'Bài viết món miền Bắc <i>light and balanced</i> (thanh nhẹ, hài hòa), không nói là ngọt và cay. Câu A có ở đoạn 3, câu B có ở đoạn 2, câu D có ở đoạn 1.',
+  n:'Câu hỏi NOT: tìm từng lựa chọn trong bài, câu không có hoặc sai với bài là đáp án.'},
+ {so:34,d:'According to the passage, what is special about Central Vietnamese food?',l:['It uses chili peppers and shrimp sauces.','It comes from Southern Vietnam.','It does not use spices.','It is the most balanced food in Vietnam.'],a:'A',k:'Reading: details',
+  g:'Đoạn 2 viết: <i>Food in the region is often used with chili peppers and shrimp sauces</i>. Câu C trái với ý "famous for its spicy food". Từ "balanced" là để tả món miền Bắc.',
+  n:'chili peppers = ớt; shrimp sauce = mắm tôm, mắm ruốc.'},
+ {so:35,d:'The word “<b><u>cradle</u></b>” in the passage is <b>CLOSEST</b> in meaning to:',l:['center','border','end','copy'],a:'A',k:'Vocabulary in context',
+  g:'<i>Cradle</i> nghĩa gốc là cái nôi. <i>The cradle of Vietnamese cuisine</i> là cái nôi, nơi khởi nguồn của ẩm thực Việt Nam. Trong bốn lựa chọn, <i>center</i> (trung tâm) gần nghĩa nhất. <i>Border</i> là biên giới, <i>end</i> là kết thúc, <i>copy</i> là bản sao.',
+  n:'the cradle of... = cái nôi của...'},
+ {so:36,d:'Which of the following is true about food in Northern Vietnam?',l:['It is known for being very sweet.','It is light and balanced in taste.','It uses more garlic and sugar than other regions.','It has spicy and strong flavors.'],a:'B',k:'Reading: true information',
+  g:'Đoạn 1 viết: <i>In Northern Vietnam, food is characterized by light and balanced</i>. Dùng nhiều đường và tỏi là miền Nam, cay là miền Trung.',
+  n:'light = thanh, nhẹ; balanced = hài hòa, cân bằng.'}
+]},
+{ten:'Điền câu vào đoạn văn',yc:'Four phrases or sentences have been removed from the text. Choose the option that best fits each blank from 37 to 40.',
+ bai:'<p>Vietnamese people may go out to drink at coffee shops or pubs on weekdays with their friends after work. [37] In the past, the Vietnamese usually drank home-made alcohol such as [38]. Then, they started to drink beer or imported wines.</p><p>Vietnamese people know about the damage of drinking alcohol, but they still drink. [39] such as cinemas, theatres or coffee shops. The number of places for entertainment has increased in big cities. However, more young people use their free time to study or attend clubs or centres for [40].</p>',
+ chung:['Some of them invite their friends to drink at their homes on weekends.','More Vietnamese people spend their free time outside their homes','improving skills such as communications, presentation and team working','“ruou gao” or “ruou de”'],cau:[
+ {so:37,t:'Vietnamese people may go out to drink at coffee shops or pubs on weekdays with their friends after work. (37) ____',a:'A',k:'Sentence insertion',
+  g:'Câu trước nói họ đi uống ở quán vào ngày thường (<i>on weekdays</i>). Câu A nói tiếp chuyện mời bạn về nhà uống vào cuối tuần (<i>on weekends</i>). <i>Some of them</i> thay cho <i>Vietnamese people</i> ở câu trước.',
+  n:'Tìm từ nối ý: weekdays với weekends, them thay cho danh từ đã nhắc ở câu trước.'},
+ {so:38,t:'In the past, the Vietnamese usually drank home-made alcohol such as (38) ____.',a:'D',k:'such as + noun',
+  g:'Sau <i>such as</i> cần danh từ làm ví dụ cho <i>home-made alcohol</i> (rượu tự nấu), đó là "rượu gạo" hoặc "rượu đế".',
+  n:'such as + danh từ, dùng để nêu ví dụ.'},
+ {so:39,t:'(39) ____ such as cinemas, theatres or coffee shops.',a:'B',k:'Sentence insertion',
+  g:'Chỗ trống cần một câu có đủ chủ ngữ và động từ. Phía sau là rạp phim, nhà hát, quán cà phê, đều là nơi ở ngoài nhà, nên hợp với <i>spend their free time outside their homes</i>.',
+  n:'spend + thời gian + ở đâu / V-ing.'},
+ {so:40,t:'However, more young people use their free time to study or attend clubs or centres for (40) ____.',a:'C',k:'Preposition + V-ing',
+  g:'Sau giới từ <i>for</i> dùng danh từ hoặc V-ing, nên chọn <i>improving skills...</i>. Các bạn trẻ tham gia câu lạc bộ, trung tâm để cải thiện kỹ năng.',
+  n:'for + V-ing = để làm gì, nhằm mục đích gì.'}
+]}
+];
+var CAU=[];
+PHAN.forEach(function(p,i){p.cau.forEach(function(c){c.phan=i;c.ma='c'+c.so;if(!c.l)c.l=p.chung;CAU.push(c);});});
+var LET=['A','B','C','D'];
+
+var tt; // trạng thái
+function moi(){tt={batDau:false,xong:false,phan:0,tl:{},roi:0,chup:0};}
+moi();
+var $=function(id){return document.getElementById(id);};
+function chu(h){var e=document.createElement('div');e.innerHTML=h.replace(/<span class="gach"><\/span>/g,'____').replace(/<span class="dong">/g,' <span>');return e.textContent.replace(/\s+/g,' ').trim();}
+function so(x){return String(Math.round(x*100)/100);}
+function viPham(){return tt.roi+tt.chup;}
+function daLam(){return CAU.filter(function(c){return tt.tl[c.ma];}).length;}
+function luu(){if(window.luuTienDoMrThinh)window.luuTienDoMrThinh();}
+
+function veBai(p,dapAn){
+  return '<div class="baiDoc">'+p.bai.replace(/\[(\d+)\]/g,function(_,n){
+    var c=CAU[n-1],x=dapAn?c.a:tt.tl[c.ma];
+    return '<span class="cho" data-cho="'+c.ma+'">('+n+')'+(x? ' <span class="chu">'+c.l[LET.indexOf(x)]+'</span>':'<span class="trong"></span>')+'</span>';
+  })+'</div>';
+}
+function kieuLuoi(c){
+  var m=Math.max.apply(null,c.l.map(function(x){return chu(x).length;}));
+  return m<=10?' ngan':m<=20?' ngan vua':'';
+}
+function vePhan(cuon){
+  var p=PHAN[tt.phan],h='<p class="phanSo">Phần '+(tt.phan+1)+' / '+PHAN.length+': '+p.ten+'</p><h2 class="yeuCau">'+p.yc+'</h2>';
+  if(p.bai)h+=veBai(p);
+  p.cau.forEach(function(c){
+    h+='<section class="cau" id="'+c.ma+'"><h3 class="soCau" id="t'+c.ma+'">Question '+c.so+'</h3>'+(c.d?'<div class="de">'+c.d+'</div>':'')+(c.hinh||'')+
+      '<div class="luaChon'+kieuLuoi(c)+'" role="radiogroup" aria-labelledby="t'+c.ma+'">'+c.l.map(function(x,i){
+        return '<button type="button" class="lc" role="radio" aria-checked="'+(tt.tl[c.ma]===LET[i])+'" data-c="'+c.ma+'" data-x="'+LET[i]+'"><span class="chuCai">'+LET[i]+'</span><span>'+x+'</span></button>';
+      }).join('')+'</div></section>';
+  });
+  $('manBai').innerHTML=h;
+  $('nutTruoc').disabled=tt.phan===0;
+  $('nutSau').textContent=tt.phan===PHAN.length-1?'Nộp bài':'Phần sau';
+  veThanh();
+  if(cuon)window.scrollTo(0,0);
+}
+function veThanh(){
+  $('nutBang').textContent='Đã làm '+daLam()+'/'+CAU.length;
+  var v=viPham();
+  $('soRoi').className=v?'co':'';
+  $('soRoi').textContent=v?'Vi phạm '+v+' lần, trừ '+so(v*TRU_MOI_LAN)+'đ':'Chưa bị trừ điểm';
+}
+$('manBai').addEventListener('click',function(e){
+  var b=e.target.closest('.lc');if(!b||tt.xong)return;
+  var ma=b.dataset.c;tt.tl[ma]=b.dataset.x;
+  b.parentNode.querySelectorAll('.lc').forEach(function(k){k.setAttribute('aria-checked',String(k===b));});
+  var o=$('manBai').querySelector('[data-cho="'+ma+'"]');
+  if(o){var c=CAU[+ma.slice(1)-1];o.innerHTML='('+c.so+') <span class="chu">'+c.l[LET.indexOf(b.dataset.x)]+'</span>';}
+  veThanh();luu();
+});
+function sangPhan(i){tt.phan=i;vePhan(true);luu();}
+$('nutTruoc').onclick=function(){if(tt.phan>0)sangPhan(tt.phan-1);};
+$('nutSau').onclick=function(){if(tt.phan<PHAN.length-1)sangPhan(tt.phan+1);else hoiNop();};
+
+/* Hộp thoại */
+function hop(ten,nd,nut){
+  $('hopTen').textContent=ten;$('hopNd').innerHTML=nd;$('hopNut').innerHTML='';
+  nut.forEach(function(n){var b=document.createElement('button');b.className='nut'+(n.phu?' phu':'');b.textContent=n.chu;b.onclick=function(){$('lopHop').hidden=true;if(n.lam)n.lam();};$('hopNut').appendChild(b);});
+  $('lopHop').hidden=false;$('lopHop').scrollTop=0;
+  $('hopNut').lastChild.focus({preventScroll:true});
+}
+$('nutBang').onclick=function(){
+  hop('Chọn câu muốn xem','<p>Ô tô đậm là câu đã làm.</p><div class="bang">'+CAU.map(function(c){return '<button type="button" data-den="'+c.so+'"'+(tt.tl[c.ma]?' class="roi"':'')+' aria-label="Câu '+c.so+(tt.tl[c.ma]?', đã làm':', chưa làm')+'">'+c.so+'</button>';}).join('')+'</div>',
+    [{chu:'Đóng',phu:true},{chu:'Nộp bài',lam:hoiNop}]);
+};
+$('hopNd').addEventListener('click',function(e){
+  var b=e.target.closest('[data-den]');if(!b)return;
+  var c=CAU[+b.dataset.den-1];$('lopHop').hidden=true;
+  sangPhan(c.phan);$(c.ma).scrollIntoView();
+});
+function hoiNop(){
+  var con=CAU.length-daLam();
+  hop('Nộp bài?',con?'<p>Em còn <b>'+con+' câu</b> chưa làm. Câu bỏ trống tính là sai.</p>':'<p>Em đã làm đủ 40 câu. Nộp rồi thì không sửa đáp án được nữa.</p>',
+    [{chu:'Làm tiếp',phu:true},{chu:'Nộp bài',lam:nop}]);
+}
+
+/* Giám sát: chạy khi đang làm, dừng khi đã nộp */
+function dangLam(){return tt.batDau&&!tt.xong;}
+var choBao=false,lanChup=0;
+function baoViPham(ten,cau){
+  veThanh();
+  hop(ten,'<p>'+cau+' Bài bị trừ '+so(TRU_MOI_LAN)+' điểm.</p><p>Tổng số điểm bị trừ đến lúc này: <b>'+so(viPham()*TRU_MOI_LAN)+'</b>.</p>',[{chu:'Em hiểu, làm tiếp'}]);
+}
+document.addEventListener('visibilitychange',function(){
+  if(document.visibilityState==='hidden'){if(dangLam()){tt.roi++;choBao=true;}}
+  else if(choBao){choBao=false;$('che').hidden=true;if(dangLam())baoViPham('Em vừa thoát khỏi bài','Em đã rời tab làm bài '+tt.roi+' lần.');}
+});
+window.addEventListener('blur',function(){if(dangLam())$('che').hidden=false;});
+window.addEventListener('focus',function(){$('che').hidden=true;});
+$('nutChe').onclick=function(){window.focus();$('che').hidden=true;};
+function phatChup(){
+  if(Date.now()-lanChup<1500)return;lanChup=Date.now();
+  tt.chup++;luu();
+  try{navigator.clipboard.writeText('').catch(function(){});}catch(e){}
+  baoViPham('Không được chụp màn hình','Web vừa phát hiện phím chụp màn hình.');
+}
+document.addEventListener('keydown',function(e){
+  if(!dangLam())return;
+  var k=e.key,ma=e.code||'';
+  if(k==='PrintScreen'){phatChup();return;}
+  if(e.metaKey&&e.shiftKey){
+    $('che').hidden=false; // che đề trước khi máy kịp chụp
+    if(/^Digit[3-6]$/.test(ma)||ma==='KeyS')phatChup();
+  }
+  if((e.ctrlKey||e.metaKey)&&/^[pscaufg]$/i.test(k))e.preventDefault();
+});
+document.addEventListener('keyup',function(e){if(dangLam()&&e.key==='PrintScreen')phatChup();});
+['copy','cut','contextmenu','dragstart'].forEach(function(s){document.addEventListener(s,function(e){if(dangLam())e.preventDefault();});});
+
+/* Chấm và chữa bài */
+function nop(){
+  if(tt.xong)return;tt.xong=true;
+  var dung=0,ds=CAU.map(function(c){
+    var x=tt.tl[c.ma]||'',ok=x===c.a;if(ok)dung++;
+    return {ma:c.ma,de:c.t||chu(c.d),dang:c.dang||'trac_nghiem',lua_chon:c.l.map(function(y,i){return LET[i]+'. '+chu(y);}),dap_an_dung:c.a,em_tra_loi:x,dung:ok,kien_thuc:c.k};
+  });
+  var goc=dung*THANG/CAU.length,diem=Math.max(0,Math.round((goc-viPham()*TRU_MOI_LAN)*100)/100);
+  hienKq(dung,goc,diem);
+  window.guiKetQua({ten_bai:TEN,diem:diem,diem_toi_da:THANG,cau:ds});
+}
+function hienKq(dung,goc,diem){
+  var sai=CAU.length-dung,h='<h1>Kết quả: '+TEN+'</h1><p class="diem">'+so(diem)+'<small> / '+THANG+'</small></p><dl class="tinh"><div><dt>Đúng '+dung+' / '+CAU.length+' câu</dt><dd>'+so(goc)+' điểm</dd></div>';
+  if(tt.roi)h+='<div class="tru"><dt>Thoát tab '+tt.roi+' lần</dt><dd>−'+so(tt.roi*TRU_MOI_LAN)+' điểm</dd></div>';
+  if(tt.chup)h+='<div class="tru"><dt>Chụp màn hình '+tt.chup+' lần</dt><dd>−'+so(tt.chup*TRU_MOI_LAN)+' điểm</dd></div>';
+  h+='</dl><section class="chuaBai">';
+  if(!sai)h+='<h2>Em làm đúng cả 40 câu</h2><p>Không có câu nào cần chữa.</p>';
+  else{
+    h+='<h2>Chữa '+sai+' câu sai vào vở</h2><p>Với mỗi câu, em chép đáp án đúng và phần ghi nhớ.</p>';
+    PHAN.forEach(function(p){
+      var ds=p.cau.filter(function(c){return tt.tl[c.ma]!==c.a;});if(!ds.length)return;
+      h+='<div class="nhom"><h3>'+p.ten+'</h3>';
+      if(p.bai)h+='<details><summary>'+(p.tenBai||'Xem lại bài đọc')+'</summary>'+veBai(p,true)+'</details>';
+      ds.forEach(function(c){
+        var x=tt.tl[c.ma],f=function(y){return y+'. '+c.l[LET.indexOf(y)];};
+        h+='<article class="sua"><h4 class="soCau" style="margin:0">Question '+c.so+'</h4><div class="de">'+(c.d||(p.bai?c.t.replace('____',G):c.l.map(function(y,i){return '<span style="white-space:nowrap">'+LET[i]+'. '+y+'</span>';}).join('&ensp; ')))+'</div>'+(c.hinh||'')+
+          '<div class="tl s"><b>Em chọn</b>'+(x?f(x):'Bỏ trống')+'</div><div class="tl d"><b>Đáp án đúng</b>'+f(c.a)+'</div>'+
+          '<p class="gt"><b>Giải thích:</b> '+c.g+'</p><p class="nho"><b>Ghi nhớ:</b> '+c.n+'</p></article>';
+      });
+      h+='</div>';
+    });
+  }
+  h+='</section><button class="nut phu" id="nutLai">Làm lại từ đầu</button>';
+  $('manKq').innerHTML=h;
+  $('nutLai').onclick=function(){hop('Làm lại từ đầu?','<p>Các đáp án đã chọn sẽ bị xoá. Em nhớ chữa xong câu sai vào vở trước.</p>',[{chu:'Xem tiếp lời giải',phu:true},{chu:'Làm lại',lam:lamLai}]);};
+  $('vungBai').hidden=true;$('che').hidden=true;$('lopHop').hidden=true;$('manKq').hidden=false;
+  document.body.classList.remove('dangLam');window.scrollTo(0,0);
+}
+function vaoBai(){
+  tt.batDau=true;$('manDau').hidden=true;$('manKq').hidden=true;$('vungBai').hidden=false;
+  document.body.classList.add('dangLam');vePhan(true);
+}
+function lamLai(){window.batDauLaiMrThinh();moi();vaoBai();}
+$('nutBatDau').onclick=function(){vaoBai();luu();};
+
+window.MRTHINH_BAI={
+  loai:'kiem_tra',
+  layTienDo:function(){
+    if(!dangLam())return null;
+    return {v:1,phan:tt.phan,tl:Object.assign({},tt.tl),roi:tt.roi,chup:tt.chup};
+  },
+  napTienDo:function(d){
+    d=d||{};moi();
+    var n=function(x,max){x=Math.floor(Number(x));return x>0?Math.min(x,max):0;};
+    tt.phan=n(d.phan,PHAN.length-1);tt.roi=n(d.roi,999);tt.chup=n(d.chup,999);
+    var t=d.tl&&typeof d.tl==='object'?d.tl:{};
+    CAU.forEach(function(c){if(LET.indexOf(t[c.ma])>=0)tt.tl[c.ma]=t[c.ma];});
+    choBao=false;vaoBai();
+    hop('Làm tiếp bài đang dở','<p>Web đã lưu '+daLam()+' câu em làm.</p>'+(viPham()?'<p>Số điểm đang bị trừ: <b>'+so(viPham()*TRU_MOI_LAN)+'</b>.</p>':''),[{chu:'Làm tiếp'}]);
+  }
+};
+})();
+</script>
+<!-- ===== CHUẨN BÀI MR THINH v2: dán nguyên đoạn này ngay trước </body>, không sửa ===== -->
+<script>
+(function () {
+  var batDau = Date.now(), daNop = false, roiTab = 0, henLuu = null;
+  var trongWeb = window.parent && window.parent !== window;
+  var bai = {}, kieu = 'luyen_tap', coTienDo = false;
+  function docCauHinh() {
+    bai = window.MRTHINH_BAI || {};
+    kieu = bai.loai === 'kiem_tra' ? 'kiem_tra' : 'luyen_tap';
+    coTienDo = typeof bai.layTienDo === 'function' && typeof bai.napTienDo === 'function';
+  }
+  function gui(goi) { if (trongWeb) { try { window.parent.postMessage(goi, '*'); } catch (e) {} } }
+  // Báo cho web: bài theo chuẩn, loại bài, có ghi nhớ chỗ đang làm hay không (đợi bài chạy xong phần khai báo).
+  function baoSanSang() { docCauHinh(); gui({ loai: 'mrthinh-san-sang', phien_ban: 2, kieu: kieu, co_tien_do: coTienDo }); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', baoSanSang); else setTimeout(baoSanSang, 0);
+  function luuNgay(lyDo) {
+    if (!coTienDo || daNop) return;
+    try {
+      var d = bai.layTienDo(); if (d == null) return;
+      gui({ loai: 'mrthinh-tien-do', ly_do: lyDo, kieu: kieu, bat_dau: batDau, da_lam_giay: Math.round((Date.now() - batDau) / 1000), roi_tab: roiTab, du_lieu: JSON.stringify(d) });
+    } catch (e) {}
+  }
+  // Bài gọi hàm này sau mỗi lần học sinh trả lời (web tự lưu chỗ đang làm).
+  window.luuTienDoMrThinh = function () { clearTimeout(henLuu); henLuu = setTimeout(function () { luuNgay('tu_dong'); }, 600); };
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState !== 'hidden') return;
+    if (kieu === 'kiem_tra' && !daNop) roiTab++;
+    luuNgay('roi_trang');
+  });
+  window.addEventListener('pagehide', function () { luuNgay('roi_trang'); });
+  window.addEventListener('message', function (e) {
+    if (!trongWeb || e.source !== window.parent) return;
+    var m = e.data || {};
+    if (m.loai === 'mrthinh-nap-tien-do' && coTienDo) {
+      try {
+        var d = JSON.parse(m.du_lieu);
+        batDau = kieu === 'kiem_tra' && m.bat_dau ? Number(m.bat_dau) : Date.now() - (Number(m.da_lam_giay) || 0) * 1000;
+        roiTab = Number(m.roi_tab) || 0;
+        bai.napTienDo(d);
+        gui({ loai: 'mrthinh-da-nap' });
+      } catch (err) { gui({ loai: 'mrthinh-tien-do-loi', loi: String(err && err.message || err) }); }
+    }
+    if (m.loai === 'mrthinh-tam-dung' && kieu === 'luyen_tap') {
+      try { if (typeof bai.khiTamDung === 'function') bai.khiTamDung(); } catch (err) {}
+      luuNgay('tam_dung');
+      gui({ loai: 'mrthinh-da-tam-dung' });
+    }
+  });
+  // Bài gọi hàm này MỖI LẦN học sinh nộp bài (làm lại thì gọi lại).
+  window.guiKetQua = function (kq) {
+    kq = kq || {};
+    var cau = Array.isArray(kq.cau) ? kq.cau : [];
+    var dung = 0;
+    for (var i = 0; i < cau.length; i++) { if (cau[i] && cau[i].dung === true) dung++; }
+    var goi = {
+      loai: 'mrthinh-ket-qua',
+      phien_ban: 2,
+      kieu: kieu,
+      ten_bai: kq.ten_bai || document.title || '',
+      diem: typeof kq.diem === 'number' ? kq.diem : dung,
+      diem_toi_da: typeof kq.diem_toi_da === 'number' ? kq.diem_toi_da : cau.length,
+      thoi_gian_giay: typeof kq.thoi_gian_giay === 'number' ? kq.thoi_gian_giay : Math.round((Date.now() - batDau) / 1000),
+      roi_tab: roiTab,
+      cau: cau
+    };
+    daNop = true; clearTimeout(henLuu);
+    window.__ketQuaMrThinh = goi;
+    gui(goi);
+    return goi;
+  };
+  // Làm lại: bài gọi hàm này khi học sinh bấm Làm lại.
+  window.batDauLaiMrThinh = function () { batDau = Date.now(); daNop = false; roiTab = 0; };
+})();
+</script>
+<!-- ===== HẾT CHUẨN BÀI MR THINH v2 ===== -->
+</body>
+</html>
