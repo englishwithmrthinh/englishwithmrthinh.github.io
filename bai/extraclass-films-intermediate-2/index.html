@@ -57,6 +57,11 @@ main{max-width:960px;margin:0 auto;padding:26px 18px 120px;display:flex;flex-dir
 .opts.col{flex-direction:column}
 .opts button.sel{border-color:var(--navy);background:var(--navy);color:#fff}
 .q input.tx{min-height:50px;border-radius:10px;border:2px solid var(--line);border-bottom:3px solid var(--teal);padding:4px 12px;background:var(--soft);font-size:20px;font-weight:700;width:180px;margin:0 6px}
+.opts button.good,.ordbox button.good{border-color:var(--okb)!important;background:var(--ok)!important;color:var(--ink)!important;opacity:1}
+.opts button.wrong,.ordbox button.wrong{border-color:var(--badb)!important;background:var(--bad)!important;color:var(--ink)!important;opacity:1}
+.q input.tx.good{border-color:var(--okb);background:var(--ok)}.q input.tx.wrong{border-color:var(--badb);background:var(--bad)}
+.fb{margin-top:14px;border-radius:10px;padding:10px 14px;font-size:17px;background:var(--ok);border-left:6px solid var(--okb)}.fb.x{background:var(--bad);border-left-color:var(--badb)}
+.partscore{text-align:center;font-size:24px;font-weight:800;color:var(--teal)}
 .navrow{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}
 
 .vgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
@@ -135,14 +140,14 @@ main{max-width:960px;margin:0 auto;padding:26px 18px 120px;display:flex;flex-dir
   <div class="namecard">
     <span class="tag">Speaking Part 1 · Films &amp; Movies 2</span>
     <h1>Bài về nhà</h1>
-    <p class="mute" style="margin:0 0 16px">Làm lần lượt từng bước. Làm xong hết mới gửi bài và xem điểm.</p>
+    <p class="mute" style="margin:0 0 16px">Làm lần lượt từng bước. Làm câu nào web chấm luôn câu đó, nên em nghĩ kỹ trước khi chọn nhé.</p>
     <form id="nameForm"><label for="hsName"><b>Tên của em</b></label><input id="hsName" autocomplete="off" placeholder="Nhập họ tên"><button class="btn red" type="submit">Bắt đầu</button></form>
     <ol><li>Từ vựng</li><li>Marker và mẫu câu</li><li>Nghe câu trả lời mẫu, điền từ</li><li>Brainstorm keyword, chép vở, gửi bài</li></ol>
   </div>
 </section>
 
 <section id="scrMain" hidden>
-  <div class="top"><div class="in"><b>Films &amp; Movies 2 · Bài về nhà</b><div class="me"><span id="meName"></span><span class="gv" id="gvTag" hidden>GV</span><button type="button" id="chg">Đổi tên</button></div></div></div>
+  <div class="top"><div class="in"><b>Films &amp; Movies 2 · Bài về nhà</b><div class="me"><span class="gv" id="liveScore" aria-live="polite"></span><span id="meName"></span><span class="gv" id="gvTag" hidden>GV</span><button type="button" id="chg">Đổi tên</button></div></div></div>
   <nav class="steps"><div class="in" id="stepPills"></div></nav>
   <main id="main"></main>
   <div class="foot"><div class="in"><button class="btn ghost" id="prev" type="button">← Quay lại</button><span class="msg" id="msg" aria-live="polite"></span><button class="btn red" id="next" type="button">Tiếp →</button></div></div>
@@ -190,18 +195,18 @@ const BOX=[["A","1 Answer","trả lời thẳng"],["W","2 Why","lý do"],["E","3
 const STEPS=[
  {pill:"Từ vựng",title:"Từ vựng",hint:"Học từ trước, rồi làm 3 phần bài tập.",parts:[["Học từ","Học từ và cụm từ mới"],["Nhìn hình","Nhìn hình, chọn từ đúng"],["Điền 1 từ","Điền 1 từ vào chỗ trống"],["Chọn cụm từ","Chọn cụm từ hợp với câu"]]},
  {pill:"Marker & mẫu câu",title:"Marker và mẫu câu",hint:"Câu trả lời tốt = Answer → Why → Example, có marker để nối ý.",parts:[["Marker","Chọn marker đúng"],["Câu đúng","Câu nào đúng?"],["Câu mở đầu","Nghe câu hỏi nào, mở đầu thế nào?"],["Xếp câu","Xếp câu theo Answer → Why → Example"],["Nâng cấp","Chọn bản nâng cấp tốt nhất"]]},
- {pill:"Nghe & điền",title:"Nghe câu trả lời mẫu",hint:"Mỗi câu: nghe hết 1 lần, rồi nghe lại và điền chỗ trống. Gửi bài xong mới xem đáp án."},
+ {pill:"Nghe & điền",title:"Nghe câu trả lời mẫu",hint:"Mỗi câu: nghe hết 1 lần, rồi nghe lại, điền chỗ trống và bấm Chấm điểm."},
  {pill:"Brainstorm & gửi bài",title:"Brainstorm keyword",hint:"Mỗi câu chọn keyword cho Answer, Why, Example. Chép vở rồi gửi bài."},
  {pill:"Kết quả",title:"Kết quả",hint:"Xem câu sai và đọc giải thích."}];
 
 let name="",S=null;
 const isGV=()=>name.trim().toLowerCase()==="gv";
-function blank(){return{step:1,part:{1:0,2:0},learned:false,qOrder:shuffle(VOC.map((_,i)=>i)).slice(0,QUIZN),qi:0,qAns:{},qOpts:{},f1:{},ch:{},mk:{},fix:{},wt:{},ord:ORD.map(()=>[]),ordShuf:ORD.map(()=>shuffle([0,1,2])),up:{},upOrder:UP.map(()=>shuffle([0,1,2])),lq:0,heard:{},amax:{},gap:{},bsQ:0,bs:QS.map(()=>({A:[],W:[],E:[],sel:"A"})),noted:false,submitted:null}}
+function blank(){return{step:1,part:{1:0,2:0},learned:false,qOrder:shuffle(VOC.map((_,i)=>i)).slice(0,QUIZN),qi:0,qAns:{},qOpts:{},f1:{},f1ok:false,gok:{},ch:{},mk:{},fix:{},wt:{},ord:ORD.map(()=>[]),ordShuf:ORD.map(()=>shuffle([0,1,2])),up:{},upOrder:UP.map(()=>shuffle([0,1,2])),lq:0,heard:{},amax:{},gap:{},bsQ:0,bs:QS.map(()=>({A:[],W:[],E:[],sel:"A"})),noted:false,submitted:null}}
 function save(){try{if(window.luuTienDoMrThinh)window.luuTienDoMrThinh()}catch(e){}}
 const all=(arr,f)=>arr.every((_,i)=>f(i));
-const PD={1:[()=>S.learned,()=>S.qi>=S.qOrder.length,()=>all(FILL1,i=>(S.f1[i]||"").trim()),()=>all(CHS,i=>S.ch[i])],
+const PD={1:[()=>S.learned,()=>S.qi>=S.qOrder.length,()=>S.f1ok,()=>all(CHS,i=>S.ch[i])],
           2:[()=>all(MK,i=>S.mk[i]),()=>all(FIX,i=>S.fix[i]!==undefined),()=>all(WT,i=>S.wt[i]!==undefined),()=>all(ORD,i=>S.ord[i].length===3),()=>all(UP,i=>S.up[i]!==undefined)]};
-const OK=[null,()=>PD[1].every(f=>f()),()=>PD[2].every(f=>f()),()=>all(QS,i=>S.heard[i]),()=>S.bs.every(b=>b.A.length&&b.W.length&&b.E.length)&&S.noted,()=>!!S.submitted];
+const OK=[null,()=>PD[1].every(f=>f()),()=>PD[2].every(f=>f()),()=>all(QS,i=>S.gok[i]),()=>S.bs.every(b=>b.A.length&&b.W.length&&b.E.length)&&S.noted,()=>!!S.submitted];
 const open=s=>s===5?!!S.submitted:(isGV()||s===1||!!S.submitted||OK.slice(1,s).every(f=>f()));
 const locked=()=>!!S.submitted;
 
@@ -218,9 +223,10 @@ function render(){
 }
 function foot(){
   const s=S.step,m=$("msg");
+  const R=results();$("liveScore").textContent=`Điểm ${R.filter(x=>x.ok&&daCham(x)).length} / ${R.length}`;
   $("prev").disabled=s===1;
   if(s>=4){$("next").hidden=true}else{$("next").hidden=false;$("next").disabled=!(OK[s]()||isGV()||locked())}
-  const need={1:"Làm đủ 4 phần A, B, C, D.",2:"Làm đủ 5 phần A–E.",3:"Nghe hết cả 6 câu (điền được bao nhiêu thì điền).",4:"Mỗi câu cần keyword ở đủ 3 ô, rồi bấm 'Em đã chép vở'.",5:""}[s];
+  const need={1:"Làm đủ 4 phần A, B, C, D.",2:"Làm đủ 5 phần A–E.",3:"Nghe, điền từ và bấm Chấm điểm đủ 6 câu.",4:"Mỗi câu cần keyword ở đủ 3 ô, rồi bấm 'Em đã chép vở'.",5:""}[s];
   const ok=OK[s]();m.textContent=locked()?(s===5?"":"Đã gửi bài. Xem kết quả ở bước cuối."):ok?"Xong bước này.":need;m.className="msg"+(ok?" ok2":"");
 }
 function go(s){S.step=s;save();render();scrollTo({top:0})}
@@ -232,6 +238,11 @@ $("chg").onclick=()=>{stopAudio();S=null;$("scrMain").hidden=true;$("scrName").h
 const B=()=>$("body");
 const nextPart=()=>{const st=STEPS[S.step-1];return S.part[S.step]<st.parts.length-1?`<div class="navrow"><button class="btn teal" type="button" data-part="${S.part[S.step]+1}">Phần tiếp: ${String.fromCharCode(66+S.part[S.step])}. ${st.parts[S.part[S.step]+1][0]} →</button></div>`:""};
 const sent=(a,b,val)=>`${esc(a)} <span class="blank">${val?esc(val):"&nbsp;"}</span> ${esc(b)}`;
+const daCham=x=>x.sec==="Từ vựng · Điền 1 từ"?S.f1ok:x.p==="ng"?!!S.gok[x.li]:!!x.a;
+const fb=(ok,dung,vi)=>`<div class="fb${ok?"":" x"}"><b>${ok?"✓ Đúng rồi!":"✗ Chưa đúng."}</b>${!ok&&dung?` Đáp án: <b>${esc(dung)}</b>`:""}${vi?`<br>💡 ${esc(vi)}`:""}</div>`;
+// Chọn xong là chấm: tốt = danh sách vị trí đúng
+const optCham=(opts,sel,attr,col,tot)=>{const xong=sel!==undefined&&sel>=0;return `<div class="opts${col?" col":""}">${opts.map((o,k)=>`<button type="button" ${attr}="${k}" class="${xong?(tot.includes(k)&&(k===sel||!tot.includes(sel))?"good":k===sel?"wrong":""):""}" ${xong||locked()?"disabled":""}>${esc(o)}</button>`).join("")}</div>`};
+const diemPhan=sec=>{const c=results().filter(x=>x.sec===sec);return c.every(daCham)?`<div class="partscore">Phần này: ${c.filter(x=>x.ok).length} / ${c.length} câu đúng</div>`:""};
 const optBtns=(opts,sel,attr,col)=>`<div class="opts${col?" col":""}">${opts.map((o,k)=>`<button type="button" ${attr}="${k}" class="${sel===k?"sel":""}" ${locked()?"disabled":""}>${esc(o)}</button>`).join("")}</div>`;
 
 // ===== BƯỚC 1 =====
@@ -243,18 +254,20 @@ function r1(){
     <div class="navrow"><button class="btn teal" type="button" id="learnDone">${S.learned?"✓ Em đã học xong":"Em đã học xong"}</button></div>${S.learned?nextPart():""}`;
     B().innerHTML=h;$("learnDone").onclick=()=>{S.learned=true;save();render()};return}
   if(p===1){
-    if(S.qi>=S.qOrder.length){B().innerHTML=`<div class="q" style="text-align:center"><b>Em đã làm xong ${S.qOrder.length} câu.</b><p class="mute">Gửi bài xong mới xem đúng sai.</p></div>`+nextPart();return}
+    if(S.qi>=S.qOrder.length){B().innerHTML=`<div class="q" style="text-align:center"><b>Em đã làm xong ${S.qOrder.length} câu.</b>${diemPhan("Từ vựng · Nhìn hình")}</div>`+nextPart();return}
     const vi=S.qOrder[S.qi],v=VOC[vi];
     if(!S.qOpts[vi])S.qOpts[vi]=shuffle([vi,...shuffle(VOC.map((_,i)=>i).filter(i=>i!==vi)).slice(0,3)]);
-    B().innerHTML=`<div class="q"><span class="no">Câu ${S.qi+1} / ${S.qOrder.length}</span><div class="pic"><img src="${ICON[v.id]}" alt="Hình minh họa"><div class="opts">${S.qOpts[vi].map(k=>`<button type="button" data-pk="${k}">${esc(VOC[k].k)}</button>`).join("")}</div></div></div>`;
-    B().querySelectorAll("[data-pk]").forEach(b=>b.onclick=()=>{b.classList.add("sel");B().querySelectorAll("[data-pk]").forEach(x=>x.disabled=true);S.qAns[vi]=VOC[+b.dataset.pk].k;setTimeout(()=>{S.qi++;save();render()},350)});
+    B().innerHTML=`<div class="q"><span class="no">Câu ${S.qi+1} / ${S.qOrder.length}</span><div class="pic"><img src="${ICON[v.id]}" alt="Hình minh họa"><div class="opts">${S.qOpts[vi].map(k=>`<button type="button" data-pk="${k}" class="${S.qAns[vi]?(k===vi?"good":VOC[k].k===S.qAns[vi]?"wrong":""):""}" ${S.qAns[vi]?"disabled":""}>${esc(VOC[k].k)}</button>`).join("")}</div></div>${S.qAns[vi]?fb(S.qAns[vi]===v.k,v.k,v.k+" = "+v.v)+`<div class="navrow" style="margin-top:14px"><button class="btn teal" type="button" id="qNext">${S.qi+1<S.qOrder.length?"Câu tiếp →":"Xem điểm phần này →"}</button></div>`:""}</div>`;
+    if($("qNext"))$("qNext").onclick=()=>{S.qi++;save();render()};
+    B().querySelectorAll("[data-pk]").forEach(b=>b.onclick=()=>{S.qAns[vi]=VOC[+b.dataset.pk].k;save();const y=scrollY;render();scrollTo({top:y});$("qNext").scrollIntoView({block:"center"})});
     return}
   if(p===2){
-    B().innerHTML=`<div class="list">${FILL1.map((f,i)=>`<div class="q"><span class="no">Câu ${i+1}</span><div class="sent">${esc(f[0])} <input class="tx" data-f="${i}" value="${esc(S.f1[i]||"")}" autocomplete="off" spellcheck="false" ${locked()?"disabled":""}> ${esc(f[1])}</div></div>`).join("")}</div>`+nextPart();
+    B().innerHTML=`<div class="list">${FILL1.map((f,i)=>`<div class="q"><span class="no">Câu ${i+1}</span><div class="sent">${esc(f[0])} <input class="tx${S.f1ok?(norm(S.f1[i]||"")===f[2]?" good":" wrong"):""}" data-f="${i}" value="${esc(S.f1[i]||"")}" autocomplete="off" spellcheck="false" ${locked()||S.f1ok?"disabled":""}> ${esc(f[1])}</div>${S.f1ok?fb(norm(S.f1[i]||"")===f[2],f[2],f[3]):""}</div>`).join("")}</div>`+(S.f1ok?diemPhan("Từ vựng · Điền 1 từ")+nextPart():`<div class="navrow"><button class="btn red" type="button" id="f1Cham">Chấm điểm</button></div><p class="mute" id="f1Nhac" style="text-align:center;margin:8px 0 0">Điền hết 8 câu rồi bấm Chấm điểm. Chấm xong không sửa được.</p>`);
+    if($("f1Cham"))$("f1Cham").onclick=()=>{const n=FILL1.filter((_,i)=>!(S.f1[i]||"").trim()).length;if(n){$("f1Nhac").textContent=`Còn ${n} câu chưa điền.`;return}S.f1ok=true;save();render();scrollTo({top:0})};
     B().oninput=e=>{const x=e.target.closest("[data-f]");if(x){S.f1[x.dataset.f]=x.value;save();foot();upd()}};return}
   if(p===3){
-    B().innerHTML=`<div class="list">${CHS.map((c,i)=>`<div class="q"><span class="no">Câu ${i+1}</span><div class="sent">${sent(c[0],c[1],S.ch[i])}</div>${optBtns(CHO,CHO.indexOf(S.ch[i]),"data-c"+i)}</div>`).join("")}</div>`;
-    B().onclick=e=>{const b=e.target.closest("button");if(!b)return;const a=[...b.attributes].find(x=>x.name.startsWith("data-c"));if(!a)return;S.ch[a.name.slice(6)]=CHO[+a.value];save();render()};
+    B().innerHTML=`<div class="list">${CHS.map((c,i)=>`<div class="q"><span class="no">Câu ${i+1}</span><div class="sent">${sent(c[0],c[1],S.ch[i])}</div>${optCham(CHO,CHO.indexOf(S.ch[i]),"data-c"+i,false,[CHO.indexOf(c[2])])}${S.ch[i]?fb(S.ch[i]===c[2],c[2],c[3]):""}</div>`).join("")}</div>`+diemPhan("Từ vựng · Chọn cụm từ");
+    B().onclick=e=>{const b=e.target.closest("button");if(!b)return;const a=[...b.attributes].find(x=>x.name.startsWith("data-c"));if(!a)return;const ci=a.name.slice(6);if(S.ch[ci])return;S.ch[ci]=CHO[+a.value];save();const y=scrollY;render();scrollTo({top:y})};
   }
 }
 function upd(){const pills=document.querySelectorAll("[data-part]");pills.forEach((b,i)=>{if(b.closest(".parts"))b.classList.toggle("done",PD[S.step][i]())})}
@@ -262,17 +275,17 @@ function upd(){const pills=document.querySelectorAll("[data-part]");pills.forEac
 // ===== BƯỚC 2 =====
 function r2(){
   const p=S.part[2];let h="";
-  if(p===0)h=`<div class="list">${MK.map((m,i)=>`<div class="q"><span class="no">Câu ${i+1}</span><div class="ctx">${esc(m[0])}</div><div class="sent">${sent(...m[1].split("___"),S.mk[i])}</div>${optBtns(MKO,MKO.indexOf(S.mk[i]),"data-mk"+i)}</div>`).join("")}</div>`;
-  if(p===1)h=`<div class="list">${FIX.map((f,i)=>`<div class="q"><span class="no">Câu ${i+1}</span>${optBtns([f[0],f[1]],S.fix[i],"data-fx"+i,true)}</div>`).join("")}</div>`;
-  if(p===2)h=`<div class="list">${WT.map((w,i)=>`<div class="q"><span class="no">Câu ${i+1}</span><div class="sent"><b>${esc(w[0])}</b></div>${optBtns(w[1],S.wt[i],"data-wt"+i,true)}</div>`).join("")}</div>`;
-  if(p===3)h=`<p class="mute" style="margin:0">Bấm 3 câu theo thứ tự đúng. Bấm "Xếp lại" để làm lại.</p><div class="list">${ORD.map((o,q)=>`<div class="q"><span class="no">Câu ${q+1}</span><div class="sent"><b>Q. ${esc(o[0])}</b></div><div class="ordbox">${S.ordShuf[q].map(i=>{const pos=S.ord[q].indexOf(i);return `<button type="button" data-oq="${q}" data-oi="${i}" ${locked()?"disabled":""}><span class="n">${pos>=0?pos+1:"?"}</span>${esc(o[1][i])}</button>`}).join("")}</div>${locked()?"":`<div class="navrow" style="margin-top:12px"><button class="btn ghost" type="button" data-or="${q}">Xếp lại</button></div>`}</div>`).join("")}</div>`;
-  if(p===4)h=`<div class="list">${UP.map((u,i)=>`<div class="q"><span class="no">Câu ${i+1}</span><div class="ctx">Câu ngắn ban đầu:</div><div class="sent"><b>"${esc(u[0])}"</b></div>${optBtns(S.upOrder[i].map(k=>u[1][k]),S.up[i]===undefined?-1:S.upOrder[i].indexOf(S.up[i]),"data-up"+i,true)}</div>`).join("")}</div>`;
+  if(p===0)h=`<div class="list">${MK.map((m,i)=>`<div class="q"><span class="no">Câu ${i+1}</span><div class="ctx">${esc(m[0])}</div><div class="sent">${sent(...m[1].split("___"),S.mk[i])}</div>${optCham(MKO,MKO.indexOf(S.mk[i]),"data-mk"+i,false,m[2].map(x=>MKO.indexOf(x)))}${S.mk[i]?fb(m[2].includes(S.mk[i]),m[2].join(" / "),m[3]):""}</div>`).join("")}</div>`+diemPhan("Marker");
+  if(p===1)h=`<div class="list">${FIX.map((f,i)=>`<div class="q"><span class="no">Câu ${i+1}</span>${optCham([f[0],f[1]],S.fix[i],"data-fx"+i,true,[f[2]])}${S.fix[i]!==undefined?fb(S.fix[i]===f[2],"",f[3]):""}</div>`).join("")}</div>`+diemPhan("Câu đúng");
+  if(p===2)h=`<div class="list">${WT.map((w,i)=>`<div class="q"><span class="no">Câu ${i+1}</span><div class="sent"><b>${esc(w[0])}</b></div>${optCham(w[1],S.wt[i],"data-wt"+i,true,[w[2]])}${S.wt[i]!==undefined?fb(S.wt[i]===w[2],"",w[3]):""}</div>`).join("")}</div>`+diemPhan("Câu mở đầu");
+  if(p===3)h=`<p class="mute" style="margin:0">Bấm 3 câu theo thứ tự đúng. Bấm đủ 3 câu là web chấm luôn, muốn đổi thì bấm "Xếp lại" trước khi bấm câu thứ 3.</p><div class="list">${ORD.map((o,q)=>`<div class="q"><span class="no">Câu ${q+1}</span><div class="sent"><b>Q. ${esc(o[0])}</b></div><div class="ordbox">${S.ordShuf[q].map(i=>{const pos=S.ord[q].indexOf(i);return `<button type="button" data-oq="${q}" data-oi="${i}" class="${S.ord[q].length===3?(pos===i?"good":"wrong"):""}" ${locked()||S.ord[q].length===3?"disabled":""}><span class="n">${pos>=0?pos+1:"?"}</span>${esc(o[1][i])}</button>`}).join("")}</div>${S.ord[q].length===3?fb(S.ord[q].join()==="0,1,2","","Answer: "+o[1][0]+" → Why: "+o[1][1]+" → Example: "+o[1][2]):locked()?"":`<div class="navrow" style="margin-top:12px"><button class="btn ghost" type="button" data-or="${q}">Xếp lại</button></div>`}</div>`).join("")}</div>`+diemPhan("Xếp câu");
+  if(p===4)h=`<div class="list">${UP.map((u,i)=>`<div class="q"><span class="no">Câu ${i+1}</span><div class="ctx">Câu ngắn ban đầu:</div><div class="sent"><b>"${esc(u[0])}"</b></div>${optCham(S.upOrder[i].map(k=>u[1][k]),S.up[i]===undefined?-1:S.upOrder[i].indexOf(S.up[i]),"data-up"+i,true,[S.upOrder[i].indexOf(u[2])])}${S.up[i]!==undefined?fb(S.up[i]===u[2],"",u[3]):""}</div>`).join("")}</div>`+diemPhan("Nâng cấp câu");
   B().innerHTML=h+nextPart();
   B().onclick=e=>{if(locked())return;const b=e.target.closest("button");if(!b)return;
     if(b.dataset.oq!==undefined){const q=+b.dataset.oq,i=+b.dataset.oi;if(!S.ord[q].includes(i)&&S.ord[q].length<3)S.ord[q].push(i)}
     else if(b.dataset.or!==undefined){S.ord[+b.dataset.or]=[]}
     else{const a=[...b.attributes].find(x=>/^data-(mk|fx|wt|up)\d+$/.test(x.name));if(!a)return;const[,k,i]=a.name.match(/^data-(mk|fx|wt|up)(\d+)$/),v=+a.value;
-      if(k==="mk")S.mk[i]=MKO[v];if(k==="fx")S.fix[i]=v;if(k==="wt")S.wt[i]=v;if(k==="up")S.up[i]=S.upOrder[i][v]}
+      if(S[{mk:"mk",fx:"fix",wt:"wt",up:"up"}[k]][i]!==undefined)return;if(k==="mk")S.mk[i]=MKO[v];if(k==="fx")S.fix[i]=v;if(k==="wt")S.wt[i]=v;if(k==="up")S.up[i]=S.upOrder[i][v]}
     save();const y=scrollY;render();scrollTo({top:y})};
 }
 
@@ -285,13 +298,20 @@ function rewindOnly(v,get,set,onEnd){
   v.addEventListener("ratechange",()=>{if(!isGV()&&v.playbackRate!==1)v.playbackRate=1});
   v.addEventListener("ended",()=>{set(v.duration||get());onEnd()});
 }
+function loiNghe(i){
+  const g=S.gap[i]||{};let k=0;
+  let t=PARTS[i].map(p=>{if(p.t!==undefined)return esc(p.t);const v=g[k]||"",ok=p.a.some(a=>norm(a)===norm(v));k++;return ok?`<span class="okw">${esc(p.a[0])}</span>`:`<span class="badw">${v?`<s>${esc(v)}</s> `:""}${esc(p.a[0])}</span>`}).join("");
+  const n=BLANKS[i].filter((b,j)=>b.a.some(a=>norm(a)===norm(g[j]||""))).length;
+  return `<div class="partscore">Câu ${i+1}: ${n} / ${BLANKS[i].length} chỗ đúng</div><div class="tr">${t}</div><p class="mute" style="margin:8px 0 0;font-size:16px">Xanh = đúng. Đỏ = sai (gạch ngang), kèm đáp án đúng.</p><div class="fb">💡 ${esc(LN[i])}</div>`;
+}
 function r3(){
-  const i=S.lq,heard=S.heard[i]||isGV()||locked(),g=S.gap[i]||{};let bi=0;
+  const i=S.lq,cham=!!S.gok[i],heard=S.heard[i]||isGV()||locked(),g=S.gap[i]||{};let bi=0;
   B().innerHTML=`<div class="tabs">${QS.map((_,k)=>`<button type="button" data-lq="${k}" aria-current="${k===i}" class="${S.heard[k]?"done":""}">Câu ${k+1}</button>`).join("")}</div>
   <div class="q" style="text-align:center"><div class="sent"><b>Q${i+1}. ${esc(QS[i])}</b></div></div>
   <div class="q player"><audio id="aud" controls preload="auto" controlsList="nodownload noplaybackrate"></audio><div class="navrow"><button class="btn ghost" id="back5" type="button">⟲ Lùi 5 giây</button></div><span class="mute">${S.heard[i]?"Đã nghe hết 1 lần ✓":"Nghe hết 1 lần mới điền được."}</span></div>
-  <div class="q"><div class="gap">${PARTS[i].map(p=>{if(p.t!==undefined)return esc(p.t);const k=bi++;return `<input data-b="${k}" aria-label="Chỗ trống ${k+1}" value="${esc(g[k]||"")}" autocomplete="off" spellcheck="false" style="width:${Math.max(80,p.a[0].length*12+28)}px" ${heard&&!locked()?"":"disabled"}>`}).join("")}</div></div>
+  <div class="q">${cham?loiNghe(i):`<div class="gap">${PARTS[i].map(p=>{if(p.t!==undefined)return esc(p.t);const k=bi++;return `<input data-b="${k}" aria-label="Chỗ trống ${k+1}" value="${esc(g[k]||"")}" autocomplete="off" spellcheck="false" style="width:${Math.max(80,p.a[0].length*12+28)}px" ${heard&&!locked()?"":"disabled"}>`}).join("")}</div><div class="navrow" style="margin-top:14px"><button class="btn red" type="button" id="ngCham" ${heard&&!locked()?"":"disabled"}>Chấm điểm câu này</button></div><p class="mute" id="ngNhac" style="text-align:center;margin:8px 0 0">${heard?"Chấm xong không sửa được.":"Nghe hết 1 lần rồi điền và chấm."}</p>`}</div>
   ${i<5?`<div class="navrow"><button class="btn teal" type="button" data-lq="${i+1}">Câu tiếp: Câu ${i+2} →</button></div>`:""}`;
+  let chac=false;if($("ngCham"))$("ngCham").onclick=()=>{const g2=S.gap[i]||{},n=BLANKS[i].filter((_,k)=>!(g2[k]||"").trim()).length;if(n&&!chac){chac=true;$("ngNhac").textContent=`Còn ${n} chỗ trống. Em nghe lại để điền thêm, hoặc bấm Chấm điểm lần nữa để chấm luôn.`;return}S.gok[i]=true;save();const y=scrollY;render();scrollTo({top:y})};
   au=$("aud");au.src=window.AUDIO["A"+(i+1)];
   rewindOnly(au,()=>S.amax[i]||0,v=>S.amax[i]=v,()=>{if(!S.heard[i]){S.heard[i]=true;save();render()}});
   $("back5").onclick=()=>{au.currentTime=Math.max(0,au.currentTime-5)};
@@ -309,7 +329,7 @@ function r4(){
   <aside class="kho"><b style="font-size:15px">Chạm để thêm vào ô đang chọn</b><div style="margin-top:8px"><div class="mute" style="font-size:14px;font-weight:700;margin-bottom:4px">Cụm từ mới</div><div class="g2">${CK.map(c=>`<button type="button" data-pick="${c[0]}">${esc(c[1])}</button>`).join("")}</div>${["A","B","C"].map(g=>`<div class="mute" style="font-size:14px;font-weight:700;margin-bottom:4px">${GN[g]}</div><div class="g">${VOC.filter(v=>v.g===g).map(v=>`<button type="button" data-pick="${v.id}"><img src="${ICON[v.id]}" alt="">${esc(v.k)}</button>`).join("")}</div>`).join("")}</div></aside></div>
   <div class="note"><b>Cuối cùng:</b><ol><li>Chép keyword của 6 câu vào vở, chia 3 phần Answer → Why → Example.</li><li>Chỉ ghi keyword, không viết cả câu. Mỗi câu dùng ít nhất 1 cụm từ mới.</li><li>Không cần gửi ảnh vở. Bấm "Gửi bài" để web lưu điểm (phần brainstorm không tính điểm).</li></ol></div>
   <div class="navrow"><button class="btn teal" id="noteDone" type="button" ${locked()?"disabled":""}>${S.noted?"✓ Em đã chép vở xong":"Em đã chép vở xong"}</button><button class="btn red" id="submitBtn" type="button" ${(OK[1]()&&OK[2]()&&OK[3]()&&OK[4]()||isGV())&&!locked()?"":"disabled"}>${locked()?"Đã gửi bài":"Gửi bài"}</button></div>
-  <p class="mute" style="text-align:center;margin:0">${locked()?"":"Gửi bài xong mới xem được điểm, đáp án và giải thích."}</p>`;
+  <p class="mute" style="text-align:center;margin:0">${locked()?"":"Gửi bài để web lưu điểm cho thầy."}</p>`;
   B().onclick=e=>{let t;
     if(t=e.target.closest("[data-q]")){S.bsQ=+t.dataset.q}
     else if(locked())return;
