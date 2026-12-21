@@ -175,6 +175,13 @@
           c.replaceWith(sp); c = sp; t = 'SPAN';
         }
         if (/^(SCRIPT|STYLE|IFRAME|OBJECT|EMBED|svg|SVG|MATH|TEMPLATE|NOSCRIPT)$/.test(t)) { c.remove(); return; }
+        if (t === 'IMG') { // ảnh: chỉ nhận ảnh đặt trên web của thầy
+          var src = (c.getAttribute('src') || '').trim(), alt = c.getAttribute('alt') || '', rong = c.getAttribute('width') || '';
+          if (!/^https:\/\/englishwithmrthinh\.github\.io\/[\w\-\/.]+\.(jpe?g|png|webp)$/i.test(src)) { c.remove(); return; }
+          Array.prototype.slice.call(c.attributes).forEach(function (a) { c.removeAttribute(a.name); });
+          c.setAttribute('src', src); c.setAttribute('alt', alt); if (/^\d{2,4}$/.test(rong)) c.setAttribute('width', rong);
+          return;
+        }
         if (!THE_OK[t]) { di(c); while (c.firstChild) c.parentNode.insertBefore(c.firstChild, c); c.remove(); return; }
         var href = t === 'A' ? (c.getAttribute('href') || '').trim() : '';
         var maBai = t === 'SPAN' ? (c.getAttribute('data-bai') || '') : '';
