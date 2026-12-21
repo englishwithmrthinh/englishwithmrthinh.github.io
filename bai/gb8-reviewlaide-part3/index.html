@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ôn tập – Review lại đề – Part 3</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}body{margin:0;font-family:'Lora',Georgia,serif;background:#f6f3ec;color:#222;line-height:1.4}
+.w{max-width:720px;margin:0 auto;padding:10px}
+h1{font-size:19px;margin:2px 0 6px;color:#7a2e1d}
+.bar{display:flex;justify-content:space-between;font-size:13px;color:#555;margin-bottom:4px}
+.pg{height:6px;background:#e2dccd;border-radius:3px;overflow:hidden;margin-bottom:8px}.pg i{display:block;height:100%;background:#c0392b;width:0}
+.tag{display:inline-block;font-size:12px;padding:1px 8px;border-radius:9px;background:#fde8d0;color:#a04000;margin-bottom:4px}
+.tag.r{background:#fbd5d5;color:#b0201b}
+.card{background:#fff;border:1px solid #e0d8c6;border-radius:10px;padding:10px 12px}
+.q{font-size:17px;margin:0 0 8px}
+.op{display:block;width:100%;text-align:left;font:inherit;font-size:16px;padding:8px 10px;margin:5px 0;border:1.5px solid #d8cfbb;border-radius:8px;background:#fffdf8;cursor:pointer}
+.op:hover:not(:disabled){border-color:#c0392b}.op b{color:#7a2e1d;margin-right:6px}
+.op.ok{background:#dff3e2;border-color:#2e8b57}.op.no{background:#fbe0de;border-color:#c0392b}.op:disabled{cursor:default;color:#222;opacity:1}
+.ex{margin-top:8px;padding:8px 10px;border-radius:8px;font-size:15px}.ex.ok{background:#eef8ef;border-left:4px solid #2e8b57}.ex.no{background:#fdeeee;border-left:4px solid #c0392b}
+.btn{font:inherit;font-weight:600;font-size:16px;padding:8px 18px;border:0;border-radius:8px;background:#c0392b;color:#fff;cursor:pointer;margin-top:8px}
+.r h2{margin:4px 0;font-size:22px;color:#7a2e1d}.big{font-size:34px;font-weight:700;color:#c0392b}
+.r li{margin:4px 0;font-size:15px}.r ul{padding-left:18px;margin:6px 0}
+u{text-decoration-thickness:2px}
+</style></head><body><div class="w">
+<h1>Ôn tập – Review lại đề – Part 3</h1>
+<div id="app"></div>
+</div>
+<script>
+var TEN_BAI = "Ôn tập – Review lại đề – Part 3";
+var Q = [{"q": "Choose the word whose underlined part is pronounced differently.", "o": ["<u>g</u>uest", "<u>g</u>entle", "<u>g</u>ong", "<u>g</u>ather"], "a": 1, "e": "<b>gentle</b> đọc /dʒ/; gather, guest, gong đọc /g/.", "k": "Pronunciation /g/ – /dʒ/"}, {"q": "Choose the word with a different stress pattern.", "o": ["musician", "enjoyment", "ancestor", "reunion"], "a": 2, "e": "<b>'ancestor</b> nhấn âm 1; en'joyment, re'union, mu'sician nhấn âm 2.", "k": "Word stress"}, {"q": "Our teacher asked us to ____ on our work and pay attention ____ the time.", "o": ["focus – on", "attention – on", "focusing – to", "focus – to"], "a": 3, "e": "<b>focus on = pay attention to</b>. ask sb <b>to V</b> nguyên mẫu.", "k": "focus on/pay attention to"}, {"q": "Nam is so ____ to video games that he can't concentrate ____ his studies.", "o": ["addictive – on", "addicted – in", "addicted – on", "addiction – on"], "a": 2, "e": "Người bị nghiện: <b>be addicted to</b> (addictive = gây nghiện, tả vật). <b>concentrate on = focus on</b>.", "k": "addicted to + concentrate on"}, {"q": "My brother is hooked ____ cartoons, and my sister is addicted ____ social media.", "o": ["to – on", "to – to", "on – on", "on – to"], "a": 3, "e": "Cùng nghĩa nghiện nhưng khác giới từ: <b>hooked on</b>, <b>addicted to</b>.", "k": "hooked on/addicted to"}, {"q": "Online games can be ____ if you play them too much, but some of them are ____ for learning.", "o": ["addicted – beneficial", "addictive – benefit", "addicted – benefit", "addictive – beneficial"], "a": 3, "e": "Tả trò chơi <b>gây nghiện</b> → addictive. Sau are cần tính từ → <b>beneficial</b> (có lợi); benefit là danh từ/động từ.", "k": "addictive/addicted + beneficial"}, {"q": "Our cat adores ____ with fresh fish, but it hates ____ a bath.", "o": ["being fed – having", "feeding – having", "to feed – have", "being fed – have"], "a": 0, "e": "<b>adore / hate + V-ing</b>. Con mèo <b>được cho ăn</b> → bị động being fed.", "k": "adore + being V3"}, {"q": "We are looking for ____ homestay near Sa Pa to spend ____ weekend.<br><i>(Ø = không dùng mạo từ)</i>", "o": ["an – the", "a – the", "a – Ø", "Ø – the"], "a": 1, "e": "Nhắc lần đầu, chưa xác định → <b>a</b> homestay (chữ h có đọc). <b>spend the weekend / the night</b> là cụm cố định.", "k": "Mạo từ: a, spend the weekend"}, {"q": "____ ethnic groups are there in Viet Nam, and ____ group has the largest population?", "o": ["How many – which", "How many – who", "How much – which", "How much – who"], "a": 0, "e": "<b>How many + N số nhiều</b>. Hỏi lựa chọn trong một nhóm, có danh từ theo sau → <b>which</b> group.", "k": "How many + which"}, {"q": "____ your grandparents ____ in a stilt house when they were young?", "o": ["Do – live", "Did – live", "Were – live", "Did – lived"], "a": 1, "e": "when they <b>were</b> young → quá khứ: <b>Did + S + V</b> nguyên mẫu.", "k": "Did + S + V"}, {"q": "The Kinh ____ about 86% of the population, so they are the ____ group.", "o": ["account – majority", "account for – minority", "account for – majority", "account to – majority"], "a": 2, "e": "<b>account for + %</b> = chiếm. 86% là đa số → <b>majority</b>; minority = thiểu số.", "k": "account for + majority"}, {"q": "The ____ people here ____ poultry and grow crops to earn a ____.", "o": ["local – raise – living", "local – rise – living", "locals – raise – living", "local – raise – live"], "a": 0, "e": "<b>local</b> (tính từ) + people; locals là danh từ. <b>raise poultry</b> = nuôi gia cầm. <b>earn a living</b> = kiếm sống.", "k": "local + raise + earn a living"}, {"q": "Water plays ____ important role ____ farming, so farmers never waste it.", "o": ["an – on", "a – in", "a – on", "an – in"], "a": 3, "e": "<b>play an important role in</b> = đóng vai trò quan trọng trong.", "k": "play an important role in"}, {"q": "The Rong house is a ____ house where the ____ meet to celebrate festivals.", "o": ["communicative – villagers", "communal – villagers", "community – villages", "communal – villages"], "a": 1, "e": "<b>communal house</b> = nhà rông, nhà văn hoá chung. <b>villager</b> = dân làng (người); village = ngôi làng.", "k": "communal + villager"}, {"q": "This pattern is so ____ that you can't find it ____ else.", "o": ["unique – nowhere", "popular – somewhere", "common – anywhere", "unique – anywhere"], "a": 3, "e": "Không tìm được ở nơi khác → <b>unique</b> (độc đáo). Đã có can't nên dùng <b>anywhere</b>, không dùng nowhere.", "k": "unique + anywhere"}, {"q": "Stilt houses keep people safe ____ floods and are made ____ natural materials.", "o": ["with – by", "to – from", "from – from", "of – in"], "a": 2, "e": "<b>safe from</b> = an toàn khỏi. <b>be made from</b> = được làm từ.", "k": "safe from + made from"}, {"q": "There is ____ furniture in the old cottage, just ____ chairs and a bed.", "o": ["a little – much", "a little – a few", "a few – a little", "many – a few"], "a": 1, "e": "<b>furniture</b> không đếm được → a little. <b>chairs</b> đếm được số nhiều → a few.", "k": "a little/a few"}, {"q": "How ____ information ____ you need for your project?", "o": ["many – do", "many – does", "much – are", "much – do"], "a": 3, "e": "<b>information</b> không đếm được → How much. need là động từ thường, chủ ngữ you → <b>do</b>.", "k": "How much + trợ động từ"}, {"q": "Could I have ____ water, please? I don't have ____ left.", "o": ["any – some", "some – any", "some – some", "a – any"], "a": 1, "e": "Câu xin lịch sự <b>Could I have…?</b> dùng <b>some</b>. Câu phủ định dùng <b>any</b>.", "k": "some/any"}, {"q": "My father took me ____ him to the museum, and I thanked him ____ the trip.", "o": ["by – of", "with – about", "with – for", "to – for"], "a": 2, "e": "<b>take sb with sb</b> = đưa ai đi cùng. <b>thank sb for</b> sth = cảm ơn ai vì điều gì.", "k": "take sb with + thank sb for"}, {"q": "Teenagers should get enough sleep ____ they can avoid stress and stay ____.", "o": ["so that – healthy", "in order to – healthy", "so as to – healthily", "so that – health"], "a": 0, "e": "Phía sau là <b>they can avoid</b> (S + V) → so that. <b>stay + tính từ</b> → healthy.", "k": "so that S V + stay adj"}, {"q": "____ playing games all day, Minh helped his grandparents ____ the garden.", "o": ["Instead of – to water", "Instead – water", "Instead of – watering", "In addition – to water"], "a": 0, "e": "<b>Instead of + V-ing</b> = thay vì. <b>help sb (to) V</b>.", "k": "Instead of + help sb to V"}, {"q": "Choose the sentence closest in meaning: “My parents always let me stay up late on New Year's Eve.”", "o": ["My parents never allow me to stay up late on New Year's Eve.", "My parents always allow me stay up late on New Year's Eve.", "My parents always allow me to stay up late on New Year's Eve.", "My parents always allow me staying up late on New Year's Eve."], "a": 2, "e": "<b>let sb V = allow sb to V</b>.", "k": "let sb V = allow sb to V"}, {"q": "Choose the sentence closest in meaning: “Linh weaves cloth very well.”", "o": ["Linh is very well at weaving cloth.", "Linh is very good in weaving cloth.", "Linh is very good at weaving cloth.", "Linh is very good at weave cloth."], "a": 2, "e": "<b>V + well = be good at + V-ing</b>.", "k": "be good at + V-ing"}, {"q": "Choose the sentence closest in meaning: “You should wear a coat; otherwise, you will catch a cold.”", "o": ["Unless you wear a coat, you will catch a cold.", "If you wear a coat, you will catch a cold.", "Unless you wear a coat, you won't catch a cold.", "Unless you don't wear a coat, you will catch a cold."], "a": 0, "e": "<b>otherwise</b> = nếu không thì. Không mặc áo thì <b>sẽ</b> bị cảm → <b>Unless you wear…, you will…</b>", "k": "otherwise ↔ Unless"}, {"q": "Choose the sentence closest in meaning: “No other festival in my village is as big as the Spring Festival.”", "o": ["The Spring Festival is the biggest festival in my village.", "The Spring Festival isn't the biggest festival in my village.", "The Spring Festival is bigger festival in my village.", "The Spring Festival is as big as the other festivals in my village."], "a": 0, "e": "<b>No other … as + adj + as</b> = không gì bằng → <b>so sánh nhất: the biggest</b>.", "k": "No other … as ↔ so sánh nhất"}, {"q": "Find the mistake: <u>Some</u> farmers in the mountains <u>raise</u> <u>livestocks</u> such as <u>buffaloes</u> and pigs.", "o": ["Some", "buffaloes", "raise", "livestocks"], "a": 3, "e": "<b>livestock</b> (gia súc, gia cầm) là danh từ tập hợp, không đếm được, không thêm s.", "k": "N không đếm được: livestock"}, {"q": "Find the mistake: It <u>took</u> the villagers two months <u>building</u> <u>a</u> new communal <u>house</u>.", "o": ["took", "building", "house", "a"], "a": 1, "e": "<b>It took sb + time + to V</b> → to build. (V-ing đi với spend.)", "k": "It takes sb time to V"}, {"q": "Put the sentences in order:<br>1. Then, we put the rice, green beans and pork on the leaves.<br>2. Last Tết, my grandma taught us how to make bánh chưng.<br>3. Finally, we boiled the cakes for about ten hours.<br>4. First, we washed the leaves carefully.<br>5. After that, we wrapped the cakes and tied them with bamboo strings.", "o": ["2-4-1-5-3", "4-2-1-5-3", "2-1-4-5-3", "2-4-5-1-3"], "a": 0, "e": "Câu giới thiệu trước, rồi <b>First → Then → After that → Finally</b>. Phải cho nhân vào lá rồi mới gói.", "k": "Sequencing words"}, {"q": "Choose the sentence made from the cues: unless / you / leave / early / you / be / late / ceremony", "o": ["Unless you leave early, you won't be late for the ceremony.", "Unless you leave early, you will be late for the ceremony.", "Unless you leave early, you are late for the ceremony.", "Unless you don't leave early, you will be late for the ceremony."], "a": 1, "e": "<b>Unless + khẳng định (hiện tại đơn), S + will + V</b>. Không đi sớm thì <b>sẽ</b> muộn. late <b>for</b>.", "k": "Unless + câu điều kiện 1"}];
+var L = ['A','B','C','D'];
+var S;
+function moi(){ S = {queue:Q.map(function(_,i){return i}), pos:0, first:{}, cur:null, wrongTimes:{}, done:false}; }
+moi();
+function el(id){return document.getElementById(id)}
+function ve(){
+  var app=el('app');
+  if(S.done || S.pos>=S.queue.length){ ketQua(); return; }
+  var i=S.queue[S.pos], q=Q[i], retry = S.pos>=Q.length;
+  var left=S.queue.length-S.pos, firstDone=Object.keys(S.first).length;
+  var h='<div class="bar"><span>Câu '+(i+1)+' / '+Q.length+'</span><span>Còn lại: '+left+' lượt</span></div>'+
+    '<div class="pg"><i style="width:'+(firstDone/Q.length*100)+'%"></i></div>'+
+    (retry?'<span class="tag r">Làm lại câu sai</span>':'<span class="tag">Lần đầu</span>')+
+    '<div class="card"><p class="q">'+q.q+'</p>';
+  q.o.forEach(function(t,k){
+    var c='';
+    if(S.cur!==null){ if(k===q.a)c=' ok'; else if(k===S.cur)c=' no'; }
+    h+='<button class="op'+c+'" '+(S.cur!==null?'disabled':'')+' onclick="chon('+k+')"><b>'+L[k]+'.</b>'+t+'</button>';
+  });
+  if(S.cur!==null){
+    var dung=S.cur===q.a;
+    h+='<div class="ex '+(dung?'ok':'no')+'">'+(dung?'✅ <b>Chính xác!</b> ':'❌ <b>Chưa đúng</b> – đáp án: <b>'+L[q.a]+'</b>. Câu này sẽ quay lại ở cuối. ')+'<br>'+q.e+'</div>';
+    h+='<button class="btn" onclick="tiep()">Tiếp →</button>';
+  }
+  h+='</div>'; app.innerHTML=h;
+}
+function chon(k){
+  if(S.cur!==null)return;
+  var i=S.queue[S.pos]; S.cur=k;
+  if(!(i in S.first)) S.first[i]=k;
+  if(k!==Q[i].a){ S.queue.push(i); S.wrongTimes[i]=(S.wrongTimes[i]||0)+1; }
+  ve(); luuTienDoMrThinh();
+}
+function tiep(){ S.cur=null; S.pos++; if(S.pos>=S.queue.length) S.done=true; ve(); luuTienDoMrThinh(); window.scrollTo(0,0); if(S.done) nop(); }
+function diem(){ var d=0; Q.forEach(function(q,i){ if(S.first[i]===q.a)d++; }); return d; }
+function nop(){
+  var cau=Q.map(function(q,i){
+    var tl=(i in S.first)?L[S.first[i]]:'';
+    return {ma:'c'+(i+1), de:q.q.replace(/<br>/g,' ').replace(/<[^>]+>/g,''), dang:'trac_nghiem',
+      lua_chon:q.o.map(function(t,k){return L[k]+'. '+t.replace(/<[^>]+>/g,'')}), dap_an_dung:L[q.a], em_tra_loi:tl, dung:S.first[i]===q.a, kien_thuc:q.k};
+  });
+  guiKetQua({ten_bai:TEN_BAI, diem:diem(), diem_toi_da:Q.length, cau:cau});
+}
+function ketQua(){
+  var d=diem(), sai=[];
+  Q.forEach(function(q,i){ if(S.first[i]!==q.a) sai.push(i); });
+  var h='<div class="card r"><h2>🎉 Hoàn thành!</h2><div>Điểm (tính theo lần làm đầu tiên):</div>'+
+    '<div class="big">'+d+' / '+Q.length+' <span style="font-size:20px">≈ '+(Math.round(d/Q.length*100)/10)+' điểm</span></div>';
+  if(sai.length){ h+='<div style="margin-top:6px"><b>Kiến thức cần ôn lại:</b></div><ul>';
+    sai.forEach(function(i){ h+='<li>Câu '+(i+1)+': '+Q[i].k+' (sai '+(S.wrongTimes[i]||1)+' lần)</li>'; }); h+='</ul>'; }
+  else h+='<p>Xuất sắc! Đúng hết ngay lần đầu. 🌟</p>';
+  h+='<button class="btn" onclick="lamLai()">↻ Làm lại từ đầu</button></div>';
+  el('app').innerHTML=h;
+}
+function lamLai(){ batDauLaiMrThinh(); moi(); ve(); window.scrollTo(0,0); }
+window.MRTHINH_BAI = {
+  loai: 'luyen_tap',
+  layTienDo: function(){ if(!Object.keys(S.first).length) return null; return {queue:S.queue,pos:S.pos,first:S.first,cur:S.cur,wrongTimes:S.wrongTimes,done:S.done}; },
+  napTienDo: function(d){
+    if(!d||!Array.isArray(d.queue))return;
+    var ok=d.queue.every(function(x){return typeof x==='number'&&x>=0&&x<Q.length});
+    if(!ok)return;
+    S={queue:d.queue,pos:Math.min(Number(d.pos)||0,d.queue.length),first:d.first||{},cur:(typeof d.cur==='number'?d.cur:null),wrongTimes:d.wrongTimes||{},done:!!d.done};
+    ve();
+  },
+  khiTamDung: function(){}
+};
+ve();
+</script>
+<!-- ===== CHUẨN BÀI MR THINH v2: dán nguyên đoạn này ngay trước </body>, không sửa ===== -->
+<script>
+(function () {
+  var batDau = Date.now(), daNop = false, roiTab = 0, henLuu = null;
+  var trongWeb = window.parent && window.parent !== window;
+  var bai = {}, kieu = 'luyen_tap', coTienDo = false;
+  function docCauHinh() {
+    bai = window.MRTHINH_BAI || {};
+    kieu = bai.loai === 'kiem_tra' ? 'kiem_tra' : 'luyen_tap';
+    coTienDo = typeof bai.layTienDo === 'function' && typeof bai.napTienDo === 'function';
+  }
+  function gui(goi) { if (trongWeb) { try { window.parent.postMessage(goi, '*'); } catch (e) {} } }
+  // Báo cho web: bài theo chuẩn, loại bài, có ghi nhớ chỗ đang làm hay không (đợi bài chạy xong phần khai báo).
+  function baoSanSang() { docCauHinh(); gui({ loai: 'mrthinh-san-sang', phien_ban: 2, kieu: kieu, co_tien_do: coTienDo }); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', baoSanSang); else setTimeout(baoSanSang, 0);
+  function luuNgay(lyDo) {
+    if (!coTienDo || daNop) return;
+    try {
+      var d = bai.layTienDo(); if (d == null) return;
+      gui({ loai: 'mrthinh-tien-do', ly_do: lyDo, kieu: kieu, bat_dau: batDau, da_lam_giay: Math.round((Date.now() - batDau) / 1000), roi_tab: roiTab, du_lieu: JSON.stringify(d) });
+    } catch (e) {}
+  }
+  // Bài gọi hàm này sau mỗi lần học sinh trả lời (web tự lưu chỗ đang làm).
+  window.luuTienDoMrThinh = function () { clearTimeout(henLuu); henLuu = setTimeout(function () { luuNgay('tu_dong'); }, 600); };
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState !== 'hidden') return;
+    if (kieu === 'kiem_tra' && !daNop) roiTab++;
+    luuNgay('roi_trang');
+  });
+  window.addEventListener('pagehide', function () { luuNgay('roi_trang'); });
+  window.addEventListener('message', function (e) {
+    if (!trongWeb || e.source !== window.parent) return;
+    var m = e.data || {};
+    if (m.loai === 'mrthinh-nap-tien-do' && coTienDo) {
+      try {
+        var d = JSON.parse(m.du_lieu);
+        batDau = kieu === 'kiem_tra' && m.bat_dau ? Number(m.bat_dau) : Date.now() - (Number(m.da_lam_giay) || 0) * 1000;
+        roiTab = Number(m.roi_tab) || 0;
+        bai.napTienDo(d);
+        gui({ loai: 'mrthinh-da-nap' });
+      } catch (err) { gui({ loai: 'mrthinh-tien-do-loi', loi: String(err && err.message || err) }); }
+    }
+    if (m.loai === 'mrthinh-tam-dung' && kieu === 'luyen_tap') {
+      try { if (typeof bai.khiTamDung === 'function') bai.khiTamDung(); } catch (err) {}
+      luuNgay('tam_dung');
+      gui({ loai: 'mrthinh-da-tam-dung' });
+    }
+  });
+  // Bài gọi hàm này MỖI LẦN học sinh nộp bài (làm lại thì gọi lại).
+  window.guiKetQua = function (kq) {
+    kq = kq || {};
+    var cau = Array.isArray(kq.cau) ? kq.cau : [];
+    var dung = 0;
+    for (var i = 0; i < cau.length; i++) { if (cau[i] && cau[i].dung === true) dung++; }
+    var goi = {
+      loai: 'mrthinh-ket-qua',
+      phien_ban: 2,
+      kieu: kieu,
+      ten_bai: kq.ten_bai || document.title || '',
+      diem: typeof kq.diem === 'number' ? kq.diem : dung,
+      diem_toi_da: typeof kq.diem_toi_da === 'number' ? kq.diem_toi_da : cau.length,
+      thoi_gian_giay: typeof kq.thoi_gian_giay === 'number' ? kq.thoi_gian_giay : Math.round((Date.now() - batDau) / 1000),
+      roi_tab: roiTab,
+      cau: cau
+    };
+    daNop = true; clearTimeout(henLuu);
+    window.__ketQuaMrThinh = goi;
+    gui(goi);
+    return goi;
+  };
+  // Làm lại: bài gọi hàm này khi học sinh bấm Làm lại.
+  window.batDauLaiMrThinh = function () { batDau = Date.now(); daNop = false; roiTab = 0; };
+})();
+</script>
+<!-- ===== HẾT CHUẨN BÀI MR THINH v2 ===== -->
+
+</body></html>
