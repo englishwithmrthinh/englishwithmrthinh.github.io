@@ -200,7 +200,7 @@ dialog img{display:block;width:100%;border:1px solid var(--line);margin-bottom:1
     <ol>
       <li>Làm 13 câu rồi bấm <b>Nộp bài</b>. Lúc này chưa có điểm.</li>
       <li>Điền bảng paraphrase: chọn từ khoá trong câu hỏi và gạch chân dẫn chứng trong bài đọc.</li>
-      <li>Chụp hoặc lưu ảnh bảng paraphrase để gửi thầy, sau đó xem điểm.</li>
+      <li>Chụp hoặc lưu ảnh bảng paraphrase để gửi thầy qua Zalo, sau đó xem điểm.</li>
     </ol>
     <button type="button" class="btn" id="go">Bắt đầu làm bài</button>
   </div>
@@ -546,7 +546,7 @@ async function luuAnh() {
 }
 async function popLuu() {
   if (!anh) anh = await taoAnh();
-  hop("<h2>Lưu bảng paraphrase trước khi nộp</h2><p class=\"warn\"><b>Buổi tới thầy chấm bài dựa vào bảng này.</b> Em phải có ảnh bảng để gửi.</p><ol><li>Chụp lại màn hình bảng dưới đây, hoặc bấm <b>Lưu ảnh về máy</b>.</li><li>Gửi ảnh lên web.</li><li>Nếu web lỗi, giữ ảnh trong máy và đưa thầy vào buổi tới.</li></ol>" +
+  hop("<h2>Lưu bảng paraphrase trước khi nộp</h2><p class=\"warn\"><b>Buổi tới thầy chấm bài dựa vào bảng này.</b> Em phải có ảnh bảng để gửi.</p><ol><li>Chụp lại màn hình bảng dưới đây, hoặc bấm <b>Lưu ảnh về máy</b>.</li><li>Gửi ảnh cho thầy qua <b>Zalo</b>.</li><li>Giữ ảnh trong máy, buổi tới dùng trong lớp.</li></ol>" +
     '<img alt="Bảng paraphrase của em" src="' + anh + '"><p id="say">Nếu nút lưu không chạy, nhấn giữ (hoặc bấm chuột phải) vào ảnh rồi chọn lưu ảnh.</p><label class="ngl" style="font-size:17px"><input type="checkbox" id="daco"> Em đã chụp hoặc lưu ảnh bảng paraphrase</label><div class="acts"><button class="btn alt" data-d="dong">Sửa tiếp</button><button class="btn alt" data-d="luu">Lưu ảnh về máy</button><button class="btn" data-d="xem" id="nx" disabled>Nộp bài và xem điểm</button></div>');
 }
 
@@ -614,7 +614,7 @@ function hoanTat() {
 }
 function veKetQua() {
   var d = Q.map(function (q, i) { return dungCau(i); }), dem = function (a, b) { return d.slice(a, b).filter(Boolean).length; };
-  $("R").innerHTML = '<div class="score"><strong>' + dem(0, 13) + "/13</strong><div>Matching Headings: " + dem(0, 6) + "/6<br>Yes / No / Not Given: " + dem(6, 10) + "/4<br>Note Completion: " + dem(10, 13) + '/3</div></div><p style="margin-top:14px"><b>Nhớ gửi ảnh bảng paraphrase lên web.</b> Buổi tới thầy chấm dựa vào bảng đó.</p><div class="acts"><button class="btn" id="luu2">Lưu lại ảnh paraphrase</button><button class="btn alt" id="lai">Làm lại</button></div>' +
+  $("R").innerHTML = '<div class="score"><strong>' + dem(0, 13) + "/13</strong><div>Matching Headings: " + dem(0, 6) + "/6<br>Yes / No / Not Given: " + dem(6, 10) + "/4<br>Note Completion: " + dem(10, 13) + '/3</div></div><p style="margin-top:14px"><b>Nhớ gửi ảnh bảng paraphrase cho thầy qua Zalo.</b> Buổi tới dùng bảng đó trong lớp.</p><div class="acts"><button class="btn" id="luu2">Lưu lại ảnh paraphrase</button><button class="btn alt" id="lai">Làm lại</button></div>' +
     '<table class="pt"><thead><tr><th>Câu</th><th style="width:34%">Đáp án</th><th>Paraphrase</th></tr></thead><tbody>' + Q.map(function (q, i) {
       return '<tr id="k' + i + '"><td class="r' + +d[i] + '">' + (i + 1) + '</td><td data-l="Đáp án"><span class="r' + +d[i] + '">' + (d[i] ? "Đúng" : "Sai") + "</span><br>Em trả lời: " + (esc(hienDap(i, S.dap[i].trim())) || "bỏ trống") + (d[i] ? "" : "<br>Đáp án: <b>" + esc(hienDap(i, q.a[0])) + "</b>") + '</td><td data-l="Paraphrase">Của em: <b>' + esc(tuKhoa(i)) + "</b> → " + esc(danChung(i)) + '<div class="sg">Gợi ý: ' + esc(q.m) + "</div></td></tr>";
     }).join("") + "</tbody></table>";
