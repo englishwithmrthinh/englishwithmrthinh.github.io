@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bổ trợ T3 - Friendship Lesson 2 (Listening)</title>
+<title>Bổ trợ T3: Friendship Lesson 2 (Luyện tập Hiện tại hoàn thành)</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&family=Lora:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -68,7 +68,7 @@ input:focus,button:focus-visible{outline:3px solid #a9c8ee;outline-offset:1px;bo
 </head>
 <body>
 <header><svg viewBox="0 0 420 120" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H420V120C350 112 330 74 260 66S130 40 0 0Z" fill="#cfe0f4"/><path d="M90 0H420V88C360 84 340 50 270 44S160 28 90 0Z" fill="#7fa8dc"/><path d="M200 0H420V54C370 52 350 28 300 24S230 14 200 0Z" fill="#2f6db5"/></svg>
-<div class="wrap"><p class="ch">Bổ trợ T3 - Friendship Lesson 2 (Listening)</p><h1>Kiểm tra bài trong sách</h1><p class="lead">Các em làm bài trong sách trước, rồi mới lên web điền đáp án để chấm. Nộp từng phần, xem giải thích và ghi vở xong thì sang phần tiếp.</p></div></header>
+<div class="wrap"><p class="ch">Friendship Lesson 2: Hiện tại hoàn thành</p><h1>Kiểm tra bài trong sách</h1><p class="lead">Xem clip Hiện tại hoàn thành và ghi chú vào vở trước. Sau đó làm bài trong sách, rồi mới lên web điền đáp án để chấm. Câu nào sai thì chữa và take note lại.</p></div></header>
 <nav><div class="tabs" id="tabs"></div></nav>
 <main class="wrap" id="main"></main>
 <script>
@@ -100,7 +100,7 @@ var CHOT = [
  ['Soát bài viết theo 4 bước:', '1. Có for / since không? Có thì have / has + V3.', '2. Có last month, ago, yesterday đứng một mình không? Có thì quá khứ đơn: Last month she <b>moved</b>.', '3. Chủ ngữ là he / she / it thì has. Chủ ngữ là we / you / they thì were, không dùng was.', '4. Sau have / has đã là V3 chưa: fallen, met, seen, known?']
 ];
 var DAT = 0.8;
-var TEN_BAI = 'Bổ trợ T3 - Friendship Lesson 2 (Listening)';
+var TEN_BAI = 'Bổ trợ T3: Friendship Lesson 2 (Luyện tập Hiện tại hoàn thành)';
 var N = PHAN.reduce(function (s, p) { return s + p.cau.length; }, 0);
 function goc(i) { var s = 0; for (var k = 0; k < i; k++) s += PHAN[k].cau.length; return s; }
 function phanCua(n) { var i = 0; while (i < 5 && n >= goc(i + 1)) i++; return i; }
@@ -212,6 +212,7 @@ function veNhom(v, i) {
 function nut(a, chu, kieu, tat) { return '<button type="button" class="btn ' + (kieu || '') + '" data-a="' + a + '"' + (tat ? ' disabled' : '') + '>' + chu + '</button>'; }
 function veHoi(v) { return hoi ? '<div class="hoi" role="alert"><p>Còn <strong>' + (v.ds.length - daLam(v)) + ' câu</strong> chưa nhập. Em muốn nộp luôn không?</p><div class="foot" style="margin:0">' + nut('tiep', 'Làm tiếp') + nut('nopluon', 'Nộp luôn') + '</div></div>' : ''; }
 
+function saiO(i) { return dungLanDau(i) < PHAN[i].cau.length; }
 function vePhan() {
   var i = man, p = PHAN[i], v = S.v[i], lai = v.ds.length < p.cau.length || v.lai, h = '';
   if (!v.kq) {
@@ -222,15 +223,15 @@ function vePhan() {
   var d = v.kq.filter(function (k) { return k.d; }).length, qua = dat(i), daQua = S.toi > i;
   h += '<div class="diem ' + (qua ? 'd' : 's') + '" id="diem" tabindex="-1"><div class="big">' + d + '<small> / ' + v.ds.length + '</small></div><div><strong>' +
     (lai ? (qua ? 'Đạt rồi, đi tiếp được' : 'Vẫn chưa đạt 80%') : d === v.ds.length ? 'Đúng hết. Giỏi lắm!' : qua ? 'Đạt trên mức 80%' : 'Dưới 80%, em làm lại câu sai ngay nhé') + '</strong><p>' +
-    (lai ? 'Lần đầu em đúng ' + dungLanDau(i) + '/' + p.cau.length + ', điểm tính theo lần đầu.' : d === v.ds.length ? 'Ghi phần chốt kiến thức bên dưới rồi đi tiếp.' : 'Đọc kỹ giải thích và sửa vào sách bằng bút khác màu.' + (qua ? ' Câu sai sẽ quay lại ở cuối bài.' : '')) + '</p></div></div>';
+    (lai ? 'Lần đầu em đúng ' + dungLanDau(i) + '/' + p.cau.length + ', điểm tính theo lần đầu.' : d === v.ds.length ? 'Ghi phần chốt kiến thức bên dưới rồi đi tiếp.' : 'Đọc giải thích, chữa câu sai bằng bút khác màu và take note lại vào vở.' + (qua ? ' Câu sai sẽ quay lại ở cuối bài.' : '')) + '</p></div></div>';
   h += veNhom(v, i);
-  h += '<div class="chot"><h3>Chốt kiến thức, ghi vào vở</h3><ul>' + CHOT[i].map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' + (daQua ? '' : '<label><input type="checkbox" id="ghi"' + (S.ghi[i] ? ' checked' : '') + '> Em đã ghi vào vở</label>') + '</div>';
+  h += '<div class="chot"><h3>Chốt kiến thức, ghi vào vở</h3><ul>' + CHOT[i].map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>' + (daQua ? '' : '<label><input type="checkbox" id="ghi"' + (S.ghi[i] ? ' checked' : '') + '> ' + (saiO(i) ? 'Em đã chữa câu sai và take note vào vở' : 'Em đã ghi vào vở') + '</label>') + '</div>';
   h += '<div class="foot">';
   if (S.xong) h += nut('ket', 'Về kết quả', 'm');
   else if (daQua) h += nut('dangdo', 'Về phần đang làm', 'm');
   else if (!qua) h += nut('laiphan', 'Làm lại câu sai', 'm', !S.ghi[i]);
   else h += nut('sau', i < 5 ? 'Sang ' + PHAN[i + 1].ten : saiLanDau().length ? 'Làm lại câu sai cả bài' : 'Xem kết quả', 'm', !S.ghi[i]);
-  return h + '</div>' + (daQua || S.ghi[i] ? '' : '<p class="pg" id="nhacghi" style="margin-top:10px">Ghi vở xong thì tích vào ô trên để đi tiếp.</p>');
+  return h + '</div>' + (daQua || S.ghi[i] ? '' : '<p class="pg" id="nhacghi" style="margin-top:10px">Xong thì tích vào ô trên để đi tiếp.</p>');
 }
 function veCuoi() {
   var v = S.cuoi, h = '';

@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bổ trợ T3: Friendship Lesson 2 (Listening Practice)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:wght@400..700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--ink:#16242b;--mut:#55676f;--line:#d9e2e5;--card:#f3f7f8;--deck:#0f3b4c;--deck2:#0a2c39;--hi:#ffe066;--co:#d9482a;--ok:#0f6e49;--okb:#e3f4ec;--sai:#b3261e;--saib:#fdecea}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+html{scroll-padding:170px 0 100px}
+body{margin:0;background:#fff;color:var(--ink);font:17px/1.55 Lora,Georgia,serif;overflow-x:clip;padding-bottom:110px}
+button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}button:disabled{cursor:not-allowed}
+:focus-visible{outline:3px solid var(--co);outline-offset:2px}
+p{margin:0}h1,h2,h3{line-height:1.2;text-wrap:balance}
+#top{position:sticky;top:0;z-index:20;background:var(--deck);color:#eef6f8;padding:10px max(16px,calc(50vw - 520px)) 8px}
+.br{display:flex;justify-content:space-between;gap:12px;font-size:15px;margin-bottom:6px}.br b{font-size:17px}
+#nav,#sub{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none}
+#nav button{flex:none;min-height:40px;padding:4px 14px;border:0;border-radius:8px;background:#ffffff1c;color:#fff;font-size:15px}
+#nav button.xong::before{content:"✓ ";color:var(--hi)}#nav button.on{background:var(--hi);color:#2b2200;font-weight:700}#nav button.on::before{color:inherit}
+#nav button:disabled,#sub button:disabled{opacity:.5}
+#sub{margin-top:6px}#sub button{flex:none;min-height:36px;padding:2px 12px;border:0;border-bottom:3px solid transparent;background:none;color:#dcebef;font-size:15px}#sub button.on{border-color:var(--hi);color:#fff;font-weight:700}
+main{max-width:1072px;margin:0 auto;padding:20px 16px}
+.hd{margin:18px 0 16px}.hd h2{margin:0 0 4px;font-size:clamp(24px,4vw,32px)}.hd p{color:var(--mut);max-width:70ch}h3{font-size:20px;margin:24px 0 10px}
+.btn{background:var(--deck);color:#fff;border:0;border-radius:10px;min-height:48px;padding:8px 20px;font-weight:700}.btn:hover{background:#17536a}.btn:disabled{background:#a9b8be}.btn.y{background:var(--hi);color:#2b2200}
+.sm,.pl,.sp button{background:#fff;border:1px solid #b9c8cd;border-radius:9px;min-height:44px;padding:4px 14px;font-size:15px}.sm:hover,.pl:hover{border-color:var(--deck)}
+.pl{display:inline-flex;align-items:center;gap:8px;justify-content:center;min-width:44px;flex:none}.pl:not(:has(span)){padding:0}.pl svg{width:20px;height:20px;fill:var(--co);flex:none}.pl .p2,.pl.on .p1{display:none}.pl.on .p2{display:block}.pl.on{background:#fff3c4;border-color:#d9b400}
+.pl.big{width:52px;height:52px;border-radius:50%;background:var(--co);border:0}.pl.big svg{fill:#fff;width:24px;height:24px}
+.pl.big2{background:var(--co);border:0;color:#fff;font-weight:700;min-height:52px;padding:6px 20px;font-size:17px}.pl.big2 svg{fill:#fff}
+.sp{display:flex}.sp button{border-radius:0;margin-left:-1px;padding:4px 10px}.sp button:first-child{border-radius:9px 0 0 9px}.sp button:last-child{border-radius:0 9px 9px 0}.sp button.on{background:var(--deck);color:#fff}
+.player{position:sticky;top:var(--h,120px);z-index:10;display:flex;align-items:center;gap:12px;background:#e6f0f3;border-radius:12px;padding:8px 12px;box-shadow:0 4px 14px #0a2c3922}
+.pt{flex:1}.pt b{font-size:15px}.bar{display:flex;gap:8px;align-items:center;font-size:14px;font-variant-numeric:tabular-nums}.bar input{flex:1;accent-color:var(--co);height:24px}
+.qs{display:grid;gap:12px}
+.q{border:1px solid var(--line);border-radius:14px;padding:14px 16px;background:#fff}.qok{border-color:#8fcbb0}.qsai{border-color:#e6a29c}
+.qh{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.qh .pl{margin-left:auto}.ask{flex:1 1 200px}
+.n{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--deck);color:#fff;font-size:15px;font-weight:700;flex:none}
+.kq{font-weight:700;font-size:15px;padding:2px 10px;border-radius:7px;background:var(--okb);color:var(--ok)}.qsai .kq{background:var(--saib);color:var(--sai)}
+.qt{margin:8px 0}.gapline{line-height:2.3}
+.opts{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:6px}.opts button{background:var(--card);border:1.5px solid #c3d0d5;border-radius:10px;min-height:44px;padding:6px 14px;text-align:left}.opts b{margin-right:8px;color:var(--mut)}
+.opts button.chon{background:var(--deck);border-color:var(--deck);color:#fff}.opts .chon b{color:var(--hi)}.opts .dung{background:var(--okb);border-color:var(--ok);color:var(--ok);font-weight:700}.opts .saio{background:var(--saib);border-color:var(--sai);color:var(--sai);text-decoration:line-through}.opts .mo{opacity:.65}
+.gap,select{border:1.5px solid #9db0b7;border-radius:8px;min-height:44px;padding:4px 10px;background:#fff;line-height:1.3;max-width:100%}.gap{width:9em}.gap.wide{width:15em}select.co,.gap:not(:placeholder-shown){border-color:var(--deck);background:#eef6f8}
+.w{font-weight:700;color:var(--co)}.ok{color:var(--ok);font-weight:700}.sai{color:var(--sai)}.da{background:var(--hi);color:#2b2200;font-weight:700;border-radius:5px;padding:1px 6px}
+.gt{border-top:1px solid var(--line);margin-top:10px;padding-top:10px;display:grid;gap:6px;font-size:16px}.vi{color:#25586a}
+.note{list-style:none;margin:2px 0;padding:0;display:grid;gap:4px}.note li{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;background:var(--card);padding:6px 10px;border-radius:7px}.note b{color:var(--deck)}
+.tick{display:flex;align-items:center;gap:10px;min-height:44px;font-weight:700;cursor:pointer}.tick input{width:24px;height:24px;accent-color:var(--ok);flex:none}
+#foot{position:fixed;inset:auto 0 0;z-index:20;background:#fff;border-top:1px solid var(--line);box-shadow:0 -4px 16px #0a2c3918;padding:10px max(16px,calc(50vw - 520px));display:flex;align-items:center;justify-content:space-between;gap:14px;font-size:16px}#foot .btn{flex:none}
+#toast{position:fixed;left:50%;bottom:92px;transform:translate(-50%,20px);background:#2b2200;color:#fff;border-radius:10px;padding:10px 18px;opacity:0;pointer-events:none;transition:.2s;z-index:30;width:max-content;max-width:90vw}#toast.show{opacity:1;transform:translate(-50%,0)}
+.vao{max-width:560px;margin:4vh auto}.vao svg{display:block;width:220px;margin:0 auto;background:var(--deck);border-radius:20px;padding:18px 18px 0}.vao h1{font-size:44px;text-align:center;margin:18px 0 6px}.vao>p{text-align:center;color:var(--mut)}.vao .luuy{text-align:left;color:var(--ink);background:#fff3c4;border-radius:12px;padding:12px 16px;margin-top:18px}.nhac{background:#fff3c4;border-radius:12px;padding:12px 16px;margin:0 0 14px}.gap.dai{width:100%}.vao form{margin:24px 0}.vao label{font-weight:700}.r{display:flex;gap:8px;margin-top:6px}.r input{flex:1;border:1.5px solid #9db0b7;border-radius:10px;min-height:48px;padding:6px 14px}.flow{padding-left:1.4em;margin:0}.flow li{margin:6px 0}
+.dots{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}.dots button{width:40px;height:40px;border-radius:9px;border:1.5px solid #c3d0d5;background:#fff;font-size:15px}.dots .tot{background:var(--okb);border-color:var(--ok);color:var(--ok)}.dots .chua{background:var(--saib);border-color:var(--sai);color:var(--sai)}.dots .on{outline:3px solid var(--deck);outline-offset:1px;font-weight:700}.dots button:disabled{opacity:.5}
+.dc{border:1px solid var(--line);border-radius:14px;padding:16px;display:grid;gap:12px}.nghe{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.nghe .sp{margin-left:auto}
+.ctx{background:var(--card);border-radius:10px;padding:10px 14px;font-size:16px}.ctx .tr{display:inline-block;width:7em;border-bottom:2px dotted var(--mut)}mark{background:linear-gradient(transparent 50%,var(--hi) 50%);color:inherit;font-weight:700}
+.ten{font-size:16px;color:var(--mut)}#dt{width:100%;border:2px solid #9db0b7;border-radius:10px;padding:12px 14px;font-size:19px;line-height:1.5;resize:vertical}#dt[readonly]{background:var(--card);border-color:var(--line)}
+.kqd{display:grid;gap:6px}.diff{font-size:19px;line-height:1.9}.cho{display:inline-block;height:1.25em;vertical-align:-.25em;border:1.5px dashed var(--co);border-radius:5px}.sd{font-size:16px;color:var(--mut)}.act{display:flex;flex-wrap:wrap;gap:8px}.phim{font-size:14px;color:var(--mut)}@media(hover:none){.phim{display:none}}
+.tr h3{margin:18px 0 4px}.ln{display:grid;grid-template-columns:44px 1fr;gap:12px;padding:10px 8px;border-bottom:1px solid var(--line);align-items:start}.ln.now{background:#fff8dc}.en{font-size:18px}.ln .vi{font-size:16px}.loi{font-size:15px;color:var(--sai);margin-top:2px}.loi.tot{color:var(--ok)}
+.ln>.pl,.v>.pl{width:44px;height:44px;align-self:start}#dt{field-sizing:content;min-height:86px}
+.vl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:10px}.v{display:grid;grid-template-columns:44px 1fr;gap:12px;background:var(--card);border-radius:12px;padding:12px}.ng{color:#25586a}.ex{font-size:15px;color:var(--mut)}.che .ng:not(.mo){background:#cfdce1;color:transparent;border-radius:6px;cursor:pointer;user-select:none}
+.bank{display:flex;flex-wrap:wrap;gap:8px;background:#fff3c4;border-radius:12px;padding:12px;margin-bottom:14px}.bank span{background:#fff;border-radius:7px;padding:2px 12px;font-weight:700}.bank .het{opacity:.45;text-decoration:line-through}
+.doc{background:var(--card);border-radius:14px;padding:16px;display:grid;gap:14px}.doc>div{display:grid;grid-template-columns:30px 1fr;gap:4px 12px}.doc .vi{grid-column:2;font-size:16px}
+@media(min-width:900px){.two{display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:start}.doc{position:sticky;top:calc(var(--h,120px) + 12px);max-height:calc(100vh - var(--h,120px) - 110px);overflow:auto}.ln>div{display:grid;grid-template-columns:1.2fr 1fr;gap:2px 20px}.ln .loi{grid-column:1}.ln .en{grid-column:1}.ln .vi{grid-column:2;grid-row:1/3}}
+.kqs{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.kqs div{background:var(--card);border-radius:12px;padding:14px;display:grid}.kqs b{font-size:26px}.kqs i{height:8px;border-radius:5px;margin-top:8px;background:linear-gradient(90deg,var(--ok) var(--p),#d3dfe3 var(--p))}main>.btn.y{margin-top:20px}
+@media(max-width:600px){.player{flex-wrap:wrap;gap:6px 8px}.pt{flex:1 1 200px}.player .sm,.player .sp button{min-height:40px;font-size:14px}.nghe .sp{margin-left:0}.btn{padding:8px 14px}#foot{font-size:14px}.kqs{gap:8px}.kqs b{font-size:20px}.br b{font-size:15px}.note li{gap:8px;font-size:15px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+/* phan giai thich */
+.gt{border:0;margin-top:12px;padding:0;gap:8px}
+.kh{display:grid;grid-template-columns:92px 1fr;gap:12px;align-items:start;border-radius:10px;padding:10px 12px}.kh>div>b{display:block}.kh>div>span{font-size:16px}
+.tag{justify-self:start;color:#fff;font-size:14px;font-weight:700;border-radius:6px;padding:2px 9px;white-space:nowrap}
+.k-dh{background:#fff4c2}.k-dh .tag{background:#8a5a00}.k-dh b{font-size:18px;color:#5c3b00}
+.k-dich{background:#e4f0fb}.k-dich .tag{background:#1d5f9e}.k-dich>div{color:#143f69}
+.k-cum{background:#e3f4ec}.k-cum .tag{background:var(--ok)}
+.cum{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,210px),1fr));gap:8px}.cum>div{align-content:start;background:#fff;border:1px solid #b5dcca;border-radius:9px;padding:7px 11px;display:grid}.cum b{color:var(--ok)}.cum span{font-size:15px;color:#334a52}
+.qok{background:#fbfefc;border-width:2px}.qsai{background:#fffafa;border-width:2px}
+.kq{color:#fff!important;background:var(--ok)}.qsai .kq{background:var(--sai)!important}
+details summary{cursor:pointer;color:var(--ok);font-weight:700;min-height:40px;display:flex;align-items:center}
+.bd{display:flex;align-items:center;gap:12px;flex-wrap:wrap}.bd div{border:2px solid #b9c8cd;border-radius:10px;padding:6px 16px;display:grid;text-align:center;background:#fff}.bd b{font-size:20px}.bd span{font-size:14px;color:var(--mut)}.bd .moi{background:#5b3fa0;border-color:#5b3fa0}.bd .moi b,.bd .moi span{color:#fff}.bd svg{width:40px;height:20px;fill:none;stroke:#5b3fa0;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+/* dictation */
+.hoi{background:#5b3fa0;color:#fff;border-radius:10px;padding:10px 14px;font-size:18px}.hoi b{background:#fff;color:#5b3fa0;border-radius:6px;padding:1px 9px;margin-right:8px;font-size:15px}
+.nghe .bar{flex:1 1 220px}.bar span{min-width:36px}
+.dg{display:flex;gap:10px;flex-wrap:wrap;align-items:center;font-size:16px}.dg b{color:#fff;border-radius:7px;padding:3px 11px}.dg .g{background:var(--ok)}.dg .x{background:var(--sai)}
+/* transcript + tu vung */
+.tv aside .cum{grid-template-columns:1fr;gap:6px}.tv aside{background:#e3f4ec;border-radius:14px;padding:4px 14px 14px;margin-top:18px}.tv aside h3{color:var(--ok);margin:12px 0 8px}
+@media(min-width:900px){.tv{display:grid;grid-template-columns:1fr 300px;gap:22px;align-items:start}.tv aside{position:sticky;top:calc(var(--h) + 90px);max-height:calc(100vh - var(--h) - 190px);overflow:auto;margin:0}.tv .ln>div{display:block}}
+.v1 .v{background:#fdeee9}.v2 .v{background:#e4f0fb}.v3 .v{background:#efeafb}.v .en b{font-size:18px}
+/* ket qua */
+.tg{background:var(--deck);color:#fff;border-radius:18px;padding:20px 24px;margin:16px 0}.tg h2{margin:0;font-size:56px;color:var(--hi)}.tg small{font-size:20px;color:#fff}.tg span{font-size:20px}
+.hai{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px}.ph{border-radius:18px;padding:18px}.p1{background:#e4f0fb;--c:#1d5f9e}.p2{background:#efeafb;--c:#5b3fa0}
+.pd{display:flex;gap:16px;align-items:center}.pd span{color:var(--c);font-weight:700}.pd h3{margin:0;font-size:22px}.vong{width:88px;height:88px;border-radius:50%;flex:none;display:grid;place-items:center;background:radial-gradient(#fff 58%,transparent 59%),conic-gradient(var(--c) calc(var(--p)*1%),#fff 0)}.vong b{font-size:20px;color:var(--c)}
+.ph ul{list-style:none;padding:0;margin:14px 0 0;display:grid;gap:8px}.ph li{background:#fff;border-radius:10px;padding:9px 12px;display:grid;grid-template-columns:1fr auto;gap:4px 10px;align-items:center;font-size:16px}.ph i{height:9px;border-radius:6px;background:linear-gradient(90deg,var(--m) var(--p),#e3e9eb var(--p))}.ph em{font-style:normal;font-size:14px;font-weight:700;color:var(--m)}.tot{--m:#0f6e49}.kha{--m:#9a5b00}.yeu{--m:#b3261e}.gc{font-size:15px;color:var(--mut);margin:12px 0}
+main>.cum>div{background:#e3f4ec}
+@media(max-width:600px){.kh{grid-template-columns:1fr;gap:6px}}
+.loai{justify-self:start;color:#fff;font-weight:700;border-radius:8px;padding:4px 14px}.l1{background:var(--ok)}.l2{background:#1d5f9e}.l3{background:#a5371d}
+.cd{font-size:20px;line-height:1.9}#slot{display:inline-block;min-width:7em;border-bottom:3px solid var(--co);background:#fdeee9;border-radius:6px 6px 0 0;padding:0 8px;line-height:1.5;overflow-wrap:anywhere;max-width:100%}#slot[data-n="5"],#slot[data-n="6"],#slot[data-n="7"]{min-width:min(100%,13em)}#slot.xg{min-width:0;background:var(--hi);border-color:#8a5a00;font-weight:700}
+</style>
+</head>
+<body>
+<div id="top" hidden><div class="br"><b>Friendship Lesson 2 (Listening Practice)</b><span id="who"></span></div><nav id="nav" aria-label="Các phần"></nav><div id="sub"></div></div>
+<main id="main"></main>
+<div id="foot" hidden></div>
+<div id="toast" role="status"></div>
+<audio id="au1" preload="auto" src="tep/1-oa9i98.mp3"></audio>
+<audio id="au2" preload="auto" src="tep/2-4mt63e.mp3"></audio>
+<audio id="au3" preload="auto" src="tep/3-g047dr.mp3"></audio>
+<script>
+(function(){
+const LINES={"1": [["My grandfather says *a loyal friend* *is worth more than* money.", "Ông tôi nói một người bạn trung thành đáng giá hơn tiền bạc.", 1, [9.63, 11.85, 13.69]], ["Tom is always *generous with his time*. He helps everyone in our class.", "Tom luôn hào phóng thời gian của mình. Bạn ấy giúp mọi người trong lớp.", 1, [18.67, 21.6, 24.04]], ["You can't *build a strong friendship* without *trust*.", "Bạn không thể xây dựng một tình bạn bền chặt nếu thiếu sự tin tưởng.", 1, [29.15, 31.1, 32.42]], ["My little brother never *talks to a stranger* *on the way home*.", "Em trai tôi không bao giờ nói chuyện với người lạ trên đường về nhà.", 1, [37.53, 39.77, 40.93]], ["My parents taught me to *respect people* who are older than me.", "Bố mẹ dạy tôi tôn trọng những người lớn tuổi hơn mình.", 1, [46.13, 48.65, 49.91]], ["I *didn't recognise* my old classmate because she had grown so tall.", "Tôi không nhận ra bạn học cũ vì bạn ấy đã cao lên nhiều quá.", 1, [55.4, 57.53, 59.6]], ["Please *keep* this message *private*. Don't show it to anyone.", "Hãy giữ tin nhắn này riêng tư. Đừng cho ai xem.", 1, [64.96, 67.34, 69.4]], ["I'm really *grateful to Anna* *for helping* me with my project.", "Tôi rất biết ơn Anna vì đã giúp tôi làm dự án.", 1, [74.64, 76.37, 78.36]]], "2": [["I've known Mai since Grade 3.", "Tôi quen Mai từ lớp 3.", 1, 1, [12.66, null, 14.99]], ["What I like most about her is that she always *tells me the truth*.", "Điều tôi thích nhất ở bạn ấy là bạn ấy luôn nói thật với tôi.", 1, 1, [15.6, 17.07, 19.23]], ["Last month I asked her about my new haircut, and she said it didn't look great.", "Tháng trước tôi hỏi bạn ấy về kiểu tóc mới của mình, và bạn ấy nói trông không đẹp lắm.", 0, 1, [19.6, 22.59, 24.58]], ["It hurt a bit, but she was right!", "Tôi hơi buồn một chút, nhưng bạn ấy nói đúng!", 0, 1, [24.6, null, 27.37]], ["My best friend Duc and I have *been friends for five years*.", "Bạn thân của tôi là Đức và tôi đã là bạn được năm năm.", 1, 2, [32.67, 34.25, 36.38]], ["He doesn't have much money, but he always *shares what he has*.", "Bạn ấy không có nhiều tiền, nhưng luôn chia sẻ những gì mình có.", 1, 2, [36.67, 38.23, 40.45]], ["When I forgot my wallet on a school trip, he paid for my lunch without saying a word.", "Khi tôi quên ví trong chuyến đi của trường, bạn ấy trả tiền bữa trưa cho tôi mà không nói lời nào.", 0, 2, [40.46, 42.75, 46.02]], ["Lucy has been my neighbour since 2019.", "Lucy là hàng xóm của tôi từ năm 2019.", 1, 3, [51.72, 53.13, 55.12]], ["I'm terrible at maths, and she helps me almost every evening.", "Tôi học toán rất kém, và bạn ấy giúp tôi gần như mỗi tối.", 0, 3, [55.07, 56.83, 59.4]], ["She never *gets angry*, even when I ask the same question five times.", "Bạn ấy không bao giờ tức giận, kể cả khi tôi hỏi cùng một câu năm lần.", 1, 3, [59.64, 61.22, 64.55]], ["I've known Ben for about ten years, since we were six.", "Tôi quen Ben khoảng mười năm, từ khi chúng tôi sáu tuổi.", 1, 4, [69.92, 72.11, 73.45]], ["Last year some students *started a nasty rumour* about me.", "Năm ngoái vài học sinh tung tin đồn ác ý về tôi.", 0, 4, [73.86, 75.3, 77.69]], ["Lots of people believed it, but Ben didn't.", "Nhiều người tin, nhưng Ben thì không.", 0, 4, [77.95, null, 80.98]], ["He *stood by me* the whole time.", "Bạn ấy luôn ở bên ủng hộ tôi suốt thời gian đó.", 1, 4, [81.21, null, 83.5]], ["Hoa and I have been *close friends* since primary school.", "Hoa và tôi là bạn thân từ hồi tiểu học.", 1, 5, [88.74, 90.5, 91.85]], ["She's the kind of person who can *make you laugh* when you're *in the worst mood*.", "Bạn ấy là kiểu người có thể làm bạn cười khi tâm trạng bạn tệ nhất.", 1, 5, [92.16, 94.72, 96.4]], ["Honestly, I've never met anyone who tells jokes like she does.", "Thật lòng, tôi chưa từng gặp ai kể chuyện cười hay như bạn ấy.", 0, 5, [96.98, 98.81, 100.83]], ["I met Jake at a summer camp, and I've known him for two years.", "Tôi gặp Jake ở trại hè, và tôi quen bạn ấy được hai năm.", 1, 6, [106.22, 108.12, 109.89]], ["I'm quite shy, but he *isn't afraid of* anything.", "Tôi khá nhút nhát, nhưng bạn ấy không sợ gì cả.", 1, 6, [110.21, 111.22, 113.31]], ["He *spoke in front of* three hundred people at the camp, and he wasn't nervous at all.", "Bạn ấy nói trước ba trăm người ở trại, và không hề lo lắng.", 0, 6, [113.63, 116.75, 118.49]], ["My friend Linh has been in my class since September.", "Bạn tôi là Linh học cùng lớp tôi từ tháng Chín.", 1, 7, [123.83, 125.72, 126.96]], ["On her first day, she noticed a boy sitting *on his own* at lunch, so she went and sat with him.", "Ngày đầu tiên, bạn ấy để ý một bạn nam ngồi một mình lúc ăn trưa, nên bạn ấy đến ngồi cùng.", 0, 7, [127.41, 131.52, 133.26]], ["She's *kind to everyone*, not just her friends.", "Bạn ấy tốt với tất cả mọi người, không chỉ bạn bè của mình.", 1, 7, [133.68, 135.74, 137.45]], ["To be honest, I've known Sam for three years, but our friendship is difficult.", "Nói thật, tôi quen Sam ba năm rồi, nhưng tình bạn của chúng tôi khá khó khăn.", 1, 8, [143.13, 145.51, 147.51]], ["Whenever I get a good mark or a new phone, he *gets upset* and doesn't talk to me for days.", "Mỗi khi tôi được điểm tốt hoặc có điện thoại mới, bạn ấy bực bội và không nói chuyện với tôi mấy ngày.", 1, 8, [147.82, 150.28, 153.2]], ["I think he wants everything I have.", "Tôi nghĩ bạn ấy muốn mọi thứ tôi có.", 0, 8, [153.5, null, 155.94]]], "3": [["Hi everyone, welcome back to Teen Talk.", "Chào mọi người, chào mừng quay lại với Teen Talk.", 0, [8.05, null, 13.98]], ["Today I want to share some tips for *making friends* at a new school.", "Hôm nay mình muốn chia sẻ vài mẹo kết bạn ở trường mới.", 1, [14.05, 15.5, 17.87]], ["When I *moved to a new city* last year, I didn't know anyone in my class.", "Khi mình chuyển đến thành phố mới năm ngoái, mình không quen ai trong lớp.", 1, [19.05, 21.24, 23.3]], ["For the first week, I ate my lunch *on my own*, and I *felt really lonely*.", "Tuần đầu tiên, mình ăn trưa một mình và cảm thấy rất cô đơn.", 1, [25.36, 28.27, 30.21]], ["Then my mum *gave me some good advice*.", "Rồi mẹ cho mình một lời khuyên hay.", 1, [32.38, null, 34.71]], ["She told me to *join a club*, because it's easier to talk to people who *share your interests*.", "Mẹ bảo mình tham gia một câu lạc bộ, vì nói chuyện với người có cùng sở thích sẽ dễ hơn.", 1, [35.22, 36.91, 40.22]], ["So I joined the photography club, and I met two girls who loved taking photos as much as I did.", "Thế là mình vào câu lạc bộ nhiếp ảnh, và gặp hai bạn nữ cũng thích chụp ảnh nhiều như mình.", 1, [42.24, 44.5, 48.58]], ["Here's my second tip: be the first person to say hello.", "Đây là mẹo thứ hai: hãy là người chào trước.", 1, [50.57, 52.84, 55.43]], ["Most people are just *as nervous as* you are.", "Hầu hết mọi người cũng lo lắng như bạn thôi.", 1, [57.08, 57.8, 59.32]], ["My third tip is simple: be *a good listener*, not just a talker.", "Mẹo thứ ba rất đơn giản: hãy biết lắng nghe, đừng chỉ nói.", 1, [60.43, 61.89, 64.38]], ["Ask questions and remember the answers.", "Hãy hỏi và nhớ câu trả lời.", 1, [65.97, null, 68.58]], ["Finally, don't try to be someone else.", "Cuối cùng, đừng cố trở thành người khác.", 1, [69.67, null, 72.3]], ["Real friends will *like you for who you are*.", "Bạn bè thật sự sẽ quý bạn vì chính con người bạn.", 1, [72.6, null, 75.22]], ["Now, I've been at my new school for a year, and I can honestly say I have some amazing friends.", "Giờ mình đã học ở trường mới được một năm, và mình có thể nói thật là mình có những người bạn tuyệt vời.", 1, [77.3, 79.94, 83.46]], ["Thanks for listening, and see you next week!", "Cảm ơn đã lắng nghe, hẹn gặp lại tuần sau!", 0, [84.57, 85.52, 87.11]]]};
+/* q: {id, head, clip:[bai,tu,den], fields:[{id,type:'mc'|'gap'|'sel', text, opts, ans, alt, kt}], vi, why, note:[[cum,nghia]]} */
+const WORDS12=['honest','generous','patient','shy','loyal','funny','confident','lazy','kind','jealous'];
+const N11=[
+ ['loyal',['loyal','royal','lonely'],'A {w} friend is worth more than [_].','money','Một người bạn trung thành đáng giá hơn tiền bạc.','"royal" là thuộc hoàng gia, "lonely" là cô đơn. Hai từ này không đi với ý "đáng giá hơn tiền".',[['a loyal friend','một người bạn trung thành'],['be worth more than sth','đáng giá hơn cái gì']]],
+ ['generous',['nervous','jealous','generous'],'Tom is always {w} with his [_].','time','Tom luôn hào phóng thời gian của mình.','Cả ba từ đều kết thúc bằng âm /əs/. Nghe âm đầu: generous bắt đầu bằng /dʒen/.',[['be generous with sth','hào phóng, rộng rãi với cái gì']]],
+ ['trust',['truth','trust','touch'],"You can't build a [_] friendship without {w}.",'strong','Bạn không thể xây dựng tình bạn bền chặt nếu thiếu sự tin tưởng.','trust kết thúc bằng /st/, truth kết thúc bằng /θ/, touch kết thúc bằng /tʃ/.',[['build a strong friendship','xây dựng tình bạn bền chặt'],['trust (n, v)','sự tin tưởng; tin tưởng']]],
+ ['stranger',['stronger','danger','stranger'],'He never talks to a {w} on the way [_].','home','Em ấy không bao giờ nói chuyện với người lạ trên đường về nhà.','stranger là danh từ chỉ người nên đứng sau "talks to a". stronger là tính từ so sánh hơn.',[['talk to a stranger','nói chuyện với người lạ'],['on the way home','trên đường về nhà']]],
+ ['respect',['respect','expect','perfect'],'You should {w} people who are [_] than you.','older','Em nên tôn trọng những người lớn tuổi hơn mình.','respect là tôn trọng, expect là mong đợi. Sau "are" và trước "than" cần tính từ so sánh hơn: older.',[['respect sb','tôn trọng ai'],['older than sb','lớn tuổi hơn ai']]],
+ ['recognise',['organise','recognise','apologise'],"I didn't {w} her because she had grown so [_].",'tall','Tôi không nhận ra bạn ấy vì bạn ấy đã cao lên nhiều quá.','recognise là nhận ra người mình từng gặp. Sau "so" cần tính từ: tall.',[['recognise sb','nhận ra ai'],['grow tall','cao lên']]],
+ ['private',['primary','pilot','private'],"Keep this message {w}. Don't [_] it to anyone.",'show','Hãy giữ tin nhắn này riêng tư. Đừng cho ai xem.','"Don\'t" đi với động từ nguyên mẫu: show. Cấu trúc show sth to sb.',[['keep sth private','giữ cái gì riêng tư'],['show sth to sb','cho ai xem cái gì']]],
+ ['grateful',['grateful','careful','great'],"I'm {w} to Anna for helping me with my [_].",'project','Tôi biết ơn Anna vì đã giúp tôi làm dự án.','Dấu hiệu là "to Anna for helping": grateful to sb for V-ing.',[['be grateful to sb for V-ing','biết ơn ai vì đã làm gì'],['help sb with sth','giúp ai việc gì']]]
+];
+const N12=[
+ ['Mai','honest','since Grade 3',[],[12.66,27.37],'Người nói: bạn ấy "always tells me the truth" (luôn nói thật).',[['tell sb the truth','nói thật với ai'],['honest','trung thực, thẳng thắn']],'Mai luôn nói thật nên Mai là người trung thực (honest).'],
+ ['Duc','generous','for five years',[],[32.67,46.02],'Người nói: bạn ấy "always shares what he has" và trả tiền bữa trưa.',[['share what you have','chia sẻ những gì mình có'],['pay for sth','trả tiền cho cái gì']],'Đức luôn chia sẻ nên Đức hào phóng (generous). Quen nhau được năm năm.'],
+ ['Lucy','patient','since 2019',[],[51.72,64.55],'Người nói: bạn ấy "never gets angry" dù bị hỏi năm lần.',[['get angry','tức giận'],['be terrible at sth','rất kém môn gì']],'Lucy không bao giờ nổi giận nên Lucy kiên nhẫn (patient). Quen từ năm 2019.'],
+ ['Ben','loyal','for about ten years',['for ten years','since we were six','since they were six','since six'],[69.92,83.5],'Người nói: "He stood by me the whole time" khi có tin đồn xấu.',[['stand by sb','ở bên, ủng hộ ai lúc khó khăn'],['a nasty rumour','tin đồn ác ý']],'Ben đứng về phía bạn mình nên Ben trung thành (loyal). Quen khoảng mười năm.'],
+ ['Hoa','funny','since primary school',[],[88.74,100.83],'Người nói: bạn ấy "can make you laugh" và kể chuyện cười rất hay.',[['make sb laugh','làm ai cười'],['be in a bad mood','tâm trạng không vui']],'Hoa làm mọi người cười nên Hoa hài hước (funny). Quen từ tiểu học.'],
+ ['Jake','confident','for two years',[],[106.22,118.49],'Người nói: bạn ấy "isn\'t afraid of anything", nói trước 300 người mà không lo. Từ shy là bẫy: người nói shy, không phải Jake.',[['be afraid of sth','sợ cái gì'],['speak in front of sb','nói trước ai, trước đám đông']],'Jake không sợ gì nên Jake tự tin (confident). Quen được hai năm.'],
+ ['Linh','kind','since September',[],[123.83,137.45],'Người nói: bạn ấy đến ngồi cùng một bạn nam đang ngồi một mình, "kind to everyone".',[['be kind to sb','tử tế, tốt với ai'],['on your own','một mình']],'Linh tốt với mọi người nên Linh tử tế (kind). Quen từ tháng Chín.'],
+ ['Sam','jealous','for three years',[],[143.13,155.94],'Người nói: bạn ấy "gets upset" khi mình có đồ mới, "wants everything I have".',[['be jealous of sb / sth','ghen tị với ai, cái gì'],['get upset','buồn bực, khó chịu']],'Sam khó chịu khi bạn có điều tốt nên Sam hay ghen tị (jealous). Quen được ba năm.']
+];
+const N13=[
+ ['Ella moved to a new city',['last month','last year','two years ago'],1,[19.05,23.3],'Ella chuyển đến thành phố mới năm ngoái.','Trong bài: "When I moved to a new city last year".',[['move to a new city','chuyển đến thành phố mới']]],
+ ['Who told her to join a club?',['her teacher','her friend','her mum'],2,[32.38,40.22],'Mẹ khuyên Ella tham gia câu lạc bộ.','Trong bài: "my mum gave me some good advice. She told me to join a club". She ở đây là mẹ.',[['give sb advice','cho ai lời khuyên'],['join a club','tham gia câu lạc bộ']]],
+ ['Which club did she join?',['drama','photography','music'],1,[42.24,48.58],'Ella vào câu lạc bộ nhiếp ảnh.','Trong bài: "I joined the photography club". Từ nối là "taking photos".',[['take photos','chụp ảnh']]],
+ ['According to Ella, most people are',['nervous','unfriendly','busy'],0,[57.08,59.32],'Theo Ella, hầu hết mọi người đều lo lắng.','Trong bài: "Most people are just as nervous as you are".',[['as nervous as','lo lắng như ai đó']]],
+ ['A good listener should',['talk a lot','ask questions','tell jokes'],1,[60.43,68.58],'Người biết lắng nghe nên đặt câu hỏi.','Ngay sau "be a good listener", Ella nói "Ask questions and remember the answers".',[['a good listener','người biết lắng nghe'],['ask questions','đặt câu hỏi']]],
+ ['Ella says you should',['copy others','be yourself','be popular'],1,[69.67,75.22],'Ella nói em nên là chính mình.','"don\'t try to be someone else" (đừng cố trở thành người khác) cùng nghĩa với "be yourself".',[['be yourself','là chính mình'],['like sb for who they are','quý ai vì chính con người họ']]],
+ ['How long has she been at the school?',['a week','a month','a year'],2,[77.3,83.46],'Ella học ở trường mới được một năm.','Trong bài: "I\'ve been at my new school for a year". Cụm "for the first week" là bẫy của đáp án A.',[['for a year','được một năm']]],
+ ['How does Ella feel now?',['lonely','happy','worried'],1,[77.3,83.46],'Bây giờ Ella thấy vui.','Ella nói "I have some amazing friends", nên cô ấy vui. "lonely" là cảm giác của tuần đầu tiên.',[['feel lonely','cảm thấy cô đơn'],['make friends','kết bạn']]]
+];
+
+/* tu vung chot: [cum, nghia, bai, so thu tu cau trong transcript] */
+const VOCAB={1:[['a loyal friend','một người bạn trung thành',0],['be worth more than','đáng giá hơn',0],['be generous with sth','hào phóng với cái gì',1],['build a strong friendship','xây dựng tình bạn bền chặt',2],['trust','sự tin tưởng; tin tưởng',2],['talk to a stranger','nói chuyện với người lạ',3],['respect sb','tôn trọng ai',4],['recognise sb','nhận ra ai',5],['keep sth private','giữ cái gì riêng tư',6],['be grateful to sb for V-ing','biết ơn ai vì đã làm gì',7]],
+2:[['tell sb the truth','nói thật với ai',1],['share what you have','chia sẻ những gì mình có',5],['get angry','tức giận',9],['start a rumour about sb','tung tin đồn về ai',11],['stand by sb','ở bên, ủng hộ ai lúc khó khăn',13],['a close friend','bạn thân',14],['make sb laugh','làm ai cười',15],['be in a bad mood','tâm trạng không vui',15],['be afraid of sth','sợ cái gì',18],['on your own','một mình',21],['be kind to sb','tử tế, tốt với ai',22],['get upset','buồn bực, khó chịu',24]],
+3:[['make friends','kết bạn',1],['feel lonely','cảm thấy cô đơn',3],['give sb advice','cho ai lời khuyên',4],['join a club','tham gia câu lạc bộ',5],['share your interests','có cùng sở thích với em',5],['as nervous as','lo lắng như ai đó',8],['a good listener','người biết lắng nghe',9],['like sb for who they are','quý ai vì chính con người họ',12]]};
+
+const TAKE=(id,s,a,vi,why,note,kt,alt)=>({id,fields:[{id,type:'gap',text:s,ans:a,alt:alt||[],kt}],vi,why,note});
+const PICK=(id,s,o,i,vi,why,note,kt)=>({id,fields:[{id,type:'mc',text:s,opts:o,ans:i,kt,abc:1}],vi,why,note});
+const BANK=['argued with','generous','have a lot in common','in a bad mood','keep in touch','looked after','on my own','proud of','recognise','rely on'];
+const SPK=(id,q,s,a,vi,why,note)=>({id,ask:q,fields:[{id,type:'sel',text:s,opts:BANK,ans:a,kt:'Speaking Part 1'}],vi,why,note});
+const PRAC=[
+{t:'Chọn từ đúng',ins:'Đọc cả câu rồi chọn đáp án đúng nhất.',q:[
+ PICK('b1c1','My grandma is very ____. She explains the same thing to me again and again and never gets angry.',['private','patient','fake','jealous'],1,'Bà tôi rất kiên nhẫn. Bà giải thích cùng một điều cho tôi nhiều lần mà không bao giờ nổi giận.','Dấu hiệu là "again and again" và "never gets angry". Đó là người kiên nhẫn.',[['patient','kiên nhẫn'],['get angry','tức giận']],'Tính từ tả người'),
+ PICK('b1c2',"I'm really ____ to my classmates because they helped me when I was ill.",['proud','jealous','fake','grateful'],3,'Tôi rất biết ơn các bạn cùng lớp vì họ đã giúp tôi khi tôi ốm.','Được giúp đỡ thì biết ơn. proud và jealous đi với of, không đi với to.',[['be grateful to sb for sth','biết ơn ai vì điều gì']],'Tính từ và giới từ'),
+ PICK('b1c3',"Minh had a new haircut and new glasses, so I didn't ____ him at first.",['recognise','apologise','trust','respect'],0,'Minh có kiểu tóc mới và kính mới, nên lúc đầu tôi không nhận ra cậu ấy.','Ngoại hình thay đổi nên không nhận ra. apologise phải có to: apologise to sb.',[['recognise sb','nhận ra ai'],['at first','lúc đầu']],'Từ chủ đề'),
+ PICK('b1c4','That account uses a ____ photo. The man in the photo is a famous actor, not the real owner.',['loyal','patient','fake','confident'],2,'Tài khoản đó dùng ảnh giả. Người trong ảnh là diễn viên nổi tiếng, không phải chủ tài khoản.','"not the real owner" cho biết ảnh không thật. Ba từ còn lại dùng để tả người.',[['a fake photo','ảnh giả'],['a fake account','tài khoản giả']],'Từ chủ đề'),
+ PICK('b1c5','Our team lost the match this morning, so Long is in a bad ____ today.',['trust','mood','respect','friendship'],1,'Sáng nay đội chúng tôi thua, nên hôm nay Long không vui.','Cụm cố định: be in a bad mood.',[['be in a bad mood','tâm trạng không vui'],['be in a good mood','tâm trạng vui']],'Cụm từ'),
+ PICK('b1c6',"Nga told me my drawing wasn't very good. It hurt a bit, but she is always ____.",['generous','fake','honest','shy'],2,'Nga nói bức vẽ của tôi không đẹp lắm. Tôi hơi buồn, nhưng bạn ấy luôn thẳng thắn.','Nói thật dù điều đó khó nghe là honest.',[['honest','trung thực, thẳng thắn'],['tell sb the truth','nói thật với ai']],'Tính từ tả người'),
+ PICK('b1c7',"This is my diary. Please keep it ____ and don't show it to anyone.",['private','kind','loyal','confident'],0,'Đây là nhật ký của tôi. Hãy giữ nó riêng tư và đừng cho ai xem.','"don\'t show it to anyone" giải thích cho private.',[['keep sth private','giữ cái gì riêng tư'],['show sth to sb','cho ai xem cái gì']],'Cụm từ')]},
+{t:'Điền từ còn thiếu trong cụm',ins:'Mỗi chỗ trống điền MỘT từ để hoàn thành phrasal verb hoặc cụm giới từ.',q:[
+ TAKE('b2c1','I fell [_] with my cousin last week because he read my messages.','out','Tuần trước tôi cãi nhau với anh họ vì anh ấy đọc tin nhắn của tôi.','Đọc trộm tin nhắn làm hai người giận nhau: fall out with sb. Quá khứ là fell out.',[['fall out with sb','cãi nhau rồi giận nhau với ai']],'Phrasal verb'),
+ TAKE('b2c2','We argued on Monday, but we made [_] the next day.','up','Thứ Hai chúng tôi cãi nhau, nhưng hôm sau đã làm lành.','"but" báo ý ngược lại với cãi nhau, tức là làm lành.',[['make up (with sb)','làm lành (với ai)']],'Phrasal verb'),
+ TAKE('b2c3','My sister looks [_] me when our parents are at work.','after','Chị chăm sóc tôi khi bố mẹ đi làm.','look after là chăm sóc. look for là tìm, look at là nhìn.',[['look after sb','chăm sóc ai']],'Phrasal verb'),
+ TAKE('b2c4',"He promised to come to my party, but he didn't. He really let me [_].",'down','Cậu ấy hứa đến bữa tiệc của tôi nhưng không đến. Cậu ấy làm tôi rất thất vọng.','Hứa mà không làm là làm người khác thất vọng: let sb down.',[['let sb down','làm ai thất vọng'],['promise to do sth','hứa làm gì']],'Phrasal verb'),
+ TAKE('b2c5','I get [_] well with my new classmates. We laugh a lot together.','on','Tôi hợp với các bạn mới cùng lớp. Chúng tôi cười đùa rất nhiều.','Cụm get on well with sb. Người Mỹ hay nói get along well with sb.',[['get on well with sb','hợp, hòa thuận với ai']],'Phrasal verb',['along']),
+ TAKE('b2c6','We have a lot [_] common. We both love football and pizza.','in','Chúng tôi có nhiều điểm chung. Cả hai đều thích bóng đá và pizza.','Cụm cố định: have a lot in common.',[['have sth in common (with sb)','có điểm chung (với ai)']],'Cụm giới từ'),
+ TAKE('b2c7',"Sorry, I didn't break your pen [_] purpose. It was an accident.",'on','Xin lỗi, tôi không cố ý làm gãy bút của bạn. Đó là tai nạn.','"It was an accident" ngược nghĩa với on purpose.',[['on purpose','cố ý'],['by accident','vô tình']],'Cụm giới từ'),
+ TAKE('b2c8','You can always rely [_] Anna. She never forgets a promise.','on','Bạn luôn có thể tin cậy Anna. Bạn ấy không bao giờ quên lời hứa.','rely luôn đi với on.',[['rely on sb','tin cậy, dựa vào ai']],'Cụm giới từ',['upon']),
+ TAKE('b2c9',"Don't be jealous [_] other people. You have many good things too.",'of','Đừng ghen tị với người khác. Em cũng có nhiều điều tốt.','jealous đi với of, giống proud of, afraid of.',[['be jealous of sb / sth','ghen tị với ai, cái gì'],['be proud of sb / sth','tự hào về ai, cái gì']],'Cụm giới từ'),
+ TAKE('b2c10','She apologised [_] me for being late.','to','Bạn ấy xin lỗi tôi vì đến muộn.','apologise to + người, for + lý do.',[['apologise to sb for sth','xin lỗi ai vì điều gì']],'Cụm giới từ')]},
+{t:'Biến đổi từ loại',ins:'Dùng từ viết hoa trong ngoặc, đổi sang dạng đúng để điền vào chỗ trống.',q:[
+ TAKE('b3c1','I like Nam for his [_]. He never tells lies. (HONEST)','honesty','Tôi quý Nam vì sự trung thực của cậu ấy. Cậu ấy không bao giờ nói dối.','Sau "his" cần danh từ: honesty.',[['honest → honesty','trung thực → sự trung thực'],['tell lies','nói dối']],'Từ loại'),
+ TAKE('b3c2','Be [_] with my laptop, please. It is new. (CARE)','careful','Làm ơn cẩn thận với máy tính của tôi. Máy mới đấy.','Sau "be" cần tính từ. Nghĩa tích cực (cẩn thận) nên dùng careful.',[['care → careful','cẩn thận'],['be careful with sth','cẩn thận với cái gì']],'Từ loại'),
+ TAKE('b3c3','He is so [_]. He left his phone on the bus again. (CARE)','careless','Cậu ấy bất cẩn quá. Cậu ấy lại để quên điện thoại trên xe buýt.','Quên đồ nhiều lần là bất cẩn. Đuôi -less nghĩa là "không có".',[['care → careless','bất cẩn'],['leave sth on the bus','để quên cái gì trên xe buýt']],'Từ loại'),
+ TAKE('b3c4','Joining the drama club gave me more [_]. (CONFIDENT)','confidence','Tham gia câu lạc bộ kịch giúp tôi tự tin hơn.','Sau "gave me more" cần danh từ: confidence.',[['confident → confidence','tự tin → sự tự tin'],['give sb confidence','giúp ai tự tin']],'Từ loại'),
+ TAKE('b3c5','My brother and I have a strong [_]. We help each other every day. (RELATE)','relationship','Anh trai và tôi có mối quan hệ gắn bó. Chúng tôi giúp nhau mỗi ngày.','Sau "a strong" cần danh từ số ít: relationship.',[['relate → relationship','mối quan hệ'],['have a strong relationship','có mối quan hệ gắn bó']],'Từ loại'),
+ TAKE('b3c6','My uncle has a funny [_]. He makes everyone laugh. (PERSON)','personality','Chú tôi có tính cách hài hước. Chú làm mọi người cười.','Sau "a funny" cần danh từ. Câu nói về tính cách nên dùng personality.',[['person → personality','tính cách'],['make sb laugh','làm ai cười']],'Từ loại'),
+ TAKE('b3c7','He told everyone he won the game, but he lost. That was [_] of him. (HONEST)','dishonest','Cậu ấy nói với mọi người là mình thắng, nhưng cậu ấy thua. Như vậy là không trung thực.','Nói sai sự thật nên cần nghĩa phủ định: thêm dis-.',[['honest → dishonest','không trung thực'],['It is dishonest of sb to do sth','ai làm gì là không trung thực']],'Từ loại')]},
+{t:'Reading: My First Friend in Da Nang',ins:'Đọc bài rồi làm 8 câu. Câu 1 đến 4: chọn TRUE, FALSE hoặc NOT GIVEN. Câu 5 đến 8: điền MỘT TỪ lấy từ bài đọc.',
+ passage:[['A',"When Nam was thirteen, his family moved from Hue to Da Nang. He didn't know anyone at his new school, so he ate lunch on his own for the first two weeks. He felt lonely, and he missed his close friend, Bao. The two boys kept in touch and sent messages every evening, but it wasn't the same as meeting in person.","Khi Nam mười ba tuổi, gia đình cậu chuyển từ Huế vào Đà Nẵng. Cậu không quen ai ở trường mới nên ăn trưa một mình suốt hai tuần đầu. Cậu thấy cô đơn và nhớ bạn thân là Bảo. Hai bạn vẫn giữ liên lạc và nhắn tin mỗi tối, nhưng không giống như gặp trực tiếp."],
+ ['B',"One afternoon, Nam lost his wallet. A boy called Khoa, a complete stranger, spent an hour looking for it with him. They found it behind the library. Nam was so grateful that he bought Khoa a drink the next day. Soon the two boys learned that they had a lot in common: both of them loved chess and old films.","Một buổi chiều, Nam mất ví. Một bạn tên Khoa, hoàn toàn xa lạ, dành một tiếng tìm ví cùng cậu. Hai bạn tìm thấy ví phía sau thư viện. Nam biết ơn đến mức hôm sau mua nước mời Khoa. Chẳng bao lâu, hai bạn biết mình có nhiều điểm chung: cả hai đều thích cờ vua và phim cũ."],
+ ['C',"Of course, their friendship wasn't perfect. In March they fell out because Khoa told another student one of Nam's secrets. Nam didn't speak to him for a week. Then Khoa apologised, and they made up. Now they have been friends for two years. \"I trust him again,\" says Nam. \"A loyal friend can make a mistake, but he never lets you down on purpose.\"","Tất nhiên tình bạn của họ không hoàn hảo. Tháng Ba, hai bạn giận nhau vì Khoa kể một bí mật của Nam cho bạn khác. Nam không nói chuyện với Khoa một tuần. Rồi Khoa xin lỗi và hai bạn làm lành. Giờ họ đã là bạn được hai năm. Nam nói: \"Mình lại tin cậu ấy. Một người bạn trung thành có thể mắc lỗi, nhưng không bao giờ cố ý làm bạn thất vọng.\""]],
+ q:[
+ ...[['b4c1','Nam had a friend at his new school before he moved.',1,'Nam đã có một người bạn ở trường mới trước khi chuyển đến.','Đoạn A: "He didn\'t know anyone at his new school". Trái ngược với câu hỏi nên là FALSE.',[["not know anyone",'không quen ai']]],
+ ['b4c2','Nam and Bao still talked to each other after Nam moved.',0,'Nam và Bảo vẫn nói chuyện với nhau sau khi Nam chuyển đi.','Đoạn A: "kept in touch and sent messages every evening". Cùng nghĩa với "still talked to each other".',[['keep in touch (with sb)','giữ liên lạc (với ai)'],['meet in person','gặp trực tiếp']]],
+ ['b4c3','Khoa is older than Nam.',2,'Khoa lớn tuổi hơn Nam.','Bài chỉ nói tuổi của Nam (thirteen), không nói tuổi của Khoa. Không có thông tin nên là NOT GIVEN.',[['a complete stranger','người hoàn toàn xa lạ']]],
+ ['b4c4','Nam and Khoa are interested in the same things.',0,'Nam và Khoa thích những thứ giống nhau.','Đoạn B: "they had a lot in common: both of them loved chess and old films".',[['have a lot in common','có nhiều điểm chung'],['be interested in sth','thích, quan tâm cái gì']]]
+ ].map(([id,s,i,vi,why,note])=>PICK(id,s,['TRUE','FALSE','NOT GIVEN'],i,vi,why,note,'Reading: True / False / Not Given')),
+ TAKE('b4c5','At first, Nam was [_] at his new school because he had no friends there.','lonely','Lúc đầu, Nam cô đơn ở trường mới vì cậu không có bạn ở đó.','Đoạn A: "He felt lonely". "had no friends" thay cho "didn\'t know anyone".',[['feel lonely','cảm thấy cô đơn'],['on your own','một mình']],'Reading: điền từ'),
+ TAKE('b4c6','A [_] called Khoa helped him to find his wallet.','stranger','Một người lạ tên Khoa giúp cậu tìm ví.','Đoạn B: "a complete stranger". Lúc đó hai bạn chưa quen nhau.',[['stranger','người lạ'],['look for sth','tìm cái gì']],'Reading: điền từ',['boy']),
+ TAKE('b4c7',"Later, the boys had a problem because Khoa told someone one of Nam's [_].",'secrets','Sau đó, hai bạn có chuyện vì Khoa kể cho người khác một bí mật của Nam.','Đoạn C: "told another student one of Nam\'s secrets". Sau "one of" là danh từ số nhiều nên phải có s.',[['one of + danh từ số nhiều','một trong những'],['tell sb a secret','kể bí mật cho ai']],'Reading: điền từ'),
+ TAKE('b4c8','Khoa said sorry, and today Nam can [_] him again.','trust','Khoa đã xin lỗi, và giờ Nam lại có thể tin cậu ấy.','Đoạn C: "I trust him again". "said sorry" thay cho "apologised".',[['trust sb','tin tưởng ai'],['make up','làm lành']],'Reading: điền từ')]},
+{t:'Speaking Part 1: Friends',ins:'Chọn cụm trong ô để hoàn thành câu trả lời. Có 2 cụm thừa. Làm xong, che câu trả lời, nhìn câu hỏi và nói lại bằng chuyện của em.',bank:BANK,q:[
+ SPK('b5c1','Do you have a best friend?',"Yes, I do. My best friend is Huy. I've known him since Grade 6. We [_]: we both love football and old films.",'have a lot in common','Có ạ. Bạn thân nhất của em là Huy. Em quen Huy từ lớp 6. Bọn em có nhiều điểm chung: cả hai đều thích bóng đá và phim cũ.','Sau dấu hai chấm là hai sở thích chung, nên chọn "có nhiều điểm chung".',[['have a lot in common','có nhiều điểm chung'],["I've known him since Grade 6",'Em quen bạn ấy từ lớp 6']]),
+ SPK('b5c2','Who are you close to in your family?',"I'm very close to my sister. She [_] me when I was little, and now I tell her all my secrets.",'looked after','Em rất thân với chị gái. Chị chăm sóc em khi em còn nhỏ, và giờ em kể cho chị mọi bí mật.','"when I was little" là quá khứ, chị làm cho em nhỏ: chăm sóc.',[['look after sb','chăm sóc ai'],['be close to sb','thân với ai']]),
+ SPK('b5c3','Do you still talk to your friends from primary school?',"Yes, I do. We go to different schools now, but we [_] online every weekend.",'keep in touch','Có ạ. Giờ bọn em học khác trường, nhưng vẫn giữ liên lạc qua mạng mỗi cuối tuần.','Khác trường "but" vẫn nói chuyện online: giữ liên lạc.',[['keep in touch (with sb)','giữ liên lạc (với ai)']]),
+ SPK('b5c4','What is your best friend like?',"She's very [_]. For example, she always shares her snacks with the whole class. She can make me laugh too.",'generous','Bạn ấy rất hào phóng. Ví dụ, bạn ấy luôn chia đồ ăn vặt cho cả lớp. Bạn ấy còn làm em cười nữa.','Sau "very" cần tính từ. Ví dụ "shares her snacks" cho biết đó là hào phóng.',[['generous','hào phóng, rộng rãi'],['share sth with sb','chia sẻ cái gì với ai']]),
+ SPK('b5c5','Do you and your friends ever have problems?',"Sometimes. Last month I [_] my friend about a game, but we made up the next day.",'argued with','Thỉnh thoảng ạ. Tháng trước em cãi nhau với bạn về một trò chơi, nhưng hôm sau bọn em làm lành.','"made up" (làm lành) cho biết trước đó hai bạn cãi nhau. argue with + người, about + chuyện.',[['argue with sb about sth','cãi nhau với ai về chuyện gì'],['make up','làm lành']]),
+ SPK('b5c6','Do you like doing things with friends or alone?',"It depends. I like watching films with friends, but I prefer to study [_] because it's quieter.",'on my own','Còn tùy ạ. Em thích xem phim với bạn, nhưng em thích học một mình hơn vì yên tĩnh hơn.','"but" và "quieter" cho biết ý ngược lại với "with friends": một mình.',[['on my own = alone','một mình'],['prefer to do sth','thích làm gì hơn']]),
+ SPK('b5c7','Is there anyone who always helps you?',"Yes, my cousin. I can always [_] him when I have a problem because he never lets me down.",'rely on','Có ạ, anh họ em. Em luôn có thể dựa vào anh ấy khi gặp chuyện vì anh ấy không bao giờ làm em thất vọng.','Sau "can" cần động từ nguyên mẫu, nghĩa là dựa vào.',[['rely on sb','tin cậy, dựa vào ai'],['let sb down','làm ai thất vọng']]),
+ SPK('b5c8','Has a friend ever done something special?',"Yes. My friend Mai won a swimming race last year. She practised every day, so I'm really [_] her.",'proud of','Có ạ. Bạn em là Mai thắng một cuộc thi bơi năm ngoái. Bạn ấy tập mỗi ngày nên em rất tự hào về bạn.','Bạn cố gắng và thắng cuộc thi, mình tự hào: be proud of sb.',[['be proud of sb','tự hào về ai'],['win a race','thắng cuộc đua']])]}
+];
+
+/* [dau hieu, giai thich ngan] */
+const WHY={
+n1_1:['loyal /ˈlɔɪəl/','royal: hoàng gia, lonely: cô đơn'],n1_2:['generous /ˈdʒenərəs/','nghe âm đầu /dʒ/'],n1_3:['trust /trʌst/','âm cuối /st/, khác truth và touch'],n1_4:['stranger /ˈstreɪndʒə/','sau "talks to a" là danh từ chỉ người'],n1_5:['respect /rɪˈspekt/','expect: mong đợi, perfect: hoàn hảo'],n1_6:['recognise /ˈrekəɡnaɪz/','apologise: xin lỗi, organise: tổ chức'],n1_7:['private /ˈpraɪvət/','primary: chính, pilot: phi công'],n1_8:['grateful to Anna for','careful đi với with, không đi với to'],
+n2_1:['always tells me the truth','luôn nói thật: honest'],n2_2:['always shares what he has','luôn chia sẻ: generous'],n2_3:['never gets angry','không bao giờ nổi giận: patient'],n2_4:['stood by me the whole time','ở bên lúc khó khăn: loyal'],n2_5:['can make you laugh','làm người khác cười: funny'],n2_6:["isn't afraid of anything",'không sợ gì: confident. Người nói mới là người shy'],n2_7:['kind to everyone','tốt với mọi người: kind'],n2_8:['he wants everything I have','muốn mọi thứ của bạn: jealous'],
+n3_1:['When I moved to a new city last year','năm ngoái'],n3_2:['my mum gave me some good advice','She trong câu sau là mẹ'],n3_3:['I joined the photography club','taking photos cũng là gợi ý'],n3_4:['just as nervous as you are','ai cũng lo lắng như em'],n3_5:['Ask questions and remember the answers','nói ngay sau "a good listener"'],n3_6:["don't try to be someone else",'cùng nghĩa với be yourself'],n3_7:["I've been at my new school for a year",'"the first week" là bẫy'],n3_8:['I have some amazing friends','lonely chỉ là tuần đầu'],
+b1c1:['again and again','giải thích nhiều lần mà không giận: kiên nhẫn'],b1c2:['they helped me','được giúp thì biết ơn. proud, jealous đi với of'],b1c3:['a new haircut and new glasses','ngoại hình thay đổi nên không nhận ra'],b1c4:['not the real owner','ảnh không phải của chủ tài khoản: ảnh giả'],b1c5:['lost the match','thua nên không vui. Cụm cố định: in a bad mood'],b1c6:["my drawing wasn't very good",'nói thật dù khó nghe: thẳng thắn'],b1c7:["don't show it to anyone",'không cho ai xem: riêng tư'],
+b2c1:['he read my messages','đọc trộm tin nhắn nên giận nhau'],b2c2:['but','ngược với cãi nhau là làm lành'],b2c3:['when our parents are at work','bố mẹ vắng nhà nên chị chăm sóc'],b2c4:["promised to come to my party, but he didn't",'hứa mà không làm: làm thất vọng'],b2c5:['We laugh a lot together','hợp nhau, hòa thuận'],b2c6:['We both love','cùng thích: có điểm chung'],b2c7:['It was an accident','vô tình, ngược với cố ý'],b2c8:['She never forgets a promise','giữ lời hứa nên tin cậy được'],b2c9:['jealous','jealous, proud, afraid đều đi với of'],b2c10:['me for being late','to + người, for + lý do'],
+b3c1:['his','sau tính từ sở hữu cần danh từ'],b3c2:['Be','sau be cần tính từ, nghĩa tốt: -ful'],b3c3:['left his phone on the bus again','lại quên đồ, nghĩa xấu: -less'],b3c4:['more','more + danh từ: nhiều sự tự tin hơn'],b3c5:['a strong','sau a + tính từ cần danh từ số ít'],b3c6:['a funny','sau a + tính từ cần danh từ'],b3c7:['but he lost','nói sai sự thật, cần nghĩa phủ định: dis-'],
+b5c1:['we both love football and old films','cùng sở thích: nhiều điểm chung'],b5c2:['when I was little','chị lớn chăm sóc em nhỏ, thì quá khứ'],b5c3:['online every weekend','khác trường nhưng vẫn liên lạc'],b5c4:['always shares her snacks','hay chia sẻ: hào phóng'],b5c5:['we made up the next day','làm lành, vậy trước đó đã cãi nhau'],b5c6:["because it's quieter",'yên tĩnh hơn khi ở một mình'],b5c7:['he never lets me down','không làm mình thất vọng: dựa vào được'],b5c8:['She practised every day','bạn cố gắng nên mình tự hào']};
+const FORM={b3c1:['honest','tính từ','honesty','danh từ'],b3c2:['care','động từ, danh từ','careful','tính từ'],b3c3:['care','động từ, danh từ','careless','tính từ'],b3c4:['confident','tính từ','confidence','danh từ'],b3c5:['relate','động từ','relationship','danh từ'],b3c6:['person','danh từ','personality','danh từ'],b3c7:['honest','tính từ','dishonest','tính từ']};
+const R4=[
+['b4c1','What is the passage mainly about?',['How Nam found his wallet','How two boys became good friends',"Why Nam's family moved to Da Nang",'How to make friends online'],1,'Bài đọc chủ yếu nói về điều gì?',['Cả ba đoạn','A: cô đơn, B: gặp Khoa, C: giận rồi làm lành. Các đáp án khác chỉ là chi tiết nhỏ hoặc không có trong bài'],[['become good friends','trở thành bạn tốt'],['be about sth','nói về điều gì']],'Tìm ý chính'],
+['b4c2','According to paragraph A, how did Nam and Bao keep in touch?',['They sent messages every evening.','They met in person every week.','They ate lunch together.','They wrote letters to each other.'],0,'Theo đoạn A, Nam và Bảo giữ liên lạc bằng cách nào?',['sent messages every evening','nhắn tin mỗi tối'],[['keep in touch (with sb)','giữ liên lạc (với ai)'],['meet in person','gặp trực tiếp']],'Tìm chi tiết'],
+['b4c3','The word "They" in paragraph B refers to ____.',['Nam and Bao',"Nam's classmates","Nam's parents",'Nam and Khoa'],3,'Từ "They" trong đoạn B chỉ ai?',['looking for it with him','câu trước nói Khoa tìm ví cùng Nam'],[['look for sth','tìm cái gì'],['a complete stranger','người hoàn toàn xa lạ']],'Từ thay thế'],
+['b4c4','The word "grateful" in paragraph B is CLOSEST in meaning to ____.',['worried','jealous','thankful','lonely'],2,'Từ "grateful" trong đoạn B gần nghĩa nhất với từ nào?',['bought Khoa a drink','mua nước để cảm ơn: biết ơn'],[['grateful = thankful','biết ơn'],['be grateful to sb for sth','biết ơn ai vì điều gì']],'Từ đồng nghĩa'],
+['b4c5','Which of the following is TRUE according to paragraph B?',['Nam knew Khoa before he lost his wallet.','The wallet was inside the library.','Khoa bought Nam a drink.','Both Nam and Khoa liked chess.'],3,'Theo đoạn B, câu nào đúng?',['both of them loved chess and old films','A: Khoa là người lạ. B: ví ở phía sau thư viện. C: Nam mới là người mua nước'],[['have a lot in common','có nhiều điểm chung']],'Chọn câu đúng'],
+['b4c6','The phrase "fell out" in paragraph C is OPPOSITE in meaning to ____.',['became friends again','had an argument','stopped talking','got angry'],0,'Cụm "fell out" trong đoạn C trái nghĩa với cụm nào?',['fell out = cãi nhau, giận nhau','trái nghĩa là làm lành. Ba đáp án kia gần nghĩa với fell out'],[['fall out with sb','cãi nhau rồi giận nhau với ai'],['make up = become friends again','làm lành']],'Từ trái nghĩa'],
+['b4c7',"Why didn't Nam speak to Khoa for a week?",['Because Khoa moved to Hue.',"Because Khoa told someone Nam's secret.","Because Khoa lost Nam's wallet.",'Because Khoa forgot his birthday.'],1,'Vì sao Nam không nói chuyện với Khoa một tuần?',["told another student one of Nam's secrets",'kể bí mật cho người khác'],[['tell sb a secret','kể bí mật cho ai'],['apologise to sb','xin lỗi ai']],'Tìm chi tiết'],
+['b4c8','Which sentence is closest in meaning to "He never lets you down on purpose"?',['He never makes a mistake.','He always keeps your secrets.','He never tries to make you feel disappointed.','He always says sorry first.'],2,'Câu nào gần nghĩa nhất với "Cậu ấy không bao giờ cố ý làm bạn thất vọng"?',['lets you down + on purpose','làm thất vọng + cố ý'],[['let sb down','làm ai thất vọng'],['on purpose','cố ý']],'Câu gần nghĩa']];
+PRAC[3].q=R4.map(([id,s,o,i,vi,why,note,kt])=>{WHY[id]=why;return PICK(id,s,o,i,vi,'',note,'Reading: '+kt)});
+PRAC[3].ins='Đọc bài rồi chọn A, B, C hoặc D. Dạng câu hỏi giống đề đọc hiểu cấp 3.';
+/* dictation: chi lay cau mang y chinh. so = thu tu cau trong transcript */
+const CHON={1:[0,1,2,3,4,5,6,7],2:[1,5,9,13,15,18,22,24],3:[3,5,7,9,10,11,12,13]};
+const HOI={2:{1:'Mai là người thế nào?',5:'Duc là người thế nào?',9:'Lucy là người thế nào?',13:'Ben là người thế nào?',15:'Hoa là người thế nào?',18:'Jake là người thế nào?',22:'Linh là người thế nào?',24:'Sam là người thế nào?'},
+3:{3:'Tuần đầu ở trường mới, Ella ra sao?',5:'Mẹo 1 là gì? Vì sao?',7:'Mẹo 2 là gì?',9:'Mẹo 3 là gì?',10:'Người biết lắng nghe làm gì?',11:'Mẹo 4 là gì?',12:'Vì sao nên là chính mình?',13:'Bây giờ Ella ra sao?'}};
+const YCH={2:{1:'Mai trung thực (honest)',5:'Duc hào phóng (generous)',9:'Lucy kiên nhẫn (patient)',13:'Ben trung thành (loyal)',15:'Hoa hài hước (funny)',18:'Jake tự tin (confident)',22:'Linh tử tế (kind)',24:'Sam hay ghen tị (jealous)'},
+3:{3:'Ella ăn trưa một mình và rất cô đơn',5:'Tham gia câu lạc bộ, vì dễ nói chuyện với người cùng sở thích',7:'Chủ động chào trước',9:'Biết lắng nghe, đừng chỉ nói',10:'Đặt câu hỏi và nhớ câu trả lời',11:'Đừng cố trở thành người khác',12:'Bạn thật sự quý em vì chính em',13:'Sau một năm, Ella có nhiều bạn tốt'}};
+VOCAB[3]=[['make friends','kết bạn',1],['move to a new city','chuyển đến thành phố mới',2],['on your own','một mình',3],['feel lonely','cảm thấy cô đơn',3],['give sb advice','cho ai lời khuyên',4],['join a club','tham gia câu lạc bộ',5],['share your interests','có cùng sở thích với em',5],['take photos','chụp ảnh',6],['say hello (to sb)','chào ai',7],['as nervous as','lo lắng như ai đó',8],['a good listener','người biết lắng nghe',9],['ask questions','đặt câu hỏi',10],['try to do sth','cố gắng làm gì',11],['like sb for who they are','quý ai vì chính con người họ',12],['for a year','được một năm',13]];
+/* cum can nghe trong cau; khong co thi chep ca cau ngan */
+const CUM={1:{0:'a loyal friend',1:'generous with his time',3:'never talks to a stranger',4:'respect people who are older than me',5:"didn't recognise my old classmate",6:'keep this message private',7:'grateful to Anna for helping me'},
+2:{1:'she always tells me the truth',5:'shares what he has',9:'never gets angry',15:'can make you laugh',18:"he isn't afraid of anything",24:"gets upset and doesn't talk to me"},
+3:{3:'I ate my lunch on my own',5:'join a club',7:'be the first person to say hello',9:'be a good listener',11:"don't try to be someone else",12:'like you for who you are',13:'I have some amazing friends'}};
+
+const $=s=>document.querySelector(s), main=$('#main'), foot=$('#foot');
+const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+const TEN=['','Word focus','Who is it?','Teen Talk podcast'];
+const DUR={1:84.5,2:162.2,3:88};
+const NGHE={
+1:N11.map((r,i)=>({id:'n1_'+(i+1),clip:[1,...LINES[1][i].at(-1)],fields:[{id:'n1a'+(i+1),type:'mc',text:'Từ em nghe được',opts:r[1],ans:r[1].indexOf(r[0]),kt:'Nghe từ',de:'Nghe câu '+(i+1)+' và chọn từ nghe được'},{id:'n1b'+(i+1),type:'gap',text:r[2],w:'n1a'+(i+1),ans:r[3],alt:[],kt:'Nghe điền từ'}],vi:r[4],why:r[5],note:r[6]})),
+2:N12.map((r,i)=>({id:'n2_'+(i+1),head:'Speaker '+(i+1)+' nói về '+r[0],clip:[2,r[4][0],null,r[4][1]],fields:[{id:'n2a'+(i+1),type:'sel',text:r[0]+' is [_].',opts:WORDS12,ans:r[1],kt:'Nghe tính từ tả người'}].concat(i?[{id:'n2b'+(i+1),type:'gap',text:'How long? [_]',ph:'for ... / since ...',ans:r[2],alt:r[3],wide:1,kt:'for / since'}]:[]),vi:r[7],why:r[5],note:r[6]})),
+3:N13.map((r,i)=>({id:'n3_'+(i+1),clip:[3,r[3][0],null,r[3][1]],late:1,fields:[{id:'n3a'+(i+1),type:'mc',text:r[0],opts:r[1],ans:r[2],abc:1,kt:'Nghe hiểu'}],vi:r[4],why:r[5],note:r[6]}))};
+const DICT={};[1,2,3].forEach(k=>DICT[k]=CHON[k].map(i=>({l:LINES[k][i],i})).map((o,n)=>({id:'d'+k+'_'+(n+1),i:o.i,ca:o.l[0].replace(/\*/g,''),en:CUM[k][o.i]||o.l[0].replace(/\*/g,''),cum:!!CUM[k][o.i],vi:o.l[1],sp:k==2?o.l[3]:0,clip:o.l.at(-1)})));
+const STEPS=[];[1,2,3].forEach(k=>STEPS.push({k:'nghe',b:k},{k:'dict',b:k},{k:'trans',b:k}));
+STEPS.push({k:'vocab'});PRAC.forEach((p,i)=>STEPS.push({k:'prac',i}));STEPS.push({k:'lai'},{k:'end'});
+const END=STEPS.length-1,LAI=END-1,DAT=.8;
+const moi=()=>({v:3,name:'',step:0,max:0,ans:{},done:{},tick:{},dic:{},pos:{},lai:{},dat:{},sent:false});
+let S=moi(), hideVi=false;
+/* Vòng làm lại: S.lai[bước]={ds:[mã câu], ans:{}, done}. S.ans luôn giữ câu trả lời LẦN ĐẦU để tính điểm. */
+const vong=()=>S.lai[S.step], kho=()=>vong()?vong().ans:S.ans;
+function lanDau(fn){const st=S.step,l=S.lai;S.lai={};try{return fn()}finally{S.lai=l;S.step=st}}
+const gv=()=>/^gv$/i.test((S.name||'').trim());
+const luu=()=>{if(window.luuTienDoMrThinh)luuTienDoMrThinh()};
+
+/* ---------- cham ---------- */
+const SPELL={mom:'mum',moms:'mums',neighbor:'neighbour',recognize:'recognise',apologized:'apologised',rumor:'rumour',math:'maths','ok':'okay'};
+const NUM=[[/\btwenty[ -]?nineteen\b|\btwo thousand (and )?nineteen\b/g,'2019'],[/\b300\b/g,'three hundred'],[/\b2\b/g,'two'],[/\b3\b/g,'three'],[/\b5\b/g,'five'],[/\b6\b/g,'six'],[/\b10\b/g,'ten']];
+function norm(s){s=String(s||'').toLowerCase().replace(/[’‘`´]/g,"'");NUM.forEach(([a,b])=>s=s.replace(a,b));return s.replace(/[^a-z0-9' ]+/g,' ').split(/\s+/).map(w=>w.replace(/^'+|'+$/g,'')).filter(Boolean).map(w=>SPELL[w]||w)}
+const eq=(a,b)=>norm(a).join(' ')===norm(b).join(' ')&&norm(a).length>0;
+const EXP={"n't":['not'],"'ve":['have'],"'re":['are'],"'m":['am'],"'s":['is','has']};
+function gonHoa(st,target){let t=' '+st.join(' ')+' ';target.forEach(w=>{for(const e in EXP){if(!w.endsWith(e))continue;let g=w.slice(0,-e.length);if(w==="can't"){t=t.replace(' cannot ',' '+w+' ').replace(' can not ',' '+w+' ');break}EXP[e].forEach(x=>{t=t.replace(' '+g+' '+x+' ',' '+w+' ')});break}});return t.trim().split(' ').filter(Boolean)}
+function soSanh(en,txt){const disp=en.split(' '),T=disp.map(w=>norm(w).join(' ')),A=gonHoa(norm(txt),T),n=T.length,m=A.length,L=[...Array(n+1)].map(()=>Array(m+1).fill(0));
+ for(let i=n-1;i>=0;i--)for(let j=m-1;j>=0;j--)L[i][j]=T[i]===A[j]?L[i+1][j+1]+1:Math.max(L[i+1][j],L[i][j+1]);
+ const out=[];let i=0,j=0;while(i<n||j<m){if(i<n&&j<m&&T[i]===A[j]){out.push(['ok',disp[i]]);i++;j++}else if(j<m&&(i>=n||L[i][j+1]>=L[i+1][j])){out.push(['du',A[j]]);j++}else{out.push(['thieu',disp[i]]);i++}}
+ return{out,dung:L[0][0],tong:n,full:L[0][0]===n&&m===n}}
+function dungF(f){const a=kho()[f.id];if(a===undefined||a==='')return false;if(f.dict){const r=soSanh(f.ans,a);return r.dung/r.tong>=.75}if(f.type==='mc')return a===f.ans;if(f.type==='sel')return a===f.ans;return[f.ans,...(f.alt||[])].some(x=>eq(x,a))}
+const dungQ=q=>q.fields.every(dungF);
+const blank=f=>kho()[f.id]===undefined||String(kho()[f.id]).trim()==='';
+
+/* ---------- audio ---------- */
+const AU={};[1,2,3].forEach(k=>{const a=$('#au'+k);AU[k]=a;const s=a.getAttribute('src')||'';
+ if(s.startsWith('data:')){try{const c=s.indexOf(','),b=atob(s.slice(c+1)),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);a.src=URL.createObjectURL(new Blob([u],{type:'audio/mpeg'}))}catch(e){}}
+ a.addEventListener('error',()=>bao('Chưa tải được audio. Em tải lại trang nhé.'));
+ ['play','pause','ended'].forEach(e=>a.addEventListener(e,icon));a.addEventListener('timeupdate',veThanh)});
+let cur=null; /* {b, end, btn} */
+function dungHet(){[1,2,3].forEach(k=>AU[k].pause());cur=null;document.querySelectorAll('.pl.on').forEach(b=>b.classList.remove('on'))}
+function phat(b,s,e,key){const a=AU[b];const same=cur&&cur.key===key&&!a.paused;dungHet();if(same)return;
+ const go=()=>{a.currentTime=s;cur={b,end:e,key};a.play().then(icon).catch(()=>{})};
+ if(a.readyState>=1)go();else{a.addEventListener('loadedmetadata',go,{once:true});a.load()}}
+setInterval(()=>{if(cur&&cur.end&&AU[cur.b].currentTime>=cur.end){AU[cur.b].pause();cur=null;icon();const r=$('#ds');if(r)datDs(+r.max)}else if(cur&&!keo){const r=$('#ds');if(r)datDs(AU[cur.b].currentTime)}},25);
+function datDs(t){const r=$('#ds');r.value=t;$('#dc1').textContent=(Math.max(0,t-r.min)).toFixed(1).replace('.',',')+'s'}
+function icon(){document.querySelectorAll('.pl').forEach(b=>b.classList.toggle('on',!!cur&&cur.key===b.dataset.key&&!AU[cur.b].paused))}
+const pl=(b,s,e,txt,cls)=>{const key=b+'_'+s+'_'+e;return`<button class="pl ${cls||''}" data-play="${b},${s},${e}" data-key="${key}" aria-label="${txt||'Nghe'}"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="p1" d="M8 5v14l11-7z"/><path class="p2" d="M7 5h4v14H7zM13 5h4v14h-4z"/></svg>${txt?`<span>${txt}</span>`:''}</button>`};
+const cl=(c,txt,cls)=>pl(c[0],c[1],c[3],txt,cls);
+const fmt=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+function thanh(b){return`<div class="player" data-b="${b}">${pl(b,0,'','','big')}<div class="pt"><b>Track 1.${b}</b><div class="bar"><span id="tc">${fmt(AU[b].currentTime||0)}</span><input type="range" id="seek" min="0" max="${DUR[b]}" step="0.1" value="${AU[b].currentTime||0}" aria-label="Tua"><span>${fmt(DUR[b])}</span></div></div><button class="sm" data-back="${b}">Lùi 5 giây</button></div>`}
+
+let keo=false;
+function veThanh(){const p=$('.player');if(!p)return;const b=+p.dataset.b,a=AU[b],t=a.currentTime;if(!keo){$('#seek').value=t;$('#tc').textContent=fmt(t)}
+ if(STEPS[S.step].k==='trans')document.querySelectorAll('.ln').forEach(l=>l.classList.toggle('now',!a.paused&&t>=+l.dataset.s&&t<+l.dataset.e))}
+
+/* ---------- khung ---------- */
+let hen;function bao(t){const m=$('#toast');m.textContent=t;m.classList.add('show');clearTimeout(hen);hen=setTimeout(()=>m.classList.remove('show'),3200)}
+const NHOM=[['Bài 1.1',0,2],['Bài 1.2',3,5],['Bài 1.3',6,8],['Tổng từ vựng',9,9],['Ôn 40 câu',10,14],['Làm lại câu sai',15,15],['Kết quả',16,16]];
+function veDau(){const on=!!S.name;$('#top').hidden=!on;if(!on)return;
+ $('#who').textContent=gv()?'Giáo viên':S.name;
+ $('#nav').innerHTML=NHOM.map(([t,a,b])=>{const o=S.step>=a&&S.step<=b,khoa=S.step===LAI&&!S.sent&&!gv(),mo=!khoa&&(gv()?a!==LAI:S.max>=a),xong=S.max>b||(S.sent);return`<button data-go="${o?S.step:(gv()?a:Math.min(b,Math.max(a,S.max>b?a:S.max)))}" class="${o?'on':''} ${xong?'xong':''}" ${mo?'':'disabled'}>${t}</button>`}).join('');
+ const g=NHOM.find(([,a,b])=>S.step>=a&&S.step<=b);let h='';
+ if(g[1]!==g[2]){const nm=g[1]<9?['1. Nghe lại','2. Dictation','3. Transcript và từ vựng']:PRAC.map((p,i)=>'Bài '+(i+1));h=nm.map((t,i)=>{const n=g[1]+i,mo=gv()||S.max>=n;return`<button data-go="${n}" class="${n===S.step?'on':''}" ${mo?'':'disabled'}>${t}</button>`}).join('')}
+ $('#sub').innerHTML=h;$('#sub').hidden=!h;
+ const u=$('#sub .on');if(u)$('#sub').scrollLeft=u.offsetLeft-60;const n=$('#nav .on');if(n)$('#nav').scrollLeft=n.offsetLeft-60}
+function di(n){dungHet();S.step=Math.max(0,Math.min(END,n));if(S.step>S.max)S.max=S.step;ve();window.scrollTo(0,0);luu()}
+function ve(){veDau();foot.innerHTML='';foot.hidden=true;
+ if(!S.name)return veVao();const s=STEPS[S.step];({lai:veLai,nghe:veNghe,dict:veDict,trans:veTrans,vocab:veVocab,prac:vePrac,end:veEnd})[s.k](s)}
+
+function veVao(){main.innerHTML=`<section class="vao"><svg viewBox="100 80 220 135" aria-hidden="true"><circle cx="170" cy="120" r="22" fill="#ff7a59"/><path d="M134 210c0-30 16-52 36-52s36 22 36 52z" fill="#ff7a59"/><circle cx="250" cy="120" r="22" fill="#ffd23f"/><path d="M214 210c0-30 16-52 36-52s36 22 36 52z" fill="#ffd23f"/><path d="M210 124c-10-12-26-4-22 8 3 9 22 20 22 20s19-11 22-20c4-12-12-20-22-8z" fill="#fff"/></svg>
+ <h1>Friendship</h1><p>Bổ trợ T3: Friendship Lesson 2 (Listening Practice)</p>
+ <form id="vao"><label for="ten">Họ và tên của em</label><div class="r"><input id="ten" autocomplete="name" maxlength="60" required><button class="btn">Vào bài</button></div></form>
+ <ol class="flow"><li><b>Nghe lại</b> bài 1.1, 1.2, 1.3 và kiểm tra đáp án</li><li><b>Dictation</b> câu mang ý chính, nộp xong hiện transcript và từ vựng</li><li><b>Tổng từ vựng</b> của ba bài nghe</li><li><b>40 câu ôn</b> mục A: Vocabulary</li><li><b>Làm lại câu sai</b> của cả bài, đúng hết thì điểm mới gửi cho thầy</li></ol><p class="luuy">Nộp xong phần nào là có đáp án và giải thích phần đó. Điểm chỉ tính lần làm đầu tiên. Phần nào dưới 80% thì phải làm lại câu sai ngay.</p></section>`}
+
+/* ---------- cau hoi ---------- */
+function oGap(f,done){const v=kho()[f.id]||'';if(!done)return`<input class="gap ${f.dai?'dai':f.wide?'wide':''}" data-f="${f.id}" value="${esc(v)}" placeholder="${f.ph||''}" aria-label="Điền từ" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">`;
+ return dungF(f)?`<span class="ok">${esc(v)}</span>`:`${v?`<s class="sai">${esc(v)}</s> `:''}<span class="da">${f.ans}</span>`}
+function oSel(f,done){const v=kho()[f.id]||'';if(!done)return`<select data-f="${f.id}" class="${v?'co':''}" aria-label="Chọn từ"><option value="">Chọn</option>${f.opts.map(o=>`<option ${o===v?'selected':''}>${o}</option>`).join('')}</select>`;return oGap(f,true)}
+function veF(f,done){if(f.type==='mc'){const v=kho()[f.id];return`<p class="qt">${esc(f.text)}</p><div class="opts" role="group">${f.opts.map((o,i)=>{let c=i===v?'chon':'';if(done)c=i===f.ans?'dung':i===v?'saio':'mo';return`<button data-mc="${f.id}" data-i="${i}" class="${c}" aria-pressed="${i===v}" ${done?'disabled':''}>${f.abc&&f.opts[0]!=='TRUE'?`<b>${'ABCD'[i]}</b>`:''}${o}</button>`}).join('')}</div>`}
+ let t=esc(f.text);if(f.w){const v=kho()[f.w],o=NGHE[1].flatMap(q=>q.fields).find(x=>x.id===f.w);t=t.replace('{w}',`<span class="w" data-w="${f.w}">${done?o.opts[o.ans]:v===undefined?'.....':o.opts[v]}</span>`)}
+ return`<p class="qt gapline">${t.replace('[_]',f.type==='sel'?oSel(f,done):oGap(f,done))}</p>`}
+const note=n=>`<div class="cum">${n.map(([a,b])=>`<div><b>${esc(a)}</b><span>${esc(b)}</span></div>`).join('')}</div>`;
+const khoi=(c,t,h)=>`<div class="kh ${c}"><span class="tag">${t}</span><div>${h}</div></div>`;
+function giai(q){const w=WHY[q.id]||['',''],f=FORM[q.id];return`<div class="gt">
+ ${f?`<div class="bd"><div><b>${f[0]}</b><span>${f[1]}</span></div><svg viewBox="0 0 40 20" aria-label="đổi thành"><path d="M2 10h32M26 3l8 7-8 7"/></svg><div class="moi"><b>${f[2]}</b><span>${f[3]}</span></div></div>`:''}
+ ${khoi('k-dh','Dấu hiệu',`<b>${esc(w[0])}</b><span>${esc(w[1])}</span>`)}
+ ${khoi('k-dich','Dịch',esc(q.vi))}
+ ${khoi('k-cum','Cụm từ',note(q.note))}</div>`}
+const toDh=(t,q,done)=>{const e=done&&WHY[q.id]&&esc(WHY[q.id][0]);return e&&e.length>2&&t.includes(e)?t.replace(e,`<mark>${e}</mark>`):t};
+function veQ(q,i,done){const ok=done&&dungQ(q),c=q.clip&&(!q.late||done||vong());
+ return`<section class="q ${done?(ok?'qok':'qsai'):''}" id="q_${q.id}"><div class="qh"><span class="n">${i+1}</span>${q.head?`<b>${q.head}</b>`:''}${q.ask?`<b class="ask">${esc(q.ask)}</b>`:''}${done?`<span class="kq">${ok?'Đúng':'Sai'}</span>`:''}${c?cl(q.clip,done?'Nghe lại':'Nghe câu này'):''}</div>
+ ${q.fields.map(f=>toDh(veF(f,done),q,done)).join('')}
+ ${done?(ok&&!gv()?`<details><summary>Xem giải thích</summary>${giai(q)}</details>`:giai(q))+(ok||gv()||vong()?'':`<label class="tick"><input type="checkbox" data-tick="${q.id}" ${S.tick[q.id]?'checked':''}> Em đã ghi câu này vào vở</label>`):''}</section>`}
+function chan(qs,nut){const st=S.step,done=daNop();foot.hidden=false;
+ if(!done){const F=qs.flatMap(q=>q.fields),n=F.filter(f=>!blank(f)).length;foot.innerHTML=`<span>Đã làm ${n}/${F.length}</span><button class="btn" data-nop>${gv()?'Nộp và xem đáp án':'Nộp bài'}</button>`;return}
+ if(vong()&&!gv())return chanLai(qs,nut);
+ const chuaDat=!gv()&&!S.dat[st]&&qs.filter(dungQ).length/qs.length<DAT;
+ const sai=qs.filter(q=>!dungQ(q)),con=gv()?0:sai.filter(q=>!S.tick[q.id]).length;
+ foot.innerHTML=`<span>Đúng ${qs.length-sai.length}/${qs.length} câu. ${!sai.length?'Không có câu sai.':con?`<b>Em đã ghi lại những câu sai này chưa?</b> Còn ${con} câu chưa đánh dấu.`:'Em đã ghi đủ câu sai.'}</span>${chuaDat?`<button class="btn y" data-lamlai ${con?'disabled':''}>Dưới 80%, làm lại câu sai</button>`:`<button class="btn" data-tiep ${con?'disabled':''}>${nut}</button>`}`}
+/* sau khi nộp một vòng làm lại: phần thường cần đạt 80% câu, bước cuối cần đúng hết */
+function chanLai(qs,nut){const sai=qs.filter(q=>!dungQ(q)).length,cuoi=S.step===LAI,tong=cuoi?1:tatCa(S.step).length,qua=cuoi?!sai:1-sai/tong>=DAT;
+ foot.innerHTML=`<span>Làm lại đúng ${qs.length-sai}/${qs.length} câu. ${qua?(cuoi?'Em đã sửa hết câu sai.':'Phần này đạt rồi.'):cuoi?`Còn ${sai} câu.`:'Vẫn dưới 80%.'}</span>${qua?`<button class="btn" data-tiep>${cuoi?'Gửi điểm và xem kết quả':nut}</button>`:'<button class="btn y" data-lamlai>Làm nốt câu còn sai</button>'}`}
+const tatCa=st=>{const s=STEPS[st];return s.k==='nghe'?NGHE[s.b]:s.k==='prac'?PRAC[s.i].q:[]};
+const locLai=q=>vong()?q.filter(x=>vong().ds.includes(x.id)):q;
+const daNop=()=>vong()?vong().done:S.done[S.step];
+const nhacLai=()=>vong()&&!vong().done?'<p class="nhac"><b>Làm lại câu sai.</b> Che phần đã ghi trong vở rồi tự làm. Điểm vẫn giữ theo lần đầu.</p>':'';
+/* câu dictation dưới dạng câu điền, dùng ở bước làm lại cuối bài */
+const DQ={};[1,2,3].forEach(b=>{DQ[b]=DICT[b].map((o,i)=>{const h=(HOI[b]||{})[o.i];WHY[o.id]=[o.en,(YCH[b]||{})[o.i]||'nghe lại cho tới khi nhận ra từng từ'];
+ return{id:o.id,head:'Dictation 1.'+b+', câu '+(i+1),clip:[b,o.clip[0],null,o.clip[2]],dict:o,fields:[{id:o.id,type:'gap',dict:1,wide:1,dai:!o.cum,text:o.cum?o.ca.replace(o.en,'[_]'):'[_]',ans:o.en,kt:'Dictation 1.'+b}],vi:o.vi,note:VOCAB[b].filter(v=>v[2]===o.i)}})});
+const dungD=o=>{const x=dd(o.id),r=soSanh(o.en,x.t1!==undefined?x.t1:x.t||'');return r.dung/r.tong>=.75};
+/* mọi câu sai ở lần đầu, theo thứ tự bài */
+function saiDau(){return lanDau(()=>[1,2,3].flatMap(b=>[...NGHE[b].filter(q=>!dungQ(q)),...DQ[b].filter(q=>!dungD(q.dict))]).concat(PRAC.flatMap(p=>p.q.filter(q=>!dungQ(q)))).map(q=>q.id))}
+function moVong(ds){S.lai[S.step]={ds,ans:{},done:0}}
+function veLai(){
+ if(S.sent){main.innerHTML=dau('Làm lại câu sai','Em đã làm xong bước này.');foot.hidden=false;foot.innerHTML='<span></span><button class="btn" data-tiep>Xem kết quả</button>';return}
+ if(!vong()){const ds=saiDau();if(!ds.length){main.innerHTML=dau('Làm lại câu sai','Em không có câu sai nào.');foot.hidden=false;foot.innerHTML='<span></span><button class="btn" data-tiep>Gửi điểm và xem kết quả</button>';return}moVong(ds)}
+ const d=daNop(),all=[];let n=0;const nhom=(t,q,them)=>{const a=locLai(q);if(!a.length)return'';all.push(...a);return`<h3>${t}</h3>${them||''}<div class="qs">${a.map(x=>veQ(x,n++,d)).join('')}</div>`};
+ let h='';[1,2,3].forEach(b=>{h+=nhom(`Bài 1.${b}: ${TEN[b]}`,NGHE[b])+nhom(`Dictation 1.${b}`,DQ[b])});
+ PRAC.forEach((p,i)=>{h+=nhom(`Bài ${i+1}: ${p.t}`,p.q,p.passage?`<article class="doc" style="position:static;max-height:none;margin-bottom:12px">${p.passage.map(([k,e])=>`<div><span class="n">${k}</span><p>${esc(e)}</p></div>`).join('')}</article>`:p.bank?`<div class="bank">${p.bank.map(w=>`<span class="${QDUNG(p,w)?'het':''}" data-bw="${w}">${w}</span>`).join('')}</div>`:'')});
+ main.innerHTML=dau(`Làm lại ${all.length} câu sai`,'Bước cuối của bài. Làm đúng hết các câu này thì điểm mới gửi cho thầy. Điểm vẫn tính theo lần đầu.')+h;lapQ(all,'');icon()}
+let QS=[],NUT='';
+function lapQ(qs,nut){QS=qs;NUT=nut;chan(qs,nut)}
+const dau=(t,ins,n)=>`<header class="hd"><h2>${t}</h2><p>${ins}</p></header>`;
+function veNghe({b}){const q=NGHE[b],d=daNop();
+ const ins=['','Nghe lại cả bài. Mỗi câu chọn từ em nghe được, rồi điền MỘT từ vào chỗ trống.','Nghe lại cả bài. Chọn từ tả người bạn đó và ghi thời gian quen nhau với for hoặc since.','Nghe lại cả bài rồi chọn A, B hoặc C.'][b];
+ main.innerHTML=thanh(b)+dau(`Bài 1.${b}: ${TEN[b]}`,ins)+nhacLai()+`<div class="qs">${locLai(q).map(x=>veQ(x,q.indexOf(x),d)).join('')}</div>`;lapQ(locLai(q),'Sang Dictation 1.'+b);veThanh();icon()}
+function vePrac({i}){const p=PRAC[i],d=daNop();
+ const doc=p.passage?`<article class="doc">${p.passage.map(([k,e,v])=>`<div><span class="n">${k}</span><p>${esc(e)}</p>${d?`<p class="vi">${esc(v)}</p>`:''}</div>`).join('')}</article>`:'';
+ const bk=p.bank?`<div class="bank">${p.bank.map(w=>`<span class="${QDUNG(p,w)?'het':''}" data-bw="${w}">${w}</span>`).join('')}</div>`:'';
+ const qs=nhacLai()+`<div class="qs">${locLai(p.q).map(x=>veQ(x,p.q.indexOf(x),d)).join('')}</div>`;
+ main.innerHTML=dau(`Bài ${i+1}: ${p.t}`,p.ins)+(doc?`<div class="two">${doc}${qs}</div>`:bk+qs);
+ lapQ(locLai(p.q),i<PRAC.length-1?`Sang Bài ${i+2}`:gv()?'Xem kết quả':'Sang làm lại câu sai');icon()}
+const QDUNG=(p,w)=>p.q.some(q=>q.fields.some(f=>kho()[f.id]===w));
+
+/* ---------- dictation ---------- */
+const TENR=['Mai','Duc','Lucy','Ben','Hoa','Jake','Linh','Sam','Tom','Anna'];
+const dd=id=>S.dic[id]||{};
+const xong=id=>!!dd(id).mo;
+function dong(o){const r=soSanh(o.en,dd(o.id).t||'');return r}
+function veDict({b}){const A=DICT[b],p=Math.min(S.pos[b]||0,A.length-1),o=A[p],x=dd(o.id),mo=x.mo,lan=x.lan||0,all=A.every(k=>xong(k.id));
+ const c=o.clip,ten=TENR.filter(t=>new RegExp('\\b'+t+'\\b').test(o.en)),hoi=(HOI[b]||{})[o.i],ych=(YCH[b]||{})[o.i];
+ let kq='';if(lan||mo){const r=dong(o);kq=`<div class="kqd" aria-live="polite"><div class="dg"><b class="${r.dung/r.tong>=.75?'g':'x'}">${r.dung}/${r.tong} từ đúng</b><span>${mo?(r.full?'Em nghe chuẩn rồi.':'Từ tô vàng là từ em cần nhớ.'):'Ô trống là từ thiếu, từ gạch đỏ là từ sai. Nghe và sửa lại.'}</span></div><p class="diff">${r.out.map(([k,w])=>k==='ok'?`<span class="ok">${esc(w)}</span>`:k==='du'?`<s class="sai">${esc(w)}</s>`:mo?`<span class="da">${esc(w)}</span>`:`<span class="cho" style="width:${Math.max(2,w.length)*.62}em" aria-label="thiếu một từ"></span>`).join(' ')}</p>${mo?`<div class="gt">${ych?khoi('k-dh','Ý chính',`<b>${ych}</b>`):''}${khoi('k-dich','Dịch',esc(o.vi))}${khoi('k-cum','Từ vựng',note(VOCAB[b].filter(v=>v[2]===o.i)))}</div>`:''}</div>`}
+ const so=o.en.split(' ').length,[tr,sa]=o.cum?o.ca.split(o.en):['',''];
+ const de=`<div class="loai ${!o.cum?'l3':so<5?'l1':'l2'}">${o.cum?`Điền cụm ${so} từ`:`Chép cả câu ngắn, ${so} từ`}</div>${o.cum?`<p class="cd">${esc(tr)}<span id="slot" class="${mo?'xg':''}" data-n="${so}">${mo?esc(o.en):esc(x.t||'')||'&nbsp;'}</span>${esc(sa)}</p>`:mo?`<p class="cd"><span id="slot" class="xg">${esc(o.ca)}</span></p>`:''}`;
+ const nx=mo&&(all||(gv()&&p===A.length-1));
+ main.innerHTML=dau(`Dictation 1.${b}: ${TEN[b]}`,'Có câu điền cụm 3 đến 4 từ, có câu điền cụm 5 đến 7 từ, có câu ngắn thì chép cả câu. Không cần viết dấu câu. Mỗi câu được kiểm tra 3 lần, điểm tính lần đầu.')+
+ `<div class="dots">${A.map((k,i)=>{const z=xong(k.id),r=z&&dong(k);return`<button data-dot="${i}" class="${i===p?'on':''} ${z?(r.dung/r.tong>=.75?'tot':'chua'):''}" ${gv()||z||i===p||A.slice(0,i).every(y=>xong(y.id))?'':'disabled'} aria-label="Câu ${i+1}">${i+1}</button>`}).join('')}</div>
+ <section class="dc">${hoi?`<p class="hoi"><b>${b===2?'Speaker '+o.sp:'Câu '+(p+1)}</b> ${hoi}</p>`:''}${de}<div class="nghe">${pl(b,c[0],c[2],'Nghe','big2')}<div class="bar"><span id="dc1">0,0s</span><input type="range" id="ds" min="${c[0]}" max="${c[2]}" step="0.05" value="${c[0]}" aria-label="Tua trong câu"><span>${(c[2]-c[0]).toFixed(1).replace('.',',')}s</span></div><button class="sm" data-back2="${b}">Lùi 3 giây</button></div>
+ ${ten.length?`<p class="ten">Tên riêng: <b>${ten.join(', ')}</b></p>`:''}
+ <textarea id="dt" rows="2" ${mo?'readonly':''} placeholder="${o.cum?'Gõ cụm từ còn thiếu':'Gõ cả câu'}" aria-label="Phần em nghe được" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">${esc(x.t||'')}</textarea>${kq}
+ <div class="act">${mo?(p<A.length-1?'<button class="btn" data-dn>Câu tiếp theo</button>':''):`<button class="btn" data-dk>Kiểm tra${lan?' lại':''}</button>${lan||gv()?'<button class="sm" data-dm>Xem đáp án câu này</button>':''}`}${nx?'<button class="btn y" data-tiep>Nộp dictation, xem transcript và từ vựng</button>':''}</div>
+ <p class="phim">Phím Enter: kiểm tra hoặc sang câu tiếp. Ctrl + Space: nghe hoặc dừng.</p></section>`;
+ icon();if(!mo&&matchMedia('(hover:hover)').matches){const t=$('#dt');t.focus();t.setSelectionRange(t.value.length,t.value.length)}}
+function kiemD(moRa){const s=STEPS[S.step],o=DICT[s.b][S.pos[s.b]||0],t=$('#dt').value;if(!moRa&&!t.trim())return bao('Em gõ phần nghe được trước đã nhé.');
+ const x=S.dic[o.id]=Object.assign({},dd(o.id),{t});if(x.t1===undefined)x.t1=t;x.lan=(x.lan||0)+(moRa?0:1);if(moRa||soSanh(o.en,t).full||x.lan>=3)x.mo=1;luu();veDict(s)}
+
+/* ---------- transcript ---------- */
+const mk=s=>esc(s).replace(/\*(.+?)\*/g,'<mark>$1</mark>');
+function veTrans({b}){const A=DICT[b];let sp=0,sai=0;
+ const h=LINES[b].map((l,i)=>{const o=A.find(k=>k.i===i),c=l.at(-1);let e='';if(o&&xong(o.id)){const r=dong(o),m=r.out.filter(k=>k[0]!=='ok');if(m.length){sai++;const t=r.out.filter(k=>k[0]==='thieu').map(k=>k[1].replace(/[.,!?:]/g,'')),d=r.out.filter(k=>k[0]==='du').map(k=>k[1]);e=`<p class="loi">${t.length?`Cần nhớ: <b>${esc(t.join(', '))}</b>`:''}${d.length?`${t.length?'<br>':''}Em viết: <s>${esc(d.join(', '))}</s>`:''}</p>`}else e='<p class="loi tot">Em nghe đúng</p>'}
+  const hd=b===2&&l[3]!==sp?(sp=l[3],`<h3>Speaker ${sp}</h3>`):'';
+  return`${hd}<div class="ln" data-s="${c[0]}" data-e="${c[2]}">${pl(b,c[0],c[2])}<div><p class="en">${mk(l[0])}</p><p class="vi">${esc(l[1])}</p>${e}</div></div>`}).join('');
+ main.innerHTML=thanh(b)+dau(`Transcript và từ vựng 1.${b}: ${TEN[b]}`,'Nghe lại và đọc theo. Chữ đỏ là chỗ em chép sai, phần tô vàng là cụm cần học.')+`<div class="tv"><div class="tr">${h}</div><aside><h3>Từ vựng bài 1.${b}</h3>${note(VOCAB[b])}</aside></div>`;
+ foot.hidden=false;const k='t'+b,can=sai&&!gv()&&!S.tick[k];
+ foot.innerHTML=`${sai&&!gv()?`<label class="tick"><input type="checkbox" data-tick="${k}" ${S.tick[k]?'checked':''}> Em đã ghi lại ${sai} câu sai này vào vở</label>`:'<span>Đọc xong transcript thì sang phần tiếp theo.</span>'}<button class="btn" data-tiep ${can?'disabled':''}>${b<3?`Sang bài 1.${b+1}`:'Sang tổng từ vựng'}</button>`;veThanh();icon()}
+
+function veVocab(){main.innerHTML=dau('Tổng từ vựng của ba bài nghe','Bấm nút nghe để nghe cụm từ trong câu gốc. Che nghĩa, tự nhớ lại, rồi bấm vào ô để xem.')+`<button class="sm" data-che>${hideVi?'Hiện nghĩa':'Che nghĩa'}</button><div class="${hideVi?'che':''}">${[1,2,3].map(b=>`<h3>Bài 1.${b}: ${TEN[b]}</h3><div class="vl v${b}">${VOCAB[b].map(([e,v,i])=>{const l=LINES[b][i],c=l.at(-1);return`<div class="v">${pl(b,c[0],c[2])}<div><p class="en"><b>${esc(e)}</b></p><p class="ng" data-ng>${esc(v)}</p><p class="ex">${esc(l[0].replace(/\*/g,''))}</p></div></div>`}).join('')}</div>`).join('')}</div>`;
+ foot.hidden=false;foot.innerHTML='<span>Thuộc các cụm này rồi thì làm 40 câu ôn.</span><button class="btn" data-tiep>Làm Bài 1</button>';icon()}
+
+/* ---------- ket qua ---------- */
+function danhSach(){return lanDau(danhSach0)}
+function danhSach0(){const C=[];const themQ=q=>q.fields.forEach(f=>{const v=S.ans[f.id],k=f.type==='mc';let de=f.de||f.text;if(f.w){const o=NGHE[1].flatMap(z=>z.fields).find(z=>z.id===f.w);de=de.replace('{w}',o.opts[o.ans])}
+  de=de.replace('[_]','____');if(q.ask)de=q.ask+' '+de;if(q.head)de=q.head+': '+de;
+  C.push({ma:f.id,de,dang:k?(f.opts[0]==='TRUE'?'dung_sai':'trac_nghiem'):'dien_tu',lua_chon:k?f.opts.map((o,i)=>'ABCD'[i]+'. '+o):f.type==='sel'?f.opts.slice():[],dap_an_dung:k?'ABCD'[f.ans]:f.ans,em_tra_loi:v===undefined?'':k?'ABCD'[v]:String(v),dung:dungF(f),kien_thuc:f.kt})});
+ [1,2,3].forEach(b=>{NGHE[b].forEach(themQ);DICT[b].forEach((o,i)=>{const x=dd(o.id),t=x.t1!==undefined?x.t1:x.t||'';C.push({ma:o.id,de:`Dictation 1.${b}, câu ${i+1}: `+(o.cum?o.ca.replace(o.en,'____'):'nghe và chép lại cả câu'),dang:o.cum?'dien_tu':'khac',lua_chon:[],dap_an_dung:o.en,em_tra_loi:t,dung:dungD(o),kien_thuc:'Dictation 1.'+b})})});
+ PRAC.forEach(p=>p.q.forEach(themQ));return C}
+function nopCa(){const C=danhSach();S.sent=true;guiKetQua({ten_bai:'Bổ trợ T3: Friendship Lesson 2 (Listening Practice)',diem:C.filter(c=>c.dung).length,diem_toi_da:C.length,cau:C})}
+function veEnd(){const C=danhSach();
+ if(!S.sent){main.innerHTML=dau('Nộp cả bài','Bấm nút bên dưới để nộp và xem kết quả.')+'<button class="btn" data-ca>Nộp cả bài và xem kết quả</button>';return}
+ const T=(t,r)=>{const a=C.filter(c=>r.test(c.ma)),d=a.filter(c=>c.dung).length;return{t,d,n:a.length,p:a.length?Math.round(d/a.length*100):0}};
+ const muc=p=>p>=80?['tot','Tốt']:p>=50?['kha','Cần ôn thêm']:['yeu','Cần làm lại'];
+ const nghe=[1,2,3].flatMap(b=>[T(`Bài 1.${b} Nghe lại`,new RegExp('^n'+b)),T(`Bài 1.${b} Dictation`,new RegExp('^d'+b+'_'))]),on=PRAC.map((p,i)=>T(`Bài ${i+1} ${p.t.split(':')[0]}`,new RegExp('^b'+(i+1)+'c')));
+ const phan=(so,ten,a,cls)=>{const d=a.reduce((x,y)=>x+y.d,0),n=a.reduce((x,y)=>x+y.n,0),p=Math.round(d/n*100);return`<section class="ph ${cls}"><div class="pd"><div class="vong" style="--p:${p}"><b>${p}%</b></div><div><span>Phần ${so}</span><h3>${ten}</h3><p>Đúng <b>${d}</b>/${n} câu</p></div></div><ul>${a.map(x=>{const m=muc(x.p);return`<li><span>${x.t}</span><b>${x.d}/${x.n}</b><i class="${m[0]}" style="--p:${x.p}%"></i><em class="${m[0]}">${m[1]}</em></li>`}).join('')}</ul></section>`};
+ const sai=PRAC.flatMap(p=>p.q).filter(q=>!dungQ(q)),tong=C.filter(c=>c.dung).length;
+ main.innerHTML=`<header class="tg"><span>${esc(S.name)}</span><h2>${tong}<small>/${C.length} câu đúng</small></h2></header><div class="hai">${phan(1,'Nghe và Dictation',nghe,'p1')}${phan(2,'Ôn 40 câu từ vựng',on,'p2')}</div><p class="gc">Điểm tính theo lần làm đầu tiên. Câu dictation tính đúng khi em chép đúng từ 75% số từ.</p>${tong/C.length<DAT?'<p class="nhac"><b>Lần đầu em đạt dưới 80%.</b> Em mở vở ôn lại câu sai rồi làm lại cả bài nhé.</p>':''}${sai.length?`<h3>Cụm từ cần ôn lại</h3>${note([...new Map(sai.map(q=>q.note[0]).map(n=>[n[0],n])).values()])}`:'<h3>Em làm đúng hết 40 câu ôn từ vựng.</h3>'}<button class="btn y" data-lai>Làm lại từ đầu</button>`}
+
+/* ---------- su kien ---------- */
+document.addEventListener('submit',e=>{if(e.target.id!=='vao')return;e.preventDefault();const t=$('#ten').value.trim();if(!t)return;S.name=t;if(gv())S.max=END;ve();window.scrollTo(0,0);luu()});
+document.addEventListener('click',e=>{const b=e.target.closest('button,[data-ng]');if(!b||b.disabled)return;const d=b.dataset;
+ if(d.play){const[k,s,z]=d.play.split(',');if(z==='')toanBai(+k);else if(b.classList.contains('big2')){const v=+$('#ds').value;phat(+k,v>=+z-.15?+s:v,+z,d.key)}else phat(+k,+s,+z,d.key)}
+ else if(d.back)AU[d.back].currentTime=Math.max(0,AU[d.back].currentTime-5);
+ else if(d.back2){const r=$('#ds'),c=[+r.min,+r.max],o=Math.max(c[0],Math.min(+r.value,c[1])-3);dungHet();phat(+d.back2,o,c[1],$('.big2').dataset.key)}
+ else if(d.go!==undefined)di(+d.go);
+ else if(d.mc){kho()[d.mc]=+d.i;b.parentNode.querySelectorAll('button').forEach(x=>{x.classList.toggle('chon',x===b);x.setAttribute('aria-pressed',x===b)});const w=document.querySelector(`[data-w="${d.mc}"]`);if(w)w.textContent=b.textContent;chan(QS,NUT);luu()}
+ else if('nop'in d){const m=QS.filter(q=>q.fields.some(blank));if(m.length&&!gv()){bao('Còn '+m.length+' câu chưa làm xong.');const x=$('#q_'+m[0].id);x.scrollIntoView({block:'center',behavior:'smooth'});return}if(vong())vong().done=1;else S.done[S.step]=1;dungHet();ve();window.scrollTo(0,0);luu()}
+ else if('ca'in d){nopCa();ve()}
+ else if('lamlai'in d){moVong(QS.filter(q=>!dungQ(q)).map(q=>q.id));dungHet();ve();window.scrollTo(0,0);luu()}
+ else if('tiep'in d){const st=S.step;if(vong()){delete S.lai[st];S.dat[st]=1}
+  if(st===LAI-1&&(gv()||!saiDau().length)){if(!gv()&&!S.sent)nopCa();di(END)}else if(st===LAI){if(!gv()&&!S.sent)nopCa();di(END)}else di(st+1)}
+ else if(d.dot!==undefined){dungHet();S.pos[STEPS[S.step].b]=+d.dot;veDict(STEPS[S.step]);luu()}
+ else if('dk'in d)kiemD();else if('dm'in d)kiemD(true);else if('dn'in d)cauTiep();
+ else if('che'in d){hideVi=!hideVi;veVocab()}else if('ng'in d)b.classList.toggle('mo');
+ else if('lai'in d){dungHet();const n=S.name;S=moi();S.name=n;if(gv())S.max=END;batDauLaiMrThinh();ve();window.scrollTo(0,0)}});
+function toanBai(b){const a=AU[b];if(cur&&cur.b===b&&!cur.end&&!a.paused){a.pause();return}const t=a.ended?0:a.currentTime;dungHet();a.currentTime=t;cur={b,end:0,key:b+'_0_'};a.play().then(icon).catch(()=>{})}
+function cauTiep(){dungHet();const s=STEPS[S.step];S.pos[s.b]=(S.pos[s.b]||0)+1;veDict(s);luu();const o=DICT[s.b][S.pos[s.b]];if(!xong(o.id))phat(s.b,o.clip[0],o.clip[2],s.b+'_'+o.clip[0]+'_'+o.clip[2])}
+document.addEventListener('input',e=>{const t=e.target;if(t.id==='ds'){keo=true;datDs(+t.value)}
+ else if(t.id==='seek'){keo=true;$('#tc').textContent=fmt(+t.value)}
+ else if(t.id==='dt'){const s=STEPS[S.step],o=DICT[s.b][S.pos[s.b]||0];S.dic[o.id]=Object.assign({},dd(o.id),{t:t.value});const sl=$('#slot');if(sl)sl.textContent=t.value||'\u00a0';luu()}
+ else if(t.dataset.f){kho()[t.dataset.f]=t.value;chan(QS,NUT);luu();if(t.tagName==='SELECT'){t.classList.toggle('co',!!t.value);const p=STEPS[S.step].k==='lai'?PRAC[4]:PRAC[STEPS[S.step].i];if(p&&p.bank)document.querySelectorAll('[data-bw]').forEach(x=>x.classList.toggle('het',QDUNG(p,x.dataset.bw)))}}});
+document.addEventListener('change',e=>{const t=e.target;if(t.id==='ds'){keo=false;const k=STEPS[S.step].b,v=+t.value;dungHet();if(v<+t.max-.15)phat(k,v,+t.max,$('.big2').dataset.key);return}
+ if(t.id==='seek'){const b=+$('.player').dataset.b;AU[b].currentTime=+t.value;if(cur&&cur.end)cur={b,end:0,key:b+'_0_'};keo=false;icon()}
+ if(t.dataset.tick){S.tick[t.dataset.tick]=t.checked?1:0;luu();if(STEPS[S.step].k==='trans')$('#foot .btn').disabled=!t.checked;else chan(QS,NUT)}});
+document.addEventListener('keydown',e=>{if(!S.name||STEPS[S.step].k!=='dict')return;
+ if(e.ctrlKey&&e.code==='Space'){e.preventDefault();const b=$('.big2');b&&b.click()}
+ else if(e.key==='Enter'&&!e.isComposing&&!e.target.closest('button')){e.preventDefault();if(e.repeat)return;const b=$('[data-dn]')||$('[data-dk]')||$('.act [data-tiep]');b&&b.click()}});
+
+window.MRTHINH_BAI={loai:'luyen_tap',
+ layTienDo(){return S.name?JSON.parse(JSON.stringify(S)):null},
+ napTienDo(d){if(!d||typeof d!=='object')return;const n=moi();if(d.v!==3)d={name:d.name};for(const k in n)if(d[k]!==undefined&&d[k]!==null&&typeof d[k]===typeof n[k])n[k]=d[k];n.step=Math.max(0,Math.min(END,n.step|0));n.max=Math.max(n.step,Math.min(END,n.max|0));n.sent=false;const L={};for(const k in n.lai){const v=n.lai[k],st=+k,co=st===LAI?null:st<LAI?tatCa(st).map(q=>q.id):[];if(v&&Array.isArray(v.ds)&&v.ds.length&&v.ans&&typeof v.ans==='object'&&(!co||v.ds.every(x=>co.includes(x)))&&(co||v.ds.every(x=>[1,2,3].some(b=>[...NGHE[b],...DQ[b]].some(q=>q.id===x))||PRAC.some(p=>p.q.some(q=>q.id===x)))))L[st]={ds:v.ds,ans:v.ans,done:v.done?1:0}}n.lai=L;if(n.step===END||n.max===END){n.step=n.max=LAI}S=n;dungHet();ve();window.scrollTo(0,0)},
+ khiTamDung(){dungHet()}};
+ve();
+
+const doCao=()=>document.documentElement.style.setProperty('--h',$('#top').offsetHeight+'px');
+if(window.ResizeObserver)new ResizeObserver(doCao).observe($('#top'));doCao();
+})();
+</script>
+<!-- ===== CHUẨN BÀI MR THINH v2: dán nguyên đoạn này ngay trước </body>, không sửa ===== -->
+<script>
+(function () {
+  var batDau = Date.now(), daNop = false, roiTab = 0, henLuu = null;
+  var trongWeb = window.parent && window.parent !== window;
+  var bai = {}, kieu = 'luyen_tap', coTienDo = false;
+  function docCauHinh() {
+    bai = window.MRTHINH_BAI || {};
+    kieu = bai.loai === 'kiem_tra' ? 'kiem_tra' : 'luyen_tap';
+    coTienDo = typeof bai.layTienDo === 'function' && typeof bai.napTienDo === 'function';
+  }
+  function gui(goi) { if (trongWeb) { try { window.parent.postMessage(goi, '*'); } catch (e) {} } }
+  // Báo cho web: bài theo chuẩn, loại bài, có ghi nhớ chỗ đang làm hay không (đợi bài chạy xong phần khai báo).
+  function baoSanSang() { docCauHinh(); gui({ loai: 'mrthinh-san-sang', phien_ban: 2, kieu: kieu, co_tien_do: coTienDo }); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', baoSanSang); else setTimeout(baoSanSang, 0);
+  function luuNgay(lyDo) {
+    if (!coTienDo || daNop) return;
+    try {
+      var d = bai.layTienDo(); if (d == null) return;
+      gui({ loai: 'mrthinh-tien-do', ly_do: lyDo, kieu: kieu, bat_dau: batDau, da_lam_giay: Math.round((Date.now() - batDau) / 1000), roi_tab: roiTab, du_lieu: JSON.stringify(d) });
+    } catch (e) {}
+  }
+  // Bài gọi hàm này sau mỗi lần học sinh trả lời (web tự lưu chỗ đang làm).
+  window.luuTienDoMrThinh = function () { clearTimeout(henLuu); henLuu = setTimeout(function () { luuNgay('tu_dong'); }, 600); };
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState !== 'hidden') return;
+    if (kieu === 'kiem_tra' && !daNop) roiTab++;
+    luuNgay('roi_trang');
+  });
+  window.addEventListener('pagehide', function () { luuNgay('roi_trang'); });
+  window.addEventListener('message', function (e) {
+    if (!trongWeb || e.source !== window.parent) return;
+    var m = e.data || {};
+    if (m.loai === 'mrthinh-nap-tien-do' && coTienDo) {
+      try {
+        var d = JSON.parse(m.du_lieu);
+        batDau = kieu === 'kiem_tra' && m.bat_dau ? Number(m.bat_dau) : Date.now() - (Number(m.da_lam_giay) || 0) * 1000;
+        roiTab = Number(m.roi_tab) || 0;
+        bai.napTienDo(d);
+        gui({ loai: 'mrthinh-da-nap' });
+      } catch (err) { gui({ loai: 'mrthinh-tien-do-loi', loi: String(err && err.message || err) }); }
+    }
+    if (m.loai === 'mrthinh-tam-dung' && kieu === 'luyen_tap') {
+      try { if (typeof bai.khiTamDung === 'function') bai.khiTamDung(); } catch (err) {}
+      luuNgay('tam_dung');
+      gui({ loai: 'mrthinh-da-tam-dung' });
+    }
+  });
+  // Bài gọi hàm này MỖI LẦN học sinh nộp bài (làm lại thì gọi lại).
+  window.guiKetQua = function (kq) {
+    kq = kq || {};
+    var cau = Array.isArray(kq.cau) ? kq.cau : [];
+    var dung = 0;
+    for (var i = 0; i < cau.length; i++) { if (cau[i] && cau[i].dung === true) dung++; }
+    var goi = {
+      loai: 'mrthinh-ket-qua',
+      phien_ban: 2,
+      kieu: kieu,
+      ten_bai: kq.ten_bai || document.title || '',
+      diem: typeof kq.diem === 'number' ? kq.diem : dung,
+      diem_toi_da: typeof kq.diem_toi_da === 'number' ? kq.diem_toi_da : cau.length,
+      thoi_gian_giay: typeof kq.thoi_gian_giay === 'number' ? kq.thoi_gian_giay : Math.round((Date.now() - batDau) / 1000),
+      roi_tab: roiTab,
+      cau: cau
+    };
+    daNop = true; clearTimeout(henLuu);
+    window.__ketQuaMrThinh = goi;
+    gui(goi);
+    return goi;
+  };
+  // Làm lại: bài gọi hàm này khi học sinh bấm Làm lại.
+  window.batDauLaiMrThinh = function () { batDau = Date.now(); daNop = false; roiTab = 0; };
+})();
+</script>
+<!-- ===== HẾT CHUẨN BÀI MR THINH v2 ===== -->
+</body>
+</html>
