@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BTVN Buổi 5 - Viết lại câu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f8fb,#11151c);--card:light-dark(#fff,#1a202a);--ink:light-dark(#1b2433,#e6ebf2);--mute:light-dark(#566173,#9aa6b6);--line:light-dark(#d3dae4,#364152);--navy:light-dark(#1f3b73,#9db8f0);--c:light-dark(#0b6b75,#5cc5cf);--ok:light-dark(#18793f,#6fd398);--okbg:light-dark(#e5f6ec,#173326);--no:light-dark(#b3261e,#ff9d94);--nobg:light-dark(#fdeceb,#3b1d1c);--hl:light-dark(#fdeeb0,#574a12)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Lora,Georgia,serif;overflow-x:clip}
+button,input{font-family:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--c);outline-offset:2px}
+.wrap{max-width:780px;margin:0 auto;padding:16px 14px 60px}
+.brand{text-align:right;color:var(--navy);font-style:italic;font-size:14px;padding-bottom:8px}
+.hero{border-radius:20px;background:linear-gradient(135deg,#1f3b73,#0b6b75);color:#fff;padding:clamp(22px,5vw,40px);text-align:center}
+.hero h1{font-size:clamp(27px,6vw,40px);line-height:1.15;margin:0 0 8px;text-wrap:balance}
+.hero ol{text-align:left;max-width:520px;margin:18px auto;padding:14px 18px 14px 40px;background:rgba(255,255,255,.12);border-radius:14px}
+.who{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.who input{font-size:17px;padding:11px 16px;border:0;border-radius:10px;width:min(320px,100%);background:#fff;color:#1b2433}
+.btn{font-size:16px;font-weight:700;padding:10px 22px;border-radius:10px;border:2px solid var(--navy);background:var(--navy);color:light-dark(#fff,#11151c);min-height:46px}
+.btn.out{background:transparent;color:var(--navy)}
+.btn:disabled{opacity:.4;cursor:default}
+.hero .btn{background:#fff;color:#1f3b73;border-color:#fff}
+.nav{display:grid;grid-template-columns:repeat(5,1fr);gap:6px;margin-bottom:14px}
+.nav button{border:1.5px solid var(--line);background:var(--card);border-radius:10px;padding:6px 2px;font-size:13px;line-height:1.25;min-height:48px}
+.nav button.on{border-color:var(--c);background:var(--c);color:light-dark(#fff,#11151c);font-weight:700}
+.nav button.xong:not(.on){border-color:var(--ok);color:var(--ok)}
+.nav button:disabled{opacity:.5;cursor:default}
+.gv{display:flex;gap:8px;align-items:center;flex-wrap:wrap;border:2px dashed var(--c);border-radius:12px;padding:8px 12px;margin-bottom:14px;font-size:15px}
+.gv .btn{padding:6px 14px;font-size:14px;min-height:44px}
+h2{font-size:23px;line-height:1.25;margin:4px 0}
+h3{font-size:18px;margin:0 0 8px}
+.sub{color:var(--mute);margin:0 0 14px;font-size:16px}
+.bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden;margin:8px 0 14px}
+.bar i{display:block;height:100%;background:var(--c);transition:width .3s}
+.card{background:var(--card);border:1.5px solid var(--line);border-radius:16px;padding:16px;margin-bottom:14px}
+.tag{font-size:14px;color:var(--c);font-weight:700;margin:0 0 6px}
+.struct{font-size:20px;font-weight:700;color:var(--navy);margin:0 0 10px}
+.ex{margin:0 0 4px}
+mark{background:var(--hl);color:inherit;border-radius:4px;padding:0 3px;font-weight:600}
+.hoi{font-weight:700;margin:16px 0 8px}
+.op{display:block;width:100%;text-align:left;border:1.5px solid var(--line);background:var(--card);border-radius:10px;padding:10px 12px;margin-bottom:8px;font-size:16.5px;line-height:1.45;min-height:46px}
+.op.sel{border-color:var(--c);box-shadow:inset 0 0 0 1px var(--c)}
+.op.ok{border-color:var(--ok);background:var(--okbg)}
+.op.no{border-color:var(--no);background:var(--nobg)}
+.op small{display:block;font-size:15px;color:var(--mute);margin-top:3px}
+.op.ok small,.op.no small{color:inherit}
+div.op{cursor:default}
+.op.key:after{content:" ✓";color:var(--ok);font-weight:700}
+.fb{border-radius:10px;padding:10px 12px;margin:10px 0}
+.fb.ok{background:var(--okbg)}.fb.no{background:var(--nobg)}
+.fb b.t{color:var(--ok)}.fb.no b.t{color:var(--no)}
+.foot{display:flex;gap:10px;justify-content:flex-end;flex-wrap:wrap;margin-top:14px;align-items:center}
+.foot span{color:var(--mute);font-size:15px}
+.noi{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.noi>div{display:grid;gap:8px;grid-auto-rows:1fr}
+.o{border:1.5px solid var(--line);background:var(--card);border-radius:10px;padding:8px 10px;font-size:15.5px;line-height:1.35;min-height:62px;text-align:left}
+.o.sel{border-color:var(--c);box-shadow:inset 0 0 0 2px var(--c)}
+.o.ok{border-color:var(--ok);background:var(--okbg)}
+.o.no{border-color:var(--no);background:var(--nobg)}
+.nho{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+@media(min-width:620px){.nho{grid-template-columns:repeat(4,1fr)}}
+.the{height:86px;border-radius:12px;border:2px solid var(--navy);background:linear-gradient(135deg,#1f3b73,#0b6b75);color:#fff;font-size:15px;line-height:1.25;padding:4px;font-weight:600}
+.the.mo{background:var(--card);color:var(--ink);border-color:var(--c)}
+.the.ok{background:var(--okbg);color:var(--ink);border-color:var(--ok)}
+.the.no{background:var(--nobg);color:var(--ink);border-color:var(--no)}
+.tin{min-height:52px;margin:12px 0 0;font-size:16px}
+.goc{font-weight:600;margin:0 0 8px}
+.viet label{display:block;color:var(--navy);font-weight:700;margin-bottom:5px}
+.viet input{width:100%;font-size:16.5px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--card);min-height:46px}
+.kq{border-radius:20px;background:linear-gradient(135deg,#1f3b73,#0b6b75);color:#fff;padding:24px 16px;text-align:center;margin-bottom:14px}
+.kq .so{font-size:46px;font-weight:700;line-height:1.1;margin:6px 0}
+table{width:100%;border-collapse:collapse;font-size:16px}
+td,th{text-align:left;padding:8px 4px;border-top:1px solid var(--line)}
+tr:first-child>*{border-top:0}
+td:last-child,th:last-child{text-align:right;white-space:nowrap}
+.loi{border-top:1px solid var(--line);padding:10px 0}
+.loi:first-of-type{border-top:0}
+.loi p{margin:2px 0}
+.x{color:var(--no)}.v{color:var(--ok);font-weight:600}
+@media(max-width:430px){.nav button{font-size:12px}.o{font-size:14.5px;padding:7px 8px}.the{font-size:14px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="brand">Englishwithmrthinh - 0374553406</div>
+<div id="app"></div>
+</div>
+<script>
+(function(){
+var TEN_BAI='BTVN Buổi 5 - Viết lại câu';
+var DANG={1:'make / take / have + danh từ',2:'Tính từ ↔ trạng từ',3:'Phrasal verb',4:'Động từ khuyết thiếu',5:'Câu hỏi lồng, wh- + to V'};
+
+/* ===== PHẦN 1. [dạng, cấu trúc, câu gốc, câu viết lại, cụm hỏi, nghĩa ĐÚNG, sai, sai, sai, ghi nhớ] ===== */
+var P1=[
+[1,'decide = make a decision','We [[decided]] to go home early.','We [[made a decision]] to go home early.','make a decision','quyết định','cố gắng','xin lỗi','thay đổi','decision phải có “a”: make a decision.'],
+[1,'try = make an effort','Linh [[tried]] to be on time.','Linh [[made an effort]] to be on time.','make an effort','cố gắng','mắc lỗi','gây tiếng ồn','quyết định','effort bắt đầu bằng nguyên âm nên dùng “an”.'],
+[1,'improve = make progress','Nam’s English [[has improved]].','Nam [[has made progress]] in English.','make progress','tiến bộ','lập kế hoạch','kết bạn','lựa chọn','progress không đếm được: không có “a”, không thêm “s”.'],
+[1,'choose = make a choice','You must [[choose]] today.','You must [[make a choice]] today.','make a choice','lựa chọn','cơ hội','thử lại lần nữa','thay phiên nhau','choose là động từ, choice là danh từ.'],
+[1,'happen = take place','The concert [[happened]] last night.','The concert [[took place]] last night.','take place','diễn ra','thay thế ai đó','tham gia','ngồi vào chỗ','Phân biệt: take place (diễn ra), take part in (tham gia).'],
+[1,'rest = take / have a rest','Let’s [[rest]] for a while.','Let’s [[have a rest]] for a while.','have a rest','nghỉ ngơi','phần còn lại','đi ngủ sớm','thức khuya','Dùng take hoặc have đều được, nhớ có “a”.'],
+[1,'look at = have a look at','Let me [[look at]] the map.','Let me [[have a look at]] the map.','have a look at','nhìn qua, xem qua','tìm kiếm','trông giống','chăm sóc','Vẫn giữ giới từ at.'],
+[1,'walk = go for a walk','We [[walked]] in the park.','We [[went for a walk]] in the park.','go for a walk','đi dạo','đi làm','đi lạc','bỏ đi luôn','Cụm này dùng go for, quá khứ là went for a walk.'],
+[1,'visit = pay a visit to','We [[visited]] our aunt.','We [[paid a visit to]] our aunt.','pay a visit to','đến thăm','trả tiền cho','chú ý tới','mời đến chơi','visit (động từ) không có to, nhưng pay a visit thì phải có to.'],
+[2,'S + be + a/an + adj + N (người) = S + V + adv','She is a [[good cook]].','She [[cooks well]].','She cooks well','Cô ấy nấu ăn giỏi','Cô ấy nấu ăn chậm','Cô ấy khỏe mạnh','Cô ấy thích nấu ăn','good → well, không có từ “goodly”.'],
+[2,'a hard worker = work hard','He is a [[hard worker]].','He [[works hard]].','work hard','làm việc chăm chỉ','hầu như không làm việc','làm việc cẩu thả','làm việc quá khó','hard → hard. Còn hardly = hầu như không.'],
+[3,'reduce = cut down on','You should [[reduce]] sugar.','You should [[cut down on]] sugar.','cut down on','cắt giảm','cắt đứt','chặt cây','hết sạch','Đủ 3 chữ: cut down on.'],
+[3,'have no … left = run out of','We [[have no]] rice [[left]].','We [[have run out of]] rice.','run out of','hết, cạn','chạy ra khỏi nhà','chạy theo','để dành','Đủ 3 chữ: run out of. Quá khứ: ran out of.'],
+[3,'discover = find out','She [[discovered]] the truth.','She [[found out]] the truth.','find out','tìm ra','đi ra ngoài','giấu đi','đánh mất','Quá khứ: found out.'],
+[3,'take care of = look after','I [[take care of]] my sister.','I [[look after]] my sister.','look after','chăm sóc','tìm kiếm','nhìn phía sau','trông giống','look for = tìm kiếm, look after = chăm sóc.'],
+[3,'refuse = turn down','He [[refused]] the job.','He [[turned down]] the job.','turn down','từ chối','rẽ xuống','đồng ý','bật lên','Phần chia thì nằm ở turn: turned down.'],
+[3,'postpone = put off','They [[postponed]] the trip.','They [[put off]] the trip.','put off','hoãn','mặc vào','hủy bỏ hẳn','cất cánh','put có quá khứ vẫn là put. Hoãn khác với hủy.'],
+[3,'stop working = break down','Our bus [[stopped working]] on the way.','Our bus [[broke down]] on the way.','break down','hỏng (máy móc, xe)','nghỉ giải lao','làm vỡ','đột nhập','Quá khứ: broke down.'],
+[3,'resemble = take after','Lan [[resembles]] her dad.','Lan [[takes after]] her dad.','take after','giống (người thân)','chăm sóc','đuổi theo','nghe lời','take after = giống, look after = chăm sóc.'],
+[3,'complete (a form) = fill in','Please [[complete]] this form.','Please [[fill in]] this form.','fill in','điền (vào mẫu đơn)','đổ đầy nước','nộp lại','gạch bỏ','Hay đi với form (mẫu đơn).'],
+[4,'It is necessary (for sb) to V = must / have to V','[[It is necessary]] for you to wear a helmet.','You [[must]] wear a helmet.','must wear','phải đội','không cần đội','có lẽ đội','cấm đội','Bắt buộc: must / have to.'],
+[4,'It isn’t necessary (for sb) to V = don’t have to / needn’t V','[[It isn’t necessary]] for you to come early.','You [[don’t have to]] come early.','don’t have to come','không cần đến','không được đến','chắc chắn không đến','phải đến','don’t have to = không cần, KHÔNG phải là cấm.'],
+[4,'sb is not allowed to V = mustn’t V','You [[are not allowed]] to smoke here.','You [[mustn’t]] smoke here.','mustn’t smoke','cấm hút thuốc','không cần hút thuốc','có lẽ không hút thuốc','chắc chắn không hút thuốc','mustn’t = cấm.'],
+[4,'Perhaps / Maybe + S + V = S + may / might V','[[Perhaps]] it will rain tonight.','It [[may]] rain tonight.','may rain','có lẽ sẽ mưa','chắc chắn mưa','phải mưa','không thể mưa','Bỏ perhaps và will, thay bằng may / might.'],
+[4,'I’m sure + S + is … = S + must be …','[[I’m sure]] he [[is]] at home.','He [[must be]] at home.','He must be at home','Chắc chắn anh ấy đang ở nhà','Anh ấy bị bắt ở nhà','Có lẽ anh ấy ở nhà','Anh ấy không cần ở nhà','must be ở đây là đoán chắc chắn, không phải bắt buộc.'],
+[4,'I’m sure + S + isn’t … = S + can’t be …','[[I’m sure]] she [[isn’t]] hungry.','She [[can’t be]] hungry.','She can’t be hungry','Chắc chắn cô ấy không đói','Cô ấy không được phép đói','Có lẽ cô ấy không đói','Cô ấy không cần đói','Đoán chắc chắn KHÔNG: can’t be, không dùng mustn’t be.'],
+[5,'I wonder + if / whether + S + V','“[[Is]] the zoo far?”','I wonder [[if]] the zoo [[is]] far.','I wonder if the zoo is far','Tôi tự hỏi sở thú có xa không','Nếu sở thú xa thì tôi không đi','Tôi biết sở thú ở xa','Tôi ước sở thú ở xa','Câu hỏi Yes/No: thêm if / whether, rồi S + V.'],
+[5,'wh- + S + should V = wh- + to V','I don’t know what [[I should wear]].','I don’t know what [[to wear]].','what to wear','nên mặc gì','đã mặc gì','ai đang mặc','mặc để làm gì','Rút gọn: bỏ “I should”, thêm to.']
+];
+
+/* ===== PHẦN 2A. NỐI: [dạng, vế trái, vế phải, nghĩa] – 3 vòng x 6 ===== */
+var NOI=[
+[4,'It is necessary to V','must / have to V','phải làm gì'],
+[4,'be not allowed to V','mustn’t V','cấm, không được làm gì'],
+[2,'a careful driver','drive carefully','lái xe cẩn thận'],
+[2,'a hard worker','work hard','làm việc chăm chỉ'],
+[5,'Where does she live?','Do you know where she lives?','cô ấy sống ở đâu'],
+[5,'what I should do','what to do','nên làm gì'],
+[4,'It isn’t necessary to V','don’t have to / needn’t V','không cần làm gì'],
+[4,'I’m sure + S + is …','must be …','chắc chắn là'],
+[2,'a good dancer','dance well','nhảy giỏi'],
+[2,'a quick learner','learn quickly','học nhanh'],
+[5,'Is it open?','I wonder if it is open.','nó có mở cửa không'],
+[5,'how I can get there','how to get there','đến đó bằng cách nào'],
+[4,'Perhaps + S + V','may / might V','có lẽ'],
+[4,'I’m sure + S + isn’t …','can’t be …','chắc chắn không'],
+[2,'a fluent speaker','speak fluently','nói trôi chảy'],
+[2,'a beautiful singer','sing beautifully','hát hay'],
+[2,'a fast runner','run fast','chạy nhanh'],
+[5,'What time is it?','Can you tell me what time it is?','mấy giờ rồi']
+];
+/* ===== PHẦN 2B. LẬT THẺ – 3 vòng x 6 cặp ===== */
+var NHO=[
+['decide','make a decision','quyết định'],['happen','take place','diễn ra'],['walk','go for a walk','đi dạo'],
+['reduce','cut down on','cắt giảm'],['refuse','turn down','từ chối'],['resemble','take after','giống người thân'],
+['try','make an effort','cố gắng'],['rest','take / have a rest','nghỉ ngơi'],['visit','pay a visit to','đến thăm'],
+['have no … left','run out of','hết, cạn'],['postpone','put off','hoãn'],['complete (a form)','fill in','điền'],
+['improve','make progress','tiến bộ'],['choose','make a choice','lựa chọn'],['look at','have a look at','nhìn qua'],
+['discover','find out','tìm ra'],['take care of','look after','chăm sóc'],['stop working','break down','hỏng (máy)']
+];
+
+/* ===== PHẦN 3. TRẮC NGHIỆM: đáp án ĐÚNG luôn viết đầu, máy đặt vào vị trí cố định theo VT ===== */
+var TN=[
+/* Mức 1 */
+[1,'My parents decided to sell the old car.',
+ ['My parents made a decision to sell the old car.','decide → make a decision. decided là quá khứ nên make → made.'],
+ ['My parents did a decision to sell the old car.','decision đi với make, không đi với do.'],
+ ['My parents made decision to sell the old car.','Thiếu “a”: phải là made a decision.'],
+ ['My parents make a decision to sell the old car.','Sai thì: câu gốc là decided (quá khứ).']],
+[2,'My brother is a careful cyclist.',
+ ['My brother cycles carefully.','cyclist → cycles, careful → carefully.'],
+ ['My brother cycles careful.','Sau động từ thường cần trạng từ: carefully.'],
+ ['My brother cycles carelessly.','carelessly = cẩu thả, trái nghĩa với câu gốc.'],
+ ['My brother is cycle carefully.','Đã dùng động từ cycle thì bỏ is và phải chia: cycles.']],
+[3,'My grandmother takes care of three cats.',
+ ['My grandmother looks after three cats.','take care of = look after (chăm sóc).'],
+ ['My grandmother looks for three cats.','look for = tìm kiếm.'],
+ ['My grandmother looks at three cats.','look at = nhìn vào.'],
+ ['My grandmother takes after three cats.','take after = giống (người thân).']],
+[4,'It is necessary for you to lock the door.',
+ ['You must lock the door.','It is necessary = bắt buộc → must / have to.'],
+ ['You don’t have to lock the door.','don’t have to = không cần, trái nghĩa.'],
+ ['You may lock the door.','may = có lẽ / được phép, không phải bắt buộc.'],
+ ['You mustn’t lock the door.','mustn’t = cấm, trái nghĩa.']],
+[5,'“Where is the bus stop?”',
+ ['Can you tell me where the bus stop is?','Câu hỏi lồng dùng trật tự câu kể: S (the bus stop) + V (is).'],
+ ['Can you tell me where is the bus stop?','Vẫn để is trước chủ ngữ: đó là trật tự câu hỏi thường.'],
+ ['Can you tell me where the bus stop?','Thiếu động từ is.'],
+ ['Can you tell me if the bus stop is?','if chỉ dùng cho câu Yes/No. Câu này hỏi where.']],
+/* Mức 2 */
+[1,'The school fair happened last Saturday.',
+ ['The school fair took place last Saturday.','happen → take place, quá khứ là took place.'],
+ ['The school fair took part last Saturday.','take part (in) = tham gia, không phải diễn ra.'],
+ ['The school fair was taken place last Saturday.','take place không dùng ở bị động.'],
+ ['The school fair takes place last Saturday.','Sai thì: last Saturday cần quá khứ.']],
+[1,'Let’s rest for ten minutes.',
+ ['Let’s have a rest for ten minutes.','rest → have / take a rest.'],
+ ['Let’s make a rest for ten minutes.','rest đi với have / take, không đi với make.'],
+ ['Let’s have rest for ten minutes.','Thiếu “a”: have a rest.'],
+ ['Let’s to have a rest for ten minutes.','Sau Let’s là động từ nguyên mẫu, không có to.']],
+[2,'Mrs Hoa teaches well.',
+ ['Mrs Hoa is a good teacher.','teach → teacher (người), well → good (tính từ).'],
+ ['Mrs Hoa is a well teacher.','Trước danh từ cần tính từ good, không dùng trạng từ well.'],
+ ['Mrs Hoa is good teacher.','Thiếu “a” trước danh từ đếm được số ít.'],
+ ['Mrs Hoa is a good teaching.','teaching không chỉ người, phải là teacher.']],
+[2,'My uncle is a hard worker.',
+ ['My uncle works hard.','hard (tính từ) → hard (trạng từ), giữ nguyên.'],
+ ['My uncle works hardly.','Bẫy: hardly = hầu như không, không phải chăm chỉ.'],
+ ['My uncle work hard.','My uncle là số ít: works.'],
+ ['My uncle hardly works.','Nghĩa là chú hầu như không làm việc, trái hẳn câu gốc.']],
+[3,'They postponed the meeting until Friday.',
+ ['They put off the meeting until Friday.','postpone = put off (hoãn). Quá khứ của put vẫn là put.'],
+ ['They put on the meeting until Friday.','put on = mặc vào.'],
+ ['They turned down the meeting until Friday.','turn down = từ chối.'],
+ ['They took off the meeting until Friday.','take off = cởi ra / cất cánh.']],
+[3,'We have no milk left.',
+ ['We have run out of milk.','have no … left = run out of (hết).'],
+ ['We have run out milk.','Thiếu of: run out of.'],
+ ['We have cut down on milk.','cut down on = cắt giảm, vẫn còn sữa.'],
+ ['We have found out milk.','find out = tìm ra.']],
+[4,'You are not allowed to use your phone in class.',
+ ['You mustn’t use your phone in class.','not allowed = cấm → mustn’t.'],
+ ['You don’t have to use your phone in class.','Bẫy: don’t have to = không cần, không phải cấm.'],
+ ['You needn’t use your phone in class.','needn’t = không cần, giống don’t have to.'],
+ ['You might not use your phone in class.','might not = có lẽ không.']],
+[4,'Perhaps Nga is in the kitchen.',
+ ['Nga may be in the kitchen.','Perhaps = có lẽ → may / might + V nguyên mẫu (be).'],
+ ['Nga must be in the kitchen.','must be = chắc chắn là, mạnh hơn “có lẽ”.'],
+ ['Nga can’t be in the kitchen.','can’t be = chắc chắn không.'],
+ ['Nga has to be in the kitchen.','has to = bắt buộc phải.']],
+[5,'“What time does the train leave?”',
+ ['Do you know what time the train leaves?','Bỏ does, động từ chia lại: leaves.'],
+ ['Do you know what time does the train leave?','Còn does: vẫn là trật tự câu hỏi thường.'],
+ ['Do you know what time the train leave?','Bỏ does rồi thì phải chia leaves.'],
+ ['Do you know what time leaves the train?','Sai trật tự: chủ ngữ (the train) đứng trước động từ.']],
+[5,'“Is the museum open today?”',
+ ['I wonder if the museum is open today.','Câu Yes/No → thêm if / whether, rồi S + V.'],
+ ['I wonder is the museum open today.','Thiếu if / whether và chưa đổi trật tự.'],
+ ['I wonder that the museum is open today.','Câu Yes/No dùng if / whether, không dùng that.'],
+ ['I wonder if is the museum open today.','Có if rồi nhưng chưa đổi trật tự: the museum is.']],
+/* Mức 3 */
+[1,'Your English has improved a lot since last year.',
+ ['You have made a lot of progress in English since last year.','improve → make progress; has improved → have made.'],
+ ['You have made a progress in English since last year.','progress không đếm được nên không có “a”.'],
+ ['You have made a lot of progresses in English since last year.','progress không thêm “es”.'],
+ ['You have done a lot of progress in English since last year.','progress đi với make, không đi với do.']],
+[1,'We visited our old teacher last weekend.',
+ ['We paid a visit to our old teacher last weekend.','visit → pay a visit to, quá khứ là paid.'],
+ ['We paid a visit our old teacher last weekend.','Thiếu to: pay a visit TO somebody.'],
+ ['We pay a visit to our old teacher last weekend.','Sai thì: last weekend → paid.'],
+ ['We did a visit to our old teacher last weekend.','Cụm cố định là pay a visit, không dùng do.']],
+[2,'They played badly in the final match.',
+ ['They were bad players in the final match.','play → players, badly → bad, quá khứ nên dùng were.'],
+ ['They were badly players in the final match.','Trước danh từ players cần tính từ bad.'],
+ ['They are bad players in the final match.','Sai thì: played là quá khứ → were.'],
+ ['They were good players in the final match.','good trái nghĩa với badly.']],
+[2,'Phong is a fluent speaker of English but a careless writer.',
+ ['Phong speaks English fluently but writes carelessly.','Đổi cả hai vế: speaks … fluently, writes carelessly.'],
+ ['Phong speaks English fluent but writes careless.','fluent, careless là tính từ, cần trạng từ đuôi -ly.'],
+ ['Phong speaks English fluently but writes carefully.','careless = cẩu thả, còn carefully = cẩn thận: trái nghĩa.'],
+ ['Phong speaks fluently English but writes carelessly.','Trạng từ không chen giữa động từ và tân ngữ: speaks English fluently.']],
+[3,'The doctor advised my father to reduce salt.',
+ ['The doctor advised my father to cut down on salt.','reduce = cut down on, sau to giữ nguyên mẫu.'],
+ ['The doctor advised my father to cut down of salt.','Sai giới từ: cut down ON.'],
+ ['The doctor advised my father to cutting down on salt.','advise sb to + V nguyên mẫu: to cut.'],
+ ['The doctor advised my father to run out of salt.','run out of = hết sạch, không phải cắt giảm.']],
+[3,'Her offer was refused by the manager.',
+ ['Her offer was turned down by the manager.','refuse = turn down. Bị động: was + turned down.'],
+ ['Her offer was turn down by the manager.','Bị động cần V3: turned.'],
+ ['Her offer was put off by the manager.','put off = hoãn, không phải từ chối.'],
+ ['Her offer turned down the manager.','Mất bị động: thành “lời đề nghị từ chối quản lý”.']],
+[4,'I’m sure that man isn’t our new teacher.',
+ ['That man can’t be our new teacher.','I’m sure … isn’t = chắc chắn không → can’t be.'],
+ ['That man mustn’t be our new teacher.','Bẫy: mustn’t = cấm, không dùng để đoán.'],
+ ['That man may not be our new teacher.','may not be = có lẽ không, chưa chắc chắn.'],
+ ['That man doesn’t have to be our new teacher.','doesn’t have to = không cần.']],
+[4,'It isn’t necessary for us to buy tickets in advance, but it is necessary to arrive early.',
+ ['We don’t have to buy tickets in advance, but we must arrive early.','Vế 1 không cần → don’t have to. Vế 2 bắt buộc → must.'],
+ ['We mustn’t buy tickets in advance, but we must arrive early.','Vế 1 sai: mustn’t = cấm mua.'],
+ ['We don’t have to buy tickets in advance, but we may arrive early.','Vế 2 sai: may = có lẽ, không phải bắt buộc.'],
+ ['We must buy tickets in advance, but we don’t have to arrive early.','Đảo ngược nghĩa của hai vế.']],
+[5,'“Did Mai pass the exam?”',
+ ['Do you know if Mai passed the exam?','Câu Yes/No → if. Bỏ did nên pass → passed.'],
+ ['Do you know if did Mai pass the exam?','Đã có if thì phải bỏ did và dùng S + V.'],
+ ['Do you know if Mai passes the exam?','Sai thì: did là quá khứ → passed.'],
+ ['Do you know that Mai passed the exam?','Câu này báo tin Mai đã đỗ, không còn hỏi có đỗ hay không.']],
+[5,'I have no idea how I should solve this problem.',
+ ['I don’t know how to solve this problem.','how + I should + V → how + to V.'],
+ ['I don’t know how solve this problem.','Thiếu to: how TO solve.'],
+ ['I don’t know how should I solve this problem.','Còn trật tự câu hỏi (should I).'],
+ ['I don’t know how to solving this problem.','Sau to là V nguyên mẫu: solve.']]
+];
+var VT=[1,2,0,3,1, 2,0,1,3,0, 1,2,3,2,0, 3,1,0,2,3, 1,0,2,3,1];
+var LO=[['Mức 1 · Khởi động',0],['Mức 2 · Nâng cao, lượt 1',5],['Mức 2 · Nâng cao, lượt 2',10],['Mức 3 · Khó nhất, lượt 1',15],['Mức 3 · Khó nhất, lượt 2',20]];
+
+/* ===== PHẦN 4. TỰ VIẾT. k = các ý bắt buộc phải có, cam = lỗi cốt lõi không bỏ qua ===== */
+var VIET=[
+{d:1,o:'Nam decided to learn the guitar.',p:'Nam made',a:['a decision to learn the guitar'],k:[/^(a|the|his) (\w+ )?decision to learn/,/guitar/],g:'decide → make a decision (nhớ “a”).'},
+{d:1,o:'Lan’s writing has improved a lot.',p:'Lan has made',a:['a lot of progress in writing','a lot of progress in her writing','great progress in her writing','much progress in writing'],k:[/\bprogress\b/,/\bwriting\b/],cam:/\ba (\w+ )?progress\b/,g:'improve → make progress (không có “a”, không thêm “s”).'},
+{d:2,o:'My sister is a beautiful singer.',p:'My sister',a:['sings beautifully','sings very beautifully'],k:[/^(\w+ )?sings (\w+ )?beautifully$/],g:'singer → sings, beautiful → beautifully.'},
+{d:2,o:'Mr Long drives carefully.',p:'Mr Long is',a:['a careful driver','a very careful driver'],k:[/^a (very )?careful driver$/],g:'drive → driver, carefully → careful, nhớ “a”.'},
+{d:3,o:'You should reduce sugar.',p:'You should cut',a:['down on sugar'],k:[/^down on\b/,/\bsugar\b/],g:'reduce = cut down on (đủ 3 chữ).'},
+{d:3,o:'We had no money left after the trip.',p:'We ran',a:['out of money after the trip'],k:[/^out of\b/,/\bmoney\b/,/\bafter\b/,/\btrip\b/],g:'have no … left = run out of. had → ran.'},
+{d:4,o:'It isn’t necessary for you to wait for me.',p:'You',a:['do not have to wait for me','need not wait for me','do not need to wait for me'],k:[/^(do not have to|do not need to|need not) wait\b/,/\bme\b/],g:'isn’t necessary → don’t have to / needn’t (không phải mustn’t).'},
+{d:4,o:'I’m sure he isn’t at home now.',p:'He',a:['cannot be at home now','cannot be home now','could not be at home now'],k:[/^(cannot|could not) be\b/,/\bhome\b/],g:'I’m sure … isn’t → can’t be (không phải mustn’t be).'},
+{d:5,o:'“Where does your uncle work?”',p:'Do you know',a:['where your uncle works','where my uncle works'],k:[/^where (your|my) uncle works$/],g:'Bỏ does, đổi sang S + V: your uncle works.'},
+{d:5,o:'I don’t know what I should cook for dinner.',p:'I don’t know',a:['what to cook for dinner'],k:[/^what to cook\b/,/\bdinner\b/],g:'what I should cook → what to cook.'}
+];
+
+/* ===== TIỆN ÍCH ===== */
+var app=document.getElementById('app');
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]})}
+function hl(s){return esc(s).replace(/\[\[/g,'<mark>').replace(/\]\]/g,'</mark>')}
+function shuf(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1)),t=a[i];a[i]=a[j];a[j]=t}return a}
+function range(a,b){var r=[];for(;a<b;a++)r.push(a);return r}
+function dat(arr,v){var r=arr.slice(1);r.splice(v,0,arr[0]);return r}
+var CH='ABCD';
+var Q1=P1.map(function(q,i){var v=[1,3,0,2][(i*3+(i>>2))%4];return{ma:'n'+(i+1),d:q[0],st:q[1],e1:q[2],e2:q[3],h:q[4],ops:dat(q.slice(5,9),v),v:v,g:q[9]}});
+var Q3=TN.map(function(q,i){return{ma:'t'+(i+1),d:q[0],o:q[1],ops:dat(q.slice(2,6),VT[i]),v:VT[i]}});
+
+/* ===== CHẤM PHẦN TỰ VIẾT: bỏ qua dấu câu, hoa thường, viết tắt, lỗi gõ nhẹ ===== */
+function norm(s){
+  s=String(s||'').toLowerCase().replace(/[’‘`´]/g,"'");
+  s=s.replace(/\b(can't|cant|can not)\b/g,'cannot').replace(/\b(do|does|did|need|could|is|must|should)n'?t\b/g,'$1 not');
+  return s.replace(/'/g,'').replace(/[^a-z0-9 ]/g,' ').replace(/\s+/g,' ').trim();
+}
+function gan(a,b){ // lỗi gõ nhẹ: từ dài từ 5 chữ, lệch 1 chữ ở giữa, không phải lỗi chia động từ
+  if(a===b)return true;
+  if(b.length<5||Math.abs(a.length-b.length)>1||a[0]!==b[0]||a[a.length-1]!==b[b.length-1])return false;
+  var i=0;while(a[i]===b[i])i++;
+  var x=a.length-1,y=b.length-1;while(x>=i&&y>=i&&a[x]===b[y]){x--;y--}
+  var la=x-i+1,lb=y-i+1;
+  return(la<=1&&lb<=1)||(la===2&&lb===2&&a[i]===b[i+1]&&a[i+1]===b[i]);
+}
+function cham(q,v){
+  var n=norm(v);if(!n)return false;
+  var pre=norm(q.p).split(' ');
+  for(var i=0;i<pre.length;i++){var s=pre.slice(i).join(' ')+' ';if(n.indexOf(s)===0){n=n.slice(s.length);break}}
+  var mau=q.a.map(norm),tu=mau.join(' ').split(' ');
+  n=n.split(' ').map(function(w){if(tu.indexOf(w)>=0)return w;for(var j=0;j<tu.length;j++)if(gan(w,tu[j]))return tu[j];return w}).join(' ');
+  if(mau.indexOf(n)>=0)return true;
+  if(q.cam&&q.cam.test(n))return false;
+  var am=function(s){return/\b(not|cannot|never)\b/.test(s)};
+  if(am(n)!==am(mau[0]))return false;
+  if(n.split(' ').length>mau[0].split(' ').length+3)return false;
+  return q.k.every(function(r){return r.test(n)});
+}
+
+/* ===== TRẠNG THÁI ===== */
+var S=moi(),ram={};
+function moi(){return{ten:'',gv:false,phan:0,mo:1,i1:0,tl1:{},vNoi:0,noi:{},dau:{},vNho:0,nho:{},luot:0,lo:0,tl3:{},nop3:{},hieu:{},tl4:{},nop4:false}}
+function luu(){if(window.luuTienDoMrThinh)window.luuTienDoMrThinh()}
+function den(p){S.phan=p;if(p>S.mo)S.mo=p;ram={};ve();luu();window.scrollTo(0,0)}
+
+/* ===== VẼ ===== */
+var TENPHAN=['','Nghĩa','Nối cụm','Lật thẻ','Trắc nghiệm','Tự viết'];
+function ve(){
+  if(!S.phan)return veVao();
+  if(S.phan===6)return veKQ();
+  var h='<div class="nav">'+range(1,6).map(function(p){
+    return'<button data-p="'+p+'" class="'+(p===S.phan?'on':p<S.mo?'xong':'')+'" '+(p<=S.mo||S.gv?'':'disabled')+'>'+(p<S.mo&&p!==S.phan?'✓ ':p+'. ')+TENPHAN[p]+'</button>'}).join('')+'</div>';
+  if(S.gv)h+='<div class="gv"><b>Chế độ GV:</b> bấm phần nào cũng vào được, đáp án có dấu ✓.<button class="btn out" data-a="boqua">Qua phần sau</button><button class="btn out" data-a="dienhet">Điền hết và xem kết quả</button></div>';
+  app.innerHTML=h+'<div id="p"></div>';
+  [0,ve1,veNoi,veNho,ve3,ve4][S.phan]();
+}
+function P(h){document.getElementById('p').innerHTML=h}
+function bar(n,t){return'<div class="bar"><i style="width:'+(n/t*100)+'%"></i></div>'}
+
+function veVao(){
+  app.innerHTML='<div class="hero"><h1>Bài tập về nhà: Viết lại câu</h1><div>Ôn lại 5 dạng đã học ở buổi 5</div>'+
+  '<ol><li>Xem cấu trúc, chọn nghĩa</li><li>Nối các cụm cùng nghĩa</li><li>Lật thẻ tìm cặp</li><li>Trắc nghiệm 25 câu, cứ 5 câu nộp một lần</li><li>Tự viết lại 10 câu</li></ol>'+
+  '<div class="who"><input id="ten" aria-label="Họ tên và lớp" placeholder="Nhập họ tên và lớp" autocomplete="off"><button class="btn" data-a="vao" id="vao" disabled>Bắt đầu</button></div></div>';
+  var t=document.getElementById('ten');
+  t.addEventListener('input',function(){document.getElementById('vao').disabled=t.value.trim().length<2});
+  t.addEventListener('keydown',function(e){if(e.key==='Enter'&&t.value.trim().length>1)vao()});
+}
+function vao(){var t=document.getElementById('ten').value.trim();S=moi();S.ten=t;S.gv=/^gv$/i.test(t);if(S.gv)S.mo=5;den(1)}
+
+/* Phần 1 */
+function ve1(){
+  var i=Math.min(S.i1,Q1.length-1),q=Q1[i],c=S.tl1[q.ma],da=c!=null;
+  P('<h2>Cấu trúc này nghĩa là gì?</h2><p class="sub">Cụm '+(i+1)+'/'+Q1.length+'</p>'+bar(i+(da?1:0),Q1.length)+
+  '<div class="card"><p class="tag">Dạng '+q.d+' · '+DANG[q.d]+'</p><p class="struct">'+esc(q.st)+'</p><p class="ex">'+hl(q.e1)+'</p><p class="ex">→ '+hl(q.e2)+'</p>'+
+  '<p class="hoi">“'+esc(q.h)+'” nghĩa là gì?</p>'+
+  q.ops.map(function(o,k){var cl='op';if(da){if(k===q.v)cl+=' ok';else if(k===c)cl+=' no'}else if(S.gv&&k===q.v)cl+=' key';
+    return'<button class="'+cl+'" data-o1="'+k+'" '+(da?'disabled':'')+'>'+CH[k]+'. '+esc(o)+'</button>'}).join('')+
+  (da?'<div class="fb '+(c===q.v?'ok':'no')+'"><b class="t">'+(c===q.v?'Đúng rồi!':'Chưa đúng, là “'+esc(q.ops[q.v])+'”.')+'</b> '+esc(q.g)+'</div>':'')+
+  '</div><div class="foot"><button class="btn" data-a="tiep1" '+(da?'':'disabled')+'>'+(i===Q1.length-1?'Sang phần nối cụm':'Cụm tiếp theo')+'</button></div>');
+}
+
+/* Phần 2A: nối */
+function veNoi(){
+  var v=S.vNoi,ids=range(v*6,v*6+6);
+  if(!ram.phai)ram.phai=shuf(ids);
+  var xong=ids.filter(function(i){return S.noi[i]}).length;
+  P('<h2>Nối hai cụm cùng nghĩa</h2><p class="sub">Vòng '+(v+1)+'/3. Bấm một ô bên trái, rồi bấm ô cùng nghĩa bên phải. Điểm tính ở lần nối đầu tiên.</p>'+bar(v*6+xong,18)+
+  '<div class="noi"><div>'+ids.map(function(i,k){return'<button class="o '+(S.noi[i]?'ok':ram.trai===i?(ram.sai!=null?'no':'sel'):'')+'" data-t="'+i+'" '+(S.noi[i]?'disabled':'')+'>'+(k+1)+'. '+esc(NOI[i][1])+'</button>'}).join('')+'</div><div>'+
+  ram.phai.map(function(i){return'<button class="o '+(S.noi[i]?'ok':ram.sai===i?'no':'')+'" data-r="'+i+'" '+(S.noi[i]?'disabled':'')+'>'+(S.noi[i]||S.gv?(i-v*6+1)+'. ':'')+esc(NOI[i][2])+'</button>'}).join('')+'</div></div>'+
+  '<p class="tin" aria-live="polite">'+(ram.tin||'')+'</p>'+
+  '<div class="foot"><button class="btn" data-a="tiepNoi" '+(xong===6?'':'disabled')+'>'+(v===2?'Sang phần lật thẻ':'Vòng tiếp theo')+'</button></div>');
+}
+function noi(r){
+  if(ram.trai==null){ram.tin='Bấm một ô bên trái trước nhé.';return veNoi()}
+  var t=ram.trai;if(S.dau[t]==null)S.dau[t]=r;
+  if(t===r){S.noi[t]=1;ram.tin='<b class="v">Đúng!</b> '+esc(NOI[t][1])+' = '+esc(NOI[t][2])+' <i>('+esc(NOI[t][3])+')</i>';ram.trai=null;ram.sai=null}
+  else{ram.sai=r;ram.tin='<b class="x">Chưa khớp.</b> “'+esc(NOI[t][1])+'” nghĩa là <b>'+esc(NOI[t][3])+'</b>. Thử ô khác nhé.'}
+  veNoi();luu();
+}
+
+/* Phần 2B: lật thẻ */
+function veNho(){
+  var v=S.vNho,ids=range(v*6,v*6+6);
+  if(!ram.bo){ram.bo=[];ids.forEach(function(i){ram.bo.push([i,0],[i,1])});ram.bo=shuf(ram.bo);ram.lat=[]}
+  var xong=ids.filter(function(i){return S.nho[i]}).length;
+  P('<h2>Lật thẻ tìm cặp cùng nghĩa</h2><p class="sub">Vòng '+(v+1)+'/3. Mỗi lượt lật 2 thẻ, tìm từ và cụm cùng nghĩa. Phần này chơi để nhớ, không tính điểm.</p>'+bar(v*6+xong,18)+
+  '<div class="nho">'+ram.bo.map(function(c,k){var ok=S.nho[c[0]],mo=ram.lat.indexOf(k)>=0;
+    return'<button class="the '+(ok?'ok':mo?(ram.lech?'no':'mo'):'')+'" data-k="'+k+'" '+(ok?'disabled':'')+' aria-label="'+(ok||mo?esc(NHO[c[0]][c[1]]):'Thẻ úp '+(k+1))+'">'+(ok||mo?esc(NHO[c[0]][c[1]]):S.gv?'thẻ '+(c[0]-v*6+1):'?')+'</button>'}).join('')+'</div>'+
+  '<p class="tin" aria-live="polite">'+(ram.tin||'')+'</p>'+
+  '<div class="foot"><span>Đã lật '+S.luot+' lượt</span><button class="btn" data-a="tiepNho" '+(xong===6?'':'disabled')+'>'+(v===2?'Sang phần trắc nghiệm':'Vòng tiếp theo')+'</button></div>');
+}
+function lat(k){
+  if(ram.lech){ram.lech=false;ram.lat=[]}
+  if(ram.lat.indexOf(k)>=0)return;
+  ram.lat.push(k);
+  if(ram.lat.length===2){S.luot++;
+    var a=ram.bo[ram.lat[0]][0],b=ram.bo[ram.lat[1]][0];
+    if(a===b){S.nho[a]=1;ram.lat=[];ram.tin='<b class="v">Đúng cặp!</b> '+esc(NHO[a][0])+' = '+esc(NHO[a][1])+' <i>('+esc(NHO[a][2])+')</i>';luu()}
+    else{ram.lech=true;ram.tin='Chưa phải một cặp. Nhớ vị trí rồi lật tiếp nhé.';var r=ram;setTimeout(function(){if(r===ram&&ram.lech&&S.phan===3){ram.lech=false;ram.lat=[];veNho()}},1400)}
+  }else ram.tin='';
+  veNho();
+}
+
+/* Phần 3: trắc nghiệm */
+function sai3(l){return Q3.slice(l*5,l*5+5).filter(function(q){return S.tl3[q.ma]!==q.v})}
+function ve3(){
+  var l=S.lo,qs=Q3.slice(l*5,l*5+5),nop=S.nop3[l],lam=qs.filter(function(q){return S.tl3[q.ma]!=null}).length;
+  var sai=sai3(l),con=sai.filter(function(q){return!S.hieu[q.ma]}).length;
+  var h='<h2>'+LO[l][0]+'</h2><p class="sub">Câu '+(l*5+1)+'–'+(l*5+5)+' trên 25. '+(nop?'Đọc phân tích từng câu nhé.':'Chọn câu cùng nghĩa với câu đã cho, xong 5 câu thì nộp.')+'</p>'+bar(l*5+(nop?5:0),25);
+  if(nop)h+='<div class="fb '+(sai.length?'no':'ok')+'"><b class="t">Đúng '+(5-sai.length)+'/5.</b> '+(sai.length?'Đọc kỹ câu sai rồi bấm “Em đã hiểu” ở từng câu để đi tiếp.':'Không sai câu nào, giỏi lắm!')+'</div>';
+  h+=qs.map(function(q,n){var c=S.tl3[q.ma],dung=c===q.v;
+    var s='<div class="card"><p class="tag">Câu '+(l*5+n+1)+(nop?' · Dạng '+q.d+': '+DANG[q.d]+' · <span class="'+(dung?'v':'x')+'">'+(dung?'Đúng':'Sai')+'</span>':'')+'</p><p class="goc">'+esc(q.o)+'</p>';
+    s+=q.ops.map(function(o,k){
+      if(nop)return'<div class="op '+(k===q.v?'ok':k===c?'no':'')+'">'+(k===q.v?'✓ ':k===c?'✗ ':'')+CH[k]+'. '+esc(o[0])+(k===c&&!dung?' <b>(em chọn)</b>':'')+'<small>'+esc(o[1])+'</small></div>';
+      return'<button class="op '+(k===c?'sel':'')+(S.gv&&k===q.v?' key':'')+'" aria-pressed="'+(k===c)+'" data-q="'+q.ma+'" data-o3="'+k+'">'+CH[k]+'. '+esc(o[0])+'</button>'}).join('');
+    if(nop&&!dung)s+='<div class="foot"><button class="btn out" data-h="'+q.ma+'" '+(S.hieu[q.ma]?'disabled':'')+'>'+(S.hieu[q.ma]?'✓ Đã hiểu':'Em đã hiểu')+'</button></div>';
+    return s+'</div>'}).join('');
+  h+='<div class="foot">'+(nop?(con?'<span>Còn '+con+' câu sai chưa xem</span>':'')+'<button class="btn" data-a="tiep3" '+(con&&!S.gv?'disabled':'')+'>'+(l===4?'Sang phần tự viết':'5 câu tiếp theo')+'</button>'
+    :'<span>Đã chọn '+lam+'/5</span><button class="btn" data-a="nop3" '+(lam===5?'':'disabled')+'>Nộp 5 câu</button>')+'</div>';
+  P(h);
+}
+
+/* Phần 4: tự viết */
+function ve4(){
+  var nop=S.nop4;
+  P('<h2>Tự viết lại câu</h2><p class="sub">Viết tiếp câu thứ hai sao cho nghĩa không đổi. Em chỉ gõ phần còn lại, không cần lo viết hoa hay dấu chấm phẩy.</p>'+
+  VIET.map(function(q,i){var v=S.tl4[i]||'';
+    var s='<div class="card viet"><p class="tag">Câu '+(i+1)+'/10</p><p class="goc">'+esc(q.o)+'</p>';
+    if(!nop)s+='<label for="w'+i+'">→ '+esc(q.p)+' …</label><input id="w'+i+'" data-w="'+i+'" value="'+esc(v)+'" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" placeholder="gõ phần còn lại">'+(S.gv?'<p class="v">✓ '+esc(mau(q))+'</p>':'');
+    else{var ok=cham(q,v);s+='<div class="fb '+(ok?'ok':'no')+'"><b class="t">'+(ok?'Đúng':'Chưa đúng')+'</b><br>Em viết: '+esc(q.p)+' '+(v.trim()?esc(v):'<i>(bỏ trống)</i>')+'<br>Đáp án mẫu: <b>'+esc(mau(q))+'</b><br>'+esc(q.g)+'</div>'}
+    return s+'</div>'}).join('')+
+  '<p class="tin" id="tin4" aria-live="polite"></p><div class="foot">'+(nop?'<button class="btn" data-a="kq">Xem tổng kết</button>':'<button class="btn" data-a="nop4">Nộp bài</button>')+'</div>');
+}
+function dep(s){return s.replace('do not','don’t').replace('need not','needn’t').replace('cannot','can’t')}
+function mau(q){return q.p+' '+dep(q.a[0])+(/^Do you/.test(q.p)?'?':'.')}
+
+/* ===== KẾT QUẢ ===== */
+function cau(){
+  var r=[];
+  Q1.forEach(function(q){var c=S.tl1[q.ma];r.push({p:1,d:q.d,g:q.g,ma:q.ma,de:q.st+'. “'+q.h+'” nghĩa là gì?',dang:'trac_nghiem',lua_chon:q.ops.map(function(o,k){return CH[k]+'. '+o}),dap_an_dung:CH[q.v],em_tra_loi:c==null?'':CH[c],dung:c===q.v})});
+  NOI.forEach(function(q,i){var c=S.dau[i];r.push({p:2,d:q[0],g:'Nghĩa: '+q[3]+'.',ma:'g'+(i+1),de:'Nối cụm cùng nghĩa: '+q[1],dang:'khac',lua_chon:[],dap_an_dung:q[2],em_tra_loi:c==null?'':NOI[c][2],dung:c===i})});
+  Q3.forEach(function(q){var c=S.tl3[q.ma];r.push({p:4,d:q.d,g:c!=null&&c!==q.v?q.ops[c][1]:q.ops[q.v][1],ma:q.ma,de:'Chọn câu cùng nghĩa: '+q.o,dang:'trac_nghiem',lua_chon:q.ops.map(function(o,k){return CH[k]+'. '+o[0]}),dap_an_dung:CH[q.v],em_tra_loi:c==null?'':CH[c],dung:c===q.v})});
+  VIET.forEach(function(q,i){var v=(S.tl4[i]||'').trim();r.push({p:5,d:q.d,g:q.g,ma:'v'+(i+1),de:q.o+' → '+q.p+' ...',dang:'viet_lai',lua_chon:[],dap_an_dung:mau(q),em_tra_loi:v,dung:cham(q,v)})});
+  return r;
+}
+function dem(a){return a.filter(function(c){return c.dung}).length}
+function gui(){
+  var c=cau();
+  window.guiKetQua({ten_bai:TEN_BAI+(S.gv?' (chế độ GV)':''),diem:dem(c),diem_toi_da:c.length,cau:c.map(function(x){return{ma:x.ma,de:x.de,dang:x.dang,lua_chon:x.lua_chon,dap_an_dung:x.dap_an_dung,em_tra_loi:x.em_tra_loi,dung:x.dung,kien_thuc:DANG[x.d]}})});
+}
+function veKQ(){
+  var c=cau(),d=dem(c),t=c.length,sai=c.filter(function(x){return!x.dung});
+  var theo=function(f,v){var a=c.filter(function(x){return x[f]===v});return[dem(a),a.length]};
+  var yeu=[1,2,3,4,5].map(function(k){var x=theo('d',k);return[k,x[0]/x[1]]}).sort(function(a,b){return a[1]-b[1]})[0];
+  var tl=function(x,s){return x.lua_chon.length?(x.lua_chon['ABCD'.indexOf(s)]||'(bỏ trống)'):(s||'(bỏ trống)')};
+  app.innerHTML='<div class="kq"><div>'+esc(S.ten)+'</div><div class="so">'+d+'/'+t+'</div><div>Quy ra thang 10: <b>'+(d/t*10).toFixed(1).replace('.',',')+'</b></div></div>'+
+  '<div class="card"><h3>Điểm từng phần</h3><table>'+[[1,'Chọn nghĩa'],[2,'Nối cụm'],[4,'Trắc nghiệm'],[5,'Tự viết lại câu']].map(function(p){var x=theo('p',p[0]);return'<tr><td>'+p[1]+'</td><td>'+x[0]+'/'+x[1]+'</td></tr>'}).join('')+'<tr><td>Lật thẻ (không tính điểm)</td><td>'+S.luot+' lượt</td></tr></table></div>'+
+  '<div class="card"><h3>Điểm từng dạng</h3><table>'+[1,2,3,4,5].map(function(k){var x=theo('d',k);return'<tr><td>'+k+'. '+DANG[k]+'</td><td>'+x[0]+'/'+x[1]+'</td></tr>'}).join('')+'</table>'+(yeu[1]<1?'<div class="fb no">Nên ôn lại trước: <b>Dạng '+yeu[0]+', '+DANG[yeu[0]]+'</b></div>':'')+'</div>'+
+  '<div class="card"><h3>Các lỗi cần xem lại ('+sai.length+')</h3>'+(sai.length?sai.map(function(x){return'<div class="loi"><p><b>'+esc(x.de)+'</b></p><p class="x">Em trả lời: '+esc(tl(x,x.em_tra_loi))+'</p><p class="v">Đáp án: '+esc(tl(x,x.dap_an_dung))+'</p><p>'+esc(x.g)+'</p></div>'}).join(''):'<p>Không có lỗi nào. Xuất sắc!</p>')+'</div>'+
+  '<div class="foot"><button class="btn out" data-a="lai">Làm lại từ đầu</button></div>';
+}
+function dienHet(){
+  Q1.forEach(function(q){S.tl1[q.ma]=q.v});NOI.forEach(function(q,i){S.noi[i]=1;S.dau[i]=i});NHO.forEach(function(q,i){S.nho[i]=1});
+  Q3.forEach(function(q){S.tl3[q.ma]=q.v});LO.forEach(function(q,i){S.nop3[i]=true});VIET.forEach(function(q,i){S.tl4[i]=dep(q.a[0])});
+  S.i1=Q1.length-1;S.vNoi=S.vNho=2;S.lo=4;S.nop4=true;S.phan=6;gui();ve();window.scrollTo(0,0);
+}
+
+/* ===== SỰ KIỆN ===== */
+app.addEventListener('click',function(e){
+  var b=e.target.closest('button');if(!b||b.disabled)return;var x=b.dataset,a=x.a;
+  if(x.p)return den(+x.p);
+  if(x.o1!=null){S.tl1[Q1[S.i1].ma]=+x.o1;ve1();return luu()}
+  if(x.t!=null){ram.trai=+x.t;ram.sai=null;ram.tin='';return veNoi()}
+  if(x.r!=null)return noi(+x.r);
+  if(x.k!=null)return lat(+x.k);
+  if(x.o3!=null){S.tl3[x.q]=+x.o3;ve3();return luu()}
+  if(x.h){S.hieu[x.h]=1;ve3();return luu()}
+  if(a==='vao')vao();
+  if(a==='tiep1'){if(S.i1<Q1.length-1){S.i1++;ve1();luu();window.scrollTo(0,0)}else den(2)}
+  if(a==='tiepNoi'){if(S.vNoi<2){S.vNoi++;den(2)}else den(3)}
+  if(a==='tiepNho'){if(S.vNho<2){S.vNho++;den(3)}else den(4)}
+  if(a==='nop3'){S.nop3[S.lo]=true;ve3();luu();window.scrollTo(0,0)}
+  if(a==='tiep3'){if(S.lo<4){S.lo++;den(4)}else den(5)}
+  if(a==='nop4'){
+    var trong=VIET.filter(function(q,i){return!(S.tl4[i]||'').trim()}).length;
+    if(trong&&!ram.hoi){ram.hoi=true;document.getElementById('tin4').textContent='Em còn '+trong+' câu bỏ trống. Bấm Nộp bài lần nữa nếu vẫn muốn nộp.';return}
+    S.nop4=true;gui();ve();window.scrollTo(0,0)}
+  if(a==='kq')den(6);
+  if(a==='lai'){var t=S.ten,g=S.gv;window.batDauLaiMrThinh();S=moi();S.ten=t;S.gv=g;if(g)S.mo=5;den(1)}
+  if(a==='boqua'){
+    if(S.phan===1)den(2);
+    else if(S.phan===2){if(S.vNoi<2){S.vNoi++;den(2)}else den(3)}
+    else if(S.phan===3){if(S.vNho<2){S.vNho++;den(3)}else den(4)}
+    else if(S.phan===4){if(S.lo<4){S.lo++;den(4)}else den(5)}
+    else den(6)}
+  if(a==='dienhet')dienHet();
+});
+app.addEventListener('input',function(e){var i=e.target.dataset.w;if(i!=null){S.tl4[i]=e.target.value;ram.hoi=false;luu()}});
+
+/* ===== GHI NHỚ CHỖ ĐANG LÀM ===== */
+window.MRTHINH_BAI={
+  loai:'luyen_tap',
+  layTienDo:function(){return S.phan?JSON.parse(JSON.stringify(S)):null},
+  napTienDo:function(d){
+    var n=moi();d=d&&typeof d==='object'?d:{};
+    Object.keys(n).forEach(function(k){if(d[k]!=null&&typeof d[k]===typeof n[k])n[k]=d[k]});
+    var kep=function(k,a,b){n[k]=Math.max(a,Math.min(b,Math.floor(n[k])||0))};
+    kep('phan',0,6);kep('mo',1,6);kep('i1',0,Q1.length-1);kep('vNoi',0,2);kep('vNho',0,2);kep('lo',0,4);
+    if(!n.ten)n.phan=0;
+    S=n;ram={};ve();
+  },
+  khiTamDung:function(){}
+};
+ve();
+})();
+</script>
+<!-- ===== CHUẨN BÀI MR THINH v2: dán nguyên đoạn này ngay trước </body>, không sửa ===== -->
+<script>
+(function () {
+  var batDau = Date.now(), daNop = false, roiTab = 0, henLuu = null;
+  var trongWeb = window.parent && window.parent !== window;
+  var bai = {}, kieu = 'luyen_tap', coTienDo = false;
+  function docCauHinh() {
+    bai = window.MRTHINH_BAI || {};
+    kieu = bai.loai === 'kiem_tra' ? 'kiem_tra' : 'luyen_tap';
+    coTienDo = typeof bai.layTienDo === 'function' && typeof bai.napTienDo === 'function';
+  }
+  function gui(goi) { if (trongWeb) { try { window.parent.postMessage(goi, '*'); } catch (e) {} } }
+  // Báo cho web: bài theo chuẩn, loại bài, có ghi nhớ chỗ đang làm hay không (đợi bài chạy xong phần khai báo).
+  function baoSanSang() { docCauHinh(); gui({ loai: 'mrthinh-san-sang', phien_ban: 2, kieu: kieu, co_tien_do: coTienDo }); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', baoSanSang); else setTimeout(baoSanSang, 0);
+  function luuNgay(lyDo) {
+    if (!coTienDo || daNop) return;
+    try {
+      var d = bai.layTienDo(); if (d == null) return;
+      gui({ loai: 'mrthinh-tien-do', ly_do: lyDo, kieu: kieu, bat_dau: batDau, da_lam_giay: Math.round((Date.now() - batDau) / 1000), roi_tab: roiTab, du_lieu: JSON.stringify(d) });
+    } catch (e) {}
+  }
+  // Bài gọi hàm này sau mỗi lần học sinh trả lời (web tự lưu chỗ đang làm).
+  window.luuTienDoMrThinh = function () { clearTimeout(henLuu); henLuu = setTimeout(function () { luuNgay('tu_dong'); }, 600); };
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState !== 'hidden') return;
+    if (kieu === 'kiem_tra' && !daNop) roiTab++;
+    luuNgay('roi_trang');
+  });
+  window.addEventListener('pagehide', function () { luuNgay('roi_trang'); });
+  window.addEventListener('message', function (e) {
+    if (!trongWeb || e.source !== window.parent) return;
+    var m = e.data || {};
+    if (m.loai === 'mrthinh-nap-tien-do' && coTienDo) {
+      try {
+        var d = JSON.parse(m.du_lieu);
+        batDau = kieu === 'kiem_tra' && m.bat_dau ? Number(m.bat_dau) : Date.now() - (Number(m.da_lam_giay) || 0) * 1000;
+        roiTab = Number(m.roi_tab) || 0;
+        bai.napTienDo(d);
+        gui({ loai: 'mrthinh-da-nap' });
+      } catch (err) { gui({ loai: 'mrthinh-tien-do-loi', loi: String(err && err.message || err) }); }
+    }
+    if (m.loai === 'mrthinh-tam-dung' && kieu === 'luyen_tap') {
+      try { if (typeof bai.khiTamDung === 'function') bai.khiTamDung(); } catch (err) {}
+      luuNgay('tam_dung');
+      gui({ loai: 'mrthinh-da-tam-dung' });
+    }
+  });
+  // Bài gọi hàm này MỖI LẦN học sinh nộp bài (làm lại thì gọi lại).
+  window.guiKetQua = function (kq) {
+    kq = kq || {};
+    var cau = Array.isArray(kq.cau) ? kq.cau : [];
+    var dung = 0;
+    for (var i = 0; i < cau.length; i++) { if (cau[i] && cau[i].dung === true) dung++; }
+    var goi = {
+      loai: 'mrthinh-ket-qua',
+      phien_ban: 2,
+      kieu: kieu,
+      ten_bai: kq.ten_bai || document.title || '',
+      diem: typeof kq.diem === 'number' ? kq.diem : dung,
+      diem_toi_da: typeof kq.diem_toi_da === 'number' ? kq.diem_toi_da : cau.length,
+      thoi_gian_giay: typeof kq.thoi_gian_giay === 'number' ? kq.thoi_gian_giay : Math.round((Date.now() - batDau) / 1000),
+      roi_tab: roiTab,
+      cau: cau
+    };
+    daNop = true; clearTimeout(henLuu);
+    window.__ketQuaMrThinh = goi;
+    gui(goi);
+    return goi;
+  };
+  // Làm lại: bài gọi hàm này khi học sinh bấm Làm lại.
+  window.batDauLaiMrThinh = function () { batDau = Date.now(); daNop = false; roiTab = 0; };
+})();
+</script>
+<!-- ===== HẾT CHUẨN BÀI MR THINH v2 ===== -->
+</body>
+</html>
