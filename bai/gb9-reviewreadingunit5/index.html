@@ -1,0 +1,693 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Ôn bài: The Day the Sea Stopped (2 phần)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;700;800&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap">
+<style>
+/* ==== PHẦN 1 ==== */
+#P1{color-scheme:light dark;--sea:light-dark(#0b6b79,#07323d);--sea2:light-dark(#1590a0,#0e5361);--deep:light-dark(#074b56,#04222a);--card:light-dark(#ffffff,#e9f3f2);--ink:#0c2b32;--yel:#ffd23f;--cor:#ff6b54}
+:root[data-theme=light] #P1{color-scheme:light}
+:root[data-theme=dark] #P1{color-scheme:dark}
+#P1,#P1 *{box-sizing:border-box;min-width:0}
+#P1{margin:0;min-height:100vh;background:var(--sea);color:#fff;font:500 17px/1.45 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip}
+#P1 h1,#P1 h2,#P1 .f{font-family:"Baloo 2","Be Vietnam Pro",sans-serif;line-height:1.1;margin:0}
+#P1 button{font:700 17px/1.25 "Be Vietnam Pro",system-ui,sans-serif;border:0;border-radius:14px;min-height:46px;padding:10px 20px;cursor:pointer;background:var(--deep);color:#fff}
+#P1 .go{background:var(--yel);color:var(--ink)}
+#P1 button:focus-visible,#P1 input:focus-visible{outline:3px solid #fff;outline-offset:2px}
+#P1 svg{display:block}
+@media (prefers-reduced-motion:reduce){#P1,#P1 *,#P1 *::before,#P1 *::after{animation:none!important;transition:none!important}
+}
+#P1 #time{height:12px;background:var(--deep)}
+#P1 #time i{display:block;height:100%;width:0;background:var(--yel)}
+#P1 #time.low i{background:var(--cor)}
+#P1 main{max-width:1240px;margin:auto;padding:12px max(16px,2.5vw) 24px}
+#P1 .bar{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:center;margin-bottom:12px}
+#P1 h1{font-size:clamp(30px,4vw,44px)}
+#P1 h2{font-size:clamp(24px,3vw,34px)}
+#P1 .bar h1,#P1 .bar h2{flex:1 1 auto}
+#P1 .bar p,#P1 .say p{margin:0}
+#P1 #clk{font-size:clamp(30px,4vw,44px);min-width:2.6em;text-align:right;font-variant-numeric:tabular-nums}
+#P1 input#nm{font:500 20px "Be Vietnam Pro",sans-serif;width:100%;padding:11px 14px;border:0;border-radius:14px;background:var(--card);color:var(--ink)}
+#P1 input::placeholder{color:#55717a}
+#P1 .gal{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+#P1 .gal figure{margin:0;background:var(--card);color:var(--ink);border-radius:14px;overflow:hidden}
+#P1 .gal img{display:block;height:clamp(104px,18vh,190px);aspect-ratio:1.1;margin:7px auto 0;border-radius:10px}
+#P1 .gal figcaption{padding:5px 8px 8px;text-align:center;font-size:14px;line-height:1.25}
+#P1 .gal b{display:block;font-size:clamp(15px,1.45vw,19px)}
+#P1 .gal .miss{background:var(--cor)}
+#P1 .say{background:var(--deep);border-radius:14px;padding:10px 16px;margin-bottom:12px;font-size:clamp(16px,1.7vw,19px)}
+#P1 .fill{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.35fr);gap:clamp(16px,3vw,44px);align-items:center}
+#P1 .ring{position:relative;max-width:min(76vh,520px);width:100%;margin:auto}
+#P1 .ring svg{width:100%}
+#P1 .word{position:relative;display:flex;flex-wrap:wrap;gap:10px .6em;font:800 clamp(25px,3.7vw,46px)/1.2 "Baloo 2","Be Vietnam Pro",sans-serif;padding:8px 0}
+#P1 .word span{display:flex;gap:3px}
+#P1 .word i{font-style:normal;min-width:.62em;text-align:center}
+#P1 .word i.g{min-width:.95em;height:1.35em;background:var(--card);color:var(--ink);border-radius:9px}
+#P1 .word i.cur{box-shadow:0 0 0 4px var(--yel)}
+#P1 .word i.y{background:var(--yel)}
+#P1 .word i.n{background:var(--cor)}
+#P1 .word input{position:absolute;inset:0;width:100%;height:100%;opacity:0;font-size:16px;cursor:text}
+#P1 .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+#P1 .msg{min-height:58px;font-size:clamp(17px,1.8vw,21px);margin:12px 0 0}
+#P1 .join{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:0 clamp(40px,14vw,200px)}
+#P1 .join>div{display:grid;gap:5px;grid-auto-rows:1fr}
+#P1 .join button{position:relative;z-index:1;display:grid;grid-template-columns:1.6em minmax(0,1fr);gap:8px;align-items:center;text-align:left;background:var(--card);color:var(--ink);border-radius:10px;min-height:max(32px,calc((100vh - 180px)/15 - 5px));padding:2px 12px;font-size:clamp(15px,1.5vw,18px);line-height:1.15}
+#P1 .join .f{color:#0b6b79;font-weight:800}
+#P1 .join .sel{outline:4px solid var(--yel)}
+#P1 .join .ok{background:var(--yel)}
+#P1 .join .bad{background:var(--cor)}
+#P1 .join .ok .f,#P1 .join .bad .f{color:var(--ink)}
+#P1 .join svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#P1 .join line{stroke:var(--yel);stroke-width:4;stroke-linecap:round}
+#P1 .mem{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px}
+#P1 .mem button{height:max(92px,calc((100vh - 200px)/4));padding:4px;background:var(--sea2);box-shadow:inset 0 -6px 0 var(--deep);overflow:hidden;display:grid;place-items:center;font-size:clamp(15px,1.9vw,24px)}
+#P1 .mem .f{font-size:clamp(30px,4vw,46px)}
+#P1 .mem img{display:block;max-width:100%;height:calc(max(92px,(100vh - 200px)/4) - 8px);aspect-ratio:1.1;object-fit:cover;border-radius:9px}
+#P1 .mem .up{background:var(--card);color:var(--ink);box-shadow:none}
+#P1 .mem .ok{background:var(--yel);color:var(--ink);box-shadow:none}
+#P1 .mem .bad{background:var(--cor);color:var(--ink);box-shadow:none}
+#P1 .mid{min-height:70vh;display:grid;align-content:center;justify-items:start;gap:16px;max-width:760px;margin:auto}
+#P1 .mid p{margin:0;font-size:clamp(18px,2vw,23px)}
+#P1 .mid .go{font-size:22px;padding:16px 34px}
+#P1 .mid h2{font-size:clamp(34px,5vw,52px)}
+#P1 .res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:12px 0 18px}
+#P1 .res div{background:var(--deep);border-radius:14px;padding:12px 16px}
+#P1 .res b{display:block;font-size:clamp(26px,3.4vw,38px);color:var(--yel)}
+#P1 .gv{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;margin-bottom:16px}
+#P1 .gv>div{background:var(--deep);border-radius:20px;padding:clamp(16px,2.4vw,28px)}
+#P1 #big{font-size:clamp(84px,17vw,210px);font-weight:800;line-height:1;font-variant-numeric:tabular-nums}
+#P1 .gv .acts button:not(.go){background:var(--sea2)}
+#P1 #big.low{color:var(--cor)}
+#P1 .enter{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(20px,4vw,56px);align-items:center;min-height:calc(100vh - 60px)}
+#P1 .enter form{display:grid;gap:14px}
+#P1 .enter label{font-weight:700}
+#P1 .enter p{margin:0}
+#P1 .enter .go{font-size:20px;padding:14px}
+#P1 .strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+#P1 .strip img{display:block;width:100%;border-radius:14px}
+#P1 #err{color:var(--yel);min-height:1.45em}
+#P1 .tb{display:flex;flex-wrap:wrap;gap:7px;align-items:center;background:var(--deep);border-radius:14px;padding:7px 10px;margin-bottom:10px}
+#P1 .tb button{min-height:40px;padding:6px 13px;font-size:15px;background:var(--sea2)}
+#P1 .tb [aria-pressed=true]{background:var(--card);color:var(--ink)}
+#P1 .tb .go{background:var(--yel);color:var(--ink);margin-left:auto}
+#P1 .steps{display:grid;gap:9px;align-content:start}
+#P1 .steps button{text-align:left;background:var(--sea2)}
+#P1 .steps [aria-pressed=true]{background:var(--yel);color:var(--ink)}
+#P1 .steps small{display:block;font-weight:500;font-size:14px}
+@media(max-width:700px){#P1 .enter{grid-template-columns:minmax(0,1fr);min-height:0}
+#P1 .gal{grid-template-columns:repeat(2,minmax(0,1fr))}
+#P1 .fill,#P1 .gv{grid-template-columns:minmax(0,1fr)}
+#P1 .ring{max-width:250px}
+#P1 .mem{grid-template-columns:repeat(3,minmax(0,1fr))}
+#P1 .join button{min-height:46px;padding:2px 7px;gap:4px}
+#P1 .res{grid-template-columns:minmax(0,1fr)}
+#P1 input#nm{width:100%}
+}
+/* ==== PHẦN 2 ==== */
+#P2{color-scheme:light dark;--bg:light-dark(#2f7482,#122433);--ink:light-dark(#1d2f4d,#f3ead8);--card:light-dark(#fffaf0,#1d3448);--soft:light-dark(#e4efec,#294559);--line:light-dark(#a9c6c6,#48687c);--hot:light-dark(#b9432c,#f08a70);--on:light-dark(#fff,#1a1512);--ok:light-dark(#1f6b4a,#7fd6a8);--okb:light-dark(#d8efdf,#1c4a3b);--nob:light-dark(#fbdfd6,#5a2c25)}
+:root[data-theme=light] #P2{color-scheme:light}
+:root[data-theme=dark] #P2{color-scheme:dark}
+#P2,#P2 *{box-sizing:border-box;min-width:0}
+#P2{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Be Vietnam Pro",system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+#P2 h1{font-size:clamp(32px,6vw,50px);line-height:1.08;margin:0;font-weight:800;text-wrap:balance}
+#P2 h2{font-size:22px;line-height:1.35;margin:0 0 18px;font-weight:600}
+#P2 p{margin:0}
+#P2 button,#P2 input{font:inherit;color:inherit;min-height:48px;border-radius:10px}
+#P2 button{cursor:pointer;border:2px solid var(--line);background:var(--card);padding:9px 16px}
+#P2 button:focus-visible,#P2 input:focus-visible{outline:3px solid var(--hot);outline-offset:2px}
+#P2 .go{background:var(--hot);border-color:var(--hot);color:var(--on);font-weight:800;padding:10px 26px}
+#P2 .go:disabled{opacity:.45;cursor:default}
+#P2 [hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){#P2,#P2 *,#P2 *::before,#P2 *::after{animation:none!important;transition:none!important}
+}
+#P2 #start img{display:block;width:100%;height:min(48vh,430px);object-fit:cover;object-position:50% 45%}
+#P2 #start div{max-width:760px;margin:0 auto;padding:26px 18px 50px;color:#fff}
+#P2 #start p{margin:12px 0 20px;font-size:18px}
+#P2 #start form{display:flex;gap:10px;flex-wrap:wrap}
+#P2 #start label{flex-basis:100%;font-weight:600}
+#P2 #start input{flex:1 1 220px;background:var(--card);border:0;padding:10px 16px}
+#P2 #quiz{max-width:820px;margin:0 auto;padding:18px 16px 60px}
+#P2 #top{display:flex;justify-content:space-between;gap:12px;color:#fff;font-weight:600;margin-bottom:10px}
+#P2 #bar{display:grid;grid-template-columns:repeat(30,1fr);gap:3px;margin-bottom:18px}
+#P2 #bar i{height:9px;border-radius:3px;background:#ffffff45}
+#P2 #bar i.y{background:#9be0b4}
+#P2 #bar i.n{background:#f5a58f}
+#P2 #bar i.c{background:#fff}
+#P2 #card{background:var(--card);border-radius:14px;padding:clamp(18px,4vw,34px)}
+#P2 #kind{color:var(--hot);font-weight:800;margin-bottom:8px}
+#P2 h2 b{color:var(--hot);font-weight:800}
+#P2 .opt{display:grid;gap:10px}
+#P2 .opt button{text-align:start;padding:13px 16px}
+#P2 .opt button.s{border-color:var(--hot);background:var(--soft)}
+#P2 button.r{background:var(--okb)!important;border-color:var(--ok)!important}
+#P2 button.w{background:var(--nob)!important;border-color:var(--hot)!important}
+#P2 #line{min-height:74px;border-bottom:3px solid var(--ink);display:flex;flex-wrap:wrap;gap:8px;align-items:flex-end;padding-bottom:10px;margin-bottom:20px}
+#P2 #line span{font-size:22px;font-weight:800;align-self:center}
+#P2 .bank{display:flex;flex-wrap:wrap;gap:8px;min-height:56px}
+#P2 .t{font-weight:600;background:var(--soft);animation:p .16s}
+@keyframes p{from{transform:scale(.85)}}
+#P2 .bank .u{opacity:.22;pointer-events:none}
+#P2 #fb{font-weight:800;min-height:28px;margin:18px 0 10px}
+#P2 #act{display:flex;gap:10px;flex-wrap:wrap}
+#P2 #nav{display:grid;grid-template-columns:repeat(auto-fill,minmax(48px,1fr));gap:6px;margin-top:16px}
+#P2 #nav button{padding:4px;min-height:44px}
+#P2 #nav .on{background:var(--hot);border-color:var(--hot);color:var(--on);font-weight:800}
+#P2 #gv{margin-top:16px;padding:10px 14px;background:var(--okb);border-radius:10px}
+#P2 #end{max-width:820px;margin:0 auto;padding:40px 16px 60px;color:#fff}
+#P2 #big{font-size:clamp(80px,20vw,150px);font-weight:800;line-height:1;margin:14px 0}
+#P2 #rows{display:grid;gap:16px;margin:24px 0 28px}
+#P2 #rows .h{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;font-weight:600}
+#P2 #rows u{grid-column:1/-1;height:16px;background:#ffffff40;border-radius:4px;overflow:hidden}
+#P2 #rows u i{display:block;height:100%;background:#9be0b4}
+#P2 #end .btn{display:flex;gap:10px;flex-wrap:wrap}
+#P2 #end .btn button{color:var(--ink)}
+#P2 #end .btn .go{color:var(--on)}
+#P2 #miss{margin-bottom:22px}
+/* ==== KHUNG CHUNG ==== */
+:root{color-scheme:light dark}:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+body{margin:0;background:light-dark(#0b6b79,#07323d);overflow-x:clip}[hidden]{display:none!important}
+#dau,#mo{--deep:light-dark(#074b56,#04222a);--card:light-dark(#ffffff,#e9f3f2);--ink:#0c2b32;--yel:#ffd23f;color:#fff;font:500 17px/1.5 "Be Vietnam Pro",system-ui,sans-serif}
+#dau *,#mo *{box-sizing:border-box;min-width:0}
+#dau{background:var(--deep);display:flex;justify-content:center;gap:8px;padding:6px 12px}
+#dau button{font:600 15px/1.3 "Be Vietnam Pro",system-ui,sans-serif;color:#fff;background:none;border:0;border-radius:10px;padding:7px 14px;min-height:36px}
+#dau button[aria-current=step]{background:var(--yel);color:var(--ink)}#dau button:disabled{opacity:1}#dau.gv button{cursor:pointer}
+#mo{max-width:1000px;margin:auto;padding:clamp(20px,4vw,48px) 16px 48px}
+#mo h1,#mo h2{font-family:"Baloo 2","Be Vietnam Pro",sans-serif;line-height:1.12;margin:0}#mo h1{font-size:clamp(34px,6vw,54px)}#mo h2{font-size:26px;margin-bottom:6px}
+#mo p{margin:0}#mo .loi{font-size:clamp(17px,2vw,20px);margin:8px 0 22px}
+#mo .hai{display:grid;grid-template-columns:1fr 1fr;gap:16px}#mo .p{background:var(--card);color:var(--ink);border-radius:18px;overflow:hidden}
+#mo .anh{display:grid;grid-template-columns:repeat(3,1fr);height:150px}#mo .anh.mot{grid-template-columns:1fr}#mo .anh img{display:block;width:100%;height:150px;object-fit:cover}
+#mo .nd{padding:16px 18px 18px}#mo ul{margin:8px 0 0;padding-left:20px}
+#mo .diem{background:var(--deep);border-radius:14px;padding:12px 18px;margin:16px 0 22px}
+#mo form{display:flex;flex-wrap:wrap;gap:10px}#mo label{flex-basis:100%;font-weight:700}
+#mo input{flex:1 1 240px;font:500 19px "Be Vietnam Pro",sans-serif;padding:11px 14px;border:0;border-radius:14px;background:var(--card);color:var(--ink);min-height:50px}#mo input::placeholder{color:#55717a}
+#mo form button{font:700 19px/1.25 "Be Vietnam Pro",sans-serif;border:0;border-radius:14px;padding:12px 28px;min-height:50px;cursor:pointer;background:var(--yel);color:var(--ink)}
+#mo :focus-visible,#dau :focus-visible{outline:3px solid #fff;outline-offset:2px}#mo #loi{flex-basis:100%;color:var(--yel);min-height:1.5em}
+@media(max-width:700px){#mo .hai{grid-template-columns:1fr}#mo .anh,#mo .anh img{height:104px}#dau button{padding:6px 10px;font-size:14px}}
+#P2 #big small{font-size:.35em}#P2 #rows{grid-template-columns:1fr 1fr;align-items:start}#P2 #rows .the{background:#00000033;border-radius:14px;padding:18px;display:grid;gap:12px}
+#P2 #rows .the h2{margin:0;font-weight:800}#P2 #rows .diem b{font-size:40px;line-height:1.1;font-weight:800}#P2 #rows .ghi{font-size:16px}
+@media(max-width:700px){#P2 #rows{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<nav id="dau" aria-label="Các phần của bài" hidden><button type="button" data-p="1">Phần 1: Ôn 15 từ</button><button type="button" data-p="2">Phần 2: 30 câu</button></nav>
+<section id="mo"><h1>Ôn bài: The Day the Sea Stopped</h1><p class="loi">Bài có 2 phần. Làm hết phần 1 thì đến phần 2.</p>
+<div class="hai"><div class="p"><div class="anh" id="a1"></div><div class="nd"><h2>Phần 1: Ôn 15 từ</h2><p>Xem lại tranh, rồi qua 3 vòng:</p><ul><li>Điền chữ còn thiếu (15 từ)</li><li>Nối từ với nghĩa (15 từ, 3 phút 30 giây)</li><li>Lật ô ghép cặp (trò chơi, không tính điểm)</li></ul></div></div>
+<div class="p"><div class="anh mot" id="a2"></div><div class="nd"><h2>Phần 2: 30 câu</h2><p>Làm sau khi xem clip:</p><ul><li>Nghĩa của từ (10 câu)</li><li>Sắp xếp thành câu (10 câu)</li><li>Dịch Việt sang Anh (10 câu)</li></ul></div></div></div>
+<p class="diem"><b>Cách tính điểm:</b> mỗi phần chấm trên thang 10. Điểm cuối là trung bình của hai phần. Ở câu điền chữ và cả phần 2, chỉ tính lần trả lời đầu tiên.</p>
+<form id="vao"><label for="ten">Tên của em (hoặc tên các bạn trong nhóm)</label><input id="ten" autocomplete="off" maxlength="60" placeholder="Nhập tên"><button>Bắt đầu phần 1</button><p id="loi" role="alert"></p></form></section>
+<div id="P1" hidden><div id="time"><i id="tb"></i></div>
+<main id="main"></main></div>
+<div id="P2" hidden><section id="start"><img alt="Cô bé ngồi trên thuyền giữa biển đứng yên" src="tep/1-tvatsq.jpg"><div><h1>Phần 2: The Day the Sea Stopped</h1><p>Xem xong clip rồi làm 30 câu: nghĩa của từ, sắp xếp câu, dịch Việt sang Anh. Điểm tính ở lần trả lời đầu tiên.</p><form id="f"><button class="go">Bắt đầu phần 2</button></form></div></section>
+
+<main id="quiz" hidden><div id="top"><span id="who"></span><span id="sc"></span></div><div id="bar"></div><div id="card"><p id="kind"></p><h2 id="q"></h2><div id="body"></div><p id="fb" role="status"></p><div id="act"></div><p id="gv" hidden></p><div id="nav" hidden></div></div></main>
+
+<section id="end" hidden><h1 id="et"></h1><div id="big"></div><p id="inf"></p><div id="rows"></div><div class="btn"><button class="go" id="redo">Làm lại câu sai phần 2</button><button id="again">Làm lại cả hai phần</button></div></section>
+</div>
+<script>
+window.PICS=[
+"tep/2-iztmz8.jpg",
+"tep/3-i0jnj6.jpg",
+"tep/4-sb3bdu.jpg",
+"tep/5-rcx37p.jpg",
+"tep/6-tyqmy9.jpg",
+"tep/7-cn7lwl.jpg",
+"tep/8-kfwhib.jpg",
+"tep/9-v1evpw.jpg",
+"tep/10-zhcy57.jpg",
+"data:image/jpeg;base64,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",
+"tep/11--fh6qn.jpg",
+"tep/12-kqxmcd.jpg",
+"tep/13-6odbkp.jpg",
+"tep/14-wm2vhc.jpg",
+"tep/15-ruy3tx.jpg"];
+
+</script>
+<script>
+{
+// ======== PHẦN 1: ÔN 15 TỪ ========
+// ==== CHỈNH Ở ĐÂY ====
+const T2=210, T3=210, PEEK=8, PAIRS=8;   // giây vòng 2, giây vòng 3, giây xem trước, số cặp mỗi ván
+const W=[
+['coastal town','thị trấn ven biển'],['overlook','nhìn ra (biển)'],['diverse backgrounds','xuất thân đa dạng'],
+['magic realism','hiện thực huyền ảo'],['impromptu','ngẫu hứng, không chuẩn bị trước'],['daunting','khó đến mức gây nản'],
+['exhilarating','rất phấn khích'],['constructive feedback','góp ý mang tính xây dựng'],['open up','cởi mở, chia sẻ'],
+['lasting impact','ảnh hưởng lâu dài'],['run out of','hết (xăng, tiền, thời gian)'],['look after','chăm sóc'],
+['put off','hoãn lại'],['break down','hỏng (xe, máy móc)'],['take after','giống (bố, mẹ)']];
+// ==== TRANH ==== (15 ảnh nằm ở thẻ script phía trên, đúng thứ tự trong W)
+const PIC=window.PICS;
+const pic=i=>`<img src="${PIC[i]}" alt="Tranh ${i+1}">`;
+// ==== LOGIC ====
+const $=i=>document.querySelector('#P1 #'+i),M=$('main'),N=W.length,ALL=W.map((_,i)=>i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const mix=a=>{a=[...a];for(let i=a.length;i>1;){const j=Math.random()*i--|0;[a[i],a[j]]=[a[j],a[i]]}return a};
+const mmss=s=>{s=Math.max(0,Math.round(s));return (s/60|0)+':'+String(s%60).padStart(2,'0')};
+let S={v:'name'},nm='',dung=0,G={k:0,run:false,acc:0,t0:0,sum:0,ans:false},bell=false,ac;
+const save=()=>{window.luuTienDoMrThinh?.()};   // web tự lưu chỗ đang làm
+const bad=i=>S.miss[i]=(S.miss[i]||0)+1;
+
+const gaps=w=>{
+  let at=0,out=[];
+  for(const p of w.split(' ')){const c=[...p].map((_,k)=>at+k).slice(1);out.push(...mix(c).slice(0,Math.max(1,Math.round(c.length*.5))));at+=p.length+1}
+  return out.sort((a,b)=>a-b);
+};
+// Bộ gõ Telex có thể đổi "as" thành "á": trả lại chữ gốc
+const MARK={'\u0301':'s','\u0300':'f','\u0309':'r','\u0303':'x','\u0323':'j','\u0306':'w','\u031b':'w'};
+const plain=raw=>[...raw.toLowerCase()].map(c=>{
+  if(c==='đ')return 'dd';if(c==='ư')return 'w';
+  const n=c.normalize('NFD'),b=n[0];return b+(n.includes('\u0302')?b:'')+[...n.slice(1)].map(m=>MARK[m]||'').join('');
+}).join('').replace(/[^a-z]/g,'');
+const isGV=()=>nm.trim().toLowerCase()==='gv';
+const need=()=>S.gap.map(k=>W[S.q[0]][0][k]).join('');
+const letters=()=>{
+  const w=W[S.q[0]][0],ty=plain(S.typed);let g=0,at=0;
+  return w.split(' ').map(p=>{const h=[...p].map((c,k)=>{
+    if(!S.gap.includes(at+k))return `<i>${c}</i>`;
+    const t=ty[g],cur=!S.res&&g===Math.min(ty.length,S.gap.length-1);g++;
+    return `<i class="g ${S.res?(S.res==='y'||t===c?'y':'n'):cur?'cur':''}">${S.res?c:t||''}</i>`}).join('');at+=p.length+1;return `<span>${h}</span>`}).join('');
+};
+const newQ=()=>{S.gap=gaps(W[S.q[0]][0]);S.typed=isGV()?need():'';S.res='';S.hint=isGV()||S.lap>2};
+const next1=()=>{
+  const i=S.q.shift();
+  if(S.res==='y')S.ok.push(i);else S.later.push(i);
+  if(!S.q.length&&S.later.length){S.q=S.later;S.later=[];S.lap++}
+  if(!S.q.length){S.v='wait2'}else newQ();
+  draw();
+};
+const check=()=>{
+  if(S.res)return next1();
+  const a=need(),t=plain(S.typed);
+  if(t.length<a.length&&!S.warn){S.warn=1;$('msg').textContent='Còn ô trống. Điền nốt, hoặc bấm Kiểm tra lần nữa để xem đáp án.';$('in').focus();return}
+  S.warn=0;
+  const tone=/[^a-z\s]/i.test(S.typed),so=s=>[...s].sort().join('');
+  S.res=t===a||(tone&&so(t)===so(a))?'y':'n';
+  if(!(S.q[0] in S.a1))S.a1[S.q[0]]=S.res==='y'?W[S.q[0]][0]:t?[...W[S.q[0]][0]].map((c,k)=>S.gap.includes(k)?t[S.gap.indexOf(k)]||'_':c).join(''):'';
+  if(S.res==='n')bad(S.q[0]);
+  draw();
+};
+const ring=()=>{
+  const cur=S.q[0],w=.86;
+  return `<svg viewBox="0 0 494 452" role="img" aria-label="Đã đúng ${S.ok.length} trên ${N} từ"><clipPath id="cp"><rect x="20" y="20" width="454" height="412" rx="22"/></clipPath><image href="${PIC[cur]}" x="20" y="20" width="454" height="412" preserveAspectRatio="xMidYMid slice" clip-path="url(#cp)"/>${S.order.map((i,k)=>`<rect x="8" y="8" width="478" height="436" rx="32" pathLength="15" fill="none" stroke-width="13" stroke-dasharray="${w} ${15-w}" stroke-dashoffset="${-k}" style="stroke:${S.ok.includes(i)?'var(--yel)':i===cur?'#fff':S.miss[i]?'var(--cor)':'var(--deep)'}"/>`).join('')}</svg>`;
+};
+const link=x=>{
+  if(S.over)return;const side=x[0],i=+x.slice(1);if(S.ok.includes(i))return;S.flash=null;
+  if(!S.sel||S.sel[0]===side)S.sel=S.sel&&S.sel[1]===i?null:[side,i];
+  else{const j=S.sel[1];S.sel=null;if(i===j){S.ok.push(i);if(S.ok.length===N)over2()}else{S.flash=side==='R'?[j,i]:[i,j];bad(S.flash[0]);S.a2[S.flash[0]]=S.flash[1]}}
+  draw();
+};
+const over2=()=>{S.over=true;S.a2ok=[...S.ok];S.r2=S.ok.length;S.left2=Math.max(0,Math.round((S.end-Date.now())/1000));if(S.r2<N)ALL.forEach(i=>S.ok.includes(i)||bad(i));S.end=0};
+const deal=()=>{
+  const rest=ALL.filter(i=>!S.used.includes(i)),pr=[...mix(rest).sort((a,b)=>(S.miss[b]||0)-(S.miss[a]||0)),...mix(S.used)].slice(0,PAIRS);
+  S.used=[...new Set([...S.used,...pr])];S.board++;S.tiles=mix(pr.flatMap(i=>[[i,0],[i,1]]));S.up=[];S.ok=[];S.peekEnd=Date.now()+PEEK*1000;S.end=0;
+};
+const hide=()=>{S.peekEnd=0;S.end=Date.now()+S.left*1000;draw()};
+const flip=k=>{
+  if(S.peekEnd||S.ok.includes(S.tiles[k][0]))return;
+  if(S.up.length===2)S.up=[];if(S.up.includes(k))return;S.up.push(k);
+  if(S.up.length===2){const [a,b]=S.up.map(u=>S.tiles[u][0]);
+    if(a===b){S.ok.push(a);S.up=[];S.r3++;if(S.ok.length===PAIRS){S.left=Math.max(0,(S.end-Date.now())/1000);S.end=0;if(S.board>1)S.v='end'}}}
+  draw();
+};
+const GS=[['Vòng 1: Xem tranh, điền chữ','Không giới hạn, đồng hồ đếm lên',0],['Vòng 2: Nối từ với nghĩa',mmss(T2)+', 15 từ',T2],['Vòng 3: Lật ô ghép cặp',mmss(T3)+', chưa tính '+PEEK+' giây xem trước',T3],['Phần 2','30 câu',0]];
+const gNow=()=>G.acc+(G.run?(Date.now()-G.t0)/1000:0);
+const gStop=()=>{if(G.run){const d=(Date.now()-G.t0)/1000;G.acc+=d;G.sum+=d;G.run=false}};
+const beep=()=>{try{[0,.35,.7].forEach(t=>{const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=740;g.gain.value=.15;o.connect(g).connect(ac.destination);o.start(ac.currentTime+t);o.stop(ac.currentTime+t+.2)})}catch{}};
+
+const gal=m=>`<div class="gal">${m.map(i=>`<figure class="${S.v==='end'&&S.miss[i]?'miss':''}">${pic(i)}<figcaption><b>${W[i][0]}</b>${W[i][1]}</figcaption></figure>`).join('')}</div>`;
+const mid=(h,p,d,b)=>`<div class="mid"><h2>${h}</h2>${p.map(x=>`<p>${x}</p>`).join('')}<button id="go" class="go" data-do="${d}">${b}</button></div>`;
+const V={
+name:()=>'',
+home:()=>`<div class="bar"><h1>Nhìn lại 15 từ</h1><p>${esc(nm)}</p><button id="go" class="go" data-do="r1">Nhớ rồi, bắt đầu</button></div>
+<div class="say"><p>Các bạn trong nhóm thay nhau đọc to từ và nghĩa. Sau đó: điền chữ, nối nghĩa, lật ô.</p></div>${gal(ALL)}`,
+r1:()=>{const [w,m]=W[S.q[0]];return `<div class="bar"><h2>Vòng 1: Điền chữ còn thiếu</h2><p>Đúng ${S.ok.length}/${N} từ${S.lap>1?`, lượt ${S.lap}`:''}</p></div>
+<div class="fill"><div class="ring">${ring()}</div><div><div class="word"><div id="ls" style="display:contents">${letters()}</div>${S.res?'':`<input id="in" value="${esc(S.typed)}" aria-label="Gõ các chữ còn thiếu" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">`}</div>
+<p class="msg" id="msg" aria-live="polite">${S.res==='y'?`Đúng: <b>${w}</b> = ${m}`:S.res?`Chưa đúng. <b>${w}</b> = ${m}. Từ này xuống cuối, lát nữa làm lại.`:S.hint?`Nghĩa: ${m}`:'Chỉ gõ các chữ còn thiếu. Gõ sai thì xóa bằng Backspace.'}</p>
+<div class="acts"><button id="ck" class="go" data-do="check">${S.res?'Từ tiếp theo':'Kiểm tra'}</button>${S.res||S.hint?'':'<button id="hi" data-do="hint">Xem nghĩa</button>'}</div></div></div>`},
+wait2:()=>mid('Vòng 2: Nối từ với nghĩa',['Xong vòng 1. Cả nhóm đã điền đúng 15 từ.',`Nối 15 từ với nghĩa trong ${mmss(T2)}. Nói to cho nhau, ví dụ: 1 nối C.`,'Chờ thầy cô ra hiệu rồi bấm.'],'r2',`Bắt đầu ${mmss(T2)}`),
+r2:()=>{const c=(s,i,k)=>{const ok=S.ok.includes(i),x=ok?'ok':S.over||S.flash&&S.flash[s==='L'?0:1]===i?'bad':S.sel&&S.sel[0]===s&&S.sel[1]===i?'sel':'';
+ return `<button id="${s}${i}" class="${x}" data-do="link" data-x="${s}${i}"><span class="f">${s==='L'?k+1:'ABCDEFGHIJKLMNO'[k]}</span><span>${W[i][s==='L'?0:1]}</span></button>`};
+return `<div class="bar"><h2>${S.over?(S.r2===N?'Nối đúng hết 15 từ':`Hết giờ, nối được ${S.r2}/${N}`):'Vòng 2: Nối từ với nghĩa'}</h2>${S.over?`<button id="go" class="go" data-do="to3">Sang vòng 3</button>`:`<p>${S.ok.length}/${N} từ</p><span id="clk" class="f"></span>`}</div>
+<div class="join"><svg id="ln" aria-hidden="true"></svg><div>${S.L.map((i,k)=>c('L',i,k)).join('')}</div><div>${S.R.map((i,k)=>c('R',i,k)).join('')}</div></div>`},
+wait3:()=>mid('Vòng 3: Lật ô ghép cặp',[`Ghép tranh với từ trong ${mmss(T3)}. Được xem trước ${PEEK} giây.`,'Đọc số ô trước khi lật, nhắc nhau vị trí. Xong ván 1 thì chơi tiếp ván 2.','Chờ thầy cô ra hiệu rồi bấm.'],'r3',`Bắt đầu ${mmss(T3)}`),
+r3:()=>{const done=S.ok.length===PAIRS;return `<div class="bar"><h2>Vòng 3: ván ${S.board}</h2><p>${S.peekEnd?`Nhớ vị trí, úp lại sau <b id="pk"></b> giây`:done?'Đúng hết ván này':`${S.ok.length}/${PAIRS} cặp`}</p>${S.peekEnd?'<button id="hd" data-do="hide">Úp lại ngay</button>':done?'<button id="go" class="go" data-do="deal">Chơi ván 2</button>':''}<span id="clk" class="f">${mmss(S.left)}</span></div>
+<div class="mem">${S.tiles.map(([i,f],k)=>{const ok=S.ok.includes(i),up=S.peekEnd||S.up.includes(k);return `<button id="t${k}" class="${ok?'ok':up?(S.up.length===2?'bad':'up'):''}" data-do="flip" data-x="${k}" aria-label="Ô ${k+1}">${ok||up?(f?W[i][0]:pic(i)):`<span class="f">${k+1}</span>`}</button>`}).join('')}</div>`},
+end:()=>{const w=ALL.filter(i=>S.miss[i]);return `<div class="bar"><h1>Xong phần 1: ${cauP1().filter(c=>c.dung).length}/30 điểm</h1><button id="go" class="go" data-do="p2">Sang phần 2</button></div>
+<div class="res"><div><b class="f">${S.first}/${N}</b>điền đúng ngay lần đầu</div><div><b class="f">${S.r2}/${N}</b>từ nối đúng${S.left2?`, còn dư ${mmss(S.left2)}`:''}</div><div><b class="f">${S.r3} cặp</b>lật đúng ở vòng 3 (không tính điểm)</div></div>
+<div class="say"><p>${w.length?`Có ${w.length} từ từng sai. Đọc to lại các từ này rồi sang phần 2.`:'Không sai từ nào. Sang phần 2 nhé.'}</p></div>${gal(w)}`},
+gv:()=>`<div class="bar"><h2>Màn hình giáo viên</h2><button id="vh" data-do="home">Về màn nhập tên</button></div>
+<div class="gv"><div><p style="margin:0">${GS[G.k][0]}</p><div id="big" class="f"></div><p style="margin:4px 0 0">Tổng từ đầu giờ: <b id="sum"></b></p>
+<div class="acts"><button id="gr" class="go" data-do="grun">${G.run?'Tạm dừng':G.acc?'Chạy tiếp':'Bắt đầu'}</button>${GS[G.k][2]?'<button id="g30" data-do="g30">Thêm 30 giây</button>':''}<button id="g0" data-do="g0">Đặt lại</button></div></div>
+<div class="steps">${GS.map((g,k)=>`<button id="gk${k}" data-do="gk" data-x="${k}" aria-pressed="${G.k===k}">${g[0]}<small>${g[1]}</small></button>`).join('')}</div></div>
+<div class="acts" style="margin-bottom:14px"><button id="ga" data-do="gans">${G.ans?'Ẩn đáp án':'Hiện đáp án'}</button></div>${G.ans?gal(ALL):''}`
+};
+const lines=()=>{const g=$('ln');if(!g)return;const o=g.getBoundingClientRect();
+  g.innerHTML=S.ok.map(i=>{const a=$('L'+i).getBoundingClientRect(),b=$('R'+i).getBoundingClientRect();return `<line x1="${a.right-o.left}" y1="${a.top+a.height/2-o.top}" x2="${b.left-o.left}" y2="${b.top+b.height/2-o.top}"/>`}).join('')};
+// Thanh dành cho GV: nhảy tới vòng nào cũng được, hoặc qua luôn vòng đang mở
+const TB=[['home','Xem lại từ'],['r1','Vòng 1'],['r2','Vòng 2'],['r3','Vòng 3'],['end','Kết quả'],['gv','Đồng hồ, đáp án']];
+const tbar=()=>`<div class="tb"><b>GV</b>${TB.map(([k,t])=>`<button id="tb-${k}" data-do="jump" data-x="${k}" aria-pressed="${S.v===k}">${t}</button>`).join('')}${/^(r|w)/.test(S.v)?'<button id="pass" class="go" data-do="pass">Qua luôn vòng này</button>':''}</div>`;
+const draw=()=>{
+  const f=document.activeElement?.id;M.innerHTML=(isGV()&&S.v!=='name'?tbar():'')+V[S.v]();
+  if(S.v==='r1')$(S.res?'ck':'in').focus({preventScroll:true});else if(f)$(f)?.focus({preventScroll:true});
+  lines();tick();save();
+};
+const tick=()=>{
+  if(dung)return;
+  let pct=0,low=false;
+  if(S.v==='gv'){
+    const t=GS[G.k][2],n=gNow(),l=t-n;$('big').textContent=mmss(t?l:n);$('big').className='f'+(t&&l<=30?' low':'');$('sum').textContent=mmss(G.sum+(G.run?(Date.now()-G.t0)/1000:0));
+    pct=t?l/t:0;low=t&&l<=30;
+    if(t&&l<=0&&G.run){gStop();beep();draw();return}
+  }else if(S.peekEnd){const l=(S.peekEnd-Date.now())/1000;if(l<=0)return hide();$('pk').textContent=Math.ceil(l)}
+  else if(S.end){
+    const l=(S.end-Date.now())/1000,t=S.v==='r2'?T2:T3;
+    if(l<=0){if(S.v==='r2')over2();else{S.end=0;S.v='end'}return draw()}
+    if($('clk'))$('clk').textContent=mmss(l);pct=l/t;low=l<=30;
+  }else if(S.v==='r1')pct=S.ok.length/N;
+  $('tb').style.width=Math.max(0,Math.min(1,pct))*100+'%';$('time').className=low?'low':'';
+};
+const begin=()=>{const o=mix(ALL);S={v:'r1',order:o,q:[...o],later:[],ok:[],miss:{},a1:{},a2:{},a2ok:[],lap:1,r2:0,r3:0};newQ()};
+const DO={
+  jump:x=>{if(x==='gv'||x==='home'){S={v:x};return}begin();S.first=N;if(x==='r2'||x==='r3')DO[x]();if(x==='end'){S.r2=N;S.r3=PAIRS;S.v='end'}},
+  pass:()=>{
+    if(S.v==='r1'){S.ok=[...ALL];S.q=[];S.later=[];S.v='wait2'}
+    else if(S.v==='wait2')DO.r2();
+    else if(S.v==='r2'){if(!S.over){S.ok=[...ALL];over2()}S.v='wait3'}
+    else if(S.v==='wait3')DO.r3();
+    else{S.r3+=PAIRS-S.ok.length;S.end=0;S.peekEnd=0;S.v='end'}
+  },
+  home:()=>{S={v:'name'};BAI.veDau();return 1},p2:()=>{BAI.sang(2);return 1},
+  r1:()=>begin(),
+  check:()=>{check();return 1},hint:()=>{S.hint=true},
+  r2:()=>{S.first??=N-Object.keys(S.miss).length;Object.assign(S,{v:'r2',L:mix(ALL),R:mix(ALL),sel:null,flash:null,ok:[],over:false,end:Date.now()+T2*1000})},
+  link:x=>{link(x);return 1},to3:()=>{S.v='wait3'},
+  r3:()=>{Object.assign(S,{v:'r3',used:[],board:0,left:T3});deal()},deal:()=>deal(),hide:()=>{hide();return 1},flip:x=>{flip(+x);return 1},
+  grun:()=>{ac??=new (window.AudioContext||window.webkitAudioContext)();if(G.run)gStop();else{G.t0=Date.now();G.run=true}},
+  g30:()=>{const r=G.run;gStop();G.acc-=30;if(r){G.t0=Date.now();G.run=true}},g0:()=>{gStop();G.acc=0},gk:x=>{gStop();G.k=+x;G.acc=0},gans:()=>{G.ans=!G.ans},
+};
+M.addEventListener('click',e=>{const b=e.target.closest('[data-do]');if(b&&!DO[b.dataset.do](b.dataset.x))draw()});
+M.addEventListener('input',e=>{if(e.target.id==='in'){S.typed=e.target.value;S.warn=0;$('ls').innerHTML=letters();save()}});
+M.addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.isComposing&&e.target.id==='in'){e.preventDefault();$('ck').click()}});
+M.addEventListener('submit',e=>e.preventDefault());addEventListener('resize',lines);setInterval(tick,250);
+// ==== CHUẨN BÀI: gửi kết quả và ghi nhớ chỗ đang làm ====
+// 30 câu = 15 từ điền chữ (tính lần làm đầu tiên) + 15 từ nối nghĩa. Vòng 3 là trò chơi, không tính điểm.
+const PV=/^(run out of|look after|put off|break down|take after|open up)$/;
+const cauP1=()=>{
+  if(isGV())return W.flatMap(()=>[{dung:true},{dung:true}]);
+  if(!S.a1)return [];
+  const kt=w=>(PV.test(w)?'Phrasal verb: ':'Từ vựng: ')+w;
+  return [
+    ...W.map(([w,m],i)=>{const a=S.a1[i]??'';return {ma:'c'+(i+1),de:`Vòng 1. Nhìn tranh, điền chữ còn thiếu của từ có nghĩa: ${m}`,dang:'dien_tu',lua_chon:[],dap_an_dung:w,em_tra_loi:a,dung:a===w,kien_thuc:kt(w)}}),
+    ...W.map(([w,m],i)=>{const ok=S.a2ok.includes(i);return {ma:'c'+(N+i+1),de:`Vòng 2. Nối từ với nghĩa: ${w}`,dang:'noi',lua_chon:[],dap_an_dung:m,em_tra_loi:ok?m:W[S.a2[i]]?.[1]??'',dung:ok,kien_thuc:kt(w)}})];
+};
+const chayTiep=()=>{if(!dung)return;const d=Date.now()-dung;dung=0;if(S.end)S.end+=d;if(S.peekEnd)S.peekEnd+=d};
+['pointerdown','keydown','click'].forEach(t=>addEventListener(t,chayTiep,true));
+window.P1={
+  batDau:t=>{nm=t;S=location.hash==='#gv'&&isGV()?{v:'gv'}:{v:'home'};dung=0;draw()},
+  veLai:()=>draw(),xong:()=>S.v==='end',cau:cauP1,cap:()=>S.r3||0,sai:()=>S.miss?ALL.filter(i=>S.miss[i]).map(i=>W[i][0]):[],
+  layTienDo:()=>{
+    if(/^(name|gv)$/.test(S.v)||isGV())return null;
+    const now=dung||Date.now(),{end,peekEnd,...s}=S;
+    return {nm,S:s,con:end?Math.max(0,end-now):0,xem:peekEnd?Math.max(0,peekEnd-now):0};   // con, xem: mili giây còn lại
+  },
+  napTienDo:d=>{
+    const cu=S,cuNm=nm,s0=d?.S;
+    if(!s0||!/^(home|r1|wait2|r2|wait3|r3|end)$/.test(s0.v))return;
+    try{
+      const ds=a=>Array.isArray(a)?[...new Set(a)].filter(i=>Number.isInteger(i)&&i>=0&&i<N):[],du=a=>ds(a).length===N,ob=o=>o&&typeof o==='object'?o:{};
+      dung=0;if(typeof d.nm==='string')nm=d.nm;
+      if(s0.v==='home')S={v:'home'};
+      else{
+        begin();const o=S;
+        S={...o,...s0,order:du(s0.order)?s0.order:o.order,ok:ds(s0.ok),later:ds(s0.later),q:ds(s0.q),miss:ob(s0.miss),a1:ob(s0.a1),a2:ob(s0.a2),a2ok:ds(s0.a2ok),end:0,peekEnd:0};
+        if(S.v==='r1'){
+          const con=S.order.filter(i=>!S.ok.includes(i)&&!S.q.includes(i)&&!S.later.includes(i));S.q.push(...con);
+          if(!S.q.length){S.q=S.later;S.later=[]}
+          if(!S.q.length)S.v='wait2';
+          else{const w=W[S.q[0]][0];if(!Array.isArray(S.gap)||!S.gap.length||typeof S.typed!=='string'||S.gap.some(k=>!w[k]||w[k]===' '))newQ()}
+        }
+        if(S.v==='r2'){
+          if(!du(S.L)||!du(S.R))S.v='wait2';
+          else if(!S.over){if(d.con>0)S.end=Date.now()+Math.min(d.con,T2*1000);else over2()}
+        }
+        if(S.v==='r3'){
+          const t=S.tiles;
+          if(!Array.isArray(t)||t.length!==PAIRS*2||t.some(x=>!Array.isArray(x)||!W[x[0]]))S.v='wait3';
+          else{
+            S.used=ds(S.used);S.up=Array.isArray(S.up)?S.up.filter(k=>t[k]):[];S.left=S.left>=0?S.left:T3;
+            if(d.xem>0)S.peekEnd=Date.now()+Math.min(d.xem,PEEK*1000);
+            else if(S.ok.length<PAIRS)S.end=Date.now()+(d.con>0?Math.min(d.con,T3*1000):S.left*1000);
+          }
+        }
+        if(/^(wait3|r3|end)$/.test(S.v))S.first??=N-Object.keys(S.miss).length;
+      }
+      draw();
+    }catch(e){S=cu;nm=cuNm;draw()}
+  },
+  khiTamDung:()=>{if(!dung)dung=Date.now()}   // đồng hồ chạy tiếp khi học sinh chạm vào bài
+};
+
+}
+</script>
+<script>
+{
+// ======== PHẦN 2: 30 CÂU ========
+
+const K=['Nghĩa của từ','Sắp xếp thành câu','Dịch Việt sang Anh'];
+const m=(q,...o)=>({k:0,q,o}),s=(a,...alt)=>({k:1,a,alt}),d=(q,...o)=>({k:2,q,o}),e=(q,a,x)=>({k:2,q,a,x});
+const Q=[
+m('Mai joined a workshop in a small <b>coastal</b> town.','next to the sea','high in the mountains','full of tall buildings','far from any water'),
+m('Our classroom <b>overlooked</b> the ocean.','had a view of','was far away from','was built under','looked just like'),
+m('My classmates came from <b>diverse backgrounds</b>.','many different places, jobs and families','the same school and the same town','rich and famous families','old pictures behind a stage'),
+m('She uses <b>magic realism</b> in her story.','a normal world with one impossible thing','a true report about real events','a show with cards and tricks','a story with only kings and dragons'),
+m('We had an <b>impromptu</b> reading on the beach.','done without a plan','very long and boring','prepared for many weeks','only for good writers'),
+m('The task was <b>daunting</b>.','khó đến mức gây nản, đáng ngại','dễ và nhàm chán','vui nhộn, hài hước','ngắn gọn, rõ ràng'),
+m('Writing that story was <b>exhilarating</b>.','rất phấn khích','rất mệt mỏi','rất yên tĩnh','rất tốn tiền'),
+m('His <b>constructive</b> feedback helped me a lot.','mang tính xây dựng','mang tính chê bai','không rõ ràng','khen quá mức'),
+m('It was easier to <b>open up</b> to the group.','cởi mở, chia sẻ suy nghĩ','mở cửa phòng học','rời khỏi nhóm','bắt đầu cãi nhau'),
+m('The course had a <b>lasting impact</b> on me.','ảnh hưởng lâu dài','tác động rất nhỏ','kết quả cuối cùng','va chạm mạnh'),
+s('It was the first time I had written a story'),
+s('our classroom overlooked the ocean'),
+s('my classmates came from diverse backgrounds'),
+s('we spent our evenings exploring the town'),
+s('I was nervous about receiving feedback'),
+s('the supportive atmosphere made it easier to open up'),
+s('he had a talent for telling stories'),
+s('the experience was both exhilarating and daunting','the experience was both daunting and exhilarating'),
+s('the teacher encouraged us to write every day','every day the teacher encouraged us to write'),
+s('that summer had a lasting impact on me'),
+d('Chúng tôi phải viết một truyện ngắn trong chưa đầy một giờ.','We had to write a short story in under an hour.','We had to write a short story for over an hour.','We had to write a short story an hour ago.','We had written a short story every hour.'),
+d('Lớp học nhìn ra biển rất nhiều nắng.','The classroom overlooking the ocean was very sunny.','The classroom overlooked the ocean was very sunny.','The classroom which overlooking the ocean was very sunny.','The classroom overlooks the ocean was very sunny.'),
+d('Trước đó, tôi chưa bao giờ thử thể loại này.','I had never tried this genre before.','I had tried this genre many times before.','It was the last time I tried this genre.','I had never trying this genre before.'),
+d('Bài tập khó đã đẩy tôi ra khỏi vùng an toàn.','The challenging task pushed me out of my comfort zone.','The challenging task pushed me into my comfort zone.','The challenging task kept me in my comfort zone.','The comfortable task pushed me out of my challenge.'),
+d('Chúng tôi đã có một buổi đọc truyện ngẫu hứng trên bãi biển.','We had an impromptu reading on the beach.','We had a planned reading on the beach.','We had an impromptu reading in the classroom.','We had a daunting reading on the beach.'),
+e('Khóa học đã thu hút nhiều người trẻ.','the course attracted many young people','attracting much'),
+e('Góp ý mang tính xây dựng đã giúp tôi viết tốt hơn.','constructive feedback helped me write better','writing good'),
+e('Cô ấy thấy chia sẻ suy nghĩ của mình dễ dàng hơn.','she found it easier to share her thoughts','easily sharing'),
+e('Tình bạn của chúng tôi đã kéo dài nhiều năm.','our friendship has lasted for many years','since lasting'),
+e('Trải nghiệm đó tiếp tục truyền cảm hứng cho tôi.','that experience continues to inspire me','inspiring continue')];
+const $=i=>document.querySelector('#P2 #'+i);
+let S={name:'',list:Q.map((_,i)=>i),p:0,res:{},st:0,view:'start'},pick=null,seq=[],done=false,tryIt=false,kt=null,dung=0;   // kt: lần bấm Kiểm tra gần nhất ở câu đang mở; dung: lúc tạm dừng
+const rnd=(n,seed)=>{let x=seed*7919+13;const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){x=(x*1103515245+12345)%2147483648;const j=x%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a};
+const gv=()=>S.name.trim().toUpperCase()==='GV';
+const save=()=>{window.luuTienDoMrThinh?.()};   // web tự lưu chỗ đang làm
+const cap=t=>t[0].toUpperCase()+t.slice(1)+'.';
+const words=z=>{const w=(z.a+(z.x?' '+z.x:'')).split(' ').map(v=>v==='It'?'it':v);let o=rnd(w.length,Q.indexOf(z)+3);if(o.every((v,i)=>v===i))o.reverse();return o.map(i=>w[i])};
+const el=(t,c,x)=>{const n=document.createElement(t);if(c)n.className=c;if(x!=null)n.textContent=x;return n};
+function show(v){S.view=v;for(const i of['start','quiz','end'])$(i).hidden=i!==v;scrollTo(0,0)}
+function draw(){
+ if(gv()){S.list=Q.map((_,k)=>k);Q.forEach((_,k)=>S.res[k]=1)}const i=S.list[S.p],z=Q[i];pick=null;seq=[];done=false;kt=null;show('quiz');
+ $('who').textContent=S.name;$('sc').textContent=`Câu ${i+1} / 30`;
+ $('bar').replaceChildren(...Q.map((_,k)=>el('i',k===i?'c':S.res[k]===1?'y':S.res[k]===0?'n':'')));
+ $('kind').textContent=K[z.k];$('q').innerHTML=z.q||'Chạm vào các từ theo đúng thứ tự.';$('fb').textContent='';
+ const b=$('body');b.replaceChildren();
+ if(z.o){const w=el('div','opt');rnd(z.o.length,i+5).forEach(k=>{const t=el('button','',z.o[k]);t.dataset.k=k;t.onclick=()=>{if(done)return;pick=k;[...w.children].forEach(c=>c.className=c===t?'s':'');$('ck').disabled=false;save()};w.append(t)});b.append(w)}
+ else{const W=words(z),l=el('div'),g=el('div','bank');l.id='line';b.append(l,g);
+  const up=()=>{l.replaceChildren(...seq.map((k,n)=>{const t=el('button','t',n?W[k]:W[k][0].toUpperCase()+W[k].slice(1));t.onclick=()=>{if(!done){seq.splice(n,1);up();save()}};return t}));if(seq.length)l.append(el('span','','.'));[...g.children].forEach((c,k)=>{c.classList.toggle('u',seq.includes(k));c.disabled=seq.includes(k)});$('ck')&&($('ck').disabled=seq.length<z.a.split(' ').length);$('fb').textContent='';l.querySelectorAll('button').forEach(x=>x.classList.remove('w','r'))};
+  W.forEach((w,k)=>{const t=el('button','t',w);t.onclick=()=>{if(!done&&!seq.includes(k)){seq.push(k);up();save()}};g.append(t)});z.up=up;z.W=W}
+ const c=el('button','go','Kiểm tra');c.id='ck';c.disabled=true;c.onclick=()=>check(z,i);$('act').replaceChildren(c);
+ if(!z.o){const r=el('button','','Xóa hết');r.id='clr';r.onclick=()=>{if(!done){seq=[];z.up();save()}};$('act').append(r)}
+ $('gv').hidden=!gv();$('gv').textContent='Đáp án: '+(z.o?z.o[0]:cap(z.a));
+ $('nav').hidden=!gv();
+ if(gv()){const B=(t,c,f)=>{const n=el('button',c,t);n.onclick=f;return n},go=p=>{S.p=p;tryIt=false;draw()};
+  $('nav').replaceChildren(...Q.map((_,k)=>B(k+1,k===i?'on':'',()=>go(k))));
+  const R=B('Xem kết quả','',()=>{S.p=30;end()});
+  if(tryIt)$('act').append(B('Hiện đáp án','',()=>go(i)),R);
+  else{done=true;if(z.o){document.querySelector('.opt [data-k="0"]').className='r'}
+   else{const L=z.a.toLowerCase().split(' '),v=new Set;L.forEach(w=>{const k=z.W.findIndex((x,n)=>!v.has(n)&&x.toLowerCase()===w);v.add(k);seq.push(k)});z.up();document.querySelectorAll('#line button').forEach(x=>x.classList.add('r'))}
+   const N=B(i===29?'Xem kết quả':'Câu tiếp theo','go',()=>i===29?(S.p=30,end()):go(i+1)),P=B('Câu trước','',()=>go(i-1));P.disabled=!i;
+   $('act').replaceChildren(N,P,B('Thử làm như học sinh','',()=>{tryIt=true;draw()}));if(i!==29)$('act').append(R)}}
+ save();
+}
+function check(z,i){
+ const t=z.o?null:seq.map(k=>z.W[k]).join(' ').toLowerCase(),ok=z.o?pick===0:[z.a,...(z.alt||[])].some(a=>a.toLowerCase()===t);
+ kt={pick,seq:[...seq]};
+ if(S.res[i]===undefined){S.res[i]=ok?1:0;(S.ans??={})[i]=z.o?pick:cap(t)}else if(S.redo&&ok)S.fix=(S.fix||0)+1;save();
+ if(z.o){const b=document.querySelector(`.opt [data-k="${pick}"]`);b.className=ok?'r':'w'}else document.querySelectorAll('#line button').forEach(b=>b.classList.add(ok?'r':'w'));
+ $('fb').textContent=ok?'Đúng rồi!':'Chưa đúng. Em thử lại nhé, hoặc sang câu sau.';$('fb').style.color=ok?'var(--ok)':'var(--hot)';
+ done=ok;if(ok){$('ck').remove();$('clr')?.remove()}
+ if(!$('nx')){const n=el('button',ok?'go':'',S.p===S.list.length-1?'Xem kết quả':'Câu tiếp theo');n.id='nx';n.onclick=next;$('act').prepend(n);if(ok)n.focus()}else $('nx').className=ok?'go':'';
+}
+function next(){tryIt=false;S.p++;save();S.p<S.list.length?draw():end()}
+function end(){if(gv())Q.forEach((_,k)=>S.res[k]=1);show('end');const g=Q.map((_,i)=>S.res[i]===1?1:0),n=g.reduce((a,b)=>a+b,0),bad=g.flatMap((v,i)=>v?[]:[i]);S.t??=Math.max(1,Math.round((Date.now()-S.st)/6e4));
+ const c1=P1.cau(),dem=l=>l.filter(c=>c.dung).length,a1=dem(c1),muoi=v=>String(Math.round(v*100)/100).replace('.',','),tb=(a1+n)/2;
+ $('et').textContent=(tb>=27?'Xuất sắc, ':tb>=20?'Làm tốt lắm, ':'Cố thêm chút nữa nhé, ')+S.name;$('big').replaceChildren(muoi(tb/3),el('small','','/10'));
+ $('inf').textContent=`Điểm trung bình hai phần: (${muoi(a1/3)} + ${muoi(n/3)}) : 2 = ${muoi(tb/3)}. Điểm tính ở lần trả lời đầu tiên.`;
+ const hang=(k,v,m)=>{const r=el('div','h'),u=el('u'),i=el('i');i.style.width=v/m*100+'%';u.append(i);r.append(el('span','',k),el('span','',v+'/'+m),u);return r};
+ const the=(ten,d,hs,ghi)=>{const c=el('section','the'),t=el('h2','',ten),p=el('p','diem');p.append(el('b','',muoi(d/3)),el('span','','/10, đúng '+d+'/30'));c.append(t,p,...hs,el('p','ghi',ghi));return c};
+ const sai=gv()?[]:P1.sai();
+ $('rows').replaceChildren(
+  the('Phần 1: Ôn 15 từ',a1,[hang('Điền chữ còn thiếu',dem(c1.slice(0,15)),15),hang('Nối từ với nghĩa',dem(c1.slice(15)),15)],`Lật ô: ${gv()?16:P1.cap()} cặp (trò chơi, không tính điểm). `+(sai.length?'Từ cần xem lại: '+sai.join(', ')+'.':'Không sai từ nào.')),
+  the('Phần 2: 30 câu theo clip',n,K.map((k,j)=>hang(k,g.slice(j*10,j*10+10).reduce((a,b)=>a+b,0),10)),`Thời gian: ${S.t} phút. `+(bad.length?'Câu cần xem lại: '+bad.map(i=>i+1).join(', ')+'.':'Không sai câu nào.')));
+ $('redo').hidden=!bad.length;BAI.nop()}
+$('redo').onclick=()=>{S.list=Q.map((_,i)=>i).filter(i=>S.res[i]!==1);S.p=0;S.redo=true;draw()};
+$('again').onclick=()=>BAI.lamLai();
+$('f').onsubmit=v=>{v.preventDefault();S.st=Date.now();draw()};
+// ==== CHUẨN BÀI: gửi kết quả và ghi nhớ chỗ đang làm ====
+const KT=['Từ vựng: coastal','Từ vựng: overlook','Từ vựng: diverse backgrounds','Từ vựng: magic realism','Từ vựng: impromptu','Từ vựng: daunting','Từ vựng: exhilarating','Từ vựng: constructive feedback','Phrasal verb: open up','Từ vựng: lasting impact',
+'It was the first time + past perfect','Từ vựng: overlook','Cụm từ: come from diverse backgrounds','Cấu trúc: spend time + V-ing','Cấu trúc: nervous about + V-ing','Cấu trúc: make it + adj + to V','Cấu trúc: have a talent for + V-ing','Cấu trúc: both ... and ...','Cấu trúc: encourage sb to V','Cụm từ: have a lasting impact on',
+'Cụm từ: in under an hour','Rút gọn mệnh đề quan hệ (V-ing)','Past perfect','Cụm từ: push sb out of their comfort zone','Từ vựng: impromptu','Từ vựng: attract','Cấu trúc: help sb + V','Cấu trúc: find it + adj + to V','Present perfect + for','Cấu trúc: continue to V'];
+const cauP2=()=>{
+ return Q.map((z,i)=>{const a=S.ans?.[i],c={ma:'c'+(i+31),dung:S.res[i]===1,kien_thuc:KT[i]},q=(z.q||'').replace(/<[^>]+>/g,'');
+  if(z.o){const o=rnd(z.o.length,i+5),L=k=>o.includes(k)?'ABCD'[o.indexOf(k)]:'';   // đúng thứ tự học sinh thấy
+   return {...c,de:z.k?'Dịch sang tiếng Anh: '+q:`${q} (Nghĩa của "${z.q.match(/<b>(.*?)<\/b>/)[1]}"?)`,dang:'trac_nghiem',lua_chon:o.map((k,n)=>'ABCD'[n]+'. '+z.o[k]),dap_an_dung:L(0),em_tra_loi:L(a)}}
+  return {...c,de:(q?'Dịch sang tiếng Anh bằng cách xếp từ: '+q+' ':'Sắp xếp thành câu: ')+(q?'(':'')+words(z).join(' / ')+(q?')':''),dang:'sap_xep',lua_chon:[],dap_an_dung:cap(z.a),em_tra_loi:typeof a==='string'?a:''}});
+};
+const chayTiep=()=>{if(dung){S.st+=Date.now()-dung;dung=0}};
+['pointerdown','keydown','click'].forEach(t=>addEventListener(t,chayTiep,true));
+window.P2={
+ cau:cauP2, batDau:t=>{S={name:t,list:Q.map((_,i)=>i),p:0,res:{},st:Date.now(),view:'start'};dung=0;show('start')},
+ layTienDo:()=>!S.name||S.view==='start'||gv()?null:{S,pick,seq,kt,giay:Math.round(((dung||Date.now())-S.st)/1000)},
+ napTienDo:d=>{
+  const s=d?.S;if(!s||typeof s!=='object')return;const cu=S;
+  try{
+   const res={},ans={};Q.forEach((_,i)=>{const v=s.res?.[i];if(v===0||v===1){res[i]=v;if(s.ans?.[i]!=null)ans[i]=s.ans[i]}});
+   const l=Array.isArray(s.list)?[...new Set(s.list)].filter(i=>Q[i]):[],list=l.length?l:Q.map((_,i)=>i);
+   dung=0;tryIt=false;
+   S={...s,name:typeof s.name==='string'&&s.name?s.name:'Em',list,res,ans,p:Number.isInteger(s.p)&&s.p>=0?s.p:0,st:Date.now()-(d.giay>0?d.giay:0)*1000};
+   if(S.p>=list.length)return end();
+   const kq=d.kt,p0=d.pick,s0=d.seq;draw();
+   const i=list[S.p],z=Q[i],dat=(p,q)=>{   // đặt lại lựa chọn hoặc các từ đã xếp
+    if(z.o){if(!z.o[p])return false;document.querySelector(`.opt [data-k="${p}"]`).click();return true}
+    if(!Array.isArray(q))return false;seq=[...new Set(q)].filter(k=>z.W[k]);z.up();return seq.length>0};
+   if(kq&&res[i]!==undefined&&dat(kq.pick,kq.seq))check(z,i);
+   if(!done&&!(kq&&kq.pick===p0&&JSON.stringify(kq.seq)===JSON.stringify(s0)))dat(p0,s0);
+  }catch(e){S=cu;S.name?draw():show('start')}
+ },
+ khiTamDung:()=>{if(!dung)dung=Date.now()}   // tính giờ tiếp khi học sinh chạm vào bài
+};
+}
+</script>
+<script>
+{
+// ==== KHUNG CHUNG: mở đầu, chuyển phần, nộp bài, ghi nhớ ====
+const $=i=>document.getElementById(i);let phan=0,ten='',daGui=false;
+const gv=()=>ten.trim().toUpperCase()==='GV';
+const hien=p=>{phan=p;$('mo').hidden=p!==0;$('P1').hidden=p!==1;$('P2').hidden=p!==2;$('dau').hidden=!p;$('dau').className=gv()?'gv':'';
+  document.querySelectorAll('#dau button').forEach(b=>{b.disabled=!gv();if(+b.dataset.p===p)b.setAttribute('aria-current','step');else b.removeAttribute('aria-current')});scrollTo(0,0)};
+const luu=()=>window.luuTienDoMrThinh?.();
+window.BAI={
+  sang:p=>{hien(p);p===1?P1.batDau(ten):P2.batDau(ten);luu()},
+  veDau:()=>{hien(0);$('ten').value=ten},
+  lamLai:()=>{if(daGui)window.batDauLaiMrThinh?.();daGui=false;BAI.sang(1)},
+  nop:()=>{   // gửi đúng một lần khi xong cả hai phần
+    if(daGui||gv()||!window.guiKetQua)return;daGui=true;
+    const cau=[...P1.cau().map(c=>({...c,de:'Phần 1. '+c.de})),...P2.cau().map(c=>({...c,de:'Phần 2. '+c.de}))];
+    window.guiKetQua({ten_bai:document.title,diem:cau.filter(c=>c.dung).length,diem_toi_da:cau.length,cau});
+  }
+};
+$('a1').innerHTML=[0,3,6].map(i=>`<img src="${PICS[i]}" alt="">`).join('');
+{const m=new Image;m.src=document.querySelector('#P2 #start img').src;m.alt='';$('a2').append(m)}
+$('vao').onsubmit=e=>{e.preventDefault();ten=$('ten').value.trim();if(!ten){$('loi').textContent='Em nhập tên trước nhé.';$('ten').focus();return}$('loi').textContent='';BAI.sang(1)};
+$('dau').onclick=e=>{const b=e.target.closest('button');if(b&&gv())BAI.sang(+b.dataset.p)};
+window.MRTHINH_BAI={
+  loai:'luyen_tap',
+  layTienDo:()=>!phan||gv()?null:{phan,ten,daGui,p1:P1.layTienDo(),p2:phan===2?P2.layTienDo():null},
+  napTienDo:d=>{
+    if(!d||(d.phan!==1&&d.phan!==2))return;
+    ten=typeof d.ten==='string'&&d.ten?d.ten:'Em';daGui=d.daGui===true;
+    P1.batDau(ten);if(d.p1)P1.napTienDo(d.p1);
+    if(d.phan===2&&P1.xong()){hien(2);P2.batDau(ten);if(d.p2)P2.napTienDo(d.p2)}else hien(1),P1.veLai();
+  },
+  khiTamDung:()=>{P1.khiTamDung();P2.khiTamDung()}
+};
+if(location.hash==='#gv'){ten='GV';BAI.sang(1)}
+}
+</script>
+<!-- ===== CHUẨN BÀI MR THINH v2: dán nguyên đoạn này ngay trước </body>, không sửa ===== -->
+<script>
+(function () {
+  var batDau = Date.now(), daNop = false, roiTab = 0, henLuu = null;
+  var trongWeb = window.parent && window.parent !== window;
+  var bai = {}, kieu = 'luyen_tap', coTienDo = false;
+  function docCauHinh() {
+    bai = window.MRTHINH_BAI || {};
+    kieu = bai.loai === 'kiem_tra' ? 'kiem_tra' : 'luyen_tap';
+    coTienDo = typeof bai.layTienDo === 'function' && typeof bai.napTienDo === 'function';
+  }
+  function gui(goi) { if (trongWeb) { try { window.parent.postMessage(goi, '*'); } catch (e) {} } }
+  // Báo cho web: bài theo chuẩn, loại bài, có ghi nhớ chỗ đang làm hay không (đợi bài chạy xong phần khai báo).
+  function baoSanSang() { docCauHinh(); gui({ loai: 'mrthinh-san-sang', phien_ban: 2, kieu: kieu, co_tien_do: coTienDo }); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', baoSanSang); else setTimeout(baoSanSang, 0);
+  function luuNgay(lyDo) {
+    if (!coTienDo || daNop) return;
+    try {
+      var d = bai.layTienDo(); if (d == null) return;
+      gui({ loai: 'mrthinh-tien-do', ly_do: lyDo, kieu: kieu, bat_dau: batDau, da_lam_giay: Math.round((Date.now() - batDau) / 1000), roi_tab: roiTab, du_lieu: JSON.stringify(d) });
+    } catch (e) {}
+  }
+  // Bài gọi hàm này sau mỗi lần học sinh trả lời (web tự lưu chỗ đang làm).
+  window.luuTienDoMrThinh = function () { clearTimeout(henLuu); henLuu = setTimeout(function () { luuNgay('tu_dong'); }, 600); };
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState !== 'hidden') return;
+    if (kieu === 'kiem_tra' && !daNop) roiTab++;
+    luuNgay('roi_trang');
+  });
+  window.addEventListener('pagehide', function () { luuNgay('roi_trang'); });
+  window.addEventListener('message', function (e) {
+    if (!trongWeb || e.source !== window.parent) return;
+    var m = e.data || {};
+    if (m.loai === 'mrthinh-nap-tien-do' && coTienDo) {
+      try {
+        var d = JSON.parse(m.du_lieu);
+        batDau = kieu === 'kiem_tra' && m.bat_dau ? Number(m.bat_dau) : Date.now() - (Number(m.da_lam_giay) || 0) * 1000;
+        roiTab = Number(m.roi_tab) || 0;
+        bai.napTienDo(d);
+        gui({ loai: 'mrthinh-da-nap' });
+      } catch (err) { gui({ loai: 'mrthinh-tien-do-loi', loi: String(err && err.message || err) }); }
+    }
+    if (m.loai === 'mrthinh-tam-dung' && kieu === 'luyen_tap') {
+      try { if (typeof bai.khiTamDung === 'function') bai.khiTamDung(); } catch (err) {}
+      luuNgay('tam_dung');
+      gui({ loai: 'mrthinh-da-tam-dung' });
+    }
+  });
+  // Bài gọi hàm này MỖI LẦN học sinh nộp bài (làm lại thì gọi lại).
+  window.guiKetQua = function (kq) {
+    kq = kq || {};
+    var cau = Array.isArray(kq.cau) ? kq.cau : [];
+    var dung = 0;
+    for (var i = 0; i < cau.length; i++) { if (cau[i] && cau[i].dung === true) dung++; }
+    var goi = {
+      loai: 'mrthinh-ket-qua',
+      phien_ban: 2,
+      kieu: kieu,
+      ten_bai: kq.ten_bai || document.title || '',
+      diem: typeof kq.diem === 'number' ? kq.diem : dung,
+      diem_toi_da: typeof kq.diem_toi_da === 'number' ? kq.diem_toi_da : cau.length,
+      thoi_gian_giay: typeof kq.thoi_gian_giay === 'number' ? kq.thoi_gian_giay : Math.round((Date.now() - batDau) / 1000),
+      roi_tab: roiTab,
+      cau: cau
+    };
+    daNop = true; clearTimeout(henLuu);
+    window.__ketQuaMrThinh = goi;
+    gui(goi);
+    return goi;
+  };
+  // Làm lại: bài gọi hàm này khi học sinh bấm Làm lại.
+  window.batDauLaiMrThinh = function () { batDau = Date.now(); daNop = false; roiTab = 0; };
+})();
+</script>
+<!-- ===== HẾT CHUẨN BÀI MR THINH v2 ===== -->
+</body>
+</html>
