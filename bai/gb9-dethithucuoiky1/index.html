@@ -1,0 +1,846 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Đề cuối kỳ 1 Anh 9 Tạ Quang Bửu</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Noto+Serif:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--nen:#fff;--chu:#1c2338;--nhat:#5a637c;--xanh:#2b3fa6;--xanh2:#eef1fc;--vien:#dde1ee;--vang:#fff0a8;--dung:#17724a;--dung2:#e8f6ee;--sai:#b3261e;--sai2:#fdeeec}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--nen);color:var(--chu);font:17px/1.75 Lora,"Noto Serif",Georgia,serif}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+button:focus-visible,input:focus-visible,label:has(input:focus-visible){outline:3px solid #f2b705;outline-offset:2px}
+[hidden]{display:none!important}
+.nut{min-height:48px;padding:10px 24px;border:1.5px solid var(--xanh);border-radius:10px;background:#fff;color:var(--xanh);font-weight:600;line-height:1.3}
+.nut.dam{background:var(--xanh);color:#fff}
+.nut:disabled{opacity:.35;cursor:default}
+h1,h2,h3,p{margin:0}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+/* Màn mở đầu */
+#mo{min-height:100%;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr)}
+#mo .trai{background:var(--xanh);color:#fff;padding:clamp(36px,7vw,104px);display:flex;flex-direction:column;justify-content:center;gap:28px}
+#mo h1{font-size:clamp(34px,4.6vw,60px);line-height:1.15;font-weight:600;text-wrap:balance}
+#mo .trai p{font-size:18px;color:#dfe4ff;max-width:34ch}
+#mo .so{display:flex;gap:44px;margin-top:12px}
+#mo .so b{display:block;font-size:40px;line-height:1.1;font-weight:600}
+#mo form{padding:clamp(36px,6vw,88px);display:flex;flex-direction:column;justify-content:center;gap:26px;max-width:620px}
+#mo label{font-weight:600;font-size:19px}
+#ten{display:block;width:100%;margin-top:10px;min-height:56px;padding:10px 18px;border:1.5px solid #aab2cf;border-radius:10px;font-weight:400;background:#fff}
+#mo ul{margin:0;padding-left:22px;color:var(--nhat);display:grid;gap:8px}
+#mo li strong{color:var(--sai)}
+#loiTen{color:var(--sai);font-size:15px}
+@media(max-width:800px){#mo{grid-template-columns:minmax(0,1fr)}#mo .trai{gap:16px;padding-block:44px}#mo .so{gap:30px}#mo .so b{font-size:30px}#mo form{padding-block:36px}}
+
+/* Khung làm bài */
+#khung{height:100vh;height:100dvh;display:grid;grid-template-rows:auto auto minmax(0,1fr) auto}
+#dau{display:flex;align-items:center;gap:10px 28px;padding:12px clamp(16px,3vw,44px);background:var(--xanh);color:#fff}
+#dau .t{flex:1;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#dau .m{font-size:15px;white-space:nowrap}
+#gio{font-size:22px;font-weight:600;font-variant-numeric:tabular-nums lining-nums}
+#gio.gap{background:#fff;color:var(--sai);border-radius:8px;padding:0 10px}
+#muc{display:flex;gap:8px;overflow-x:auto;padding:12px clamp(16px,3vw,44px);border-bottom:1px solid var(--vien);scrollbar-width:none}
+#muc button{flex:none;min-height:44px;padding:4px 16px;border:1px solid var(--vien);border-radius:22px;background:#fff;color:var(--nhat);font-size:15px}
+#muc button[aria-current=true]{background:var(--xanh);border-color:var(--xanh);color:#fff;font-weight:600}
+#muc .xong:not([aria-current=true]){background:var(--xanh2);color:var(--xanh);border-color:var(--xanh2)}
+#muc .cosai:not([aria-current=true]){background:var(--sai2);color:var(--sai);border-color:var(--sai2)}
+#chan{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px clamp(16px,3vw,44px);border-top:1px solid var(--vien);background:#fff}
+#chan span{color:var(--nhat);font-size:15px;text-align:center}
+#than{min-height:0;overflow-y:auto;overscroll-behavior:contain}
+.don{max-width:860px;margin:auto;padding:clamp(28px,4vw,56px) clamp(18px,4vw,32px) 80px}
+#than.doi{overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.o1,.o2{overflow-y:auto;overscroll-behavior:contain;min-height:0;padding:clamp(24px,3vw,48px) clamp(18px,3vw,48px) 72px}
+.o1{background:#f7f8fd;border-right:1px solid var(--vien)}
+.phong{display:none}
+@media(max-width:860px){
+ body{font-size:16px}
+ #than.doi{grid-template-columns:minmax(0,1fr);grid-template-rows:44% 56%}
+ #than.doi.to{grid-template-rows:74% 26%}
+ .o1{border-right:0;border-bottom:3px solid var(--xanh);padding-bottom:24px}
+ .phong{display:inline-block;font-size:14px;min-height:40px;padding:4px 14px}
+ #dau{padding-block:8px;gap:4px 16px}#dau .t{flex:1 1 0}
+ .dai{display:none}#muc{padding-block:8px}.nut{padding:8px 16px}
+}
+
+/* Bài đọc */
+.dautrang{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:20px}
+.dautrang h2{font-size:24px;line-height:1.3;font-weight:600}
+.lenh{color:var(--nhat);font-style:italic;margin-bottom:28px}
+.doan{margin-bottom:22px;font-size:18px;line-height:1.95}
+.doan.h{font-size:24px;font-weight:700;text-align:center;margin-bottom:4px;line-height:1.4}.doan.i{text-align:center;font-style:italic}
+.doan.b{font-weight:700;margin-bottom:6px}.doan.l{padding-left:22px;margin-bottom:8px;position:relative}.doan.l::before{content:"–";position:absolute;left:2px}
+.doan.o{background:#fff;border:1px solid var(--vien);border-radius:10px;padding:14px 20px;margin-bottom:14px}
+.vn{display:block;color:var(--xanh);font-size:16px;line-height:1.75;margin-top:6px;font-weight:400;font-style:normal;text-align:left}
+.doan.h .vn,.doan.i .vn{text-align:center}
+.trong{display:inline;border:0;border-bottom:2px solid var(--xanh);background:var(--xanh2);color:var(--xanh);font-weight:600;padding:3px 10px;border-radius:5px 5px 0 0;text-align:left;line-height:1.5}
+.dc{background:var(--vang);box-decoration-break:clone;-webkit-box-decoration-break:clone;padding:3px 2px;border-radius:3px}
+.dc.nhay{background:#ffd84a}
+sup{font-size:12px;font-weight:700;color:var(--xanh);line-height:0;margin-left:3px}
+.nguon{font-size:15px;font-style:italic;color:var(--nhat);text-align:right}
+
+/* Câu hỏi */
+.cau{padding:0 0 44px;border:0;margin:0}
+.cau+.cau{border-top:1px solid var(--vien);padding-top:36px}
+.cau h3{font-size:16px;font-weight:700;color:var(--xanh);margin-bottom:8px;display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.nhan{font-size:14px;padding:1px 12px;border-radius:20px}.nhan.d{background:var(--dung2);color:var(--dung)}.nhan.s{background:var(--sai2);color:var(--sai)}
+.de{font-size:19px;line-height:1.75;margin-bottom:18px}
+.dv{color:var(--xanh);margin:-10px 0 18px}
+.bien{border:2px solid var(--chu);border-radius:6px;padding:20px 24px;margin:4px auto 22px;text-align:center;font-weight:700;max-width:460px;line-height:1.7}
+.lc{display:grid;gap:12px}
+.lc.n2{grid-template-columns:repeat(2,minmax(0,1fr))}
+.lc.n4{grid-template-columns:repeat(4,minmax(0,1fr))}
+@media(max-width:860px){.lc.n4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.lc label,.lc .l{display:flex;gap:12px;align-items:baseline;border:1.5px solid var(--vien);border-radius:10px;padding:12px 16px;line-height:1.55;cursor:pointer;background:#fff;position:relative;text-align:left;width:100%}
+.lc label:hover{border-color:var(--xanh)}
+.lc input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;margin:0}
+.lc b.c{color:var(--xanh);flex:none}
+.lc label:has(input:checked){border-color:var(--xanh);background:var(--xanh2);box-shadow:inset 0 0 0 1px var(--xanh)}
+.lc .l.d{border-color:var(--dung);background:var(--dung2)}.lc .l.s{border-color:var(--sai);background:var(--sai2)}
+.lc small{display:block;font-size:15px;color:var(--nhat);line-height:1.6;font-family:Lora,"Noto Serif",serif}
+.lc em{display:block;font-size:14px;font-weight:600;font-style:normal}.l.d em{color:var(--dung)}.l.s em{color:var(--sai)}
+.lc div.l{cursor:default}
+
+/* Phần chữa */
+.chua{margin-top:22px}
+.chua summary{cursor:pointer;color:var(--xanh);font-weight:600;min-height:44px;display:flex;align-items:center;list-style:none;text-decoration:underline;text-underline-offset:4px}
+.chua summary::-webkit-details-marker{display:none}
+.chua section{margin-top:20px}
+.chua h4{margin:0 0 6px;font-size:17px}
+.chua .loi h4{color:var(--sai)}
+.chua ul{margin:0;padding:0;list-style:none;display:grid;gap:10px}
+.chua .loi .em{background:var(--sai2);border-radius:8px;padding:10px 14px}
+.trich{background:#fffbe6;border-radius:10px;padding:16px 20px;display:grid;gap:14px}
+.trich q{display:block;font-style:italic}.trich q::before{content:"“"}.trich q::after{content:"”"}
+.trich .vn{margin-top:2px}
+.xem{border:0;background:none;color:var(--xanh);text-decoration:underline;text-underline-offset:4px;padding:8px 0;min-height:40px;font-size:15px;font-weight:600;text-align:left;justify-self:start}
+.tu{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:4px 28px}
+.tu li{border-bottom:1px solid var(--vien);padding:6px 0}
+.gp{background:var(--xanh2);border-radius:10px;padding:14px 20px}
+
+/* Làm lại và điểm */
+#lai,#diem{min-height:100%}
+#lai .thanh{height:8px;background:var(--xanh2)}#lai .thanh i{display:block;height:100%;background:var(--xanh);transition:width .3s}
+#lai .dl{color:var(--nhat);margin-bottom:28px}
+#lai .ngu{font-size:17px;line-height:1.85;background:#f7f8fd;border-radius:10px;padding:18px 22px;margin-bottom:22px}
+#diem{background:var(--xanh);display:grid;place-items:center;padding:32px 16px}
+.the{background:#fff;border-radius:18px;width:100%;max-width:640px;padding:clamp(24px,4vw,40px) clamp(24px,6vw,52px)}
+.the .k{color:var(--nhat);font-size:15px}
+.the h1{font-size:clamp(28px,5vw,40px);line-height:1.25;font-weight:600;overflow-wrap:anywhere;margin:2px 0 14px}
+.the .ds{font-size:clamp(72px,14vw,104px);line-height:1;font-weight:600;color:var(--xanh);font-variant-numeric:lining-nums}
+.the .ds small{font-size:.3em;color:var(--nhat);font-weight:400}
+.the dl{display:grid;gap:0;margin:20px 0}
+.the dl div{display:flex;justify-content:space-between;gap:20px;padding:8px 0;border-top:1px solid var(--vien)}
+.the dt{color:var(--nhat)}.the dd{margin:0;font-weight:600;text-align:right}
+.hang{display:flex;gap:12px;flex-wrap:wrap}
+
+/* Hộp thoại */
+#hop{position:fixed;inset:0;background:rgba(20,26,54,.6);display:grid;place-items:center;padding:20px;z-index:9}
+#hop>div{background:#fff;border-radius:16px;padding:clamp(24px,5vw,40px);max-width:520px;width:100%;max-height:90%;overflow:auto;display:grid;gap:18px}
+#hop h2{font-size:25px;line-height:1.3}
+#hop .so{display:flex;flex-wrap:wrap;gap:8px}
+#hop .so button{min-width:44px;min-height:44px;border:1px solid var(--vien);border-radius:8px;background:#fff}
+</style>
+</head>
+<body>
+<main id="mo">
+  <div class="trai">
+    <h1>Đề kiểm tra cuối kỳ 1 Tiếng Anh 9</h1>
+    <p>Trường THCS và THPT Tạ Quang Bửu, Hà Nội. Năm học 2026 - 2027, mã đề 1131.</p>
+    <div class="so"><p><b>40</b>câu hỏi</p><p><b>60</b>phút</p><p><b>9</b>phần</p></div>
+  </div>
+  <form id="fm">
+    <label for="ten">Họ và tên của em<input id="ten" autocomplete="name" maxlength="60" placeholder="Ví dụ: Nguyễn Minh Anh"></label>
+    <span id="loiTen" role="alert" hidden>Em nhập họ tên rồi mới bắt đầu nhé.</span>
+    <ul>
+      <li>Đồng hồ chạy ngay khi em bấm Bắt đầu. Hết giờ bài tự nộp.</li>
+      <li><strong>Mỗi lần rời trang bị trừ 1 điểm</strong> (chuyển tab, mở ứng dụng khác, tắt màn hình, tải lại trang).</li>
+      <li>Nộp bài xong, em xem phần chữa, làm lại các câu sai rồi nhận điểm.</li>
+    </ul>
+    <button class="nut dam">Bắt đầu làm bài</button>
+  </form>
+</main>
+
+<div id="khung" hidden>
+  <header id="dau"><span class="t" id="tenHS"></span><span class="m" id="roi"></span><span id="gio" role="timer"></span></header>
+  <nav id="muc" aria-label="Các phần của đề"></nav>
+  <main id="than"></main>
+  <footer id="chan"><button class="nut" id="truoc">Phần trước</button><span id="dem"></span><button class="nut dam" id="sau">Phần sau</button></footer>
+</div>
+<main id="lai" hidden></main>
+<main id="diem" hidden></main>
+<div id="hop" role="dialog" aria-modal="true" hidden></div>
+
+<script>
+/* ===== NỘI DUNG ĐỀ =====
+   Câu hỏi: n số câu · s đề · sv dịch đề · o lựa chọn · ov dịch lựa chọn · a đáp án
+   why vì sao đúng · x lỗi sai từng lựa chọn · v từ vựng · g ngữ pháp · ev câu trích trong bài · kt điểm kiến thức */
+const BAI_DOC = {
+  thongbao: { ten: 'Old days, new ways', doan: [
+    { c: 'h', s: [['OLD DAYS, NEW WAYS', 'NGÀY XƯA, CÁCH SỐNG MỚI']] },
+    { c: 'i', s: [['Welcome to our mini culture fair!', 'Chào mừng đến với hội chợ văn hoá nhỏ của chúng mình!']] },
+    { s: [['Ever wondered how students studied [[13]] smartphones, or how families shopped before supermarkets?', 'Bạn đã bao giờ tự hỏi học sinh học thế nào khi không có điện thoại thông minh, hay các gia đình mua sắm ra sao trước khi có siêu thị?'],
+          ['Come and explore real-life changes through photos, objects, and mini activities!', 'Hãy đến và khám phá những thay đổi trong đời thực qua ảnh, đồ vật và các hoạt động nhỏ!']] },
+    { c: 'b', s: [['Event Details:', 'Thông tin sự kiện:']] },
+    { c: 'l', s: [['Time: 3:00–4:30 p.m., Friday', 'Thời gian: 3 giờ đến 4 giờ 30 chiều thứ Sáu']] },
+    { c: 'l', s: [['Place: the school courtyard (near the banyan tree)', 'Địa điểm: sân trường (gần cây đa)']] },
+    { c: 'b', s: [['What’s Inside?', 'Có gì ở hội chợ?']] },
+    { c: 'l', s: [['Photo zone: explore traditional markets and family meals of the past', 'Khu ảnh: tìm hiểu chợ truyền thống và bữa cơm gia đình ngày xưa']] },
+    { c: 'l', s: [['“Then vs Now” matching game: compare everyday objects from different generations', 'Trò chơi ghép cặp “Xưa và Nay”: so sánh đồ dùng hằng ngày của các thế hệ']] },
+    { c: 'l', s: [['Craft table: make [[14]] bookmark using recycled materials', 'Bàn thủ công: làm một chiếc đánh dấu trang từ vật liệu tái chế']] },
+    { s: [['Bring your friends, join the activities, and enjoy a wonderful journey through time with us.', 'Hãy rủ bạn bè, tham gia các hoạt động và tận hưởng một chuyến du hành thời gian tuyệt vời cùng chúng mình.'],
+          ['Don’t miss out the chance to discover [[15]] our daily lives have changed!', 'Đừng bỏ lỡ cơ hội khám phá cuộc sống hằng ngày của chúng ta đã thay đổi nhiều đến mức nào!']] },
+    { s: [['PLEASE NOTE: Please [[16]] up any litter after the fair and put into the correct bins.', 'LƯU Ý: Vui lòng nhặt hết rác sau hội chợ và bỏ vào đúng thùng.']] }
+  ] },
+  sapxep: { ten: 'Online lessons', doan: [
+    { s: [['After school, many teenagers choose online lessons to learn new skills at home by watching short videos and joining live lessons on their phones.', 'Sau giờ học, nhiều bạn tuổi teen chọn các bài học trực tuyến để học kỹ năng mới tại nhà bằng cách xem video ngắn và tham gia lớp học trực tiếp trên điện thoại.'],
+          ['This can be convenient, but it also brings up new problems.', 'Việc này có thể tiện lợi, nhưng cũng kéo theo những vấn đề mới.'], ['______', '______']] },
+    { c: 'o', s: [['a. Some students also find it hard to understand difficult topics when they cannot ask questions immediately.', 'a. Một số học sinh cũng thấy khó hiểu các chủ đề khó khi không thể đặt câu hỏi ngay.']] },
+    { c: 'o', s: [['b. Without a teacher nearby, they may spend too much time on these activities instead of completing their lessons.', 'b. Không có giáo viên ở gần, các bạn có thể dành quá nhiều thời gian cho những hoạt động này thay vì hoàn thành bài học.']] },
+    { c: 'o', s: [['c. Many students find it difficult to stay focused because there are many distractions at home, such as social media, games, and messages from friends.', 'c. Nhiều học sinh thấy khó tập trung vì ở nhà có nhiều thứ gây xao nhãng, như mạng xã hội, trò chơi và tin nhắn của bạn bè.']] }
+  ] },
+  cloze: { ten: 'Living alone in Hanoi', doan: [
+    { s: [['I lived alone in Hanoi for a while, and this experience taught me many valuable lessons about independence.', 'Tôi đã sống một mình ở Hà Nội một thời gian, và trải nghiệm này dạy tôi nhiều bài học quý giá về sự tự lập.'],
+          ['During this time, I learned [[19]] to take care of myself, from preparing meals and cleaning my room to doing the laundry and keeping my living space tidy.', 'Trong thời gian này, tôi học được cách tự chăm sóc bản thân, từ nấu ăn, dọn phòng đến giặt giũ và giữ chỗ ở gọn gàng.'],
+          ['Creating a [[20]] helped me stay healthy, which is important for studying and working.', 'Việc lập một kế hoạch sinh hoạt tốt giúp tôi khoẻ mạnh, điều này rất quan trọng cho việc học và làm việc.']] },
+    { s: [['Living alone in the city means I need to be very [[21]].', 'Sống một mình ở thành phố nghĩa là tôi cần rất cẩn thận.'],
+          ['I always pay attention to my surroundings, especially when walking home late or using public transport.', 'Tôi luôn để ý xung quanh, nhất là khi đi bộ về nhà muộn hoặc dùng phương tiện công cộng.'],
+          ['I have also become more cautious about trusting people.', 'Tôi cũng trở nên thận trọng hơn trong việc tin người.'],
+          ['Even though there are many good people in society, there are also some bad ones who might take advantage of your trust for their gain.', 'Dù trong xã hội có nhiều người tốt, cũng có những người xấu có thể lợi dụng lòng tin của bạn để trục lợi.'],
+          ['So, you need to be very careful when deciding [[22]].', 'Vì vậy, bạn cần rất cẩn thận khi quyết định tin ai đó.']] },
+    { s: [['Another important lesson I learned was how to manage my money.', 'Một bài học quan trọng khác tôi học được là cách quản lý tiền bạc.'],
+          ['When you live alone, if you don’t manage your money well, you can easily get into debt and face problems.', 'Khi sống một mình, nếu không quản lý tiền tốt, bạn dễ mắc nợ và gặp rắc rối.'],
+          ['Living independently taught me to plan my budget, compare prices, and [[23]] buying unnecessary things.', 'Sống tự lập dạy tôi lên kế hoạch chi tiêu, so sánh giá và tránh mua những thứ không cần thiết.'],
+          ['[[24]] this alone time, I have felt much more confident and able to handle any situation.', 'Nhờ khoảng thời gian một mình này, tôi thấy tự tin hơn nhiều và có thể xử lý mọi tình huống.']] }
+  ] },
+  doc: { ten: 'Family meals', nguon: 'Adapted from UNESCO Intangible Cultural Heritage Convention Report', doan: [
+    { s: [['In many cultures around the world, sharing meals together has been an important family tradition for centuries.', 'Ở nhiều nền văn hoá trên thế giới, ăn cơm cùng nhau là một truyền thống gia đình quan trọng suốt nhiều thế kỷ.'],
+          ['However, this custom is slowly disappearing in modern society.', 'Tuy nhiên, phong tục này đang dần biến mất trong xã hội hiện đại.'],
+          ['Families today rarely sit down together to eat and talk, and this change is affecting relationships and cultural values.', 'Các gia đình ngày nay hiếm khi ngồi lại cùng ăn và trò chuyện, và sự thay đổi này đang ảnh hưởng đến các mối quan hệ và giá trị văn hoá.']] },
+    { s: [['Traditional family meals were more than just eating.', 'Bữa cơm gia đình truyền thống không chỉ là ăn uống.'],
+          ['<b>They</b> were times when parents taught children good manners and proper behavior.', 'Đó là những lúc cha mẹ dạy con cách cư xử tốt và hành vi đúng mực.'],
+          ['Grandparents shared stories about family history and cultural customs.', 'Ông bà kể chuyện về lịch sử gia đình và phong tục văn hoá.'],
+          ['Everyone talked about their day and listened to each other.', 'Mọi người kể về một ngày của mình và lắng nghe nhau.'],
+          ['These moments helped <b><u>strengthen</u></b> the bonds between family members and passed down important values from one generation to the next.', 'Những khoảnh khắc này giúp thắt chặt tình cảm giữa các thành viên và truyền lại những giá trị quan trọng từ thế hệ này sang thế hệ khác.']] },
+    { s: [['Today, busy lifestyles make family meals difficult.', 'Ngày nay, lối sống bận rộn khiến việc ăn cơm cùng gia đình trở nên khó khăn.'],
+          ['Parents work long hours, and children have many after-school activities.', 'Cha mẹ làm việc nhiều giờ, còn con cái có nhiều hoạt động sau giờ học.'],
+          ['Fast food and ready-made meals have replaced home-cooked dishes.', 'Đồ ăn nhanh và đồ ăn sẵn đã thay thế các món nấu ở nhà.'],
+          ['Many families eat separately - some in front of the TV, others while looking at their phones.', 'Nhiều gia đình ăn riêng: người thì ăn trước TV, người thì vừa ăn vừa nhìn điện thoại.'],
+          ['The <b><u>communal</u></b> aspect of dining together, where everyone gathers and connects, is becoming rare.', 'Nét sinh hoạt chung của việc ăn cùng nhau, khi mọi người quây quần và gắn kết, đang trở nên hiếm.'],
+          ['Young people no longer learn the traditional recipes or understand the meaning behind special holiday foods.', 'Người trẻ không còn học các công thức nấu ăn truyền thống hay hiểu ý nghĩa của những món ăn ngày lễ.']] },
+    { s: [['Experts worry that losing this tradition will weaken family relationships and cultural identity.', 'Các chuyên gia lo rằng mất đi truyền thống này sẽ làm yếu các mối quan hệ gia đình và bản sắc văn hoá.'],
+          ['Some families are trying to bring back regular family dinners, even if just once or twice a week.', 'Một số gia đình đang cố gắng khôi phục bữa tối gia đình đều đặn, dù chỉ một hoặc hai lần mỗi tuần.'],
+          ['They believe that sharing meals together is essential for maintaining strong families and preserving cultural heritage in our fast-paced modern world.', 'Họ tin rằng ăn cơm cùng nhau là điều thiết yếu để giữ gia đình gắn bó và bảo tồn di sản văn hoá trong thế giới hiện đại vội vã.']] }
+  ] },
+  thanhpho: { ten: 'Living in big cities', doan: [
+    { s: [['Do you live in a big city?', 'Bạn có sống ở thành phố lớn không?'],
+          ['It is said that living in big cities is expensive because of the high living cost.', 'Người ta nói rằng sống ở thành phố lớn rất tốn kém vì chi phí sinh hoạt cao.'],
+          ['[[37]] that make living in big cities unpleasant.', 'Ngoài ra còn có các vấn đề ô nhiễm và giao thông khiến việc sống ở thành phố lớn không dễ chịu.'],
+          ['However, many people enjoy living in big cities because they offer convenience and countless options for moving around.', 'Tuy nhiên, nhiều người thích sống ở thành phố lớn vì sự tiện lợi và vô số lựa chọn đi lại.'],
+          ['Many big cities already have good public transportation systems, [[38]].', 'Nhiều thành phố lớn đã có hệ thống giao thông công cộng tốt, điều này giúp người dân dễ dàng đi bất cứ đâu trong thành phố.'],
+          ['This also reduces the problem of traffic jams that often occur at peak times.', 'Việc này cũng làm giảm nạn kẹt xe thường xảy ra vào giờ cao điểm.'],
+          ['[[39]], citizens do not have to drive everywhere by themselves; they can also save a lot of time because they do not have to look for parking lots anymore.', 'Với sự tiện lợi của hệ thống giao thông công cộng, người dân không phải tự lái xe đi khắp nơi; họ còn tiết kiệm nhiều thời gian vì không phải tìm bãi đỗ xe nữa.']] },
+    { s: [['Staying healthy is everybody’s concern, and in big cities you can find the best possible medical care for any diseases, especially the severe ones.', 'Giữ sức khoẻ là mối quan tâm của mọi người, và ở thành phố lớn bạn có thể tìm được dịch vụ y tế tốt nhất cho mọi loại bệnh, nhất là bệnh nặng.'],
+          ['Compared to rural areas, [[40]] is easier because there are always clinics or medical centers that are open 24 hours.', 'So với vùng nông thôn, việc tiếp cận điều trị y tế ở thành phố lớn dễ hơn vì luôn có phòng khám hoặc trung tâm y tế mở cửa 24 giờ.'],
+          ['Thanks to this, people can get medical help anytime, as soon as they need it.', 'Nhờ vậy, mọi người có thể được hỗ trợ y tế bất cứ lúc nào, ngay khi cần.'],
+          ['Reaching hospitals is also easier as public transport is usually available 24 hours a day.', 'Đến bệnh viện cũng dễ hơn vì phương tiện công cộng thường hoạt động 24 giờ mỗi ngày.']] }
+  ] }
+};
+
+const PA = 'Mark the letter A, B, C, or D to indicate the word whose underlined part differs from the other three in pronunciation.';
+const TA = 'Mark the letter A, B, C, or D to indicate the word that differs from the other three in the position of primary stress.';
+const PHAN = [
+  { ten: 'Phát âm và trọng âm', cau: [1, 4] },
+  { ten: 'Ngữ pháp, từ vựng, giao tiếp', cau: [5, 12], lenh: 'Mark the letter A, B, C, or D to indicate the correct answer to each of the following questions.' },
+  { ten: 'Đọc thông báo', cau: [13, 16], bai: 'thongbao', lenh: 'Read the following announcement and choose the correct option that best fits each of the numbered blanks.' },
+  { ten: 'Sắp xếp đoạn văn', cau: [17, 18], bai: 'sapxep', lenh: 'Mark the letter A, B, C, or D to indicate the correct answer to each of the following questions.' },
+  { ten: 'Điền từ vào đoạn văn', cau: [19, 24], bai: 'cloze', lenh: 'Mark the letter A, B, C or D to indicate the correct option that best fits each of the numbered blanks.' },
+  { ten: 'Viết câu', cau: [25, 28] },
+  { ten: 'Biển báo', cau: [29, 30], lenh: 'Read the following sign or notice and choose the correct answer to each of the following questions.' },
+  { ten: 'Đọc hiểu', cau: [31, 36], bai: 'doc', docHieu: true, lenh: 'Read the following passage and choose the correct answer to each of the following questions.' },
+  { ten: 'Điền câu vào bài đọc', cau: [37, 40], bai: 'thanhpho', docHieu: true, lenh: 'Four phrases/ sentences have been removed from the text. Choose the correct option that best fits each of the numbered blanks.' }
+];
+const LENH = {
+  1: PA, 3: TA,
+  25: 'Mark the letter A, B, C, or D to indicate the sentence that is closest in meaning to the original sentence.',
+  27: 'Mark the letter A, B, C or D to indicate the sentence that is made from the given cues.'
+};
+
+const CUM = {
+  oNhiem: ['There are also pollution and traffic problems', 'Ngoài ra còn có các vấn đề ô nhiễm và giao thông'],
+  which: ['which makes it easy for the citizens to go anywhere around the city', 'điều này giúp người dân dễ dàng đi bất cứ đâu trong thành phố'],
+  access: ['access to medical treatment in big cities', 'việc tiếp cận điều trị y tế ở thành phố lớn'],
+  withC: ['With the convenience of public transportation systems', 'Với sự tiện lợi của hệ thống giao thông công cộng']
+};
+const cum = (...k) => ({ o: k.map(i => CUM[i][0]), ov: k.map(i => CUM[i][1]) });
+
+const CAU = [
+{ n:1, kt:'Phát âm: w câm', s:'Chọn từ có phần gạch chân phát âm khác.', o:['s<u>w</u>eet','s<u>w</u>itch','s<u>w</u>im','s<u>w</u>ord'], ov:['/swiːt/ ngọt','/swɪtʃ/ công tắc; chuyển','/swɪm/ bơi','/sɔːd/ thanh kiếm'], a:'D',
+  why:'Trong <b>sword</b>, chữ <b>w</b> là âm câm, không đọc. Ba từ còn lại đọc rõ âm /w/.',
+  x:['w đọc là /w/: /swiːt/.','w đọc là /w/: /swɪtʃ/.','w đọc là /w/: /swɪm/.',''],
+  v:[['sword (n)','thanh kiếm'],['switch (n, v)','công tắc; chuyển đổi'],['answer (v, n)','trả lời: w cũng câm, đọc /ˈɑːnsə/']],
+  g:'Chữ w câm hay gặp: <b>sword, answer, two, who, write, wrong</b>.' },
+{ n:2, kt:'Phát âm: chữ i', s:'Chọn từ có phần gạch chân phát âm khác.', o:['l<u>i</u>sten','p<u>i</u>lot','v<u>i</u>sit','v<u>i</u>llage'], ov:['/ˈlɪsn/ nghe','/ˈpaɪlət/ phi công','/ˈvɪzɪt/ thăm','/ˈvɪlɪdʒ/ ngôi làng'], a:'B',
+  why:'Trong <b>pilot</b>, chữ <b>i</b> đọc là /aɪ/. Ba từ còn lại đọc là /ɪ/.',
+  x:['i đọc là /ɪ/: /ˈlɪsn/.','','i đọc là /ɪ/: /ˈvɪzɪt/.','i đọc là /ɪ/: /ˈvɪlɪdʒ/.'],
+  v:[['pilot (n)','phi công'],['listen (v)','nghe (chữ t câm)'],['village (n)','ngôi làng']],
+  g:'Chữ i có hai cách đọc chính: /ɪ/ (v<b>i</b>sit, l<b>i</b>sten) và /aɪ/ (p<b>i</b>lot, t<b>i</b>ger, f<b>i</b>nal).' },
+{ n:3, kt:'Trọng âm từ 3 âm tiết', s:'Chọn từ có trọng âm chính khác.', o:['recognize','contribute','occupy','celebrate'], ov:['/ˈrekəɡnaɪz/ nhận ra','/kənˈtrɪbjuːt/ đóng góp','/ˈɒkjupaɪ/ chiếm giữ','/ˈselɪbreɪt/ tổ chức, ăn mừng'], a:'B',
+  why:'<b>conTRIbute</b> nhấn âm tiết thứ 2. Ba từ còn lại nhấn âm tiết thứ 1.',
+  x:['REcognize: nhấn âm 1.','','OCcupy: nhấn âm 1.','CElebrate: nhấn âm 1.'],
+  v:[['contribute to (v)','đóng góp vào'],['recognize (v)','nhận ra, công nhận'],['occupy (v)','chiếm giữ'],['celebrate (v)','tổ chức, ăn mừng']],
+  g:'Động từ 3 âm tiết đuôi <b>-ize, -ate, -y</b> thường nhấn âm tiết thứ nhất. <b>contribute, distribute, continue</b> nhấn âm thứ hai, cần học thuộc.' },
+{ n:4, kt:'Trọng âm từ 4 âm tiết', s:'Chọn từ có trọng âm chính khác.', o:['education','intelligence','facility','development'], ov:['/ˌedʒuˈkeɪʃn/ giáo dục','/ɪnˈtelɪdʒəns/ trí thông minh','/fəˈsɪləti/ cơ sở vật chất','/dɪˈveləpmənt/ sự phát triển'], a:'A',
+  why:'<b>eduCAtion</b> nhấn âm tiết thứ 3. Ba từ còn lại nhấn âm tiết thứ 2.',
+  x:['','inTELligence: nhấn âm 2.','faCIlity: nhấn âm 2.','deVElopment: nhấn âm 2.'],
+  v:[['education (n)','giáo dục'],['intelligence (n)','trí thông minh'],['facility (n)','cơ sở vật chất, tiện nghi'],['development (n)','sự phát triển']],
+  g:'Đuôi <b>-tion</b>: nhấn ngay trước đuôi. Đuôi <b>-ity</b>: nhấn âm thứ 3 từ cuối lên. Đuôi <b>-ment</b> không làm đổi trọng âm của động từ gốc (deVElop → deVElopment).' },
+
+{ n:5, kt:'forget to V / forget V-ing', s:'Hurry, or we will be late for school. And don’t forget ______ the door!', sv:'Nhanh lên, không chúng ta sẽ muộn học đấy. Và đừng quên khoá cửa nhé!', o:['to lock','locking','to locking','locked'], ov:['(nhớ phải) khoá','đã khoá rồi','sai cấu trúc','dạng quá khứ'], a:'A',
+  why:'Người nói nhắc một việc <b>cần làm</b>: khoá cửa. Quên việc phải làm dùng <b>forget to V</b>.',
+  x:['','<b>forget V-ing</b> là quên một việc <b>đã làm rồi</b>. Ở đây cửa chưa khoá.','Sau <b>forget to</b> là động từ nguyên thể, không thêm -ing.','Sau forget không dùng động từ chia quá khứ.'],
+  v:[['lock the door','khoá cửa'],['be late for','muộn, trễ']],
+  g:'<b>forget / remember to V</b>: quên / nhớ phải làm gì.<br><b>forget / remember V-ing</b>: quên / nhớ là đã làm gì.' },
+{ n:6, kt:'Từ loại: tính từ sau become', s:'Our country became totally ______ in 1975 after decades of fighting for freedom.', sv:'Đất nước ta hoàn toàn độc lập vào năm 1975 sau nhiều thập kỷ đấu tranh vì tự do.', o:['independence','dependence','independent','dependent'], ov:['sự độc lập (n)','sự phụ thuộc (n)','độc lập (adj)','phụ thuộc (adj)'], a:'C',
+  why:'Sau <b>became</b> và trạng từ <b>totally</b> cần một <b>tính từ</b>. “Fighting for freedom” (đấu tranh vì tự do) cho biết nghĩa là <b>độc lập</b>.',
+  x:['Đúng nghĩa nhưng là danh từ. Trạng từ totally phải bổ nghĩa cho tính từ.','Là danh từ, nghĩa cũng ngược.','','Đúng từ loại nhưng nghĩa ngược: phụ thuộc.'],
+  v:[['independent (adj)','độc lập'],['independence (n)','sự độc lập'],['depend on (v)','phụ thuộc vào'],['decade (n)','thập kỷ, 10 năm'],['fight for freedom','đấu tranh vì tự do']],
+  g:'<b>become / be / seem + (adv) + adj</b>.' },
+{ n:7, kt:'Từ vựng: tính từ cảm xúc', s:'Winning the school debate competition was the most ______ moment of my entire academic year.', sv:'Chiến thắng cuộc thi tranh biện ở trường là khoảnh khắc phấn khích nhất trong cả năm học của tôi.', o:['forgettable','exhilarating','unpleasant','helpless'], ov:['dễ quên','phấn khích, hồ hởi','khó chịu','bất lực'], a:'B',
+  why:'Thắng một cuộc thi là chuyện vui nên cần tính từ mang nghĩa tích cực: <b>exhilarating</b>.',
+  x:['Nghĩa là dễ quên, không đáng nhớ. Trái với việc chiến thắng.','','Nghĩa là khó chịu, mang nghĩa tiêu cực.','Nghĩa là bất lực, mang nghĩa tiêu cực.'],
+  v:[['exhilarating (adj)','rất phấn khích, hồ hởi'],['debate competition','cuộc thi tranh biện'],['entire (adj)','toàn bộ'],['academic year','năm học']],
+  g:'So sánh nhất với tính từ dài: <b>the most + adj + N</b>.' },
+{ n:8, kt:'Thì hiện tại hoàn thành', s:'I ______ three chapters of this novel so far, and I’m really enjoying it.', sv:'Tới giờ tôi đã đọc xong ba chương của cuốn tiểu thuyết này, và tôi rất thích nó.', o:['am completing','have completed','completed','complete'], ov:['đang hoàn thành','đã hoàn thành (tính đến nay)','đã hoàn thành (trong quá khứ)','hoàn thành (thường xuyên)'], a:'B',
+  why:'<b>so far</b> (cho đến nay) là dấu hiệu của <b>thì hiện tại hoàn thành</b>: have / has + V3.',
+  x:['Hiện tại tiếp diễn chỉ việc đang diễn ra, không nói số lượng đã xong.','','Quá khứ đơn đi với mốc đã kết thúc như yesterday, last week. so far tính đến hiện tại.','Hiện tại đơn chỉ thói quen hoặc sự thật.'],
+  v:[['so far','cho đến nay'],['chapter (n)','chương sách'],['novel (n)','tiểu thuyết']],
+  g:'Dấu hiệu hiện tại hoàn thành: <b>so far, already, yet, just, ever, never, since, for</b>.' },
+{ n:9, kt:'mind + (not) V-ing', s:'Do you mind ______ loud on the bus? It’s against the bus regulations.', sv:'Bạn vui lòng không nói to trên xe buýt được không? Việc đó trái với quy định của xe buýt.', o:['not to talk','to talk','talking','not talking'], ov:['không nói (to V)','nói (to V)','nói (V-ing)','không nói (V-ing)'], a:'D',
+  why:'Sau <b>mind</b> dùng <b>V-ing</b>. Nói to là trái quy định, nên người nói nhờ bạn <b>đừng</b> nói to: <b>not talking</b>.',
+  x:['mind không đi với to V.','mind không đi với to V, nghĩa cũng ngược.','Đúng dạng V-ing nhưng thành nhờ bạn nói to, trái với câu sau.',''],
+  v:[['mind (v)','phiền, ngại'],['be against the regulations','trái với quy định'],['talk loud','nói to']],
+  g:'<b>Do you mind (not) V-ing?</b>: Bạn có phiền (đừng) làm gì không?' },
+{ n:10, kt:'Quá khứ tiếp diễn và quá khứ đơn', s:'According to the reporter, the students ______ in their classroom when the earthquake suddenly ______.', sv:'Theo phóng viên, các học sinh đang học trong lớp thì động đất bất ngờ xảy ra.', o:['studied/ was happening','studied/ happened','were studying/ happened','were studying/ was happening'], ov:['học / đang xảy ra','học / xảy ra','đang học / xảy ra','đang học / đang xảy ra'], a:'C',
+  why:'Việc <b>đang diễn ra</b> (học) dùng quá khứ tiếp diễn. Việc <b>xen vào</b> bất ngờ (động đất) dùng quá khứ đơn. Từ <b>suddenly</b> báo việc xen vào.',
+  x:['Đảo ngược hai thì: việc đang diễn ra phải là việc học.','Hai việc cùng quá khứ đơn thì thành xảy ra lần lượt, mất ý đang học.','','Động đất xảy ra bất ngờ nên không dùng tiếp diễn.'],
+  v:[['reporter (n)','phóng viên'],['earthquake (n)','động đất'],['suddenly (adv)','đột nhiên']],
+  g:'<b>S + was / were + V-ing + when + S + V2/ed</b>: đang làm gì thì việc khác xen vào.' },
+{ n:11, kt:'Giao tiếp: hỏi về trải nghiệm', s:'<i>Carl and Ellie are meeting up for lunch.</i><br>Ellie: “How was your science project presentation, Carl?”<br>Carl: “______.”', sv:'Carl và Ellie gặp nhau ăn trưa.<br>Ellie: “Bài thuyết trình dự án khoa học của cậu thế nào, Carl?”<br>Carl: “Tuyệt lắm! Tớ được điểm cao nhất lớp.”', o:['It went great! I got the highest score in the class','Yes, we had a science project presentation','Thanks for your help with the presentation','I’m not satisfied with your science presentation'], ov:['Tuyệt lắm! Tớ được điểm cao nhất lớp','Ừ, bọn tớ đã có một bài thuyết trình dự án khoa học','Cảm ơn cậu đã giúp tớ bài thuyết trình','Tớ không hài lòng với bài thuyết trình khoa học của cậu'], a:'A',
+  why:'<b>How was…?</b> hỏi việc đó diễn ra thế nào. Câu trả lời phải nêu nhận xét hoặc kết quả.',
+  x:['','Câu hỏi bắt đầu bằng How, không trả lời Yes / No.','Đây là lời cảm ơn, không trả lời câu hỏi.','Carl đang được hỏi về bài của mình, nên không thể nói “your presentation”.'],
+  v:[['go great / go well','diễn ra tốt đẹp'],['presentation (n)','bài thuyết trình'],['be satisfied with','hài lòng với'],['meet up','gặp nhau']],
+  g:'<b>How was + N?</b> trả lời: It was great / It went well / Not so good.' },
+{ n:12, kt:'Câu ước ở hiện tại', s:'It’s freezing today. I wish it ______ so cold. I hate cold weather.', sv:'Hôm nay lạnh cóng. Ước gì trời không lạnh thế này. Tôi ghét thời tiết lạnh.', o:['was','was not','were','were not'], ov:['(đã) lạnh','không lạnh (cách nói thân mật)','lạnh','không lạnh'], a:'D',
+  why:'Ước trái với hiện tại thì lùi về quá khứ đơn, động từ to be dùng <b>were</b> cho mọi ngôi. Trời đang lạnh nên ước <b>không</b> lạnh: <b>were not</b>.',
+  x:['Thành ước trời lạnh, trái với “I hate cold weather”.','Nghĩa đúng, người bản ngữ vẫn nói thân mật. Trong bài thi, câu ước dùng were cho mọi ngôi.','Đúng dạng nhưng thành ước trời lạnh.',''],
+  v:[['freezing (adj)','lạnh cóng'],['weather (n)','thời tiết']],
+  g:'<b>S + wish + S + V2/ed (be → were)</b>: ước điều trái với hiện tại.' },
+
+{ n:13, kt:'Giới từ: without', o:['with','beside','between','without'], ov:['với, có','bên cạnh','ở giữa','không có'], a:'D',
+  why:'Vế sau nói “before supermarkets” (trước khi có siêu thị), tức là nói về ngày xưa. Khi đó học sinh học mà <b>không có</b> điện thoại thông minh.',
+  x:['Có điện thoại là chuyện ngày nay, không hợp với chủ đề ngày xưa.','beside chỉ vị trí bên cạnh, không hợp nghĩa.','between dùng cho khoảng giữa hai vật.',''],
+  v:[['without (prep)','không có'],['wonder (v)','tự hỏi'],['explore (v)','khám phá']], g:'<b>without + N / V-ing</b>: mà không có / không làm gì.' },
+{ n:14, kt:'Mạo từ a / an / the', o:['a','an','the','no article'], ov:['một','một (trước nguyên âm)','cái… đó (đã xác định)','không dùng mạo từ'], a:'A',
+  why:'<b>bookmark</b> là danh từ đếm được số ít, nhắc tới lần đầu, bắt đầu bằng phụ âm /b/, nên dùng <b>a</b>.',
+  x:['','an đứng trước nguyên âm; bookmark bắt đầu bằng /b/.','the dùng khi người nghe đã biết là vật nào. Ở đây là một chiếc bất kỳ.','Danh từ đếm được số ít phải có mạo từ hoặc từ hạn định đứng trước.'],
+  v:[['bookmark (n)','cái đánh dấu trang'],['craft (n)','đồ thủ công'],['recycled materials','vật liệu tái chế']], g:'<b>a / an + N đếm được số ít</b>, nhắc lần đầu. Chọn a hay an theo <b>âm</b> đầu.' },
+{ n:15, kt:'how much + mệnh đề', o:['how many','how little','how much','how few'], ov:['bao nhiêu (đếm được)','ít đến mức nào','nhiều đến mức nào','ít đến mức nào (đếm được)'], a:'C',
+  why:'Cần hỏi <b>mức độ thay đổi</b> của động từ <b>changed</b>, nên dùng <b>how much</b>: thay đổi nhiều đến mức nào.',
+  x:['how many đi với danh từ đếm được số nhiều, không bổ nghĩa cho động từ.','Thành thay đổi ít ra sao, trái với hội chợ nói về những thay đổi lớn.','','how few đi với danh từ đếm được số nhiều.'],
+  v:[['discover (v)','khám phá'],['daily life','cuộc sống hằng ngày'],['miss the chance to V','bỏ lỡ cơ hội làm gì']], g:'<b>how much + S + V</b>: mức độ của hành động. Câu hỏi gián tiếp giữ trật tự <b>S + V</b>.' },
+{ n:16, kt:'Cụm động từ: pick up', o:['pick','collect','gather','clear'], ov:['nhặt (đi với up)','thu thập','gom lại','dọn'], a:'A',
+  why:'<b>pick up litter</b> là cụm cố định: nhặt rác lên. Vế sau “put into the correct bins” (bỏ vào đúng thùng) khớp với việc nhặt.',
+  x:['','collect litter không cần up.','gather nghĩa là gom, tập hợp lại; không phải cụm quen dùng với rác rơi vãi.','clear up thiên về dọn sạch một chỗ. Nhặt rác lên rồi bỏ vào thùng thì dùng pick up.'],
+  v:[['pick up litter','nhặt rác'],['litter (n)','rác vứt bừa bãi'],['bin (n)','thùng rác']], g:'<b>pick up</b> còn có nghĩa: đón ai (pick someone up), học lỏm được (pick up some English).' },
+
+{ n:17, kt:'Sắp xếp câu thành đoạn', s:'Put the sentences (a–c) in the correct order, then fill in the blank to make a logical text.', sv:'Sắp xếp các câu (a–c) theo đúng thứ tự rồi điền vào chỗ trống để tạo thành đoạn văn hợp lý.', o:['b-a-c','c-b-a','a-c-b','a-b-c'], ov:['b, a, c','c, b, a','a, c, b','a, b, c'], a:'B',
+  why:'<b>c</b> nêu vấn đề đầu tiên: khó tập trung vì mạng xã hội, trò chơi, tin nhắn. <b>b</b> có “<b>these activities</b>”, chỉ lại những thứ vừa kể ở c. <b>a</b> có “<b>also</b>”, thêm một vấn đề khác nên đứng sau.',
+  x:['b có “these activities” nên không đứng đầu được, vì chưa có hoạt động nào được nhắc tới.','','a có “also” (cũng) nên không thể là vấn đề đầu tiên.','a có “also” nên không đứng đầu; b đứng trước c thì “these activities” không chỉ vào đâu.'],
+  ev:['Many students find it difficult','Without a teacher nearby','Some students also find'],
+  v:[['distraction (n)','thứ gây xao nhãng'],['stay focused','giữ tập trung'],['instead of + V-ing','thay vì'],['immediately (adv)','ngay lập tức']],
+  g:'Tìm từ nối để sắp xếp: <b>this, these, they</b> chỉ lại ý trước; <b>also, another</b> thêm ý mới.',
+  rl:'After school, many teenagers choose online lessons to learn new skills at home… This can be convenient, but it also brings up new problems. ______<br><br>a. Some students also find it hard to understand difficult topics when they cannot ask questions immediately.<br>b. Without a teacher nearby, they may spend too much time on these activities instead of completing their lessons.<br>c. Many students find it difficult to stay focused because there are many distractions at home, such as social media, games, and messages from friends.' },
+{ n:18, kt:'Chọn câu kết đoạn', s:'Choose the sentence that can end the text (in the previous Question) most appropriately.', sv:'Chọn câu phù hợp nhất để kết thúc đoạn văn (ở câu trước).', o:['Teenagers should take part in physical activities instead of sitting in front of screens for long periods.','Overall, online lessons can help teenagers learn new skills, but they also require self-discipline.','Fortunately, they may fall behind in their studies and struggle to keep up with their learning goals.','In fact, online learning is the best choice for teenagers today, compared to traditional classroom learning.'], ov:['Thanh thiếu niên nên tham gia hoạt động thể chất thay vì ngồi trước màn hình quá lâu.','Nhìn chung, bài học trực tuyến giúp thanh thiếu niên học kỹ năng mới, nhưng cũng đòi hỏi tính tự giác.','May mắn thay, các bạn có thể tụt lại trong học tập và chật vật theo kịp mục tiêu.','Thực ra, học trực tuyến là lựa chọn tốt nhất cho thanh thiếu niên ngày nay, so với học trên lớp.'], a:'B',
+  why:'Câu kết cần tóm lại cả đoạn. Đoạn văn nêu cả mặt tốt (convenient) lẫn vấn đề (distractions). Câu bắt đầu bằng <b>Overall</b> tóm được cả hai mặt.',
+  x:['Nói về vận động thể chất, lạc khỏi chủ đề học trực tuyến.','','Fortunately (may mắn thay) không hợp với việc tụt lại trong học tập.','Đoạn văn nêu nhiều vấn đề, nên không thể kết luận đây là lựa chọn tốt nhất.'],
+  ev:['This can be convenient','Many students find it difficult'],
+  v:[['self-discipline (n)','tính tự giác, kỷ luật bản thân'],['require (v)','đòi hỏi'],['fall behind','tụt lại phía sau'],['keep up with','theo kịp'],['struggle to V','chật vật làm gì']],
+  g:'Câu kết hay bắt đầu bằng <b>Overall, In conclusion, In short</b>.',
+  rl:'After school, many teenagers choose online lessons to learn new skills at home… This can be convenient, but it also brings up new problems. Many students find it difficult to stay focused because there are many distractions at home… Without a teacher nearby, they may spend too much time on these activities… Some students also find it hard to understand difficult topics when they cannot ask questions immediately. ______' },
+
+{ n:19, kt:'Từ để hỏi + to V', o:['what','why','which','how'], ov:['cái gì','tại sao','cái nào','cách, như thế nào'], a:'D',
+  why:'<b>learn how to V</b>: học cách làm gì. Phần sau liệt kê các việc cụ thể: nấu ăn, dọn phòng, giặt đồ.',
+  x:['take care of đã có tân ngữ myself nên không cần what.','why không đi với to V sau learn.','which cần danh từ hoặc nhiều lựa chọn để chọn.',''],
+  v:[['take care of','chăm sóc'],['do the laundry','giặt giũ'],['tidy (adj)','gọn gàng']], g:'<b>learn / know / show sb + how to V</b>: học / biết / chỉ cho ai cách làm gì.' },
+{ n:20, kt:'Trật tự từ trong cụm danh từ', o:['good plan living','plan living good','living plan good','good living plan'], ov:['sai trật tự','sai trật tự','sai trật tự','kế hoạch sinh hoạt tốt'], a:'D',
+  why:'Sau mạo từ <b>a</b> là cụm danh từ. Trật tự: <b>tính từ (good) + danh từ phụ (living) + danh từ chính (plan)</b>.',
+  x:['Danh từ chính plan phải đứng cuối cụm.','Danh từ chính plan đứng đầu và tính từ good đứng cuối đều sai.','Tính từ good phải đứng trước danh từ.',''],
+  v:[['living plan','kế hoạch sinh hoạt'],['stay healthy','giữ sức khoẻ']], g:'<b>a / an + adj + N phụ + N chính</b>: a good living plan, a new school bag.' },
+{ n:21, kt:'Từ loại: tính từ sau be', o:['careless','carelessly','careful','carefully'], ov:['bất cẩn (adj)','một cách bất cẩn (adv)','cẩn thận (adj)','một cách cẩn thận (adv)'], a:'C',
+  why:'Sau <b>be very</b> cần tính từ. Câu tiếp theo “always pay attention to my surroundings” (luôn để ý xung quanh) cho biết nghĩa là <b>cẩn thận</b>.',
+  x:['Đúng từ loại nhưng nghĩa ngược: bất cẩn.','Là trạng từ, nghĩa cũng ngược.','','Là trạng từ. Sau be phải dùng tính từ.'],
+  ev:['I always pay attention'],
+  v:[['careful (adj)','cẩn thận'],['pay attention to','chú ý đến'],['surroundings (n)','môi trường xung quanh'],['cautious (adj)','thận trọng']], g:'<b>be + (very) + adj</b>; <b>V thường + adv</b>: drive carefully.' },
+{ n:22, kt:'decide to V', o:['someone to trusting','to trusting someone','trust to someone','to trust someone'], ov:['sai cấu trúc','sai cấu trúc','sai cấu trúc','tin ai đó'], a:'D',
+  why:'<b>decide to V</b>: quyết định làm gì. Động từ <b>trust</b> đi thẳng với tân ngữ: trust someone.',
+  x:['Sau decide cần to V, không phải tân ngữ chỉ người.','Sau to là động từ nguyên thể, không phải trusting.','Thiếu to sau decide, và trust someone không có giới từ to.',''],
+  ev:['I have also become more cautious'],
+  v:[['decide to V','quyết định làm gì'],['trust sb (v)','tin ai'],['take advantage of','lợi dụng, tận dụng']], g:'<b>when + V-ing</b> (rút gọn khi hai vế cùng chủ ngữ) + <b>decide to V</b>: when deciding to trust someone.' },
+{ n:23, kt:'avoid + V-ing', o:['avoid','suggest','enjoy','consider'], ov:['tránh','gợi ý, đề nghị','thích','cân nhắc'], a:'A',
+  why:'Người biết quản lý tiền thì <b>tránh</b> mua những thứ không cần thiết. Cả 4 từ đều đi với V-ing nên phải chọn theo nghĩa.',
+  x:['','Gợi ý mua đồ không cần thiết là trái ý tiết kiệm.','Thích mua đồ không cần thiết là trái ý tiết kiệm.','Cân nhắc mua đồ không cần thiết không hợp với bài học quản lý tiền.'],
+  ev:['When you live alone, if'],
+  v:[['avoid (v)','tránh'],['budget (n)','ngân sách, tiền chi tiêu'],['unnecessary (adj)','không cần thiết'],['get into debt','mắc nợ']], g:'Động từ đi với V-ing: <b>avoid, suggest, enjoy, consider, mind, finish</b>.' },
+{ n:24, kt:'Liên từ và giới từ: thanks to', o:['Although','Thanks to','Because','Despite'], ov:['mặc dù (+ mệnh đề)','nhờ có (+ cụm danh từ)','bởi vì (+ mệnh đề)','mặc dù (+ cụm danh từ)'], a:'B',
+  why:'Sau chỗ trống là <b>cụm danh từ</b> “this alone time”. Kết quả là điều tốt (tự tin hơn) nên dùng <b>Thanks to</b>.',
+  x:['Although đi với mệnh đề S + V, nghĩa cũng không hợp.','','Because đi với mệnh đề S + V. Muốn đi với cụm danh từ phải là because of.','Đúng dạng nhưng sai nghĩa: Despite chỉ sự trái ngược.'],
+  v:[['thanks to','nhờ có'],['confident (adj)','tự tin'],['handle (v)','xử lý']], g:'<b>although / because + S + V</b>; <b>despite / because of / thanks to + N / V-ing</b>.' },
+
+{ n:25, kt:'when + quá khứ đơn, quá khứ tiếp diễn', s:'<b>A burglar broke into the building. At that time, the guard was sleeping.</b>', sv:'Một tên trộm đột nhập vào toà nhà. Lúc đó, bảo vệ đang ngủ.', o:['When a burglar breaks into the building, the guard is sleeping.','A burglar broke into the building before the guard slept.','A burglar broke into the building as soon as the guard slept.','When a burglar broke into the building, the guard was sleeping.'], ov:['Khi tên trộm đột nhập vào toà nhà, bảo vệ đang ngủ. (thì hiện tại)','Tên trộm đột nhập vào toà nhà trước khi bảo vệ ngủ.','Tên trộm đột nhập vào toà nhà ngay khi bảo vệ ngủ.','Khi tên trộm đột nhập vào toà nhà, bảo vệ đang ngủ.'], a:'D',
+  why:'“At that time” nối hai việc cùng lúc trong quá khứ: việc xen vào (<b>broke into</b>) dùng quá khứ đơn, việc đang diễn ra (<b>was sleeping</b>) dùng quá khứ tiếp diễn.',
+  x:['Dùng thì hiện tại, trong khi câu gốc ở quá khứ.','before: trước khi bảo vệ ngủ, sai thời điểm.','as soon as: ngay khi bảo vệ vừa ngủ. Câu gốc nói bảo vệ đang ngủ.',''],
+  v:[['burglar (n)','kẻ trộm đột nhập'],['break into','đột nhập vào'],['guard (n)','bảo vệ'],['as soon as','ngay khi']],
+  g:'<b>When + S + V2/ed, S + was / were + V-ing</b>.' },
+{ n:26, kt:'It’s the first time…', s:'<b>It’s the first time her little daughter has tried Korean food.</b>', sv:'Đây là lần đầu tiên con gái nhỏ của cô ấy thử đồ ăn Hàn Quốc.', o:['Her little daughter has tried Korean food several times before.','Her little daughter first tried Korean food when she was little.','Her little daughter has never tried Korean food before.','Her little daughter started to try Korean food when she was little.'], ov:['Con gái nhỏ của cô ấy đã thử đồ ăn Hàn Quốc vài lần rồi.','Con gái nhỏ của cô ấy lần đầu thử đồ ăn Hàn Quốc khi còn bé.','Con gái nhỏ của cô ấy chưa bao giờ thử đồ ăn Hàn Quốc trước đây.','Con gái nhỏ của cô ấy bắt đầu thử đồ ăn Hàn Quốc khi còn bé.'], a:'C',
+  why:'Lần đầu tiên làm gì = <b>trước đây chưa bao giờ</b> làm việc đó: <b>have / has never + V3 + before</b>.',
+  x:['several times before: đã thử vài lần, trái nghĩa câu gốc.','Câu gốc nói lần đầu là bây giờ, không phải hồi còn bé.','','Câu gốc nói lần đầu là bây giờ, không phải hồi còn bé.'],
+  v:[['try (v)','thử'],['several times','vài lần']],
+  g:'<b>It’s the first time + S + have / has + V3</b><br>= <b>S + have / has never + V3 + before</b>.' },
+{ n:27, kt:'Câu ước: wish + quá khứ đơn', s:'<b>Mary/ wish/ she/ have/ an expensive car/ twentieth birthday.</b>', sv:'Mary / ước / cô ấy / có / một chiếc ô tô đắt tiền / sinh nhật lần thứ hai mươi.', o:['Mary wish she had an expensive car in her twentieth birthday.','Mary wishes she has an expensive car in her twentieth birthday.','Mary wished she will have an expensive car on my twentieth birthday.','Mary wishes she had an expensive car on her twentieth birthday.'], ov:['sai: wish chưa chia, sai giới từ','sai: has chưa lùi thì, sai giới từ','sai: will chưa lùi thì, sai “my”','Mary ước mình có một chiếc ô tô đắt tiền vào sinh nhật lần thứ hai mươi.'], a:'D',
+  why:'Chủ ngữ Mary số ít nên <b>wishes</b>. Vế ước lùi thì: have → <b>had</b>. Ngày sinh nhật dùng giới từ <b>on</b>.',
+  x:['Mary số ít phải là wishes; sinh nhật dùng on, không dùng in.','Sau wish phải lùi thì: has → had; sinh nhật dùng on.','Sau wish không dùng will; “my” không khớp với Mary.',''],
+  v:[['on one’s birthday','vào ngày sinh nhật'],['twentieth','thứ hai mươi'],['expensive (adj)','đắt tiền']],
+  g:'<b>S + wish(es) + S + V2/ed</b>. Giới từ <b>on</b> + ngày: on Monday, on her birthday.' },
+{ n:28, kt:'try to V, avoid V-ing', s:'<b>He/ try/ avoid/ mention/ his failure/ last meeting.</b>', sv:'Anh ấy / cố gắng / tránh / nhắc đến / thất bại của mình / cuộc họp trước.', o:['He tries to avoid mentioning his failure on the last meeting.','He tried to avoid mentioning his failure in the last meeting.','He tried avoiding mentioning his failure in the last meeting.','He tries avoiding to mention his failure on the last meeting.'], ov:['sai: thì hiện tại, sai giới từ','Anh ấy đã cố tránh nhắc đến thất bại của mình trong cuộc họp trước.','sai: try V-ing là làm thử','sai: thì hiện tại, avoid không đi với to V'], a:'B',
+  why:'<b>last meeting</b> (cuộc họp trước) là quá khứ nên dùng <b>tried</b>. <b>try to V</b> là cố gắng; <b>avoid + V-ing</b>. Trong cuộc họp: <b>in the meeting</b>.',
+  x:['last meeting là quá khứ nên không dùng tries; dùng in, không dùng on.','','<b>try V-ing</b> là làm thử xem sao. Ở đây nghĩa là cố gắng nên cần try to V.','Sai thì, và avoid phải đi với V-ing: avoid mentioning.'],
+  v:[['mention (v)','nhắc đến'],['failure (n)','thất bại'],['avoid + V-ing','tránh làm gì']],
+  g:'<b>try to V</b>: cố gắng làm gì.<br><b>try V-ing</b>: làm thử xem sao.' },
+
+{ n:29, kt:'Biển báo: cấm', s:'What does the sign indicate?', sv:'Biển báo này cho biết điều gì?', bien:'NOTICE<br>NO ONE UNDER 18 PERMITTED', bienv:'THÔNG BÁO: KHÔNG AI DƯỚI 18 TUỔI ĐƯỢC PHÉP VÀO', o:['People under 18 must enter with an adult.','People under 18 are not allowed to enter.','People under 18 can go inside alone.','People under 18 can enter without parents.'], ov:['Người dưới 18 tuổi phải vào cùng người lớn.','Người dưới 18 tuổi không được phép vào.','Người dưới 18 tuổi có thể vào một mình.','Người dưới 18 tuổi có thể vào mà không cần bố mẹ.'], a:'B',
+  why:'<b>No one … permitted</b> = không ai được phép = <b>not allowed</b>. Biển cấm hoàn toàn người dưới 18 tuổi.',
+  x:['Biển không nói được vào cùng người lớn.','','Trái nghĩa: biển cấm vào.','Trái nghĩa: biển cấm vào.'],
+  v:[['permit = allow (v)','cho phép'],['notice (n)','thông báo'],['adult (n)','người lớn']],
+  g:'<b>be permitted / allowed to V</b>: được phép làm gì.' },
+{ n:30, kt:'Biển báo: nhắc nhở', s:'What does the notice say?', sv:'Thông báo này nói gì?', bien:'TO SAVE ELECTRICITY,<br>PLEASE TURN OFF THE AIR-CONDITIONERS<br>BEFORE YOU LEAVE THE CLASSROOM.', bienv:'ĐỂ TIẾT KIỆM ĐIỆN, VUI LÒNG TẮT ĐIỀU HOÀ TRƯỚC KHI RỜI LỚP HỌC.', o:['Avoid turning off the air-conditioners to save electricity.','Avoid using the air-conditioners when you enter the room.','Switch off the air-conditioners when you leave the room.','Leave the air-conditioners on before leaving the room.'], ov:['Tránh tắt điều hoà để tiết kiệm điện.','Tránh dùng điều hoà khi vào phòng.','Tắt điều hoà khi rời phòng.','Để điều hoà bật trước khi rời phòng.'], a:'C',
+  why:'<b>turn off</b> = <b>switch off</b> (tắt). “before you leave” khớp với “when you leave the room”.',
+  x:['Trái nghĩa: thông báo yêu cầu tắt, không phải tránh tắt.','Thông báo nói về lúc rời phòng, không phải lúc vào.','','leave … on là để máy bật, trái nghĩa.'],
+  v:[['turn off = switch off','tắt'],['leave sth on','để cái gì bật'],['save electricity','tiết kiệm điện'],['air-conditioner (n)','máy điều hoà']],
+  g:'<b>To V, …</b> đứng đầu câu chỉ mục đích: để làm gì.' },
+
+{ n:31, kt:'Đọc hiểu: chọn tiêu đề', s:'Which of the following best serves as the title for the passage?', sv:'Câu nào phù hợp nhất làm tiêu đề cho bài đọc?', o:['The Importance of Traditional Food in Different Cultures','The Decline of Family Meals and Its Effects on Society','How Modern Lifestyles Have Changed Family Relationships','The Benefits of Cooking Healthy Meals at Home'], ov:['Tầm quan trọng của món ăn truyền thống ở các nền văn hoá','Sự suy giảm của bữa cơm gia đình và ảnh hưởng đến xã hội','Lối sống hiện đại đã thay đổi quan hệ gia đình thế nào','Lợi ích của việc nấu bữa ăn lành mạnh tại nhà'], a:'B',
+  why:'Cả bài nói về bữa cơm gia đình <b>đang mất dần</b> (decline) và <b>ảnh hưởng</b> của việc đó (affecting relationships and cultural values).',
+  x:['Bài nói về việc ăn cùng nhau, không nói về tầm quan trọng của món ăn.','','Quá rộng: lối sống hiện đại chỉ là nguyên nhân ở đoạn 3, và tiêu đề này không nhắc tới bữa cơm gia đình.','Bài không nói về nấu ăn lành mạnh.'],
+  ev:['However, this custom is slowly','Families today rarely sit'],
+  v:[['decline (n, v)','sự suy giảm'],['effect on (n)','ảnh hưởng đến'],['custom (n)','phong tục'],['rarely (adv)','hiếm khi']],
+  g:'Tìm tiêu đề: đọc câu mở bài và câu chủ đề mỗi đoạn. Loại ý quá hẹp, quá rộng hoặc không có trong bài.' },
+{ n:32, kt:'Đọc hiểu: từ trái nghĩa', s:'The word “<b><u>strengthen</u></b>” in paragraph 2 is OPPOSITE in meaning to ______.', sv:'Từ “strengthen” ở đoạn 2 TRÁI nghĩa với ______.', o:['weaken','improve','build','increase'], ov:['làm yếu đi','cải thiện','xây dựng','làm tăng'], a:'A',
+  why:'<b>strengthen</b> = làm mạnh hơn, thắt chặt. Trái nghĩa là <b>weaken</b> (làm yếu đi). Từ weaken cũng xuất hiện ở đoạn 4.',
+  x:['','Gần nghĩa với strengthen, mà đề hỏi từ trái nghĩa.','Gần nghĩa: xây dựng, vun đắp.','Gần nghĩa: làm tăng lên.'],
+  ev:['These moments helped','Experts worry'],
+  v:[['strengthen (v)','củng cố, thắt chặt'],['weaken (v)','làm yếu đi'],['bond (n)','mối gắn kết'],['pass down','truyền lại']],
+  g:'Đuôi <b>-en</b> tạo động từ: strength → strengthen, weak → weaken, short → shorten.' },
+{ n:33, kt:'Đọc hiểu: chi tiết', s:'According to the passage, how do many family members eat nowadays?', sv:'Theo bài đọc, ngày nay nhiều thành viên trong gia đình ăn uống thế nào?', o:['They usually gather around the table to discuss their daily activities.','They take turns trying new recipes because everyone loves holiday foods.','They prefer going to restaurants instead of preparing meals at home.','They often eat separately while watching TV or using their phones.'], ov:['Họ thường quây quần quanh bàn để nói về các hoạt động trong ngày.','Họ lần lượt thử công thức mới vì ai cũng thích món ăn ngày lễ.','Họ thích đi nhà hàng hơn là nấu ăn ở nhà.','Họ thường ăn riêng trong khi xem TV hoặc dùng điện thoại.'], a:'D',
+  why:'Từ khoá: <b>nowadays = today</b>, nên tìm ở đoạn 3. Bài viết nhiều gia đình <b>eat separately</b>, người trước TV, người nhìn điện thoại.',
+  x:['Đây là bữa cơm ngày xưa ở đoạn 2.','Bài nói người trẻ không còn học công thức truyền thống.','Bài nhắc đồ ăn nhanh và đồ ăn sẵn, không nhắc nhà hàng.',''],
+  ev:['Many families eat separately'],
+  v:[['separately (adv)','riêng lẻ'],['gather (v)','tụ họp, quây quần'],['take turns V-ing','lần lượt làm gì'],['recipe (n)','công thức nấu ăn']],
+  g:'<b>while + V-ing</b>: trong khi đang làm gì (hai vế cùng chủ ngữ).' },
+{ n:34, kt:'Đọc hiểu: từ quy chiếu', s:'The word “<b>They</b>” in paragraph 2 refers to ______.', sv:'Từ “They” ở đoạn 2 chỉ ______.', o:['parents and children','good manners','traditional family meals','cultural values'], ov:['cha mẹ và con cái','cách cư xử tốt','bữa cơm gia đình truyền thống','các giá trị văn hoá'], a:'C',
+  why:'<b>They</b> thay cho danh từ số nhiều ở câu ngay trước, là <b>Traditional family meals</b>. Thử thay vào: bữa cơm gia đình là những lúc cha mẹ dạy con. Hợp nghĩa.',
+  x:['parents và children đứng sau They trong câu. They là “những lúc” (times), không thể là người.','good manners đứng sau They và là thứ được dạy.','','cultural values nằm ở đoạn 1, cách xa, thay vào không hợp nghĩa.'],
+  ev:['Traditional family meals were','<b>They</b> were times'],
+  v:[['refer to','chỉ, nói đến'],['manners (n)','cách cư xử'],['proper behavior','hành vi đúng mực']],
+  g:'Câu hỏi quy chiếu: đọc câu ngay trước, tìm danh từ cùng số (ít / nhiều), rồi thay vào câu để kiểm tra.' },
+{ n:35, kt:'Đọc hiểu: từ đồng nghĩa', s:'The word “<b><u>communal</u></b>” in paragraph 3 is CLOSEST in meaning to ______.', sv:'Từ “communal” ở đoạn 3 GẦN nghĩa nhất với ______.', o:['collective','expensive','shared','public'], ov:['thuộc tập thể','đắt tiền','chung, được chia sẻ','công cộng'], a:'C',
+  why:'Phần giải thích ngay sau từ này là “everyone gathers and connects” (mọi người quây quần và gắn kết). Vậy <b>communal</b> = <b>shared</b>: cùng nhau, chung.',
+  x:['Nghĩa khá gần, nhưng collective thường nói về quyết định, trách nhiệm của cả tập thể (a collective decision). Với việc cùng ăn cơm thì shared sát hơn.','Không liên quan về nghĩa.','','public là công cộng, dành cho mọi người ngoài xã hội. Bữa cơm gia đình không phải nơi công cộng.'],
+  ev:['The <b><u>communal'],
+  v:[['communal (adj)','chung, dùng chung'],['shared (adj)','chung, được chia sẻ'],['collective (adj)','thuộc tập thể'],['aspect (n)','khía cạnh']],
+  g:'Đoán nghĩa từ mới: đọc phần giải thích ngay sau, thường nằm sau dấu phẩy, where, which.' },
+{ n:36, kt:'Đọc hiểu: thông tin NOT true', s:'According to the passage, which of the following is NOT true?', sv:'Theo bài đọc, câu nào sau đây KHÔNG đúng?', o:['Modern families often enjoy home-cooked meals together and share stories during dinner.','Grandparents used family meals to share stories about traditions and family history.','Parents’ long working hours and children’s busy schedules make family meals less common.','Some families are trying to have regular dinners to strengthen relationships and preserve traditions.'], ov:['Các gia đình hiện đại thường cùng ăn cơm nhà và kể chuyện trong bữa tối.','Ông bà dùng bữa cơm gia đình để kể chuyện về truyền thống và lịch sử gia đình.','Giờ làm dài của cha mẹ và lịch bận rộn của con khiến bữa cơm gia đình ít đi.','Một số gia đình đang cố ăn tối đều đặn để thắt chặt quan hệ và giữ truyền thống.'], a:'A',
+  why:'Bài nói gia đình ngày nay <b>rarely</b> (hiếm khi) ngồi ăn cùng nhau, và đồ ăn nhanh đã thay món nấu ở nhà. Câu này trái với bài nên là đáp án.',
+  x:['','Đúng với bài, đoạn 2: Grandparents shared stories…','Đúng với bài, đoạn 3: Parents work long hours…','Đúng với bài, đoạn 4: Some families are trying to bring back…'],
+  ev:['Families today rarely sit','Fast food and ready-made','Grandparents shared','Parents work long','Some families are trying'],
+  v:[['home-cooked (adj)','nấu ở nhà'],['replace (v)','thay thế'],['preserve (v)','gìn giữ, bảo tồn'],['heritage (n)','di sản']],
+  g:'Câu hỏi NOT true: tìm dẫn chứng cho từng lựa chọn. Ba câu có trong bài thì loại, câu còn lại là đáp án.' },
+
+{ n:37, kt:'Điền câu: mệnh đề chính', ...cum('access','withC','oNhiem','which'), a:'C',
+  why:'Chỗ trống ở đầu câu, sau nó là mệnh đề quan hệ “<b>that make</b> living… unpleasant”. Cần một mệnh đề có danh từ số nhiều chỉ điều khó chịu: <b>pollution and traffic problems</b>. Từ <b>also</b> thêm vào ý “đắt đỏ” ở câu trước.',
+  x:['Chỉ là cụm danh từ, câu sẽ thiếu động từ chính. Nghĩa cũng tích cực.','Cụm giới từ, câu sẽ thiếu chủ ngữ và động từ chính.','','Mệnh đề which không đứng đầu câu được.'],
+  ev:['It is said that living'],
+  v:[['pollution (n)','ô nhiễm'],['unpleasant (adj)','khó chịu'],['living cost','chi phí sinh hoạt']], g:'<b>There is / are + N + that + V</b>: Có … (cái mà) …' },
+{ n:38, kt:'Điền câu: which thay cho cả vế trước', ...cum('which','oNhiem','access','withC'), a:'A',
+  why:'Trước chỗ trống là <b>mệnh đề đầy đủ + dấu phẩy</b>. Cần mệnh đề quan hệ bắt đầu bằng <b>which</b>, thay cho cả ý phía trước (giao thông công cộng tốt).',
+  x:['','Là câu độc lập, không thể nối vào chỉ bằng dấu phẩy.','Cụm danh từ, không nối được với vế trước, nghĩa nói về y tế.','Lặp lại ý vừa nói và không bổ sung gì cho vế trước.'],
+  ev:['However, many people enjoy'],
+  v:[['public transportation system','hệ thống giao thông công cộng'],['citizen (n)','người dân'],['convenience (n)','sự tiện lợi']], g:'<b>…, which + V (số ít)</b>: điều đó… Which thay cho cả mệnh đề phía trước.<br><b>make it + adj + for sb + to V</b>: khiến ai dễ / khó làm gì.' },
+{ n:39, kt:'Điền câu: cụm giới từ đầu câu', ...cum('withC','oNhiem','which','access'), a:'A',
+  why:'Sau chỗ trống là <b>dấu phẩy + câu đầy đủ</b> (citizens do not have to drive…). Cần một cụm đứng đầu câu chỉ lý do: <b>With the convenience of…</b>',
+  x:['','Là câu độc lập, không đứng trước dấu phẩy để nối câu được, nghĩa cũng tiêu cực.','Mệnh đề which không đứng đầu câu được.','Cụm danh từ nói về y tế, trong khi đoạn này nói về đi lại.'],
+  ev:['This also reduces'],
+  v:[['traffic jam','kẹt xe'],['peak time','giờ cao điểm'],['parking lot','bãi đỗ xe'],['do not have to V','không cần phải']], g:'<b>With + N, S + V</b>: với / nhờ có …, …' },
+{ n:40, kt:'Điền câu: cụm danh từ làm chủ ngữ', ...cum('oNhiem','which','access','withC'), a:'C',
+  why:'Sau chỗ trống là “<b>is easier</b>” nên cần <b>chủ ngữ số ít</b>. Đoạn này nói về y tế (clinics, medical centers), nên là <b>access to medical treatment</b>.',
+  x:['Đã là câu đầy đủ, không làm chủ ngữ của is được.','Mệnh đề which không làm chủ ngữ được.','','Cụm giới từ không làm chủ ngữ, nghĩa nói về đi lại.'],
+  ev:['Staying healthy is','Thanks to this, people'],
+  v:[['access to (n)','sự tiếp cận với'],['medical treatment','điều trị y tế'],['rural area','vùng nông thôn'],['severe (adj)','nghiêm trọng, nặng']], g:'<b>Compared to + N, S + is + so sánh hơn</b>: so với …, … thì … hơn.' }
+];
+
+</script>
+<script>
+const TEN_BAI = 'Đề cuối kỳ 1 Tiếng Anh 9 - THCS và THPT Tạ Quang Bửu (2026 - 2027)';
+const PHUT = 60, TRU = 1, DIEM_CAU = 10 / CAU.length;
+const $ = id => document.getElementById(id);
+const CH = ['A', 'B', 'C', 'D'];
+const cauSo = n => CAU[n - 1];
+const phanCua = n => PHAN.findIndex(p => n >= p.cau[0] && n <= p.cau[1]);
+const cauCua = p => CAU.slice(p.cau[0] - 1, p.cau[1]);
+const chu = h => h.replace(/<br>/g, ' ').replace(/<[^>]+>/g, '');
+const so = x => String(Math.round(x * 100) / 100).replace('.', ',');
+const phutGiay = s => Math.floor(s / 60) + ' phút ' + String(s % 60).padStart(2, '0') + ' giây';
+
+const moi = () => ({ man: 'mo', ten: '', tl: {}, phan: 0, batDau: 0, het: 0, roi: 0, bao: false, giay: 0, dich: true, chiSai: false, kq: null, dauLai: 0 });
+let S = moi(), dongHo = null;
+
+const luu = () => window.luuTienDoMrThinh && window.luuTienDoMrThinh();
+function hien(id) { ['mo', 'khung', 'lai', 'diem'].forEach(k => $(k).hidden = k !== id); }
+
+/* ---------- Bài đọc ---------- */
+const deGap = (t, f) => t.replace(/\[\[(\d+)\]\]/g, (_, n) => f(+n));
+const dienDung = t => deGap(t, n => { const c = cauSo(n); return c.o[CH.indexOf(c.a)]; });
+function timCau(bai, khoa) {
+  const d = BAI_DOC[bai].doan;
+  for (let i = 0; i < d.length; i++) for (let j = 0; j < d[i].s.length; j++) if (d[i].s[j][0].includes(khoa)) return [i, j, d[i].s[j]];
+  return null;
+}
+function danChung(c) {
+  const p = PHAN[phanCua(c.n)]; if (!p.bai) return [];
+  const khoa = [...(c.s ? [] : ['[[' + c.n + ']]']), ...(c.ev || [])];
+  return khoa.map(k => timCau(p.bai, k)).filter(Boolean);
+}
+function veBai(p, chua) {
+  const b = BAI_DOC[p.bai], dau = {};
+  if (chua) cauCua(p).forEach(c => danChung(c).forEach(([i, j]) => (dau[i + '-' + j] = dau[i + '-' + j] || []).push(c.n)));
+  const than = b.doan.map((d, i) => {
+    const en = d.s.map(([e], j) => {
+      const k = i + '-' + j;
+      const t = deGap(e, n => {
+        const c = cauSo(n), ch = chua ? c.a : S.tl[n];
+        return `<button type="button" class="trong" data-gap="${n}">(${n}) ${ch ? c.o[CH.indexOf(ch)] : '______'}</button>`;
+      });
+      return dau[k] ? `<span class="dc" id="dc${k}">${t}</span><sup>${dau[k].join(', ')}</sup>` : t;
+    }).join(' ');
+    const vi = chua && S.dich ? `<span class="vn">${d.s.map(x => x[1]).join(' ')}</span>` : '';
+    return `<div class="doan ${d.c || ''}">${en}${vi}</div>`;
+  }).join('');
+  return `<div class="dautrang"><h2>${b.ten}</h2><div class="hang"><button type="button" class="nut phong" data-phong>Mở rộng bài đọc</button>${chua ? `<button type="button" class="nut" data-dich style="font-size:15px;min-height:40px;padding:4px 16px">${S.dich ? 'Ẩn' : 'Hiện'} bản dịch</button>` : ''}</div></div>
+  ${chua ? '<p class="lenh">Câu tô vàng là chỗ có dẫn chứng. Số nhỏ là số câu hỏi.</p>' : ''}${than}${b.nguon ? `<p class="nguon">[${b.nguon}]</p>` : ''}`;
+}
+
+/* ---------- Câu hỏi ---------- */
+function cot(c, chua) {
+  const m = Math.max(...c.o.map(x => chu(x).length), ...(chua ? c.ov.map(x => chu(x).length) : [0]));
+  const hep = PHAN[phanCua(c.n)].bai;
+  return m > 30 ? '' : (m > 16 || hep) ? 'n2' : 'n4';
+}
+const deCua = c => c.s || `Chọn từ hoặc cụm từ phù hợp cho chỗ trống <b>(${c.n})</b>.`;
+function veCauLam(c) {
+  return `<fieldset class="cau" id="c${c.n}"><h3>Question ${c.n}</h3>
+  <div class="de" id="de${c.n}">${deCua(c)}</div>${c.bien ? `<div class="bien">${c.bien}</div>` : ''}
+  <div class="lc ${cot(c)}" role="radiogroup" aria-labelledby="de${c.n}">${c.o.map((o, i) => `<label><input type="radio" name="q${c.n}" value="${CH[i]}" ${S.tl[c.n] === CH[i] ? 'checked' : ''}><b class="c">${CH[i]}.</b><span>${o}</span></label>`).join('')}</div></fieldset>`;
+}
+function giaiThich(c, em) {
+  const iEm = CH.indexOf(em), dc = danChung(c);
+  const loi = c.x.map((x, i) => x ? `<li class="${i === iEm ? 'em' : ''}"><b>${c.o[i]}</b>${i === iEm ? ' (em chọn)' : ''}: ${x}</li>` : '').join('');
+  return `<section><h4>Vì sao đúng</h4><p>${c.why}</p></section>
+  ${dc.length ? `<section><h4>Dẫn chứng trong bài</h4><div class="trich">${dc.map(([i, j, s]) => `<div><q>${dienDung(s[0])}</q><span class="vn">${s[1]}</span></div>`).join('')}${S.man === 'chua' ? `<button type="button" class="xem" data-xem="${dc[0][0]}-${dc[0][1]}">Xem câu này trong bài</button>` : ''}</div></section>` : ''}
+  <section class="loi"><h4>Lỗi sai ở các lựa chọn khác</h4><ul>${loi}</ul></section>
+  <section><h4>Từ vựng cần nhớ</h4><ul class="tu">${c.v.map(v => `<li><b>${v[0]}</b>: ${v[1]}</li>`).join('')}</ul></section>
+  <section><h4>${phanCua(c.n) >= 7 && c.n < 37 ? 'Cách làm và ngữ pháp' : c.n < 5 ? 'Quy tắc cần nhớ' : 'Ngữ pháp và cấu trúc'}</h4><div class="gp">${c.g}</div></section>`;
+}
+function dichCau(c) {
+  if (c.sv) return c.sv;
+  if (c.s) return '';
+  return timCau(PHAN[phanCua(c.n)].bai, '[[' + c.n + ']]')[2][1];
+}
+function veCauChua(c) {
+  const em = S.tl[c.n] || '', dung = em === c.a, dv = dichCau(c);
+  const deEn = c.s ? c.s : dienTrong(c.n);
+  return `<article class="cau" id="c${c.n}"><h3>Question ${c.n} <span class="nhan ${dung ? 'd' : 's'}">${dung ? 'Đúng' : em ? 'Sai' : 'Bỏ trống'}</span></h3>
+  <div class="de">${deEn}</div>${c.bien ? `<div class="bien">${c.bien}</div>` : ''}${dv ? `<p class="dv">${dv}${c.bienv ? '<br>' + c.bienv : ''}</p>` : ''}
+  <div class="lc ${cot(c, 1)}">${c.o.map((o, i) => { const l = CH[i], d = l === c.a, s = l === em && !d; return `<div class="l ${d ? 'd' : s ? 's' : ''}"><b class="c">${l}.</b><span>${o}<small>${c.ov[i]}</small>${d ? `<em>Đáp án đúng${dung ? ', em chọn đúng' : ''}</em>` : s ? '<em>Em chọn</em>' : ''}</span></div>`; }).join('')}</div>
+  <details class="chua" ${dung ? '' : 'open'}><summary>Giải thích chi tiết</summary>${giaiThich(c, em)}</details></article>`;
+}
+/* câu chứa chỗ trống n: các chỗ khác điền sẵn đáp án */
+function dienTrong(n) {
+  const t = timCau(PHAN[phanCua(n)].bai, '[[' + n + ']]')[2][0];
+  return deGap(t, k => k === n ? `<b>(${n}) ______</b>` : cauSo(k).o[CH.indexOf(cauSo(k).a)]);
+}
+
+/* ---------- Vẽ một phần của đề ---------- */
+function vePhan(giuCho) {
+  const p = PHAN[S.phan], chua = S.man === 'chua', T = $('than');
+  const cu = giuCho ? [...T.querySelectorAll('.o1,.o2')].map(e => e.scrollTop) : null;
+  let ds = cauCua(p); if (chua && S.chiSai) ds = ds.filter(c => S.tl[c.n] !== c.a);
+  const hoi = `${chua ? `<div class="hang" style="margin-bottom:32px"><button type="button" class="nut" data-loc>${S.chiSai ? 'Hiện tất cả các câu' : 'Chỉ xem câu sai'}</button></div>` : ''}
+    ${p.bai ? '' : `<div class="dautrang"><h2>${p.ten}</h2></div>`}${p.lenh ? `<p class="lenh">${p.lenh}</p>` : ''}
+    ${ds.length ? ds.map(c => (LENH[c.n] ? `<p class="lenh">${LENH[c.n]}</p>` : '') + (chua ? veCauChua(c) : veCauLam(c))).join('') : '<p>Phần này em làm đúng hết.</p>'}`;
+  T.className = p.bai ? 'doi' : '';
+  T.innerHTML = p.bai ? `<div class="o1" tabindex="0" aria-label="Bài đọc">${veBai(p, chua)}</div><div class="o2">${hoi}</div>` : `<div class="don">${hoi}</div>`;
+  if (cu) T.querySelectorAll('.o1,.o2').forEach((e, i) => e.scrollTop = cu[i] || 0); else T.scrollTop = 0;
+  veKhung();
+  const nut = $('muc').children[S.phan]; if (nut) $('muc').scrollLeft = nut.offsetLeft - 60;
+}
+function veKhung() {
+  const chua = S.man === 'chua', daLam = CAU.filter(c => S.tl[c.n]).length;
+  $('tenHS').textContent = (chua ? 'Chữa bài: ' : '') + S.ten;
+  $('roi').innerHTML = S.roi ? `Rời trang ${S.roi}<span class="dai"> lần</span>: −${S.roi * TRU}<span class="dai"> điểm</span>` : '';
+  $('gio').hidden = chua;
+  $('muc').innerHTML = PHAN.map((p, i) => {
+    const cs = cauCua(p), sai = cs.filter(c => S.tl[c.n] !== c.a).length;
+    const lop = chua ? (sai ? 'cosai' : 'xong') : cs.every(c => S.tl[c.n]) ? 'xong' : '';
+    return `<button type="button" data-phan="${i}" class="${lop}" aria-current="${i === S.phan}" aria-label="${p.ten}, câu ${p.cau.join(' đến ')}">Câu ${p.cau.join('–')}${chua && sai ? `, sai ${sai}` : ''}</button>`;
+  }).join('');
+  $('truoc').disabled = !S.phan;
+  const cuoi = S.phan === PHAN.length - 1;
+  $('sau').textContent = !cuoi ? 'Phần sau' : !chua ? 'Nộp bài' : cauLai().length ? 'Làm lại câu sai' : 'Xem điểm';
+  $('dem').textContent = chua ? `Phần ${S.phan + 1}/${PHAN.length}` : `Đã làm ${daLam}/${CAU.length}`;
+}
+function toiPhan(i, n) {
+  S.phan = Math.max(0, Math.min(PHAN.length - 1, i)); vePhan();
+  if (n && $('c' + n)) $('c' + n).scrollIntoView({ block: 'start' });
+  luu();
+}
+
+/* ---------- Hộp thoại ---------- */
+let dongXong = null;
+function hop(html, xong) { $('hop').innerHTML = `<div>${html}</div>`; $('hop').hidden = false; dongXong = xong || null; const b = $('hop').querySelector('.nut'); if (b) b.focus(); }
+function dongHop() { $('hop').hidden = true; const f = dongXong; dongXong = null; if (f) f(); }
+$('hop').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.dataset.nop) { dongHop(); nop(); } else if (b.dataset.toi) { dongHop(); toiPhan(phanCua(+b.dataset.toi), +b.dataset.toi); } else if (b.dataset.lamlai) { dongHop(); lamLaiDe(); } else dongHop();
+});
+
+/* ---------- Đồng hồ, rời trang ---------- */
+function tich() {
+  if (S.man !== 'lam') return;
+  const c = Math.max(0, Math.ceil((S.het - Date.now()) / 1000));
+  $('gio').textContent = Math.floor(c / 60) + ':' + String(c % 60).padStart(2, '0');
+  $('gio').classList.toggle('gap', c <= 300);
+  if (!c) { nop(); hop('<h2>Hết giờ</h2><p>Bài đã tự nộp. Em xem phần chữa nhé.</p><button class="nut dam">Xem phần chữa</button>'); }
+}
+function baoRoi() {
+  if (S.man !== 'lam' || !S.bao) return;
+  S.bao = false; veKhung();
+  hop(`<h2>Em vừa rời trang, bị trừ ${TRU} điểm</h2><p>Em đã rời trang ${S.roi} lần, tổng cộng trừ ${S.roi * TRU} điểm. Em ở lại trang này cho tới khi nộp bài nhé.</p><button class="nut dam">Làm tiếp</button>`);
+}
+/* đăng ký trước đoạn chuẩn để số lần rời trang kịp được lưu */
+document.addEventListener('visibilitychange', () => {
+  if (S.man !== 'lam') return;
+  if (document.visibilityState === 'hidden') { S.roi++; S.bao = true; } else { tich(); baoRoi(); }
+});
+
+/* ---------- Bắt đầu, nộp bài ---------- */
+function vaoLam() { S.man = 'lam'; hien('khung'); vePhan(); clearInterval(dongHo); dongHo = setInterval(tich, 500); tich(); }
+$('fm').addEventListener('submit', e => {
+  e.preventDefault();
+  const t = $('ten').value.trim().replace(/\s+/g, ' ');
+  $('loiTen').hidden = !!t; if (!t) return $('ten').focus();
+  S.ten = t; S.batDau = Date.now(); S.het = S.batDau + PHUT * 60000; vaoLam(); luu();
+});
+function hoiNop() {
+  const thieu = CAU.filter(c => !S.tl[c.n]);
+  hop(`<h2>Nộp bài?</h2>${thieu.length ? `<p>Em còn ${thieu.length} câu chưa làm. Bấm vào số câu để làm nốt.</p><div class="so">${thieu.map(c => `<button data-toi="${c.n}">${c.n}</button>`).join('')}</div>` : '<p>Em đã làm đủ 40 câu. Nộp rồi thì không sửa được nữa.</p>'}<div class="hang"><button class="nut">Xem lại bài</button><button class="nut dam" data-nop="1">Nộp bài</button></div>`);
+}
+function nop() {
+  if (S.man !== 'lam') return;
+  clearInterval(dongHo);
+  S.giay = Math.round((Math.min(Date.now(), S.het) - S.batDau) / 1000);
+  const dung = CAU.filter(c => S.tl[c.n] === c.a).length;
+  S.kq = { dung, tru: S.roi * TRU, diem: Math.round(Math.max(0, dung * DIEM_CAU - S.roi * TRU) * 100) / 100 };
+  S.man = 'chua'; S.phan = 0; S.dauLai = 0;
+  window.guiKetQua({ ten_bai: TEN_BAI, diem: S.kq.diem, diem_toi_da: 10, thoi_gian_giay: S.giay, cau: CAU.map(c => ({
+    ma: 'c' + c.n,
+    de: chu(c.s ? c.s + (c.bien ? ' ' + c.bien : '') : dienTrong(c.n)),
+    dang: c.n === 17 ? 'sap_xep' : 'trac_nghiem',
+    lua_chon: c.o.map((o, i) => CH[i] + '. ' + chu(o)),
+    dap_an_dung: c.a, em_tra_loi: S.tl[c.n] || '', dung: S.tl[c.n] === c.a, kien_thuc: c.kt })) });
+  vePhan();
+}
+
+/* ---------- Bấm trong khung ---------- */
+$('than').addEventListener('change', e => {
+  if (e.target.type !== 'radio' || S.man !== 'lam') return;
+  const n = +e.target.name.slice(1); S.tl[n] = e.target.value;
+  const g = $('than').querySelector(`[data-gap="${n}"]`); if (g) g.innerHTML = `(${n}) ${cauSo(n).o[CH.indexOf(S.tl[n])]}`;
+  const cuon = $('muc').scrollLeft; veKhung(); $('muc').scrollLeft = cuon; luu();
+});
+$('than').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const d = b.dataset;
+  if (d.gap) { const c = $('c' + d.gap); if (c) c.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
+  else if ('phong' in d) { const to = $('than').classList.toggle('to'); b.textContent = to ? 'Thu gọn bài đọc' : 'Mở rộng bài đọc'; }
+  else if ('dich' in d) { S.dich = !S.dich; vePhan(true); }
+  else if ('loc' in d) { S.chiSai = !S.chiSai; vePhan(); }
+  else if (d.xem) { document.querySelectorAll('.nhay').forEach(x => x.classList.remove('nhay')); const x = $('dc' + d.xem); x.classList.add('nhay'); x.scrollIntoView({ block: 'center', behavior: 'smooth' }); }
+});
+$('muc').addEventListener('click', e => { const b = e.target.closest('button'); if (b) toiPhan(+b.dataset.phan); });
+$('truoc').onclick = () => toiPhan(S.phan - 1);
+$('sau').onclick = () => S.phan < PHAN.length - 1 ? toiPhan(S.phan + 1) : S.man === 'lam' ? hoiNop() : vaoLai();
+
+/* ---------- Làm lại câu sai (trừ bài đọc) ---------- */
+const cauLai = () => CAU.filter(c => S.tl[c.n] !== c.a && !PHAN[phanCua(c.n)].docHieu);
+let hang = [], tong = 0;
+const tron = a => { a = a.slice(); for (let i = a.length - 1; i; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+function vaoLai() {
+  hang = cauLai().map(c => c.n); tong = hang.length;
+  if (!tong) return veDiem();
+  S.man = 'lai'; S.dauLai = 0; S.daSaiLai = {}; hien('lai'); veLai();
+}
+function veLai() {
+  if (!hang.length) return veDiem();
+  const c = cauSo(hang[0]), tt = tron([0, 1, 2, 3]);
+  $('lai').innerHTML = `<div class="thanh"><i style="width:${(tong - hang.length) / tong * 100}%"></i></div><div class="don">
+    <div class="dautrang"><h2>Làm lại câu sai</h2></div><p class="dl">Còn ${hang.length} câu. Câu nào sai sẽ quay lại ở cuối. Các lựa chọn đã đổi chỗ.</p>
+    <h3 style="color:var(--xanh);font-size:16px;margin-bottom:8px">Question ${c.n}</h3>
+    ${LENH_LAI(c)}${c.rl ? `<div class="ngu">${c.rl}</div>` : ''}
+    <div class="de">${c.s || dienTrong(c.n)}</div>${c.bien ? `<div class="bien">${c.bien}</div>` : ''}
+    <div class="lc ${cot(c)}">${tt.map((i, k) => `<button type="button" class="l" data-i="${i}"><b class="c">${CH[k]}.</b><span>${c.o[i]}</span></button>`).join('')}</div><div id="kqLai" aria-live="polite"></div></div>`;
+  window.scrollTo(0, 0);
+}
+const LENH_LAI = c => c.n === 25 || c.n === 26 ? '<p class="lenh" style="margin-bottom:8px">Chọn câu gần nghĩa nhất.</p>' : c.n === 27 || c.n === 28 ? '<p class="lenh" style="margin-bottom:8px">Chọn câu viết đúng từ gợi ý.</p>' : '';
+$('lai').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  if (b.id === 'tiep') return veLai();
+  if (b.dataset.i === undefined || $('tiep')) return;
+  const c = cauSo(hang[0]), dung = CH[b.dataset.i] === c.a;
+  $('lai').querySelectorAll('.l').forEach(x => { x.disabled = true; if (CH[x.dataset.i] === c.a) x.classList.add('d'); });
+  hang.shift();
+  if (dung) { if (!S.daSaiLai[c.n]) S.dauLai++; } else { b.classList.add('s'); S.daSaiLai[c.n] = 1; hang.push(c.n); }
+  $('kqLai').innerHTML = `<div class="chua"><p><span class="nhan ${dung ? 'd' : 's'}" style="font-size:17px;font-weight:600">${dung ? 'Đúng rồi' : 'Chưa đúng, câu này sẽ quay lại'}</span></p>${dung ? `<section><p>${c.why}</p></section>` : giaiThich(c, CH[b.dataset.i])}<p style="margin-top:28px"><button type="button" class="nut dam" id="tiep">${hang.length ? 'Câu tiếp theo' : 'Xem điểm'}</button></p></div>`;
+  $('tiep').focus({ preventScroll: true });
+});
+
+/* ---------- Thẻ điểm ---------- */
+function veDiem() {
+  S.man = 'diem'; hien('diem');
+  const k = S.kq, d = new Date(S.batDau);
+  const dong = [['Thời gian làm bài', phutGiay(S.giay)], ['Số câu đúng', `${k.dung}/${CAU.length}`], ['Rời trang', S.roi ? `${S.roi} lần, trừ ${k.tru} điểm` : 'Không rời lần nào']];
+  if (tong) dong.push(['Câu sai làm lại đúng ngay', `${S.dauLai}/${tong}`]);
+  dong.push(['Ngày làm', `${d.getDate()}/${d.getMonth() + 1}/${d.getFullYear()}`]);
+  $('diem').innerHTML = `<div class="the"><p class="k">Đề cuối kỳ 1 Tiếng Anh 9, Tạ Quang Bửu</p><h1></h1><p class="k">Điểm</p><p class="ds">${so(k.diem)}<small> /10</small></p>
+    <dl>${dong.map(x => `<div><dt>${x[0]}</dt><dd>${x[1]}</dd></div>`).join('')}</dl><p class="k" style="margin-bottom:18px">Em chụp màn hình thẻ này để nộp nhé.</p>
+    <div class="hang"><button type="button" class="nut" id="xemLai">Xem lại phần chữa</button><button type="button" class="nut" id="lamLai">Làm lại cả đề</button></div></div>`;
+  $('diem').querySelector('h1').textContent = S.ten;
+  $('xemLai').onclick = () => { S.man = 'chua'; S.phan = 0; hien('khung'); vePhan(); };
+  $('lamLai').onclick = () => hop('<h2>Làm lại cả đề?</h2><p>Bài làm và điểm trên màn hình này sẽ bị xoá. Em nhớ chụp thẻ điểm trước nhé.</p><div class="hang"><button class="nut">Không</button><button class="nut dam" data-lamlai="1">Làm lại từ đầu</button></div>');
+  window.scrollTo(0, 0);
+}
+function lamLaiDe() {
+  const ten = S.ten; S = moi(); hang = []; tong = 0; $('ten').value = ten;
+  window.batDauLaiMrThinh(); hien('mo'); window.scrollTo(0, 0);
+}
+
+/* ---------- Ghi nhớ chỗ đang làm (chuẩn bài Mr Thinh v2) ---------- */
+window.MRTHINH_BAI = {
+  loai: 'kiem_tra',
+  layTienDo: function () {
+    if (S.man !== 'lam') return null;
+    return { ten: S.ten, tl: S.tl, phan: S.phan, batDau: S.batDau, het: S.het, roi: S.roi, bao: S.bao };
+  },
+  napTienDo: function (d) {
+    d = d && typeof d === 'object' ? d : {};
+    if (!d.ten && !d.het) return;
+    S = moi(); S.ten = String(d.ten || '').slice(0, 60);
+    const tl = d.tl || {}; CAU.forEach(c => { if (CH.includes(tl[c.n])) S.tl[c.n] = tl[c.n]; });
+    S.phan = Math.min(PHAN.length - 1, Math.max(0, parseInt(d.phan) || 0));
+    S.het = Number(d.het) || Date.now() + PHUT * 60000;
+    S.batDau = Number(d.batDau) || S.het - PHUT * 60000;
+    S.roi = Math.max(0, parseInt(d.roi) || 0); S.bao = !!d.bao;
+    $('hop').hidden = true; vaoLam(); baoRoi();
+  }
+};
+</script>
+<!-- ===== CHUẨN BÀI MR THINH v2: dán nguyên đoạn này ngay trước </body>, không sửa ===== -->
+<script>
+(function () {
+  var batDau = Date.now(), daNop = false, roiTab = 0, henLuu = null;
+  var trongWeb = window.parent && window.parent !== window;
+  var bai = {}, kieu = 'luyen_tap', coTienDo = false;
+  function docCauHinh() {
+    bai = window.MRTHINH_BAI || {};
+    kieu = bai.loai === 'kiem_tra' ? 'kiem_tra' : 'luyen_tap';
+    coTienDo = typeof bai.layTienDo === 'function' && typeof bai.napTienDo === 'function';
+  }
+  function gui(goi) { if (trongWeb) { try { window.parent.postMessage(goi, '*'); } catch (e) {} } }
+  // Báo cho web: bài theo chuẩn, loại bài, có ghi nhớ chỗ đang làm hay không (đợi bài chạy xong phần khai báo).
+  function baoSanSang() { docCauHinh(); gui({ loai: 'mrthinh-san-sang', phien_ban: 2, kieu: kieu, co_tien_do: coTienDo }); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', baoSanSang); else setTimeout(baoSanSang, 0);
+  function luuNgay(lyDo) {
+    if (!coTienDo || daNop) return;
+    try {
+      var d = bai.layTienDo(); if (d == null) return;
+      gui({ loai: 'mrthinh-tien-do', ly_do: lyDo, kieu: kieu, bat_dau: batDau, da_lam_giay: Math.round((Date.now() - batDau) / 1000), roi_tab: roiTab, du_lieu: JSON.stringify(d) });
+    } catch (e) {}
+  }
+  // Bài gọi hàm này sau mỗi lần học sinh trả lời (web tự lưu chỗ đang làm).
+  window.luuTienDoMrThinh = function () { clearTimeout(henLuu); henLuu = setTimeout(function () { luuNgay('tu_dong'); }, 600); };
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState !== 'hidden') return;
+    if (kieu === 'kiem_tra' && !daNop) roiTab++;
+    luuNgay('roi_trang');
+  });
+  window.addEventListener('pagehide', function () { luuNgay('roi_trang'); });
+  window.addEventListener('message', function (e) {
+    if (!trongWeb || e.source !== window.parent) return;
+    var m = e.data || {};
+    if (m.loai === 'mrthinh-nap-tien-do' && coTienDo) {
+      try {
+        var d = JSON.parse(m.du_lieu);
+        batDau = kieu === 'kiem_tra' && m.bat_dau ? Number(m.bat_dau) : Date.now() - (Number(m.da_lam_giay) || 0) * 1000;
+        roiTab = Number(m.roi_tab) || 0;
+        bai.napTienDo(d);
+        gui({ loai: 'mrthinh-da-nap' });
+      } catch (err) { gui({ loai: 'mrthinh-tien-do-loi', loi: String(err && err.message || err) }); }
+    }
+    if (m.loai === 'mrthinh-tam-dung' && kieu === 'luyen_tap') {
+      try { if (typeof bai.khiTamDung === 'function') bai.khiTamDung(); } catch (err) {}
+      luuNgay('tam_dung');
+      gui({ loai: 'mrthinh-da-tam-dung' });
+    }
+  });
+  // Bài gọi hàm này MỖI LẦN học sinh nộp bài (làm lại thì gọi lại).
+  window.guiKetQua = function (kq) {
+    kq = kq || {};
+    var cau = Array.isArray(kq.cau) ? kq.cau : [];
+    var dung = 0;
+    for (var i = 0; i < cau.length; i++) { if (cau[i] && cau[i].dung === true) dung++; }
+    var goi = {
+      loai: 'mrthinh-ket-qua',
+      phien_ban: 2,
+      kieu: kieu,
+      ten_bai: kq.ten_bai || document.title || '',
+      diem: typeof kq.diem === 'number' ? kq.diem : dung,
+      diem_toi_da: typeof kq.diem_toi_da === 'number' ? kq.diem_toi_da : cau.length,
+      thoi_gian_giay: typeof kq.thoi_gian_giay === 'number' ? kq.thoi_gian_giay : Math.round((Date.now() - batDau) / 1000),
+      roi_tab: roiTab,
+      cau: cau
+    };
+    daNop = true; clearTimeout(henLuu);
+    window.__ketQuaMrThinh = goi;
+    gui(goi);
+    return goi;
+  };
+  // Làm lại: bài gọi hàm này khi học sinh bấm Làm lại.
+  window.batDauLaiMrThinh = function () { batDau = Date.now(); daNop = false; roiTab = 0; };
+})();
+</script>
+<!-- ===== HẾT CHUẨN BÀI MR THINH v2 ===== -->
+</body>
+</html>
