@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<!--
+  KIỂM TRA BÀI CŨ / ĐẦU GIỜ · Lớp Builder · Debate 1 · Ngày làm đề: 27/12/2026 · Số đề: chưa đánh số
+  Nguồn: BTVN buổi 20/12, bài "Should schools replace exams with coursework?" (clip Linh và Mr Hùng, 123 từ/cụm)
+  Cấu trúc 35 câu, 14 phút: Nghĩa của từ 9 · Định nghĩa 7 · Cụm từ và giới từ 7 · Từ nối và cụm thông dụng 5 · Viết từ 7
+  Tỉ lệ: 100% bài này, không ôn bài khác (theo yêu cầu của thầy)
+  Chế độ giáo viên: ô Họ và tên nhập bắt đầu bằng "GV", hoặc Thịnh / Thầy Thịnh / Mr Thinh. Tắt khi chạy trên englishwithmrthinh.github.io.
+-->
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Kiểm tra bài cũ: Should coursework replace exams at school?</title>
+<meta name="claude:search" content="Bài kiểm tra từ vựng tiếng Anh đầu giờ, 35 câu trong 14 phút, có đồng hồ đếm ngược và tự chấm điểm. Học sinh nhập tên, chọn đáp án và điền chữ cái còn thiếu. Nền kem, banner xanh lá.">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700&family=Lora:wght@400;500;600;700&display=swap">
+<style>
+:root{color-scheme:light;--bg:#fbf5e6;--the:#fffdf6;--chu:#2b2a26;--phu:#6f6a5c;--vien:#e3d9bd;--xanh:#2f7d4f;--dam:#245f3c;--nut:#23302a;--ok:#2e8b57;--okn:#e3f4e9;--sai:#c0392b;--sain:#fbe7e4;--ghi:#fff8dc;--b:"Baloo 2","Trebuchet MS",sans-serif;--l:"Lora",Georgia,serif}
+*{box-sizing:border-box}[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--chu);font:17px/1.6 var(--l)}
+.wrap{max-width:860px;margin:0 auto;padding:20px 16px 64px}
+.banner,.dau{background:var(--xanh);color:#fff;border-radius:14px}
+.banner{padding:18px 22px}.banner p{margin:0;font-family:var(--b)}
+h1{font:700 clamp(1.7rem,5vw,2.3rem)/1.2 var(--b);margin:2px 0 4px;text-wrap:balance}
+.dau{padding:10px 18px;margin:30px 0 14px}.dau h2{font:700 1.3rem/1.3 var(--b);margin:0}.dau p{margin:0}
+.the{background:var(--the);border:2px solid var(--vien);border-radius:14px;padding:16px 18px;margin-top:14px}
+.ds{list-style:none;margin:0;padding:0}.ds li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-top:1px solid var(--vien)}.ds li:first-child{border:0}
+.ds b{font-family:var(--b);white-space:nowrap;font-variant-numeric:tabular-nums}
+.o2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.o2 label{display:grid;gap:4px;font-family:var(--b);font-weight:600}
+input[type=text]{font:inherit;color:inherit;width:100%;min-height:46px;padding:8px 12px;border:2px solid var(--vien);border-radius:10px;background:#fff}
+.btn{font:700 1.05rem var(--b);min-height:46px;border:2px solid var(--nut);border-radius:10px;padding:9px 22px;background:var(--nut);color:#fff;cursor:pointer;margin-top:16px}
+.btn.phu{background:transparent;color:var(--nut)}
+:focus-visible,.opt:focus-within{outline:3px solid var(--xanh);outline-offset:2px}
+.err{color:var(--sai);margin:10px 0 0}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:10px 0 8px;border-bottom:2px solid var(--vien)}
+.hang{display:flex;justify-content:space-between;align-items:baseline;gap:12px;font-family:var(--b)}
+#ten{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}#count{white-space:nowrap;color:var(--phu)}
+#timer{font-size:1.6rem;line-height:1.2;font-weight:700;color:var(--dam);font-variant-numeric:tabular-nums}.low #timer{color:var(--sai)}
+.track{height:7px;background:var(--vien);border-radius:4px;overflow:hidden;margin-top:4px}.track i{display:block;height:100%;width:0;background:var(--xanh)}
+.q{scroll-margin-top:90px}
+.de{display:flex;gap:12px;align-items:flex-start;font-weight:600;margin-bottom:12px}
+.de .n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--nut);color:#fff;font:700 1rem/34px var(--b);text-align:center}
+.de .t{min-width:0;padding-top:3px;overflow-wrap:anywhere}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.opt{position:relative;display:flex;gap:10px;align-items:center;min-height:46px;border:2px solid var(--vien);border-radius:10px;padding:7px 12px;background:#fff;cursor:pointer;min-width:0;line-height:1.4}
+.opt input{position:absolute;opacity:0;pointer-events:none}.opt b{font-family:var(--b);color:var(--dam)}.opt span{min-width:0;overflow-wrap:anywhere}
+.opt:has(input:checked){border-color:var(--nut);background:#efece0}
+.opt.dung{border-color:var(--ok);background:var(--okn)}
+.boxes{display:flex;flex-wrap:wrap;gap:5px}
+.boxes span,.boxes input{width:32px;height:42px;min-height:0;padding:0;text-align:center;font:700 1.2rem/38px var(--b);border:2px solid transparent;border-radius:7px}
+.boxes span{background:#f1ead4}.boxes input{border-color:var(--xanh);background:#fff}
+.gt{background:var(--ghi);border-radius:10px;padding:10px 14px;margin-top:12px;font-size:16px}
+.diem{font:700 3rem/1.1 var(--b);color:var(--dam);font-variant-numeric:tabular-nums}
+.luoi{display:grid;grid-template-columns:repeat(auto-fill,minmax(62px,1fr));gap:7px;margin-top:12px}
+.luoi span{text-align:center;border-radius:8px;padding:4px;font:700 1rem var(--b)}.luoi .d{background:var(--okn);color:#1d6b40}.luoi .s{background:var(--sain);color:var(--sai)}
+.nhac{background:var(--ghi);border-radius:10px;padding:10px 14px;margin:14px 0 0;font-weight:600}
+.phutu h3{font:700 1.1rem var(--b);margin:12px 0 2px}.phutu p{margin:0 0 6px;font-size:16px}
+.nen{position:fixed;inset:0;z-index:20;background:rgba(35,48,42,.55);display:grid;place-items:center;padding:16px}
+.hop{background:var(--the);border-radius:14px;padding:22px;max-width:420px;width:100%}.hop h2{font:700 1.3rem var(--b);margin:0 0 4px}.hop p{margin:0}
+.hop div{display:flex;flex-wrap:wrap;gap:10px}
+@media(max-width:560px){.wrap{padding:12px 12px 48px}.the{padding:14px 12px}.opts.dai,.o2{grid-template-columns:1fr}.opt{padding:7px 9px;gap:7px;font-size:16px}.boxes{gap:2px}.boxes span,.boxes input{width:23px;height:38px;line-height:34px}}
+</style></head><body>
+<div class="wrap">
+ <div class="banner"><p>English with Mr. Thịnh</p><h1>Kiểm tra bài cũ: Should coursework replace exams at school?</h1><p id="tt"></p></div>
+ <section id="start">
+  <div class="the"><ul class="ds" id="dsphan"></ul></div>
+  <div class="the"><div class="o2"><label for="hs-name">Họ và tên<input type="text" id="hs-name" autocomplete="name"></label><label for="hs-class">Lớp<input type="text" id="hs-class" value="Builder"></label></div>
+  <p class="err" id="start-err" role="alert" hidden></p><button class="btn" id="go" type="button">Bắt đầu làm bài</button></div>
+ </section>
+ <div class="the" id="gv" hidden><b>Chế độ giáo viên</b><br><button class="btn" type="button" id="thu">Làm thử đề</button></div>
+ <div class="the" id="result" hidden></div>
+ <div class="bar" id="bar" hidden><div class="hang"><span id="ten"></span><span id="timer"></span><span id="count"></span></div><div class="track"><i id="prog"></i></div></div>
+ <form id="quiz" hidden></form>
+ <div class="the phutu" id="phutu" hidden></div>
+</div>
+<div class="nen" id="hoi" hidden><div class="hop" role="dialog" aria-modal="true" aria-labelledby="hoi-t"><h2 id="hoi-t">Nộp bài?</h2><p id="hoi-n"></p><div><button class="btn phu" type="button" id="lamtiep">Làm tiếp</button><button class="btn" type="button" id="nop">Nộp bài</button></div></div></div>
+<script>
+const TEN_BAI="Kiểm tra bài cũ: Should coursework replace exams at school?",NGAY="27/12/2026",LIMIT=14*60;
+const PARTS=[
+ {name:"Phần 1",short:"Nghĩa của từ",desc:"Chọn nghĩa hoặc từ đúng.",count:9},
+ {name:"Phần 2",short:"Định nghĩa",desc:"Chọn từ khớp với định nghĩa.",count:7},
+ {name:"Phần 3",short:"Cụm từ và giới từ",desc:"Chọn đáp án đúng.",count:7},
+ {name:"Phần 4",short:"Từ nối và cụm thông dụng",desc:"Chọn đáp án đúng.",count:5},
+ {name:"Phần 5",short:"Viết từ",desc:"Điền các chữ cái còn thiếu.",count:7}];
+/* Mọi từ/cụm của bài. tg = hỏi trực tiếp, cx = chỉ xuất hiện trong lựa chọn */
+const ITEMS=[{"g":"Phần của Linh","k":["decide","grade 10 entrance exam","national high school exam","grades","rather than","final paper","debate","timed exam","continuous assessment","paint a more accurate picture","views","memory","hold a mountain of facts","do well","semester","crammed","higher marks","predicted","come up","ignored","reward creativity","deep understanding","depend on","pressure","enormous","decide your future","freeze","perform far below their real level","anxious","health suffers","give up on","well-meaning","makes the fear worse","as a result","face a difficult choice","risk","training us for the test","option","turn into","exam practice","disappear","at the same stage","grow up at the same speed","woke up","academically","allow for","late developers","marking","objective","essay questions","examiners","re-marked","get higher","top grade","aptitude tests","measure","ability to think","employers","meanwhile","coursework","regular assessment","work steadily","whole subject","likely to be tested"]},{"g":"Phần của thầy Hùng","k":["it is true that","develop at different speeds","matters most","the gap","besides","deal with","different abilities","group students by level","enter them for","difficulty","abolish","well-designed","memory test","apply","explain their thinking","check","combine them with","speaking tests","throw them away","attractive","controversial","limited","reached","effort","organisation","ability to communicate","cheat","bought online","under pressure","improve results","tempted","deadlines","part of adult life","prepare students for","cannot cope","no evidence","in fact","counted towards","final grade","all year round","adding to the fear","stay calm","judge","fairly","have favourites","realising","candidate number","trained","clear argument","judged by the same standard","as for","rising over time","any type of assessment","supposed to","contain surprises","the whole point","handle something new","ready for","whatever the paper asks"]}];
+const Q=[
+{w:"abolish (v)",o:["bãi bỏ","áp dụng","bỏ qua","đo lường"],a:0,tg:["abolish"],cx:[],e:"<b>abolish</b> = chính thức bãi bỏ một luật hay hệ thống. Áp dụng = apply; bỏ qua = ignore; đo lường = measure. Mở rộng: abolish exams = bãi bỏ thi cử."},
+{w:"“khách quan”",o:["limited","attractive","objective","anxious"],a:2,tg:["objective"],cx:["limited","attractive","anxious"],e:"<b>objective</b> (adj) = khách quan, không theo cảm tính. limited = có giới hạn; attractive = hấp dẫn; anxious = lo âu. Trái nghĩa: subjective = chủ quan."},
+{w:"evidence (n)",o:["lập luận","bằng chứng","cuộc tranh luận","trí nhớ"],a:1,tg:["no evidence"],cx:[],e:"<b>evidence</b> = bằng chứng (danh từ không đếm được, không thêm s). Lập luận = argument, là lý lẽ chứ không phải bằng chứng; cuộc tranh luận = debate; trí nhớ = memory. Cụm trong bài: there is no evidence that …"},
+{w:"“khoảng cách, sự chênh lệch”",o:["difficulty","view","option","gap"],a:3,tg:["the gap"],cx:["difficulty","views","option"],e:"<b>gap</b> = khoảng cách, sự chênh lệch giữa hai nhóm. difficulty = độ khó; view = quan điểm; option = lựa chọn. Mở rộng: the gap between A and B."},
+{w:"coursework (n)",o:["bài tập quá trình","bài thi cuối cùng","việc chấm bài","việc luyện đề"],a:0,tg:["coursework"],cx:[],e:"<b>coursework</b> = bài tập, dự án, thuyết trình làm trong cả khoá và được tính điểm (không đếm được). Bài thi cuối cùng = final paper; việc chấm bài = marking; việc luyện đề = exam practice."},
+{w:"“gây tranh cãi”",o:["well-designed","controversial","tempted","objective"],a:1,tg:["controversial"],cx:["well-designed","tempted","objective"],e:"<b>controversial</b> (adj) = gây tranh cãi. well-designed = được thiết kế tốt; tempted = bị cám dỗ; objective = khách quan. Mở rộng: a controversial topic = một chủ đề gây tranh cãi."},
+{w:"aptitude test (n)",o:["bài kiểm tra trí nhớ","bài thi nói","bài kiểm tra năng lực","bài thi giới hạn thời gian"],a:2,tg:["aptitude tests"],cx:[],e:"<b>aptitude test</b> = bài kiểm tra năng lực, đo khả năng tư duy. Kiểm tra trí nhớ = memory test; thi nói = speaking test; thi giới hạn thời gian = timed exam."},
+{w:"“nhà tuyển dụng”",o:["examiner","employer","late developer","teenager"],a:1,tg:["employers"],cx:["examiners","late developers"],e:"<b>employer</b> = nhà tuyển dụng, chủ lao động. examiner = giám khảo; late developer = người phát triển muộn; teenager = thiếu niên. Phân biệt: employee = nhân viên."},
+{w:"anxious (adj)",o:["bị cám dỗ","có ý tốt","hấp dẫn","lo âu"],a:3,tg:["anxious"],cx:[],e:"<b>anxious</b> = rất lo lắng, bồn chồn. Bị cám dỗ = tempted; có ý tốt = well-meaning; hấp dẫn = attractive. Danh từ: anxiety = sự lo âu."},
+
+{w:"to study very hard in a short time just before an exam",o:["cram","predict","apply","ignore"],a:0,tg:["crammed"],cx:["predicted","apply","ignored"],e:"“học rất nhiều trong thời gian ngắn ngay trước kỳ thi” = <b>cram</b> (học nhồi). Quá khứ gấp đôi m: crammed. predict = đoán trước; apply = áp dụng; ignore = bỏ qua."},
+{w:"feeling that you want to do something wrong",o:["trained","anxious","tempted","limited"],a:2,tg:["tempted"],cx:["trained","anxious","limited"],e:"“thấy muốn làm một việc sai” = <b>tempted</b> (bị cám dỗ). Cấu trúc: be tempted to V. trained = được đào tạo; anxious = lo âu; limited = có giới hạn."},
+{w:"the last day or time when you can hand in your work",o:["semester","deadline","memory","marking"],a:1,tg:["deadlines"],cx:["semester","memory","marking"],e:"“ngày giờ cuối cùng được nộp bài” = <b>deadline</b> (hạn chót). semester = học kỳ; memory = trí nhớ; marking = việc chấm bài. Mở rộng: meet a deadline = kịp hạn."},
+{w:"to do something dishonest to get a better mark",o:["judge","risk","freeze","cheat"],a:3,tg:["cheat"],cx:["judge","risk","freeze"],e:"“làm điều không trung thực để được điểm cao hơn” = <b>cheat</b> (gian lận). judge = đánh giá; risk = chấp nhận rủi ro; freeze = đứng hình vì sợ. Mở rộng: cheat in an exam."},
+{w:"to manage a difficult situation successfully",o:["cope","freeze","abolish","measure"],a:0,tg:["cannot cope"],cx:["freeze","abolish","measure"],e:"“xoay xở được với tình huống khó” = <b>cope</b> (with sth). freeze = đứng hình, gần như trái nghĩa; abolish = bãi bỏ; measure = đo lường. Trong bài: cannot cope = không chịu nổi."},
+{w:"in a regular way, at an even speed",o:["fairly","academically","steadily","suddenly"],a:2,tg:["work steadily"],cx:["fairly","academically"],e:"“một cách đều đặn, tốc độ không đổi” = <b>steadily</b>. fairly = một cách công bằng; academically = về mặt học tập; suddenly = đột nhiên. Trong bài: work steadily = học đều đặn."},
+{w:"wanting to help, but often without success",o:["well-designed","well-meaning","controversial","attractive"],a:1,tg:["well-meaning"],cx:["well-designed","controversial","attractive"],e:"“muốn giúp nhưng thường không được việc” = <b>well-meaning</b> (có ý tốt). well-designed = được thiết kế tốt; controversial = gây tranh cãi; attractive = hấp dẫn."},
+
+{w:"depend ____ (phụ thuộc vào)",o:["on","of","with","at"],a:0,tg:["depend on"],cx:[],e:"depend <b>on</b> = phụ thuộc vào. Hay nhầm với of vì tính từ independent đi với of: independent of. Mở rộng: It depends on the weather."},
+{w:"deal ____ (xử lý, giải quyết)",o:["for","with","on","to"],a:1,tg:["deal with"],cx:[],e:"deal <b>with</b> = xử lý, giải quyết. Quá khứ: dealt with. Mở rộng: deal with a problem = giải quyết một vấn đề."},
+{w:"allow ____ (tính đến, chừa chỗ cho)",o:["about","with","for","at"],a:2,tg:["allow for"],cx:[],e:"allow <b>for</b> sth = tính đến điều gì. Phân biệt: allow sb to V = cho phép ai làm gì. Mở rộng: allow for traffic = tính cả thời gian tắc đường."},
+{w:"“biến thành, trở thành”",o:["turn off","turn up","turn down","turn into"],a:3,tg:["turn into"],cx:[],e:"<b>turn into</b> = biến thành. turn off = tắt; turn up = xuất hiện, đến; turn down = từ chối. Mở rộng: Water turns into ice."},
+{w:"“từ bỏ, bỏ cuộc”",o:["come up","give up on","grow up","wake up"],a:1,tg:["give up on"],cx:["come up","grow up at the same speed","woke up"],e:"<b>give up on</b> sth = từ bỏ, bỏ cuộc. come up = xuất hiện, nảy ra; grow up = lớn lên; wake up = thức dậy. Mở rộng: give up V-ing = bỏ việc gì, thói quen gì."},
+{w:"____ pressure (chịu áp lực)",o:["under","at","by","to"],a:0,tg:["under pressure"],cx:[],e:"<b>under</b> pressure = chịu áp lực, bị áp lực. Mở rộng: work under pressure = làm việc dưới áp lực; put pressure on sb = gây áp lực cho ai."},
+{w:"____ calm (giữ bình tĩnh)",o:["do","make","stay","take"],a:2,tg:["stay calm"],cx:[],e:"<b>stay</b> calm = keep calm = giữ bình tĩnh. calm là tính từ nên đi sau stay, keep; do, make, take không ghép trực tiếp với calm. Tương tự: stay healthy, stay safe."},
+
+{w:"“vì vậy, kết quả là”",o:["in fact","as for","rather than","as a result"],a:3,tg:["as a result"],cx:["in fact","as for","rather than"],e:"<b>as a result</b> = vì vậy, kết quả là. in fact = thực tế là; as for = còn về; rather than = thay vì. Mở rộng: as a result of + danh từ = do, bởi vì."},
+{w:"rather than",o:["thay vì","hơn nữa","thực tế là","vì vậy"],a:0,tg:["rather than"],cx:[],e:"<b>rather than</b> = instead of = thay vì. Hơn nữa = besides; thực tế là = in fact; vì vậy = as a result. Mở rộng: walk rather than drive = đi bộ thay vì lái xe."},
+{w:"“quanh năm”",o:["at the same time","all year round","in the end","every other year"],a:1,tg:["all year round"],cx:[],e:"<b>all year round</b> = quanh năm, suốt cả năm. at the same time = cùng lúc; in the end = cuối cùng; every other year = hai năm một lần."},
+{w:"do well",o:["làm lại","làm thêm","làm tốt","làm hộ"],a:2,tg:["do well"],cx:[],e:"<b>do well</b> = làm tốt, đạt kết quả tốt. Mở rộng: do well in an exam = thi tốt. Trái nghĩa: do badly."},
+{w:"“thiên vị (ai đó)”",o:["take a risk","make a choice","do a favour","have favourites"],a:3,tg:["have favourites"],cx:["risk"],e:"<b>have favourites</b> = thiên vị, quý một số người hơn. take a risk = mạo hiểm; make a choice = lựa chọn; do sb a favour = giúp ai một việc (dễ nhầm vì favour gần giống favourite)."},
+
+{m:"sự sáng tạo (n)",t:"creativity",p:"c_ea_i_i_y",tg:["reward creativity"],cx:[],e:"create (v) → creative (adj) → <b>creativity</b> (n). Cụm trong bài: reward creativity = đánh giá cao sự sáng tạo."},
+{m:"cuộc tranh luận (n)",t:"debate",p:"d_b_te",tg:["debate"],cx:[],e:"<b>debate</b> = cuộc tranh luận có hai bên trái ý kiến. Khác discussion = cuộc thảo luận. Lỗi hay gặp: viết thành dabate."},
+{m:"sự nỗ lực (n)",t:"effort",p:"e_fo_t",tg:["effort"],cx:[],e:"<b>effort</b> có hai chữ f. Cụm hay gặp: make an effort to V = nỗ lực làm gì."},
+{m:"vô cùng lớn, khổng lồ (adj)",t:"enormous",p:"e_or_o_s",tg:["enormous"],cx:[],e:"<b>enormous</b> = very big, huge. Đuôi -ous là đuôi tính từ. Trong bài dùng để tả áp lực rất lớn."},
+{m:"biến mất (v)",t:"disappear",p:"d_sa_p__r",tg:["disappear"],cx:[],e:"dis- (phủ định) + appear (xuất hiện) = <b>disappear</b>: một chữ s, hai chữ p."},
+{m:"khả năng tổ chức, sắp xếp (n)",t:"organisation",p:"o_g_nis_t_on",tg:["organisation"],cx:[],e:"organise (v) → <b>organisation</b> (n), viết theo Anh-Anh có chữ s. Nghĩa khác: một tổ chức."},
+{m:"trong khi đó (adv)",t:"meanwhile",p:"m_an_h_le",tg:["meanwhile"],cx:[],e:"mean + while = <b>meanwhile</b>, viết liền. Dùng để nối sang việc xảy ra cùng lúc, hoặc sang một phía khác."}
+];
+
+const $=id=>document.getElementById(id),quiz=$("quiz"),L=["A","B","C","D"],TOTAL=Q.length;
+const phut=s=>String(Math.floor(s/60)).padStart(2,"0")+":"+String(s%60).padStart(2,"0");
+$("tt").textContent=`${TOTAL} câu · ${LIMIT/60} phút · ${PARTS.length} phần · ${NGAY}`;
+$("dsphan").innerHTML=PARTS.map(p=>`<li><span>${p.name}: ${p.short}</span><b>${p.count} câu</b></li>`).join("");
+let t0=0,tick=null,done=false,che="hs"; // che: hs | gv (xem đáp án) | thu (thầy làm thử, không gửi điểm)
+
+function ve(){
+  let i=0,h="";
+  PARTS.forEach((p,pi)=>{
+    h+=`<div class="dau"><h2>${p.name}: ${p.short}</h2><p>${p.desc}</p></div>`;
+    for(let k=0;k<p.count;k++,i++){
+      const q=Q[i];q.i=i;q.pi=pi;
+      h+=`<div class="the q" id="q${i}"><div class="de"><span class="n">${i+1}</span><span class="t">${q.m||q.w}</span></div>`;
+      if(q.t)h+=`<div class="boxes">`+[...q.p].map((c,j)=>c==="_"?`<input type="text" maxlength="1" aria-label="Câu ${i+1}, chữ cái thứ ${j+1}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false">`:`<span>${c}</span>`).join("")+`</div>`;
+      else{
+        const tt=[0,1,2,3];for(let a=3;a>0;a--){const b=Math.floor(Math.random()*(a+1));[tt[a],tt[b]]=[tt[b],tt[a]];}
+        h+=`<div class="opts${q.dai?" dai":""}" role="radiogroup" aria-label="Câu ${i+1}">`+tt.map((g,v)=>`<label class="opt"><input type="radio" name="a${i}" value="${g}"><b>${L[v]}</b><span>${q.o[g]}</span></label>`).join("")+`</div>`;
+      }
+      h+=`</div>`;
+    }
+  });
+  quiz.innerHTML=h+(che==="gv"?"":`<button class="btn" type="submit">Nộp bài</button>`);
+  quiz.querySelectorAll(".boxes").forEach(b=>{const o=[...b.querySelectorAll("input")];o.forEach((x,j)=>{
+    x.addEventListener("input",()=>{x.value=x.value.replace(/[^a-zA-Z]/g,"").slice(-1).toLowerCase();if(x.value&&o[j+1])o[j+1].focus();});
+    x.addEventListener("focus",()=>x.select());
+    x.addEventListener("keydown",e=>{if(e.key==="Enter")e.preventDefault();if(e.key==="Backspace"&&!x.value&&o[j-1]){e.preventDefault();o[j-1].value="";o[j-1].focus();dem();luu();}});
+  });});
+  dem();
+}
+const oChu=q=>[...$("q"+q.i).querySelectorAll(".boxes input")];
+function tl(q){if(q.t){let k=0;const o=oChu(q);return [...q.p].map(c=>c==="_"?(o[k++].value||"_"):c).join("");}const c=quiz.querySelector(`input[name="a${q.i}"]:checked`);return c?+c.value:null;}
+const xong=q=>q.t?oChu(q).every(x=>x.value):tl(q)!==null;
+function dem(){const c=Q.filter(xong).length;$("count").textContent=`${c}/${TOTAL} câu`;$("prog").style.width=c/TOTAL*100+"%";return c;}
+function luu(){if(che==="hs"&&!done&&window.luuTienDoMrThinh)luuTienDoMrThinh();}
+quiz.addEventListener("input",()=>{dem();luu();});
+
+const boDau=s=>s.normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/gi,"d").toLowerCase().replace(/[^a-z ]/g," ").replace(/\s+/g," ").trim();
+/* Trên web BTVN học sinh mở được bài này, nên chế độ giáo viên chỉ chạy ở bản riêng của thầy */
+const TREN_WEB=/github\.io$/.test(location.hostname);
+const laGV=s=>{const x=boDau(s);return !TREN_WEB&&(/^gv/.test(x)||["thinh","thay thinh","mr thinh"].includes(x));};
+function chay(bd){
+  t0=bd;done=false;$("start").hidden=$("gv").hidden=$("phutu").hidden=$("result").hidden=true;quiz.hidden=$("bar").hidden=false;
+  $("ten").textContent=$("hs-name").value.trim();clearInterval(tick);
+  const n=()=>{const c=Math.max(0,LIMIT-Math.floor((Date.now()-t0)/1000));$("timer").textContent=phut(c);$("bar").classList.toggle("low",c<60);if(!c)nop(true);};
+  tick=setInterval(n,500);n();
+}
+$("go").onclick=()=>{
+  const ten=$("hs-name").value.trim(),lop=$("hs-class").value.trim(),E=$("start-err");
+  if(laGV(ten)){xemDapAn();return;}
+  if(!ten||!lop){E.textContent=!ten?"Em nhập họ và tên nhé.":"Em nhập lớp nhé.";E.hidden=false;$(ten?"hs-class":"hs-name").focus();return;}
+  E.hidden=true;che="hs";if(window.batDauLaiMrThinh)batDauLaiMrThinh();ve();chay(Date.now());luu();scrollTo(0,0);
+};
+$("thu").onclick=()=>{che="thu";ve();chay(Date.now());scrollTo(0,0);};
+function xemDapAn(){
+  che="gv";done=true;clearInterval(tick);ve();$("start").hidden=$("result").hidden=$("bar").hidden=true;$("gv").hidden=quiz.hidden=$("phutu").hidden=false;
+  Q.forEach(q=>{const d=$("q"+q.i);
+    if(q.t){let k=0;const o=oChu(q);[...q.p].forEach((c,j)=>{if(c==="_")o[k++].value=q.t[j];});}
+    else d.querySelector(`input[value="${q.a}"]`).closest(".opt").classList.add("dung");
+    d.querySelectorAll("input").forEach(x=>x.disabled=true);
+    d.insertAdjacentHTML("beforeend",`<div class="gt"><b>Đáp án: ${q.t||q.o[q.a]}</b><br>${q.e}</div>`);});
+  const hoi={},cx=new Set();Q.forEach(q=>{q.tg.forEach(x=>(hoi[x]=hoi[x]||[]).push(q.i+1));q.cx.forEach(x=>cx.add(x));});
+  let s=[0,0,0],t="";
+  ITEMS.forEach(g=>{const a=g.k.filter(x=>hoi[x]),b=g.k.filter(x=>!hoi[x]&&cx.has(x)),c=g.k.filter(x=>!hoi[x]&&!cx.has(x));s[0]+=a.length;s[1]+=b.length;s[2]+=c.length;
+    t+=`<h3>${g.g}</h3><p><b>Đã hỏi (${a.length}):</b> ${a.map(x=>`${x} (câu ${hoi[x].join(", ")})`).join("; ")}</p><p><b>Chỉ xuất hiện trong lựa chọn (${b.length}):</b> ${b.join("; ")||"không có"}</p><p><b>Chưa có trong đề (${c.length}):</b> ${c.join("; ")}</p>`;});
+  $("phutu").innerHTML=`<h3>Bảng phủ từ: ${s[0]} đã hỏi, ${s[1]} chỉ xuất hiện, ${s[2]} chưa có</h3>`+t;scrollTo(0,0);
+}
+const dong=()=>{$("hoi").hidden=true;};
+quiz.addEventListener("submit",e=>{e.preventDefault();if(done)return;const c=TOTAL-dem();$("hoi-n").textContent=c?`Em còn ${c} câu chưa làm.`:"Em đã làm hết các câu.";$("hoi").hidden=false;$("lamtiep").focus();});
+$("lamtiep").onclick=dong;$("nop").onclick=()=>nop(false);
+document.addEventListener("keydown",e=>{if($("hoi").hidden)return;if(e.key==="Escape")dong();if(e.key==="Tab"){e.preventDefault();$(document.activeElement===$("lamtiep")?"nop":"lamtiep").focus();}});
+function nop(het){
+  if(done)return;done=true;clearInterval(tick);dong();
+  const ph=PARTS.map(()=>0);let diem=0;
+  const cau=Q.map(q=>{const v=tl(q),ok=q.t?v===q.t:v===q.a;if(ok){diem++;ph[q.pi]++;}
+    return {ma:"c"+(q.i+1),de:q.t?`Viết từ: ${q.m} ${q.p}`:q.w,dang:q.t?"dien_tu":"trac_nghiem",lua_chon:q.t?[]:q.o.map((x,j)=>L[j]+". "+x),dap_an_dung:q.t||L[q.a],em_tra_loi:q.t?(oChu(q).some(x=>x.value)?v:""):(v===null?"":L[v]),dung:ok,kien_thuc:q.tg.join(", ")};});
+  const dung=Math.min(LIMIT,Math.floor((Date.now()-t0)/1000)),g=new Date();
+  quiz.hidden=$("bar").hidden=true;$("result").hidden=false;
+  $("result").innerHTML=`<b id="r-ten"></b><br>${het?"Hết giờ, bài đã tự nộp":"Đã nộp bài"} lúc ${g.toLocaleTimeString("vi-VN",{hour:"2-digit",minute:"2-digit"})} ngày ${g.toLocaleDateString("vi-VN")}<br>Thời gian làm: ${phut(dung)}<div class="diem">${diem}/${TOTAL}</div><ul class="ds">${PARTS.map((p,j)=>`<li><span>${p.name}: ${p.short}</span><b>${ph[j]}/${p.count}</b></li>`).join("")}</ul><div class="luoi">${cau.map((c,j)=>`<span class="${c.dung?"d":"s"}">${j+1} ${c.dung?"✓":"✗"}</span>`).join("")}</div>`+(che==="thu"?`<button class="btn" type="button" id="ve-gv">Về trang đáp án</button>`:TREN_WEB&&window.parent!==window?"":`<p class="nhac">Chụp màn hình trang này gửi thầy Thịnh nhé!</p>`);
+  $("r-ten").textContent=$("hs-name").value.trim()+", lớp "+$("hs-class").value.trim();
+  if(che==="thu")$("ve-gv").onclick=xemDapAn;
+  else if(window.guiKetQua)guiKetQua({ten_bai:TEN_BAI,diem,diem_toi_da:TOTAL,thoi_gian_giay:dung,cau});
+  scrollTo(0,0);
+}
+/* Mở trong web của thầy: web giữ bài đang làm nếu em lỡ thoát, đồng hồ vẫn chạy theo giờ thật */
+window.MRTHINH_BAI={loai:"kiem_tra",
+  layTienDo(){if(!t0||done||che!=="hs")return null;return {ten:$("hs-name").value,lop:$("hs-class").value,het_gio:t0+LIMIT*1000,tl:Q.map(tl)};},
+  napTienDo(d){if(!d||typeof d!=="object")return;che="hs";$("hs-name").value=d.ten||"";$("hs-class").value=d.lop||"Builder";ve();
+    (Array.isArray(d.tl)?d.tl:[]).forEach((v,j)=>{const q=Q[j];if(!q||v==null)return;
+      if(q.t){let k=0;const o=oChu(q);[...q.p].forEach((c,x)=>{if(c==="_"){const y=String(v)[x]||"";o[k++].value=/[a-z]/.test(y)?y:"";}});}
+      else{const r=quiz.querySelector(`input[name="a${j}"][value="${v}"]`);if(r)r.checked=true;}});
+    dem();const h=Number(d.het_gio);chay(h>0?Math.min(h-LIMIT*1000,Date.now()):Date.now());}};
+</script>
+<!-- ===== CHUẨN BÀI MR THINH v2: dán nguyên đoạn này ngay trước </body>, không sửa ===== -->
+<script>
+(function () {
+  var batDau = Date.now(), daNop = false, roiTab = 0, henLuu = null;
+  var trongWeb = window.parent && window.parent !== window;
+  var bai = {}, kieu = 'luyen_tap', coTienDo = false;
+  function docCauHinh() {
+    bai = window.MRTHINH_BAI || {};
+    kieu = bai.loai === 'kiem_tra' ? 'kiem_tra' : 'luyen_tap';
+    coTienDo = typeof bai.layTienDo === 'function' && typeof bai.napTienDo === 'function';
+  }
+  function gui(goi) { if (trongWeb) { try { window.parent.postMessage(goi, '*'); } catch (e) {} } }
+  // Báo cho web: bài theo chuẩn, loại bài, có ghi nhớ chỗ đang làm hay không (đợi bài chạy xong phần khai báo).
+  function baoSanSang() { docCauHinh(); gui({ loai: 'mrthinh-san-sang', phien_ban: 2, kieu: kieu, co_tien_do: coTienDo }); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', baoSanSang); else setTimeout(baoSanSang, 0);
+  function luuNgay(lyDo) {
+    if (!coTienDo || daNop) return;
+    try {
+      var d = bai.layTienDo(); if (d == null) return;
+      gui({ loai: 'mrthinh-tien-do', ly_do: lyDo, kieu: kieu, bat_dau: batDau, da_lam_giay: Math.round((Date.now() - batDau) / 1000), roi_tab: roiTab, du_lieu: JSON.stringify(d) });
+    } catch (e) {}
+  }
+  // Bài gọi hàm này sau mỗi lần học sinh trả lời (web tự lưu chỗ đang làm).
+  window.luuTienDoMrThinh = function () { clearTimeout(henLuu); henLuu = setTimeout(function () { luuNgay('tu_dong'); }, 600); };
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState !== 'hidden') return;
+    if (kieu === 'kiem_tra' && !daNop) roiTab++;
+    luuNgay('roi_trang');
+  });
+  window.addEventListener('pagehide', function () { luuNgay('roi_trang'); });
+  window.addEventListener('message', function (e) {
+    if (!trongWeb || e.source !== window.parent) return;
+    var m = e.data || {};
+    if (m.loai === 'mrthinh-nap-tien-do' && coTienDo) {
+      try {
+        var d = JSON.parse(m.du_lieu);
+        batDau = kieu === 'kiem_tra' && m.bat_dau ? Number(m.bat_dau) : Date.now() - (Number(m.da_lam_giay) || 0) * 1000;
+        roiTab = Number(m.roi_tab) || 0;
+        bai.napTienDo(d);
+        gui({ loai: 'mrthinh-da-nap' });
+      } catch (err) { gui({ loai: 'mrthinh-tien-do-loi', loi: String(err && err.message || err) }); }
+    }
+    if (m.loai === 'mrthinh-tam-dung' && kieu === 'luyen_tap') {
+      try { if (typeof bai.khiTamDung === 'function') bai.khiTamDung(); } catch (err) {}
+      luuNgay('tam_dung');
+      gui({ loai: 'mrthinh-da-tam-dung' });
+    }
+  });
+  // Bài gọi hàm này MỖI LẦN học sinh nộp bài (làm lại thì gọi lại).
+  window.guiKetQua = function (kq) {
+    kq = kq || {};
+    var cau = Array.isArray(kq.cau) ? kq.cau : [];
+    var dung = 0;
+    for (var i = 0; i < cau.length; i++) { if (cau[i] && cau[i].dung === true) dung++; }
+    var goi = {
+      loai: 'mrthinh-ket-qua',
+      phien_ban: 2,
+      kieu: kieu,
+      ten_bai: kq.ten_bai || document.title || '',
+      diem: typeof kq.diem === 'number' ? kq.diem : dung,
+      diem_toi_da: typeof kq.diem_toi_da === 'number' ? kq.diem_toi_da : cau.length,
+      thoi_gian_giay: typeof kq.thoi_gian_giay === 'number' ? kq.thoi_gian_giay : Math.round((Date.now() - batDau) / 1000),
+      roi_tab: roiTab,
+      cau: cau
+    };
+    daNop = true; clearTimeout(henLuu);
+    window.__ketQuaMrThinh = goi;
+    gui(goi);
+    return goi;
+  };
+  // Làm lại: bài gọi hàm này khi học sinh bấm Làm lại.
+  window.batDauLaiMrThinh = function () { batDau = Date.now(); daNop = false; roiTab = 0; };
+})();
+</script>
+<!-- ===== HẾT CHUẨN BÀI MR THINH v2 ===== -->
+</body></html>
