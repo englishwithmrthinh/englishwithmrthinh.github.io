@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Listening _ Two tricks your brain plays on you</title>
+<meta name="claude:search" content="Interactive English practice page for students who have watched the clip Screen Time: two tricks your brain plays on you. Four steps: rewatch the clip and put its story map in order, phrase dictation beside the clip, building sentences from Vietnamese, and a vocabulary multiple-choice test, ending with a total score. Warm paper look with cartoon scenes from the clip.">
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FAF7F2; --card:#FFFFFF; --ink:#2B2A33; --muted:#6F6C78; --line:#E8E2D6;
+  --ok:#1E8E4E; --ok-bg:#E7F6ED; --bad:#C93A3A; --bad-bg:#FCEAEA;
+  --ac:#2F6F5E; --ac-bg:#E7F2EE; --hl:#FFE9A8; --note:#FFFBEF; --note-line:#E0C97A;
+  --blue:#2457C5; --blue-bg:#E6EEFF;
+}
+*{box-sizing:border-box;font-family:'Lora',Georgia,serif}
+button,input{font-family:inherit}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.6}
+.wrap{max-width:860px;margin:0 auto;padding:0 16px 80px}
+h1,h2,h3,h4{margin:0;line-height:1.25}
+.center{text-align:center}
+.small{color:var(--muted);font-size:.9rem}
+
+/* buttons */
+.btn{border:2px solid var(--ink);background:var(--ink);color:#fff;border-radius:999px;padding:12px 26px;font-size:1rem;font-weight:600;cursor:pointer}
+.btn:hover:not(:disabled){opacity:.88}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn.small{padding:6px 14px;font-size:.85rem}
+.btn:focus-visible,.opt:focus-visible,.spk:focus-visible,.jump:focus-visible,.chk:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+
+/* onboarding */
+.onb{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:24px 16px}
+.onb-card{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:38px 30px;max-width:540px;width:100%;box-shadow:0 12px 40px rgba(60,40,10,.07);text-align:center}
+.kicker{font-size:.8rem;letter-spacing:.14em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.onb-card h1{font-size:2.1rem;margin:10px 0 6px}
+.onb-card h1 span{color:var(--ac)}
+.onb-card p.sub{color:var(--muted);margin:0 0 22px}
+.steps-mini{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:0 0 24px}
+.steps-mini div{background:var(--bg);border-radius:14px;padding:10px 6px;font-size:.78rem;color:var(--muted)}
+.steps-mini b{display:block;font-size:1.05rem;color:var(--ink)}
+.onb-card label{display:block;text-align:left;font-weight:600;margin-bottom:6px}
+.onb-card input{width:100%;border:2px solid var(--line);border-radius:14px;padding:12px 14px;font-size:1.05rem;background:var(--bg);outline:none}
+.onb-card input:focus{border-color:var(--ink)}
+.onb-card .btn{margin-top:18px;width:100%}
+
+/* top & stepper */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:16px 0 8px}
+.brand{font-weight:700;font-size:.95rem}
+.brand small{display:block;font-weight:400;color:var(--muted);font-size:.8rem}
+.stepper{position:sticky;top:0;z-index:20;background:var(--bg);padding:8px 0 12px;display:flex;gap:6px;border-bottom:1px solid var(--line);margin-bottom:24px}
+.pill{flex:1;text-align:center;padding:8px 2px;border-radius:999px;background:#EFE9DC;color:var(--muted);font-size:.78rem;font-weight:600}
+.pill.on{background:var(--ink);color:#fff}
+.pill.done{background:#DAD3C2;color:var(--ink);cursor:pointer}
+
+/* sections */
+.sec{margin-bottom:46px;scroll-margin-top:84px}
+.sec-head{margin-bottom:18px}
+.no{display:inline-block;background:var(--ink);color:#fff;border-radius:999px;padding:2px 12px;font-size:.8rem;font-weight:600;margin-bottom:8px}
+.sec-head h2{font-size:1.65rem}
+.sec-head p{margin:6px 0 0;color:var(--muted)}
+.cta{margin-top:24px;text-align:center}
+.tickbar,.notepanel{background:var(--note);border:2px dashed var(--note-line);border-radius:16px;padding:12px 16px;margin-bottom:18px;font-size:.95rem}
+.notepanel{border-radius:22px;padding:22px 24px;margin-top:10px;text-align:center}
+.notepanel h3{font-size:1.2rem;margin-bottom:6px}
+.notepanel ul{text-align:left;max-width:520px;margin:10px auto 16px;padding-left:20px}
+mark{background:var(--hl);color:var(--ink);font-weight:700;padding:0 4px;border-radius:5px}
+u.vc{text-decoration:underline;text-decoration-color:var(--ac);text-decoration-thickness:2px;text-underline-offset:3px}
+
+/* vocab list */
+.vlist{display:flex;flex-direction:column;gap:10px}
+.vrow{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:6px 14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:10px 14px}
+.vrow img{width:96px;height:auto;max-height:90px;object-fit:contain;border-radius:10px;background:#FBF7EC}
+.vw{font-weight:700;font-size:1.12rem}
+.vw small{font-weight:400;color:var(--muted);font-size:.8rem;margin-left:4px}
+.vm{color:var(--ac);font-weight:600;font-size:.95rem}
+.ve{font-size:.9rem;color:var(--muted);margin-top:2px}
+.vact{display:flex;flex-direction:column;align-items:flex-end;gap:6px}
+.spkrow{display:flex;gap:6px}
+.spk{border:1.5px solid var(--ink);background:#fff;color:var(--ink);border-radius:999px;padding:3px 11px;font-size:.8rem;font-weight:600;cursor:pointer}
+.spk:hover{background:var(--ink);color:#fff}
+.tick{display:inline-flex;align-items:center;gap:6px;font-size:.85rem;color:var(--ink);cursor:pointer;user-select:none;white-space:nowrap;font-weight:500}
+.tick input{width:20px;height:20px;accent-color:#2B2A33;cursor:pointer;margin:0}
+.is-known{opacity:.55;background:var(--bg)}
+
+/* game */
+.gtop{display:flex;align-items:center;gap:10px;padding:8px 0}
+.gtop .gt{flex:1;font-weight:700}
+.timer{font-size:1.3rem;font-weight:700;background:var(--ac-bg);color:var(--ac);padding:3px 12px;border-radius:10px;min-width:74px;text-align:center;font-variant-numeric:tabular-nums}
+.timer.low{background:var(--bad-bg);color:var(--bad)}
+.prog{height:10px;background:#ECE6D9;border-radius:6px;overflow:hidden;margin:6px 0 4px}
+.prog i{display:block;height:100%;background:var(--ac);transition:width .3s}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;margin:12px 0}
+.gq{font-size:1.15rem;font-weight:600;margin:6px 0 12px}
+.gimg{display:block;margin:0 auto 6px;max-width:150px;max-height:130px;width:auto;height:auto;border-radius:12px}
+.gex{background:#F4EFE4;border-radius:10px;padding:10px 12px;font-style:italic;text-align:center}
+.gopts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:14px}
+.gopt{background:#fff;color:var(--ink);border:2px solid var(--line);border-radius:12px;padding:12px;font-size:1rem;font-weight:500;text-align:center;cursor:pointer}
+.gopt:hover:not(:disabled){border-color:var(--ink)}
+.gopt.right{background:var(--ok-bg);border-color:var(--ok)}
+.gopt.wrong{background:var(--bad-bg);border-color:var(--bad)}
+.gnote{margin-top:12px;padding:10px 12px;border-radius:10px;background:var(--ac-bg);min-height:44px}
+.over{position:fixed;inset:0;background:rgba(30,28,40,.72);display:flex;align-items:center;justify-content:center;z-index:50;padding:20px}
+.over .card{max-width:420px;text-align:center}
+
+/* quiz 20 */
+.q{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px 20px;margin-bottom:16px}
+.q.r{border-color:var(--ok)} .q.w{border-color:var(--bad)}
+.q-top{display:flex;gap:12px;align-items:flex-start}
+.q-n{flex:none;width:34px;height:34px;border-radius:50%;background:var(--ink);color:#fff;display:flex;align-items:center;justify-content:center;font-weight:700;font-size:.9rem}
+.q.r .q-n{background:var(--ok)} .q.w .q-n{background:var(--bad)}
+.q-s{font-size:1.06rem;font-weight:500;flex:1;min-width:0}
+.q-ask{margin:8px 0 0 46px;font-weight:600;color:var(--muted)}
+.blank{display:inline-block;min-width:90px;border-bottom:2px solid var(--ink);margin:0 3px}
+.fill{display:inline-block;border-bottom:2px solid var(--ok);padding:0 6px;font-weight:700;margin:0 2px;color:var(--ok);background:var(--ok-bg);border-radius:6px 6px 0 0}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:14px 0 0 46px}
+.opts.one{grid-template-columns:1fr}
+.opt{display:flex;gap:10px;align-items:center;text-align:left;background:var(--bg);border:2px solid var(--line);border-radius:14px;padding:10px 14px;font-size:1rem;cursor:pointer;color:var(--ink)}
+.opt .l{flex:none;width:26px;height:26px;border-radius:50%;background:#fff;border:2px solid var(--line);display:flex;align-items:center;justify-content:center;font-size:.8rem;font-weight:700}
+.opt:hover:not(.lock){border-color:var(--ink)}
+.opt.lock{cursor:default}
+.opt.right{border-color:var(--ok);background:var(--ok-bg)}
+.opt.right .l{background:var(--ok);color:#fff;border-color:var(--ok)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt.wrong .l{background:var(--bad);color:#fff;border-color:var(--bad)}
+.opt.dim{opacity:.55}
+.why{margin:14px 0 0 46px;padding:12px 16px;border-radius:14px;background:#F6F2E8;font-size:.95rem}
+.why .t{font-weight:700;margin-bottom:2px}
+.why .jot{display:inline-block;margin-top:6px;font-weight:600;color:var(--bad)}
+.score-bar{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 18px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.score-bar b{font-size:1.2rem}
+
+/* audio bar */
+.audio-wrap{position:sticky;top:50px;z-index:15;background:var(--card);padding:10px 14px;margin-bottom:14px;border-radius:14px;border:1.5px solid #C9DBFA;box-shadow:0 8px 20px -14px rgba(38,50,127,.5)}
+.audio-wrap audio{width:100%;display:block}
+.audio-tools{display:flex;align-items:center;gap:8px;margin-top:6px;font-size:.85rem;color:var(--muted);flex-wrap:wrap}
+.rate-btn{border:1.5px solid var(--ink);background:transparent;color:var(--ink);border-radius:16px;padding:2px 12px;font-weight:600;font-size:.85rem;cursor:pointer}
+.rate-btn.on{background:var(--ink);color:#fff}
+.badge{margin-left:auto;font-weight:700;color:var(--blue);background:var(--blue-bg);padding:2px 12px;border-radius:14px}
+.badge.limit{color:var(--bad);background:var(--bad-bg)}
+.badge.free{color:var(--ok);background:var(--ok-bg)}
+
+/* dictation */
+.dguide{background:var(--blue-bg);border:1px solid #BFD1FA;border-radius:12px;padding:12px 16px;font-size:.93rem;margin-bottom:16px}
+.dguide ul{margin:6px 0 0;padding-left:20px}
+.ptitle{display:flex;align-items:center;gap:10px;margin:22px 0 6px;font-weight:700}
+.ptitle .jump{border:1.5px solid var(--ink);background:#fff;color:var(--ink);border-radius:999px;padding:2px 12px;font-size:.8rem;font-weight:600;cursor:pointer}
+.ptitle .jump:hover{background:var(--ink);color:#fff}
+.para{font-size:1.04rem;line-height:2.55;margin:0 0 6px}
+.unit{display:inline}
+.gap{display:inline-flex;flex-direction:column;vertical-align:middle;margin:4px 2px;background:#FBFAF6;border:1.5px solid #CFC8B6;border-radius:9px;padding:3px 6px 3px 4px;max-width:100%}
+.gap:focus-within{border-color:var(--ink);background:#fff}
+.gline{display:flex;align-items:center;gap:6px}
+.gchip{display:inline-flex;align-items:center;gap:5px;background:var(--ink);color:#fff;border-radius:6px;padding:0 8px;font-size:.78rem;font-weight:700;white-space:nowrap;line-height:1.8}
+.gchip small{font-weight:500;opacity:.75;font-size:.7rem}
+input.db{font-size:.98rem;width:min(250px,60vw);border:none;background:transparent;color:var(--ink);padding:3px 4px;outline:none}
+input.db::placeholder{color:#B5AE9E}
+.gfb{display:none;font-size:.88rem;line-height:1.6;padding:3px 6px 2px;margin-top:2px;border-top:1px dashed #D6CFBD}
+.gfb.show{display:block}
+.gfb .sum{display:block;font-size:.8rem;color:var(--muted);font-style:italic}
+.gap.ok{background:var(--ok-bg);border-color:var(--ok)}
+.gap.ok .gchip{background:var(--ok)}
+.gap.ok input.db{color:var(--ok);font-weight:600}
+.gap.bad{background:var(--bad-bg);border-color:var(--bad)}
+.gap.bad .gchip{background:var(--bad)}
+.gap.miss{border-style:dashed;border-color:var(--muted)}
+.w.ok{color:var(--ok);font-weight:600}
+.w.miss{color:var(--bad);font-weight:700;text-decoration:underline wavy;text-underline-offset:3px}
+.ph{display:inline-block;min-width:20px;text-align:center;color:var(--bad);font-weight:700;border-bottom:2px dashed var(--bad);margin:0 1px}
+.chk{border:1.5px solid var(--ink);background:#fff;color:var(--ink);border-radius:999px;padding:2px 13px;font-weight:600;font-size:.8rem;cursor:pointer;margin:0 6px 0 4px;white-space:nowrap}
+.chk:hover{background:var(--ink);color:#fff}
+.ufb{font-size:.82rem;color:var(--muted);font-style:italic}
+
+/* paraphrase */
+.layout{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:22px;align-items:start}
+.tr{position:sticky;top:60px;background:var(--card);border:1.5px solid var(--line);border-radius:14px;max-height:calc(100vh - 80px);overflow:auto}
+.tr summary{font-weight:700;font-size:1.05rem;padding:12px 18px;cursor:pointer;list-style:none;position:sticky;top:0;background:var(--card);border-bottom:1px solid var(--line)}
+.tr summary::-webkit-details-marker{display:none}
+.tr summary::after{content:"Ẩn";float:right;font-weight:600;font-size:.8rem;color:var(--muted)}
+.tr:not([open]) summary::after{content:"Mở"}
+.tr .body{padding:6px 18px 16px;font-size:.95rem}
+.tr h3{font-size:.95rem;margin:16px 0 4px;color:var(--ac)}
+.tr p{margin:0 0 10px}
+.gtitle{font-size:1.2rem;margin:0 0 10px;color:var(--ac)}
+.gtitle small{font-weight:400;font-size:.85rem;color:var(--muted);margin-left:6px}
+.rows{display:flex;flex-direction:column;gap:12px;margin-bottom:22px}
+.row{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:14px 16px}
+.qhead{display:flex;gap:10px;align-items:baseline}
+.qn{flex:none;width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;font-size:.85rem;display:inline-flex;align-items:center;justify-content:center;align-self:flex-start}
+.qtext{font-size:1rem;min-width:0}
+.slots{display:flex;flex-direction:column;gap:8px;margin:12px 0 0 38px}
+.slot{display:grid;grid-template-columns:minmax(110px,170px) minmax(0,1fr) auto;gap:8px;align-items:center}
+.slot label{font-size:.85rem;color:var(--muted)}
+.slot label b{background:var(--hl);color:var(--ink);padding:0 5px;border-radius:4px;font-weight:600}
+.slot input{font-size:.98rem;color:var(--ink);padding:8px 10px;border:none;border-bottom:2px solid #B9B2E3;background:#F4F1FF;border-radius:6px 6px 0 0;width:100%;min-width:0}
+.slot input:focus{outline:2px solid var(--blue);outline-offset:1px}
+.tag{font-size:.8rem;font-weight:700;padding:2px 9px;border-radius:6px;white-space:nowrap}
+.tag.ok{color:var(--ok);background:var(--ok-bg)} .tag.bad{color:var(--bad);background:var(--bad-bg)}
+.reveal{margin:10px 0 0 38px;padding:10px 12px;border-top:1px dashed var(--line);font-size:.9rem;color:var(--muted)}
+.reveal b{color:var(--ink)}
+.reveal .ref{display:block;margin-top:2px}
+.reveal q{quotes:none;font-style:italic;color:var(--ink)}
+.chot{margin-top:28px}
+.chot-card{background:var(--card);border:1.5px solid var(--line);border-radius:14px;padding:12px 16px;margin-bottom:10px;display:grid;grid-template-columns:34px minmax(0,1fr);gap:4px 12px}
+.chot-card .ansl{font-weight:700;font-size:1.05rem}
+.chot-card .ansl span{background:var(--hl);padding:0 8px;border-radius:6px}
+.chot-card .pp{font-size:.92rem}
+.chot-card .tp{font-size:.88rem;color:var(--bad);margin-top:2px}
+.skills{background:var(--ac-bg);border-radius:14px;padding:14px 18px;margin:14px 0}
+.skills ul{margin:6px 0 0;padding-left:20px}
+
+/* final */
+.nsheet{background:var(--card);border:1.5px solid var(--ac);border-radius:14px;padding:16px 20px 12px}
+.nsheet h4{font-size:1.05rem;color:var(--ac);margin-bottom:6px}
+.nl{line-height:2.5;font-size:1.02rem}
+input.nb{font-size:1rem;padding:3px 8px;width:150px;max-width:55vw;border:none;border-bottom:2px solid #8FB3F2;background:var(--blue-bg);color:var(--ink);border-radius:6px 6px 0 0}
+input.nb:focus{outline:2px solid var(--blue)}
+input.nb:disabled{background:transparent;opacity:1}
+.rtag{font-size:.8rem;font-weight:700;padding:2px 8px;border-radius:6px;margin-left:6px}
+.rtag.ok{color:var(--ok);background:var(--ok-bg)} .rtag.bad{color:var(--bad);background:var(--bad-bg)}
+.explain{margin-top:20px}
+.ex{background:var(--card);border:2px solid var(--line);border-radius:16px;padding:12px 16px;margin-bottom:12px}
+.ex.r{border-color:var(--ok)} .ex.w{border-color:var(--bad)}
+.exh{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.exn{width:28px;height:28px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;font-size:.85rem;display:inline-flex;align-items:center;justify-content:center}
+.ex.r .exn{background:var(--ok)} .ex.w .exn{background:var(--bad)}
+.snip{font-size:.95rem;line-height:1.7}
+.trap{font-size:.88rem;color:#8A5A12;font-style:italic;margin-top:6px;padding-top:6px;border-top:1px dashed #E7D3A8}
+.result{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:28px 22px;text-align:center;box-shadow:0 12px 40px rgba(60,40,10,.07);margin-bottom:18px}
+.result h2{font-size:1.8rem;margin:6px 0 14px}
+.ring{--p:0;width:150px;height:150px;border-radius:50%;margin:0 auto 14px;background:conic-gradient(var(--ink) calc(var(--p)*1%),#ECE6D9 0);display:flex;align-items:center;justify-content:center}
+.ring span{width:118px;height:118px;border-radius:50%;background:var(--card);display:flex;align-items:center;justify-content:center;font-size:1.8rem;font-weight:700}
+.fulltr{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:6px 18px 14px;font-size:.95rem;line-height:1.85}
+
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(30,25,15,.45);display:flex;align-items:center;justify-content:center;z-index:60;padding:16px}
+.modal div{background:#fff;border-radius:22px;padding:26px;max-width:380px;text-align:center}
+.modal p{margin:0 0 16px}
+.modal .btn{margin:0 4px}
+
+
+/* paraphrase intro + summary */
+.pstep{display:flex;align-items:center;gap:10px;margin:6px 0 10px;font-size:1.05rem}
+.pno{width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:.9rem}
+.examimg{display:block;width:100%;max-width:640px;margin:0 auto;border:1px solid var(--line);border-radius:14px;background:#fff}
+.model{background:var(--note);border:2px dashed var(--note-line);border-radius:18px;padding:16px 18px}
+.model .mq{display:flex;gap:12px;align-items:center;font-weight:600;margin-bottom:12px}
+.model .mq .qn{flex:none}
+.model .mline{padding:8px 0;border-top:1px dashed var(--note-line)}
+.model .mk{display:inline-block;background:var(--ink);color:#fff;border-radius:999px;font-size:.72rem;padding:1px 10px;margin-right:8px}
+.model .msn{display:inline-block;margin-top:4px;font-style:italic}
+.model .ansl span{background:var(--hl);padding:0 8px;border-radius:6px;font-weight:700}
+.ovr{display:grid;gap:8px;max-width:520px;margin:14px auto 0;text-align:left}
+.ovl{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr) 48px;gap:10px;align-items:center;font-size:.9rem}
+.ovl b{text-align:right;font-size:1rem}
+.ovb{height:10px;border-radius:99px;background:#ECE6D9;overflow:hidden;display:block}
+.ovb u{display:block;height:100%;background:var(--ink);border-radius:99px}
+.ovl.tot{border-top:2px solid var(--ink);padding-top:8px;font-weight:700}
+.sumlist{display:grid;gap:12px}
+.srow{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 18px}
+.srow .sh{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap}
+.srow .sh b{font-size:1.02rem}
+.srow .sh span{color:var(--muted);font-size:.9rem;flex:1}
+.srow .sh em{font-style:normal;font-weight:700;font-size:1.15rem}
+.srow .bar{height:10px;border-radius:99px;background:#ECE6D9;margin:8px 0 10px;overflow:hidden}
+.srow .bar i{display:block;height:100%;background:var(--ink);border-radius:99px}
+.srow .sd{font-size:.9rem;display:grid;gap:4px}
+.chip{display:inline-block;border-radius:999px;padding:1px 10px;font-size:.82rem;border:1px solid var(--line);background:#F4EFE4;margin:2px 0}
+.chip.ok{background:var(--ok-bg);color:var(--ok);border-color:#BFE3CD}
+.chip.bad{background:var(--bad-bg);color:var(--bad);border-color:#F0C2C2}
+@media(max-width:700px){
+  .layout{grid-template-columns:minmax(0,1fr)}
+  .tr{position:static;max-height:none}
+  .slots,.reveal{margin-left:0}
+  .slot{grid-template-columns:minmax(0,1fr) auto}
+  .slot label{grid-column:1 / -1}
+  .opts{grid-template-columns:1fr;margin-left:0}
+  .q-ask,.why{margin-left:0}
+  .q{padding:16px}
+  .pill{font-size:.64rem;padding:7px 1px}
+  .vrow{grid-template-columns:72px minmax(0,1fr)}
+  .vrow img{width:72px}
+  .vact{grid-column:1 / -1;flex-direction:row;justify-content:space-between;align-items:center}
+  .gopts{grid-template-columns:1fr}
+  .audio-wrap{top:46px}
+}
+
+.phl{background:var(--blue-bg);border-bottom:2px solid var(--blue);border-radius:4px;padding:0 3px}
+.tabs{display:none}
+.vrow2{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px 16px}
+.vrow2.done{background:var(--ac-bg);border-color:#BFD9CF}
+.player{display:flex;align-items:center;gap:12px}
+.player .pbtn{flex:none}
+.player input[type=range]{flex:1;accent-color:#2B2A33}
+.player .pt{font-variant-numeric:tabular-nums;font-size:.9rem;color:var(--muted);min-width:84px;text-align:right}
+.dl{display:flex;flex-wrap:wrap;align-items:center;gap:6px;line-height:2.4;font-size:1.05rem}
+.dl input.db{width:min(380px,70vw);border-bottom:2px solid #8FB3F2;background:var(--blue-bg);border-radius:6px 6px 0 0;padding:4px 8px}
+.dcard{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 18px;margin-bottom:14px}
+.dcard.r{border-color:var(--ok)} .dcard.w{border-color:var(--bad)}
+.dtop{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.dn{width:30px;height:30px;border-radius:50%;background:var(--ink);color:#fff;font-weight:700;font-size:.85rem;display:inline-flex;align-items:center;justify-content:center}
+.dcard.r .dn{background:var(--ok)} .dcard.w .dn{background:var(--bad)}
+.dfb{margin-top:8px;padding-top:8px;border-top:1px dashed var(--line);font-size:.98rem}
+.ptab{width:100%;border-collapse:separate;border-spacing:0 10px}
+.err{color:var(--bad);font-weight:600;font-size:.9rem;margin-top:8px;text-align:center}
+.mini{font-size:.82rem;color:var(--muted)}
+
+.hero{width:100%;border-radius:18px;margin:-8px 0 16px;display:block}
+.banner{width:100%;border-radius:18px;display:block;margin:0 0 14px}
+.tg{display:inline-block;font-size:.68rem;font-weight:700;letter-spacing:.04em;padding:1px 8px;border-radius:999px;vertical-align:middle}
+.tg.tb{background:#EDE7DA;color:#6F6C78}.tg.tn{background:#FFE1D2;color:#B4461B}
+.vrow{display:grid;grid-template-columns:96px minmax(0,1fr) auto;gap:6px 14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:16px;padding:10px 14px}
+.vrow.done{background:var(--ac-bg);border-color:#BFD9CF}
+.vrow img{width:96px;height:96px;object-fit:cover;border-radius:12px}
+.vact .spk{min-width:84px}
+.pick{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:14px}
+.popt{border:3px solid var(--line);background:#fff;border-radius:14px;padding:4px;cursor:pointer}
+.popt img{width:100%;display:block;border-radius:10px;aspect-ratio:1/1;object-fit:cover}
+.popt:hover:not(:disabled){border-color:var(--ink)}
+.popt.right{border-color:var(--ok);background:var(--ok-bg)}.popt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.popt:disabled{cursor:default}
+@media(max-width:560px){.pick{grid-template-columns:repeat(2,1fr)}.vrow{grid-template-columns:70px minmax(0,1fr)}.vrow img{width:70px;height:70px}.vact{grid-column:1/-1;flex-direction:row;justify-content:flex-end}}
+.dlg{display:flex;flex-direction:column;gap:8px;padding-top:10px}
+.turn{display:grid;grid-template-columns:58px minmax(0,1fr);gap:10px;align-items:start}
+.turn p{margin:0}
+.who{font-weight:700;font-size:.8rem;text-transform:uppercase;letter-spacing:.06em;padding-top:4px}
+.turn.e .who{color:#B4461B}.turn.b .who{color:var(--blue)}
+.qsup{font-weight:700;color:var(--ac);margin-left:1px}
+mark{background:var(--hl);padding:0 2px;border-radius:3px}
+.dsec{margin:26px 0 12px}.dsec h3{font-size:1.2rem}.dsec p{margin:2px 0 0}
+textarea.dfull{width:100%;font-size:1.02rem;border:none;border-bottom:2px solid #8FB3F2;background:var(--blue-bg);border-radius:6px 6px 0 0;padding:8px 10px;color:var(--ink);resize:vertical;font-family:inherit}
+textarea.dfull:focus{outline:2px solid var(--blue)}
+.dl input.db{min-width:6ch;max-width:100%}
+.dfb .ctx{color:var(--muted)}
+.dfb .gap{background:#F4EFE4;border-radius:6px;padding:1px 4px;margin:0 2px}
+.flip{cursor:pointer}.flip.hid{color:transparent;background:#ECE6D9;border-radius:6px;user-select:none}
+.qn2{display:inline-block;min-width:22px;text-align:center;background:var(--ink);color:#fff;border-radius:6px;font-size:.8rem;line-height:1.5;margin-right:2px}
+.nsheet h4{margin-top:10px}.nsheet h4.nt{font-size:1.2rem;text-align:center;color:var(--ink);margin:4px 0 4px}
+.dfb{display:block!important;line-height:2.1}
+.dfb .gap{display:inline!important;white-space:normal;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.dfb .sum{display:block!important;margin-top:2px}
+@media(max-width:420px){.player{gap:8px}.player .pt{min-width:0;font-size:.78rem}.player input[type=range]{min-width:0}.audio-wrap{overflow:hidden}}
+:root{color-scheme:light}
+.steps-mini.five{grid-template-columns:repeat(4,minmax(0,1fr))}
+.steps-mini b{font-size:.86rem}
+.onb-card{max-width:620px}
+.pill{border:0;font-size:.82rem;min-height:40px}.pill:disabled{cursor:not-allowed}
+.btn.small,.spk,.rate-btn{min-height:38px}
+.gvn{display:block;margin-top:8px;font-size:.88rem;color:var(--blue);font-weight:600}
+.nline .gvn{display:inline;margin-left:8px}
+.trick{display:flex;flex-wrap:wrap;align-items:center;gap:6px 12px;margin-bottom:14px}
+.trick h3{font-size:1.25rem}.tk{color:#fff;font-weight:700;font-size:.85rem;letter-spacing:.08em;padding:4px 12px;border-radius:7px;background:#2F7F73}.tk.t2{background:#D9702B}
+.tv{color:#C4452F;font-size:.95rem}
+.mapbox{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:18px;margin-bottom:22px}
+.lockd{border:2px dashed var(--line);border-radius:20px;padding:18px;opacity:.6}.lockd p{margin:0}
+.slotsrow{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px 12px}
+.slotsrow.tell{grid-template-columns:repeat(3,minmax(0,1fr))}
+.node{display:flex;flex-direction:column;gap:6px;position:relative}
+.lk{align-self:flex-start;font-size:.82rem;font-weight:700;color:#24695F;background:#E3F2EF;border:1px solid #7DB9AF;border-radius:999px;padding:1px 11px}
+.lk::after{content:" →"}.lk.st{color:var(--muted);background:#F4EFE4;border-color:var(--line)}
+.hole{aspect-ratio:16/9;border:2px dashed #CFC8B6;border-radius:12px;display:flex;align-items:center;justify-content:center;font-weight:700;color:#8E8877;font-size:1.2rem;background:var(--bg)}
+.tryag{font-size:.8rem;color:var(--bad);font-weight:600}
+.tile{display:block;width:100%;border:2px solid var(--line);background:#fff;border-radius:14px;padding:4px 4px 8px;cursor:pointer;color:var(--ink);text-align:center;font-size:.9rem;line-height:1.3}
+.tile:hover:not(:disabled):not(.still){border-color:var(--ink)}.tile:disabled,.tile.still{cursor:default}
+.tile:focus-visible,.pill:focus-visible,.gopt:focus-visible,.rate-btn:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.tile img{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:10px;margin-bottom:6px}
+.tile b{display:block;padding:0 4px;font-weight:600}
+.tile.okk{border-color:var(--ok);background:var(--ok-bg)}
+.pool{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin-top:18px;padding-top:18px;border-top:2px dashed var(--line)}
+.pool p{grid-column:1/-1;text-align:center;margin:0}
+.gnote.warn{background:#FFF3DC}
+.say{display:block;text-align:left;padding:0 6px;font-size:.92rem;line-height:1.45}
+.tact{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;padding:8px 4px 0}
+.modes{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:16px}
+.ask{margin:14px 0 0;font-weight:600;color:var(--muted)}
+.gq{line-height:1.7}
+.fin{display:block;width:min(100%,320px);margin-top:10px;font-size:1rem;border:none;border-bottom:2px solid #8FB3F2;background:var(--blue-bg);border-radius:6px 6px 0 0;padding:9px 10px;color:var(--ink)}
+.fin:focus{outline:2px solid var(--blue)}.fin:disabled{opacity:1}
+.hintw{font-weight:700;letter-spacing:.14em;color:var(--ac)}
+.why2{margin-top:8px;font-size:.95rem}
+.rv{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 18px}
+.rv summary{font-weight:700;font-size:1.1rem;cursor:pointer;min-height:32px}
+.vrow2.need{border-color:#E7B08F;background:#FFF8F2}
+.trs h4{margin:16px 0 4px;color:var(--ac)}.trs p{margin:0 0 10px;line-height:1.75}
+.ph3{font-size:1.2rem;margin-top:28px}.ph3+p{margin:4px 0 14px}
+.nline{padding:3px 0;line-height:2.1}.nl{line-height:2.1}
+.opt{width:100%}.opt.sel{border-color:var(--ink);background:#F1ECE0}.opt.sel .l{background:var(--ink);color:#fff;border-color:var(--ink)}
+.opt.dim{opacity:.75}
+.explain h3{margin-bottom:10px}
+.exh .spk{margin-left:auto}
+#clip{width:100%;border-radius:18px;display:block;background:#000}
+.flip.hid{min-height:1.5em}
+@media(max-width:700px){
+ .steps-mini.five{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .slotsrow,.slotsrow.tell,.pool{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .mapbox{padding:14px 12px}
+ .stepper{overflow-x:auto}.pill{flex:none;padding:7px 12px;font-size:.8rem}
+ .vrow2{grid-template-columns:minmax(0,1fr)}.vrow2 .spk{justify-self:start}
+}
+.audio-wrap{top:57px}
+.slotsrow button.tile,.pool .tile{display:flex;flex-direction:column;justify-content:flex-start;align-items:stretch}
+.wrap.wide{max-width:1160px}
+.dlay{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:26px;align-items:start}
+.dvid{position:sticky;top:70px;z-index:10;background:var(--bg)}
+.crop{width:100%;aspect-ratio:960/464;overflow:hidden;border-radius:18px;border:1px solid var(--line);background:#A9C9CB}
+.dvid #clip{border-radius:0;aspect-ratio:16/9;height:auto;pointer-events:none}
+.rates{display:flex;gap:6px;margin-left:auto}
+#clist .dsec:first-child{margin-top:0}
+.left{margin-left:auto;font-size:.88rem;color:var(--muted);font-weight:600}
+.cline{font-size:1.08rem;line-height:2.1;margin-bottom:8px}
+.cline input.db{border-bottom:2px solid #8FB3F2;background:var(--blue-bg);border-radius:6px 6px 0 0;padding:5px 8px;max-width:100%;margin:0 4px;font-size:1rem}
+.cline input.db:focus{outline:2px solid var(--blue)}
+.fill.lost{color:var(--bad);background:var(--bad-bg);border-color:var(--bad)}
+.cfb{margin-bottom:12px}.mini2{font-size:.92rem;color:var(--muted)}
+.oline{min-height:64px;border:2px dashed #CFC8B6;border-radius:14px;padding:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--bg)}
+.oline.good{border:2px solid var(--ok);background:var(--ok-bg)}.oline.badl{border:2px solid var(--bad);background:var(--bad-bg)}
+.obank{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px;min-height:44px}
+.wd{border:2px solid var(--ink);background:#fff;color:var(--ink);border-radius:10px;padding:7px 14px;font-size:1.05rem;font-weight:600;min-height:44px;cursor:pointer}
+.wd:hover{background:#F1ECE0}.wd.kp{border-color:var(--ok);background:var(--ok-bg)}
+.wd:focus-visible{outline:3px solid var(--blue);outline-offset:2px}
+.vlist.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
+.rv .vlist{margin-top:12px}
+#test{scroll-margin-top:70px}
+@media(max-width:800px){.dlay{grid-template-columns:minmax(0,1fr);gap:14px}.dvid{top:57px;padding-bottom:8px;box-shadow:0 10px 12px -12px rgba(60,40,10,.4)}.vlist.two{grid-template-columns:minmax(0,1fr)}}
+
+</style></head><body>
+<div id="app"></div><audio id="aud" preload="auto" style="display:none"></audio>
+<script>/* ===== DATA ===== */
+const MAP=[{"k": "TRICK 1", "c": "t1", "h": "The illusion of attention", "v": "ảo giác chú ý", "nodes": [{"cap": "the gorilla video", "link": "", "say": "In 1999, viewers watched a video of students passing basketballs. A person in a gorilla costume walked into the scene.", "seg": [27.15, 48.14]}, {"cap": "half never noticed it", "link": "result", "say": "As a result, around half of the viewers never noticed it.", "seg": [48.48, 51.55]}, {"cap": "we only see what we focus on", "link": "this is called", "say": "This is called the illusion of attention. We only see what we are focusing on.", "seg": [52.19, 62.31]}, {"cap": "we can't notice what we miss", "link": "the problem", "say": "The problem is that we cannot notice what we miss.", "seg": [62.86, 69.42]}, {"cap": "Linh: messages + homework", "link": "for example", "say": "For example, Linh answers messages while doing her homework, and some steps slip past her.", "seg": [69.82, 84.42]}, {"cap": "phone on desk = worse memory", "link": "evidence", "say": "In a 2017 study, people with a phone on the desk did worse on memory tests.", "seg": [84.75, 99.02]}, {"cap": "phone in another room", "link": "so", "say": "So if a task matters, put your phone in another room before you start.", "seg": [100.62, 108.55]}]}, {"k": "TRICK 2", "c": "t2", "h": "Now beats later", "v": "ham cái trước mắt", "nodes": [{"cap": "small now or big later?", "link": "", "say": "Would you prefer a small reward today, or a bigger one next week?", "seg": [112.14, 116.66]}, {"cap": "most take the small one", "link": "result", "say": "Most people take the smaller reward today.", "seg": [117.26, 121.14]}, {"cap": "close feels big", "link": "because", "say": "This is because rewards that are close to us feel much bigger than they really are.", "seg": [131.2, 138.62]}, {"cap": "instant rewards", "link": "phones give", "say": "Phones give us instant rewards. A new video loads in one second, but good exam results take months.", "seg": [138.95, 147.73]}, {"cap": "unpredictable rewards", "link": "on top of that", "say": "On top of that, the rewards are unpredictable, so they are hard to walk away from.", "seg": [147.88, 168.41]}, {"cap": "no stopping point", "link": "finally", "say": "Finally, most feeds have no natural stopping point.", "seg": [168.71, 172.61]}, {"cap": "surroundings make us stop", "link": "evidence", "say": "In a 2023 study, people usually stopped because of their surroundings, not because of the app.", "seg": [172.78, 184.55]}, {"cap": "decide in advance", "link": "so", "say": "So set a stopping time in advance, and keep your phone out of reach.", "seg": [191.86, 199.28]}]}];
+const VOCAB=[{"w": "in control of", "vi": "kiểm soát được", "s": ["Most of us believe that we are ", "in control of", " our phones."], "seg": [3.35, 6.86], "g": "v"}, {"w": "built-in", "vi": "có sẵn từ đầu", "s": ["Our brains come with a number of ", "built-in", " shortcuts."], "seg": [14.55, 17.8], "g": "a"}, {"w": "take advantage of", "vi": "lợi dụng, tận dụng", "s": ["Modern apps are very good at ", "taking advantage of", " them."], "seg": [18.02, 21.11], "g": "v"}, {"w": "halfway through", "vi": "giữa chừng, đang giữa lúc", "s": ["", "Halfway through", ", a person in a gorilla costume walked into the middle of the scene."], "seg": [40.64, 45.82], "g": "d"}, {"w": "worrying", "vi": "đáng lo", "s": ["The ", "worrying", " part is that we cannot notice what we miss."], "seg": [62.86, 66.31], "g": "a"}, {"w": "slip past", "vi": "trôi qua mà mình không nhận ra", "s": ["She has no way of knowing which steps have ", "slipped past", " her."], "seg": [80.99, 84.42], "g": "v"}, {"w": "pay attention", "vi": "chú ý, tập trung", "s": ["Do not trust the feeling that you are ", "paying full attention", "."], "seg": [100.62, 103.89], "g": "v"}, {"w": "reward", "vi": "phần thưởng", "s": ["Would you prefer a small ", "reward", " today, or a bigger one next week?"], "seg": [112.14, 116.66], "g": "n"}, {"w": "instant", "vi": "tức thì, có ngay", "s": ["A phone is a machine for ", "instant", " rewards."], "seg": [138.95, 142.19], "g": "a"}, {"w": "unpredictable", "vi": "khó đoán trước", "s": ["On top of that, the rewards are ", "unpredictable", "."], "seg": [147.88, 151.09], "g": "a"}, {"w": "dull", "vi": "tẻ nhạt, chán", "s": ["One post is fascinating, the next is ", "dull", ", and we never know which is coming."], "seg": [151.7, 157.22], "g": "a"}, {"w": "walk away from", "vi": "dứt ra, rời bỏ", "s": ["Psychologists have known since B. F. Skinner's experiments in the 1930s that unpredictable rewards are the hardest to ", "walk away from", "."], "seg": [157.58, 165.78], "g": "v"}, {"w": "have nothing to do with", "vi": "không liên quan gì đến", "s": ["Most of the reasons people gave for ending a scrolling session ", "had nothing to do with", " the app."], "seg": [176.39, 181.92], "g": "v"}, {"w": "surroundings", "vi": "những thứ xung quanh", "s": ["They came from the person's ", "surroundings", "."], "seg": [182.3, 184.55], "g": "n"}, {"w": "willpower", "vi": "ý chí, sức tự kiềm chế", "s": ["", "Willpower", " in the moment is weak, because now always looks more attractive."], "seg": [186.15, 191.38], "g": "n"}, {"w": "in advance", "vi": "trước, từ trước", "s": ["Set a stopping time ", "in advance", "."], "seg": [194.82, 196.74], "g": "d"}, {"w": "out of reach", "vi": "ngoài tầm với", "s": ["And keep the phone ", "out of reach", " until then."], "seg": [196.88, 199.28], "g": "d"}, {"w": "weak spot", "vi": "điểm yếu", "s": ["It means that the brain has ", "weak spots", "."], "seg": [202.06, 204.67], "g": "n"}];
+const CHUNK=[{"n": 2, "a": "Psychology tells a ", "g": "different story", "b": ".", "seg": [11.75, 14.06]}, {"n": 2, "a": "Viewers were asked to count the passes made by ", "g": "one team", "b": ".", "seg": [36.78, 40.14]}, {"n": 2, "a": "She feels she is following the lesson ", "g": "perfectly well", "b": ".", "seg": [75.37, 78.4]}, {"n": 2, "a": "This is also how ", "g": "slot machines", "b": " work.", "seg": [166.28, 168.41]}, {"n": 4, "a": "We pick them up ", "g": "when we need them", "b": " and put them down when we are finished.", "seg": [7.59, 11.06]}, {"n": 4, "a": "We feel certain that we see everything ", "g": "in front of us", "b": ".", "seg": [55.45, 58.72]}, {"n": 4, "a": "So we never realise ", "g": "how much is missing", "b": ".", "seg": [66.64, 69.42]}, {"n": 4, "a": "Make the decision ", "g": "before the moment arrives", "b": ".", "seg": [191.86, 194.55]}, {"n": 6, "a": "Halfway through, ", "g": "a person in a gorilla costume", "b": " walked into the middle of the scene.", "seg": [40.64, 45.82]}, {"n": 6, "a": "The worrying part is that ", "g": "we cannot notice what we miss", "b": ".", "seg": [62.86, 66.31]}, {"n": 6, "a": "If a task matters, ", "g": "put your phone in another room", "b": " before you start.", "seg": [104.12, 108.55]}, {"n": 6, "a": "Knowing them too is the ", "g": "first step to staying in control", "b": ".", "seg": [208.88, 212.75]}];
+const ORDER=[{"vi": "Chúng ta chỉ thấy cái mình đang tập trung vào.", "en": ["we only see what we are focusing on"]}, {"vi": "Não của chúng ta có một số lối tắt có sẵn từ đầu.", "en": ["our brains have some built-in shortcuts"]}, {"vi": "Một nửa số người xem không hề để ý thấy con gorilla.", "en": ["half of the viewers never noticed the gorilla"]}, {"vi": "Hầu hết mọi người chọn phần thưởng nhỏ hơn hôm nay.", "en": ["most people take the smaller reward today", "today most people take the smaller reward"]}, {"vi": "Hầu hết bảng tin không có điểm dừng tự nhiên.", "en": ["most feeds have no natural stopping point"]}, {"vi": "Linh trả lời tin nhắn trong lúc làm bài tập Hoá.", "en": ["Linh answers messages while doing her chemistry homework", "while doing her chemistry homework Linh answers messages"]}, {"vi": "Điện thoại là một cỗ máy tạo ra phần thưởng tức thì.", "en": ["a phone is a machine for instant rewards"]}, {"vi": "Chúng ta không bao giờ biết bài đăng nào sẽ đến tiếp theo.", "en": ["we never know which post is coming next"]}, {"vi": "Những lý do đó không liên quan gì đến ứng dụng.", "en": ["those reasons had nothing to do with the app"]}, {"vi": "Phần thưởng ở gần chúng ta cho cảm giác lớn hơn nhiều.", "en": ["rewards that are close to us feel much bigger"]}, {"vi": "Các ứng dụng rất giỏi lợi dụng những lối tắt này.", "en": ["apps are very good at taking advantage of these shortcuts"]}, {"vi": "Chúng ta tin rằng mình kiểm soát được điện thoại của mình.", "en": ["we believe that we are in control of our phones"]}, {"vi": "Cô ấy không biết những bước nào đã trôi qua mà mình không nhận ra.", "en": ["she does not know which steps have slipped past her"]}, {"vi": "Bạn nên để điện thoại ở phòng khác trước khi bạn bắt đầu.", "en": ["you should put your phone in another room before you start", "before you start you should put your phone in another room"]}, {"vi": "Hãy đặt giờ dừng từ trước và để điện thoại ngoài tầm với.", "en": ["set a stopping time in advance and keep the phone out of reach", "keep the phone out of reach and set a stopping time in advance", "in advance set a stopping time and keep the phone out of reach"]}];
+const TEST=[{"s": ["The fire is small. Don't worry, the firefighters are ", " it."], "o": ["afraid of", "far from", "tired of", "in control of"], "c": 3, "v": 0}, {"s": ["My laptop has a ", " camera, so I don't need to buy one."], "o": ["built-in", "unpredictable", "worrying", "dull"], "c": 0, "v": 1}, {"s": ["He can never say no, so his classmates ", " him and ask him to do all their homework."], "o": ["get tired of", "run out of", "take advantage of", "walk away from"], "c": 2, "v": 2}, {"s": ["The lights went out ", " the concert, so the band played only five of the ten songs."], "o": ["in control of", "instead of", "out of reach of", "halfway through"], "c": 3, "v": 3}, {"s": ["I was half asleep on the bus, so my stop ", " me."], "o": ["took advantage of", "walked away from", "paid attention to", "slipped past"], "c": 3, "v": 5}, {"s": ["", " to the road signs when you ride a motorbike."], "o": ["Pay attention", "Take advantage", "Walk away", "Slip past"], "c": 0, "v": 6}, {"s": ["Finish your homework first. Then you can have an ice cream as a ", "."], "o": ["shortcut", "reward", "willpower", "weak spot"], "c": 1, "v": 7}, {"s": ["", " noodles are easy to make. Just add hot water and wait three minutes."], "o": ["Built-in", "Instant", "Worrying", "Dull"], "c": 1, "v": 8}, {"s": ["Our cat is ", ". One minute she is sweet, the next minute she bites."], "o": ["unpredictable", "built-in", "dull", "instant"], "c": 0, "v": 9}, {"s": ["The speech was so ", " that half of the class fell asleep."], "o": ["instant", "dull", "worrying", "fascinating"], "c": 1, "v": 10}, {"s": ["If someone shouts at you in the street, stay calm and ", " them."], "o": ["walk away from", "take advantage of", "run out of", "look forward to"], "c": 0, "v": 11}, {"s": ["The broken window ", " me. I was at home all day."], "o": ["is in control of", "takes advantage of", "has nothing to do with", "walks away from"], "c": 2, "v": 12}, {"s": ["The hotel is in the mountains, and its ", " are quiet and green."], "o": ["weak spots", "shortcuts", "surroundings", "rewards"], "c": 2, "v": 13}, {"s": ["She loves sweets, but she has enough ", " to eat only one."], "o": ["weak spots", "reward", "willpower", "surroundings"], "c": 2, "v": 14}, {"s": ["This restaurant is always full, so book a table ", "."], "o": ["halfway through", "in advance", "out of reach", "in control"], "c": 1, "v": 15}];
+</script>
+<script>const AUDIO_B64="tep/audio.mp3";</script>
+<script>const CLIP_B64="tep/clip.mp4";</script>
+<script>const IMG={"hero": "tep/1.jpg", "n": [["tep/2.jpg", "tep/3.jpg", "tep/4.jpg", "tep/5.jpg", "tep/6.jpg", "tep/7.jpg", "tep/8.jpg"], ["tep/9.jpg", "tep/10.jpg", "tep/11.jpg", "tep/12.jpg", "tep/13.jpg", "tep/14.jpg", "tep/15.jpg", "tep/16.jpg"]]};</script>
+<script>
+/* ===== HELPERS ===== */
+const BAI='Listening _ Two tricks your brain plays on you';
+const $=(s,r=document)=>r.querySelector(s), $$=(s,r=document)=>[...r.querySelectorAll(s)];
+const esc=s=>String(s==null?'':s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const mmss=t=>{t=Math.max(0,Math.floor(t||0));return Math.floor(t/60)+':'+String(t%60).padStart(2,'0')};
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const L4='ABCD';
+/* ---- chuẩn hoá để chấm: viết tắt, số, Anh–Mỹ, dấu câu ---- */
+const CONTR={"don't":"do not","didn't":"did not","couldn't":"could not","can't":"can not","cannot":"can not","won't":"will not","isn't":"is not","aren't":"are not","doesn't":"does not","wasn't":"was not","weren't":"were not","haven't":"have not","hasn't":"has not","i'm":"i am","you're":"you are","we're":"we are","they're":"they are","it's":"it is","that's":"that is","there's":"there is","here's":"here is","what's":"what is","let's":"let us","i've":"i have","we've":"we have","you've":"you have","i'll":"i will","you'll":"you will","we'll":"we will","it'll":"it will","we'd":"we had","i'd":"i had","you'd":"you had"};
+const NUM={'0':'zero','1':'one','2':'two','3':'three','4':'four','5':'five','6':'six','7':'seven','8':'eight','9':'nine','10':'ten','11':'eleven','12':'twelve','13':'thirteen','14':'fourteen','15':'fifteen','16':'sixteen','17':'seventeen','18':'eighteen','19':'nineteen','20':'twenty'};
+const VAR={'math':'maths','mom':'mum','mommy':'mum','favorite':'favourite','realize':'realise','ok':'okay','gotta':'got to'};
+function canonTokens(s){
+  s=(s||'').toLowerCase().replace(/[’‘`´]/g,"'").replace(/[“”]/g,'"').replace(/-/g,' ');
+  s=s.replace(/[^a-z0-9'\s]/g,' ');
+  let t=s.split(/\s+/).filter(Boolean);
+  t=t.flatMap(w=>(CONTR[w]||w).split(' '));
+  t=t.map(w=>w.replace(/'/g,'')).filter(Boolean);
+  t=t.flatMap(w=>(NUM[w]||VAR[w]||w).split(' '));
+  return t;
+}
+function alignWords(exp,usr){
+  const n=exp.length,m=usr.length,dp=Array.from({length:n+1},()=>Array(m+1).fill(0));
+  for(let i=1;i<=n;i++)for(let j=1;j<=m;j++)dp[i][j]=exp[i-1]===usr[j-1]?dp[i-1][j-1]+1:Math.max(dp[i-1][j],dp[i][j-1]);
+  const ok=Array(n).fill(false);let i=n,j=m;
+  while(i>0&&j>0){if(exp[i-1]===usr[j-1]){ok[i-1]=true;i--;j--;}else if(dp[i-1][j]>=dp[i][j-1])i--;else j--;}
+  return ok;
+}
+
+
+/* ===== TRẠNG THÁI ===== */
+function mixed(n){let o;do{o=shuffle([...Array(n).keys()]);}while(o.some((x,i)=>x===i)&&n>3&&o.filter((x,i)=>x===i).length>1);return o;}
+function fresh(){return {name:'',step:1,max:1,
+  m:MAP.map(t=>({pool:mixed(t.nodes.length),slots:Array(t.nodes.length).fill(null),first:null,firstPick:null,tries:0,done:false})),
+  c:{},o:{i:0,done:false,list:[]},t:{a:{},started:false,submitted:false,msg:''},ver:2};}
+let S=fresh();
+const gv=()=>S.name.trim().toUpperCase()==='GV';
+function save(){try{if(typeof luuTienDoMrThinh==='function')luuTienDoMrThinh();}catch(e){}}
+/* ===== CHUẨN BÀI MR THINH: ghi nhớ chỗ đang làm ===== */
+function restore(d){
+  if(!d||typeof d!=='object')return;
+  if(d.ver!==2)d={name:d.name,m:d.m}; // bài lưu từ bản cũ: chỉ giữ tên và sơ đồ
+  const f=fresh(),o=Object.assign(fresh(),d);
+  ['c','o','t'].forEach(k=>{o[k]=Object.assign(f[k],o[k]&&typeof o[k]==='object'?o[k]:{});});
+  if(!o.t.a||typeof o.t.a!=='object')o.t.a={};
+  if(!Array.isArray(o.m)||o.m.length!==MAP.length||o.m.some((x,i)=>!x||!Array.isArray(x.slots)||!Array.isArray(x.pool)||x.slots.length!==MAP[i].nodes.length))o.m=f.m;
+  if(!Array.isArray(o.o.list)||(o.o.list.length&&(o.o.list.length!==ORDER.length||o.o.list.some((x,i)=>!x||!Array.isArray(x.bank)||!Array.isArray(x.pick)||x.bank.length!==words(i).length)))||!(o.o.i>=0&&o.o.i<ORDER.length))o.o=fresh().o;
+  o.step=Math.min(4,Math.max(1,+o.step||1));o.max=Math.min(4,Math.max(o.step,+o.max||1));
+  S=o;stopAudio();render();window.scrollTo(0,0);
+}
+window.MRTHINH_BAI={
+  loai:'luyen_tap',
+  layTienDo:function(){return S.name?JSON.parse(JSON.stringify(S)):null;},
+  napTienDo:restore,
+  khiTamDung:function(){stopAudio();const v=$('#clip');if(v)v.pause();}
+};
+
+/* ===== ÂM THANH ===== */
+const aud=()=>$('#aud');
+let segEnd=null,segRate=1;
+function playSeg([s,e],rate){const a=aud(),v=$('#clip');if(v)v.pause();a.pause();a.currentTime=s;a.playbackRate=rate||1;segEnd=e;a.play().catch(()=>{});}
+function stopAudio(){vEnd=null;aud().pause();segEnd=null;}
+
+/* ===== KHUNG TRANG ===== */
+const STEPS=['Nhớ lại','Nghe chép','Xếp câu','Trắc nghiệm'];
+const TIPS=['Xem lại clip, ghép sơ đồ','12 câu, cụm 2, 4, 6 từ','15 câu Việt → Anh','15 câu từ vựng'];
+function render(){
+  const app=$('#app');
+  if(!S.name){
+    app.innerHTML=`<div class="onb"><div class="onb-card">
+      <img class="hero" src="${IMG.hero}" alt="Screen Time">
+      <div class="kicker">Luyện tập sau clip</div>
+      <h1>Screen <span>Time</span></h1>
+      <p class="sub">Two tricks your brain plays on you</p>
+      <div class="steps-mini five">${STEPS.map((s,i)=>`<div><b>${i+1}. ${s}</b>${TIPS[i]}</div>`).join('')}</div>
+      <label for="nm">Tên của em</label>
+      <input id="nm" placeholder="Ví dụ: Minh Anh" autocomplete="off">
+      <button class="btn" data-act="start">Bắt đầu</button>
+      <p class="small" style="margin:14px 0 0">Bước 1 có clip để em xem lại trước khi làm bài.</p>
+    </div></div>`;
+    return;
+  }
+  app.innerHTML=`<div class="wrap">
+    <div class="top"><div class="brand">Screen Time<small>${esc(S.name)}${gv()?' · chế độ giáo viên':''} · Englishwithmrthinh</small></div>
+      <button class="btn ghost small" data-act="resetAsk">Làm lại từ đầu</button></div>
+    <div class="stepper">${STEPS.map((s,i)=>{const n=i+1,open=canGo(n);return `<button class="pill ${S.step===n?'on':(n<S.step||open?'done':'')}" ${open?`data-act="go" data-n="${n}"`:'disabled'}>${n}. ${s}</button>`;}).join('')}</div>
+    <div id="main"></div></div>`;
+  [null,mapStep,chunkStep,orderStep,testStep][S.step]();
+}
+function again(fn){const y=window.scrollY;fn();window.scrollTo(0,y);}
+// Đi thẳng, không quay lại; nộp Bước 4 xong hoặc là GV thì xem lại được mọi bước
+const canGo=n=>gv()||S.t.submitted||n===S.step;
+function go(n){stopAudio();S.step=n;if(n>S.max)S.max=n;save();render();window.scrollTo(0,0);}
+const ring=(a,b)=>`<div class="ring" style="--p:${Math.round(a/b*100)}"><span>${Math.round(a/b*100)}%</span></div>`;
+const next=(n,label)=>`<div class="cta"><button class="btn" data-act="go" data-n="${n}">Tiếp tục → ${label}</button></div>`;
+const gvNote=h=>gv()?`<span class="gvn">${h}</span>`:'';
+
+/* ===== BƯỚC 1: GHÉP SƠ ĐỒ ===== */
+const trickHead=t=>`<div class="trick"><span class="tk ${t.c}">${t.k}</span><h3>${t.h}</h3><span class="tv">${t.v}</span></div>`;
+const clipHTML=()=>`<video id="clip" controls playsinline preload="metadata" poster="${IMG.hero}" src="${clipUrl()}"></video>`;
+function clipBind(){const v=$('#clip');if(v)v.addEventListener('play',()=>{aud().pause();});}
+function mapStep(){
+  if(!$('#mapwrap')){
+    $('#main').innerHTML=`<section class="sec"><div class="sec-head"><span class="no">Bước 1 · Phần 1</span><h2>Xem lại clip</h2>
+      <p>Xem hết một lần, chú ý clip kể gì trước, gì sau. Sau đó kéo xuống làm Phần 2. Quên chỗ nào thì xem lại chỗ đó.</p></div>
+      ${clipHTML()}</section><div id="mapwrap"></div>`;
+    clipBind();
+  }
+  const all=S.m.every(x=>x.done);
+  $('#mapwrap').innerHTML=`<section class="sec"><div class="sec-head"><span class="no">Bước 1 · Phần 2</span><h2>Clip kể theo thứ tự nào?</h2>
+    <p>Bấm vào tranh để xếp vào ô trống theo đúng thứ tự trong clip. Đọc từ nối màu xanh trước mỗi ô để đoán. Bấm vào tranh đã xếp để lấy ra.</p></div>
+    ${MAP.map((t,k)=>mapTrick(t,k)).join('')}
+    ${all?`<div class="result"><div class="kicker">Đúng ngay lần kiểm tra đầu</div>${ring(mapScore(),mapTotal())}</div><p class="small center">Sang Bước 2 là không quay lại xem clip được nữa, làm xong cả bài mới mở lại.</p>${next(2,'Nghe chép')}`:''}</section>`;
+}
+const mapTotal=()=>MAP.reduce((n,t)=>n+t.nodes.length,0);
+const mapScore=()=>S.m.reduce((n,x)=>n+(x.first||[]).filter(Boolean).length,0);
+function mapTrick(t,k){
+  const M=S.m[k],left=M.pool.filter(i=>!M.slots.includes(i));
+  if(k>0&&!S.m[k-1].done&&!gv())return `<div class="lockd">${trickHead(t)}<p class="small">Xếp xong Trick 1 thì phần này mở.</p></div>`;
+  return `<div class="mapbox" id="map${k}">${trickHead(t)}
+    <div class="slotsrow">${M.slots.map((s,i)=>{const n=t.nodes[i],link=n.link?`<span class="lk">${n.link}</span>`:'<span class="lk st">bắt đầu</span>';
+      const bad=M.wrong&&M.wrong.includes(i);
+      return `<div class="node">${link}${s==null?`<div class="hole">${i+1}</div>`:`<button class="tile ${M.done?'okk':''}" data-act="unslot" data-k="${k}" data-i="${i}" ${M.done?'disabled':''}><img src="${IMG.n[k][s]}" alt=""><b>${t.nodes[s].cap}</b></button>`}${bad&&s==null?'<span class="tryag">thử lại</span>':''}</div>`;}).join('')}</div>
+    ${M.done?`<div class="gnote">✓ Đúng thứ tự.${M.shown?' (Em đã xem đáp án.)':''}</div>`:`
+    <div class="pool">${left.map(i=>`<button class="tile" data-act="toslot" data-k="${k}" data-i="${i}"><img src="${IMG.n[k][i]}" alt=""><b>${t.nodes[i].cap}</b></button>`).join('')||'<p class="small">Đã xếp hết. Bấm Kiểm tra.</p>'}</div>
+    ${M.msg?`<div class="gnote warn">${M.msg}</div>`:''}
+    <div class="cta">${M.tries>=2||gv()?`<button class="btn ghost" data-act="mapshow" data-k="${k}">Xem đáp án</button> `:''}<button class="btn" data-act="mapchk" data-k="${k}" ${left.length?'disabled':''}>Kiểm tra</button></div>`}
+  </div>`;
+}
+function checkMap(k){
+  const M=S.m[k],r=M.slots.map((s,i)=>s===i);
+  if(!M.first){M.first=r;M.firstPick=M.slots.slice();}
+  M.tries++;
+  if(r.every(Boolean)){M.done=true;M.msg='';M.wrong=null;}
+  else{M.wrong=r.map((x,i)=>x?-1:i).filter(x=>x>=0);M.slots=M.slots.map((s,i)=>r[i]?s:null);M.msg=`Đúng ${r.filter(Boolean).length}/${r.length} ô. Các tranh sai đã được trả xuống dưới, em xếp lại nhé.`;}
+  save();again(mapStep);
+}
+
+/* ===== BƯỚC 2: NGHE CHÉP THEO CỤM (clip che phụ đề) ===== */
+const MAX_TRY=5, GROUPS=[2,4,6];
+const cDone=i=>{const x=S.c[i];return !!(x&&(x.ok||x.out));};
+const cOpen=n=>gv()||CHUNK.every((c,i)=>c.n>=n||cDone(i));
+function chunkStep(){
+  $('.wrap').classList.add('wide');
+  $('#main').innerHTML=`<section class="sec"><div class="sec-head"><span class="no">Bước 2</span><h2>Nghe clip, chép cụm từ còn thiếu</h2>
+    <p>Bấm ▶ ở từng câu, clip bên cạnh sẽ phát đúng câu đó. Nghe bao nhiêu lần cũng được. Mỗi câu kiểm tra tối đa ${MAX_TRY} lần, quá ${MAX_TRY} lần thì hiện đáp án và không tính điểm.</p></div>
+    <div class="dlay"><div class="dvid"><div class="crop"><video id="clip" playsinline preload="auto" poster="${IMG.hero}" disablepictureinpicture src="${clipUrl()}"></video></div>
+      <div class="audio-tools"><b id="nowp">Chọn một câu để nghe</b><span class="rates">${[1,.8,.65].map(r=>`<button class="rate-btn ${segRate===r?'on':''}" data-act="rate" data-r="${r}">${r}×</button>`).join('')}</span></div></div>
+    <div id="clist"></div></div></section>`;
+  const v=$('#clip');v.addEventListener('contextmenu',e=>e.preventDefault());v.addEventListener('loadedmetadata',()=>{if(v.currentTime<1)v.currentTime=1.5;});
+  chunkList();
+}
+function chunkList(){
+  $('#clist').innerHTML=GROUPS.map(n=>{
+    const open=cOpen(n),head=`<div class="dsec"><h3>Cụm ${n} từ</h3></div>`;
+    if(!open)return head+`<div class="lockd"><p class="small">Làm xong phần trên thì phần này mở.</p></div>`;
+    return head+CHUNK.map((c,i)=>c.n!==n?'':chunkCard(c,i)).join('');}).join('')
+    +(CHUNK.every((c,i)=>cDone(i))?`<div class="result"><div class="kicker">Kết quả bước 2</div>${ring(chunkScore(),CHUNK.length)}</div>${next(3,'Xếp câu')}`:'');
+}
+const chunkScore=()=>CHUNK.filter((c,i)=>S.c[i]&&S.c[i].ok).length;
+function chunkCard(c,i){
+  const x=S.c[i]||{},done=cDone(i),w=c.g.length+3;
+  const mid=done?`<span class="fill ${x.ok?'':'lost'}">${esc(c.g)}</span>`:`<input class="db" id="c${i}" data-c="${i}" aria-label="Câu ${i+1}, điền ${c.n} từ" style="width:${w}ch" value="${esc(x.v||'')}" placeholder="${c.n} từ" autocomplete="off" spellcheck="false" autocapitalize="off">`;
+  return `<div class="dcard ${done?(x.ok?'r':'w'):''}"><div class="dtop"><span class="dn">${i+1}</span><button class="btn ghost small" data-act="cplay" data-i="${i}">▶ Nghe</button>${done?'':`<span class="left">Còn ${MAX_TRY-(x.t||0)} lần</span>`}</div>
+    <div class="cline">${esc(c.a)}${mid}${esc(c.b)}</div>
+    ${done?`<div class="mini2">${x.ok?`✓ Đúng ở lần ${x.t}.`:`✗ Hết ${MAX_TRY} lần, câu này không tính điểm. Em nghe lại và đọc to theo nhé.`}</div>`:`${x.fb?`<div class="cfb">${x.fb}</div>`:''}<button class="btn small" data-act="cchk" data-i="${i}">Kiểm tra</button>${gvNote(esc(c.g))}`}</div>`;
+}
+function chunkCheck(i){
+  const x=S.c[i]=S.c[i]||{},el=$('#c'+i);x.v=el?el.value:x.v||'';
+  if(cDone(i))return;
+  if(!canonTokens(x.v).length){if(el)el.focus();return;}
+  x.t=(x.t||0)+1;
+  const shown=CHUNK[i].g.split(' '),gr=shown.map(canonTokens),exp=gr.flat(),usr=canonTokens(x.v),ok=alignWords(exp,usr);
+  let p=0;const good=gr.map(g=>{const r=g.every((_,q)=>ok[p+q]);p+=g.length;return r;});
+  if(good.every(Boolean)&&usr.length===exp.length){x.ok=true;x.fb='';}
+  else if(x.t>=MAX_TRY){x.out=true;x.fb='';}
+  else x.fb=good.every(Boolean)?'Đủ từ rồi, nhưng em viết thừa từ.':'Từ đã đúng: '+shown.map((w,q)=>good[q]?`<b class="w ok">${esc(w)}</b>`:'<span class="ph">&nbsp;?&nbsp;</span>').join(' ');
+  save();const y=window.scrollY;chunkList();window.scrollTo(0,y);const f=$('#c'+i);if(f)f.focus({preventScroll:true});
+}
+let vEnd=null;
+function playClip(i){const v=$('#clip');if(!v)return;stopAudio();const [s,e]=CHUNK[i].seg;v.pause();v.currentTime=s;v.playbackRate=segRate;vEnd=e;v.play().catch(()=>{});$('#nowp').textContent='Đang phát câu '+(i+1);}
+
+/* ===== BƯỚC 3: XẾP TỪ THÀNH CÂU ===== */
+const oState=()=>S.o.list[S.o.i];
+const words=i=>ORDER[i].en[0].split(' ');
+function orderStep(){
+  if(!S.o.list.length){S.o.list=ORDER.map((q,i)=>{const w=words(i);let b;do{b=shuffle(w.map((_,k)=>k));}while(b.map(k=>w[k]).join(' ')===w.join(' '));return {bank:b,pick:[],t:0};});save();}
+  const n=ORDER.length,head=`<div class="sec-head"><span class="no">Bước 3</span><h2>Xếp từ thành câu</h2><p>Đọc câu tiếng Việt, bấm vào các từ tiếng Anh theo đúng thứ tự. Bấm vào từ đã xếp để lấy ra. Mỗi câu kiểm tra tối đa ${MAX_TRY} lần.</p></div>`;
+  if(S.o.done){
+    $('#main').innerHTML=`<section class="sec">${head}<div class="result"><div class="kicker">Kết quả bước 3</div>${ring(orderScore(),n)}</div>
+      <div class="vlist">${ORDER.map((q,i)=>{const ok=S.o.list[i].ok;return `<div class="ex ${ok?'r':'w'}"><div class="exh"><span class="exn">${i+1}</span><b>${esc(sent(q.en[0]))}</b></div><div class="snip">${esc(q.vi)}</div></div>`;}).join('')}</div>${next(4,'Trắc nghiệm từ vựng')}</section>`;return;}
+  const i=S.o.i,q=ORDER[i],x=oState(),w=words(i),done=x.ok||x.out,left=x.bank.filter(k=>!x.pick.includes(k));
+  $('#main').innerHTML=`<section class="sec">${head}<div class="prog"><i style="width:${Math.round(i/n*100)}%"></i></div>
+    <div class="card"><div class="dtop"><div class="kicker">Câu ${i+1}/${n}</div>${done?'':`<span class="left">Còn ${MAX_TRY-x.t} lần</span>`}</div>
+    <div class="gq">${esc(q.vi)}</div>
+    ${done?`<div class="oline ${x.ok?'good':'badl'}"><b>${esc(sent(q.en[0]))}</b></div><div class="gnote ${x.ok?'':'warn'}">${x.ok?'✓ Đúng! Đọc to câu này một lần.':`✗ Hết ${MAX_TRY} lần, câu này không tính điểm. Đọc to đáp án một lần nhé.`}</div>
+      <div class="cta"><button class="btn" data-act="onext">${i+1<n?'Câu tiếp':'Xem kết quả'}</button></div>`
+    :`<div class="oline">${x.pick.map((k,p)=>`<button class="wd ${p<(x.keep||0)?'kp':''}" data-act="oout" data-p="${p}">${esc(w[k])}</button>`).join('')||'<span class="small">Câu của em hiện ở đây</span>'}</div>
+      <div class="obank">${left.map(k=>`<button class="wd" data-act="oin" data-k="${k}">${esc(w[k])}</button>`).join('')}</div>
+      ${x.msg?`<div class="gnote warn">${x.msg}</div>`:''}${gvNote(esc(sent(q.en[0])))}
+      <div class="cta"><button class="btn" data-act="ochk" ${left.length?'disabled':''}>Kiểm tra</button></div>`}</div></section>`;
+}
+const sent=s=>s[0].toUpperCase()+s.slice(1)+'.';
+const orderScore=()=>S.o.list.filter(x=>x.ok).length;
+function orderCheck(){
+  const x=oState(),w=words(S.o.i),mine=x.pick.map(k=>w[k]);if(x.ok||x.out||mine.length<w.length)return;
+  x.t++;x.mine=mine.join(' ');x.msg='';
+  if(ORDER[S.o.i].en.includes(x.mine))x.ok=true;
+  else if(x.t>=MAX_TRY)x.out=true;
+  else{const pre=Math.max(...ORDER[S.o.i].en.map(e=>{const a=e.split(' ');let c=0;while(c<a.length&&a[c]===mine[c])c++;return c;}));
+    x.keep=pre;x.pick=x.pick.slice(0,pre);x.msg=pre?`Đúng ${pre} từ đầu. Các từ sau đã được trả xuống, em xếp tiếp nhé.`:'Từ đầu tiên chưa đúng. Câu bắt đầu bằng chủ ngữ hoặc động từ nào?';}
+  save();again(orderStep);
+}
+
+/* ===== BƯỚC 4: TRẮC NGHIỆM TỪ VỰNG ===== */
+const testScore=()=>TEST.filter((q,i)=>S.t.a[i]===q.c).length;
+const missed=()=>TEST.map((q,i)=>[q,i]).filter(([q,i])=>S.t.a[i]!==q.c).map(([q])=>q.v);
+const vrow=(i,bad,flip)=>`<div class="vrow2 ${bad?'need':''}"><div><div class="vw">${esc(VOCAB[i].w)}${bad?' <span class="tg tn">Cần ôn</span>':''}</div><div class="vm ${flip?'flip':''}" ${flip?'data-act="flip"':''}>${esc(VOCAB[i].vi)}</div><div class="ve">“${esc(VOCAB[i].s.join(''))}”</div></div><button class="spk" data-act="vseg" data-i="${i}">🔊 Câu</button></div>`;
+function finalHTML(){
+  const rows=[['Sơ đồ nội dung',mapScore(),mapTotal()],['Nghe chép theo cụm',chunkScore(),CHUNK.length],['Xếp câu',orderScore(),ORDER.length],['Trắc nghiệm từ vựng',testScore(),TEST.length]];
+  const tot=rows.reduce((a,x)=>a+x[1],0),max=rows.reduce((a,x)=>a+x[2],0);
+  return `<section class="sec" id="final"><div class="result"><div class="kicker">Hoàn thành bài</div><h2>${esc(S.name)}</h2>${ring(tot,max)}
+    <div class="ovr">${rows.map(x=>`<div class="ovl"><span>${x[0]}</span><span class="ovb"><u style="width:${Math.round(x[1]/x[2]*100)}%"></u></span><b>${Math.round(x[1]/x[2]*100)}%</b></div>`).join('')}</div>
+    <p class="small" style="margin:16px 0 0">Kéo xuống để xem đáp án trắc nghiệm. Bấm vào các bước ở trên để xem lại bài và clip.</p></div></section>`;
+}
+function testStep(){
+  const sub=S.t.submitted,started=S.t.started||sub,bad=sub?missed():[];
+  const table=`<div class="vlist two">${VOCAB.map((v,i)=>vrow(i,bad.includes(i))).join('')}</div>`;
+  $('#main').innerHTML=`${sub?finalHTML():''}<section class="sec"><div class="sec-head"><span class="no">Bước 4 · Phần 1</span><h2>Bảng từ vựng trong clip</h2>${started?'':'<p>Đọc to từng cụm, bấm 🔊 để nghe câu trong clip. Thuộc rồi thì bấm nút cuối bảng để làm trắc nghiệm.</p>'}</div>
+     ${!started?table+'<div class="cta"><button class="btn" data-act="tstart">Em thuộc rồi, làm trắc nghiệm</button></div>':sub||gv()?`<details class="rv"><summary>Mở lại bảng từ</summary>${table}</details>`:'<div class="tickbar">Bảng từ đã đóng. Nộp bài xong là mở lại được.</div>'}</section>
+   ${started?`<section class="sec" id="test"><div class="sec-head"><span class="no">Bước 4 · Phần 2</span><h2>Trắc nghiệm · ${TEST.length} câu</h2><p>${sub?'Đáp án từng câu.':'Chọn từ đúng cho câu mới. Đáp án hiện sau khi nộp bài.'}</p></div>
+     ${TEST.map((q,i)=>{const a=S.t.a[i],r=a===q.c;return `<div class="q ${sub?(r?'r':'w'):''}"><div class="q-top"><span class="q-n">${i+1}</span><div class="q-s">${esc(q.s[0])}${sub?`<span class="fill">${esc(q.o[q.c])}</span>`:'<span class="blank">&nbsp;</span>'}${esc(q.s[1])}</div></div>
+       <div class="opts">${q.o.map((o,k)=>`<button class="opt ${sub?'lock '+(k===q.c?'right':(a===k?'wrong':'dim')):(a===k?'sel':'')}" data-act="tpick" data-i="${i}" data-k="${k}" ${sub?'disabled':''}><span class="l">${L4[k]}</span>${esc(o)}</button>`).join('')}</div>
+       ${sub?`<div class="why">${r?'✓':a==null?'Em chưa chọn.':'✗'} <b>${esc(VOCAB[q.v].w)}</b>: ${esc(VOCAB[q.v].vi)}</div>`:gvNote(L4[q.c])}</div>`;}).join('')}
+     ${sub?'':`${S.t.msg?`<div class="gnote warn">${S.t.msg}</div>`:''}<div class="cta"><button class="btn" data-act="tsub">Nộp bài</button></div>`}</section>`:''}`;
+}
+function testSubmit(){
+  const miss=TEST.map((q,i)=>i+1).filter(n=>S.t.a[n-1]==null);
+  if(miss.length&&!S.t.msg){S.t.msg='Em chưa làm câu '+miss.join(', ')+'. Bấm Nộp bài lần nữa nếu vẫn muốn nộp.';save();again(testStep);return;}
+  S.t.msg='';S.t.submitted=true;stopAudio();save();render();window.scrollTo(0,0);
+  try{guiKetQua(buildKetQua());}catch(e){}
+}
+
+/* ===== GỬI KẾT QUẢ (chuẩn Mr Thinh) ===== */
+function buildKetQua(){
+  const cau=[];
+  MAP.forEach((t,k)=>t.nodes.forEach((n,i)=>{const p=(S.m[k].firstPick||[])[i];
+    cau.push({ma:'m'+(k+1)+'_'+(i+1),de:'Sơ đồ '+t.h+', ô '+(i+1)+(n.link?' (từ nối: '+n.link+')':''),dang:'sap_xep',lua_chon:t.nodes.map(x=>x.cap),dap_an_dung:n.cap,em_tra_loi:p==null?'':t.nodes[p].cap,dung:p===i,kien_thuc:'Nhớ nội dung clip'});}));
+  CHUNK.forEach((c,i)=>{const x=S.c[i]||{};cau.push({ma:'c'+(i+1),de:'Nghe chép: '+c.a+'____'+c.b,dang:'dien_tu',lua_chon:[],dap_an_dung:c.g,em_tra_loi:(x.v||'').trim(),dung:!!x.ok,kien_thuc:'Dictation cụm '+c.n+' từ'});});
+  ORDER.forEach((q,i)=>{const x=S.o.list[i]||{};cau.push({ma:'o'+(i+1),de:'Xếp thành câu: '+q.vi,dang:'sap_xep',lua_chon:(x.bank||[]).map(k=>words(i)[k]),dap_an_dung:sent(q.en[0]),em_tra_loi:x.mine?sent(x.mine):'',dung:!!x.ok,kien_thuc:'Trật tự từ trong câu'});});
+  TEST.forEach((q,i)=>{const a=S.t.a[i];cau.push({ma:'t'+(i+1),de:q.s[0]+'____'+q.s[1],dang:'trac_nghiem',lua_chon:q.o.map((o,k)=>L4[k]+'. '+o),dap_an_dung:L4[q.c],em_tra_loi:a==null?'':L4[a],dung:a===q.c,kien_thuc:'Từ vựng: '+VOCAB[q.v].w});});
+  return {ten_bai:BAI,diem:cau.filter(c=>c.dung).length,diem_toi_da:cau.length,cau};
+}
+
+/* ===== SỰ KIỆN ===== */
+const ACT={
+  start(){const v=$('#nm').value.trim();if(!v){$('#nm').focus();return;}S.name=v;if(gv())S.max=4;save();render();window.scrollTo(0,0);},
+  go(d){const n=+d.n;if(canGo(n)||n===S.step+1)go(n);},
+  toslot(d){const M=S.m[+d.k],e=M.slots.indexOf(null);if(e<0||M.slots.includes(+d.i))return;M.slots[e]=+d.i;M.msg='';save();again(mapStep);},
+  unslot(d){const M=S.m[+d.k];if(M.done)return;M.slots[+d.i]=null;save();again(mapStep);},
+  mapchk(d){checkMap(+d.k);},
+  mapshow(d){const M=S.m[+d.k];if(!M.first){M.first=M.slots.map(()=>false);M.firstPick=M.slots.map(()=>null);}M.slots=M.slots.map((x,i)=>i);M.done=true;M.shown=true;save();again(mapStep);},
+  vseg(d){playSeg(VOCAB[+d.i].seg,1);},
+  cplay(d){playClip(+d.i);},
+  cchk(d){chunkCheck(+d.i);},
+  oin(d){const x=oState();if(!x.pick.includes(+d.k))x.pick.push(+d.k);x.msg='';save();again(orderStep);},
+  oout(d){const x=oState();x.pick.splice(+d.p,1);x.keep=Math.min(x.keep||0,+d.p);save();again(orderStep);},
+  ochk(){orderCheck();},
+  onext(){if(S.o.i+1>=ORDER.length)S.o.done=true;else S.o.i++;save();orderStep();window.scrollTo(0,0);},
+  tstart(){S.t.started=true;stopAudio();save();testStep();$('#test').scrollIntoView();},
+  tpick(d){if(S.t.submitted)return;S.t.a[+d.i]=+d.k;S.t.msg='';save();$$(`[data-act=tpick][data-i="${d.i}"]`).forEach(b=>b.classList.toggle('sel',b.dataset.k===d.k));},
+  tsub(){testSubmit();},
+  rate(d){segRate=+d.r;$$('.rate-btn').forEach(b=>b.classList.toggle('on',+b.dataset.r===segRate));},
+  flip(d,t){t.classList.toggle('hid');},
+  resetAsk(){const m=document.createElement('div');m.className='modal';m.id='modal';m.innerHTML=`<div><p><b>Làm lại từ đầu?</b><br>Toàn bộ bài làm sẽ bị xóa.</p><button class="btn ghost" data-act="msgOk">Hủy</button> <button class="btn" data-act="resetYes">Xóa &amp; làm lại</button></div>`;document.body.appendChild(m);},
+  msgOk(){const m=$('#modal');if(m)m.remove();},
+  resetYes(){const nm=S.name;stopAudio();try{batDauLaiMrThinh();}catch(e){}S=fresh();S.name=nm;if(gv())S.max=4;ACT.msgOk();save();render();window.scrollTo(0,0);}
+};
+document.addEventListener('click',e=>{const t=e.target.closest('[data-act]');if(t&&ACT[t.dataset.act])ACT[t.dataset.act](t.dataset,t);});
+document.addEventListener('input',e=>{
+  const t=e.target,d=t.dataset;
+  if(d.c!==undefined){S.c[d.c]=S.c[d.c]||{};S.c[d.c].v=t.value;}
+  else return;
+  save();
+});
+document.addEventListener('keydown',e=>{if(e.key!=='Enter')return;if(e.target.id==='nm')ACT.start();else if(e.target.dataset&&e.target.dataset.c!==undefined)chunkCheck(+e.target.dataset.c);});
+function b64url(b64,type){if(b64.startsWith("tep/"))return b64;const bin=atob(b64),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);return URL.createObjectURL(new Blob([u8],{type}));}
+let _clip='';function clipUrl(){return _clip||(_clip=b64url(CLIP_B64,'video/mp4'));}
+(function(){
+  const a=aud();
+  setInterval(()=>{if(segEnd!==null&&!a.paused&&a.currentTime>=segEnd){a.pause();segEnd=null;}const v=$('#clip');if(vEnd!==null&&v&&!v.paused&&v.currentTime>=vEnd){v.pause();vEnd=null;const p=$('#nowp');if(p)p.textContent=p.textContent.replace('Đang phát','Vừa phát');}},30);
+  a.addEventListener('ended',()=>{segEnd=null;});
+  a.src=b64url(AUDIO_B64,'audio/mpeg');
+})();
+render();
+try{const h=window.claude&&window.claude.hot;if(h){h.snapshot&&h.snapshot(()=>JSON.parse(JSON.stringify(S)));h.ready&&h.ready(d=>{if(d&&d.name)restore(d);});}}catch(e){}
+
+</script>
+<!-- ===== CHUẨN BÀI MR THINH v2: dán nguyên đoạn này ngay trước </body>, không sửa ===== -->
+<script>
+(function () {
+  var batDau = Date.now(), daNop = false, roiTab = 0, henLuu = null;
+  var trongWeb = window.parent && window.parent !== window;
+  var bai = {}, kieu = 'luyen_tap', coTienDo = false;
+  function docCauHinh() {
+    bai = window.MRTHINH_BAI || {};
+    kieu = bai.loai === 'kiem_tra' ? 'kiem_tra' : 'luyen_tap';
+    coTienDo = typeof bai.layTienDo === 'function' && typeof bai.napTienDo === 'function';
+  }
+  function gui(goi) { if (trongWeb) { try { window.parent.postMessage(goi, '*'); } catch (e) {} } }
+  // Báo cho web: bài theo chuẩn, loại bài, có ghi nhớ chỗ đang làm hay không (đợi bài chạy xong phần khai báo).
+  function baoSanSang() { docCauHinh(); gui({ loai: 'mrthinh-san-sang', phien_ban: 2, kieu: kieu, co_tien_do: coTienDo }); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', baoSanSang); else setTimeout(baoSanSang, 0);
+  function luuNgay(lyDo) {
+    if (!coTienDo || daNop) return;
+    try {
+      var d = bai.layTienDo(); if (d == null) return;
+      gui({ loai: 'mrthinh-tien-do', ly_do: lyDo, kieu: kieu, bat_dau: batDau, da_lam_giay: Math.round((Date.now() - batDau) / 1000), roi_tab: roiTab, du_lieu: JSON.stringify(d) });
+    } catch (e) {}
+  }
+  // Bài gọi hàm này sau mỗi lần học sinh trả lời (web tự lưu chỗ đang làm).
+  window.luuTienDoMrThinh = function () { clearTimeout(henLuu); henLuu = setTimeout(function () { luuNgay('tu_dong'); }, 600); };
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState !== 'hidden') return;
+    if (kieu === 'kiem_tra' && !daNop) roiTab++;
+    luuNgay('roi_trang');
+  });
+  window.addEventListener('pagehide', function () { luuNgay('roi_trang'); });
+  window.addEventListener('message', function (e) {
+    if (!trongWeb || e.source !== window.parent) return;
+    var m = e.data || {};
+    if (m.loai === 'mrthinh-nap-tien-do' && coTienDo) {
+      try {
+        var d = JSON.parse(m.du_lieu);
+        batDau = kieu === 'kiem_tra' && m.bat_dau ? Number(m.bat_dau) : Date.now() - (Number(m.da_lam_giay) || 0) * 1000;
+        roiTab = Number(m.roi_tab) || 0;
+        bai.napTienDo(d);
+        gui({ loai: 'mrthinh-da-nap' });
+      } catch (err) { gui({ loai: 'mrthinh-tien-do-loi', loi: String(err && err.message || err) }); }
+    }
+    if (m.loai === 'mrthinh-tam-dung' && kieu === 'luyen_tap') {
+      try { if (typeof bai.khiTamDung === 'function') bai.khiTamDung(); } catch (err) {}
+      luuNgay('tam_dung');
+      gui({ loai: 'mrthinh-da-tam-dung' });
+    }
+  });
+  // Bài gọi hàm này MỖI LẦN học sinh nộp bài (làm lại thì gọi lại).
+  window.guiKetQua = function (kq) {
+    kq = kq || {};
+    var cau = Array.isArray(kq.cau) ? kq.cau : [];
+    var dung = 0;
+    for (var i = 0; i < cau.length; i++) { if (cau[i] && cau[i].dung === true) dung++; }
+    var goi = {
+      loai: 'mrthinh-ket-qua',
+      phien_ban: 2,
+      kieu: kieu,
+      ten_bai: kq.ten_bai || document.title || '',
+      diem: typeof kq.diem === 'number' ? kq.diem : dung,
+      diem_toi_da: typeof kq.diem_toi_da === 'number' ? kq.diem_toi_da : cau.length,
+      thoi_gian_giay: typeof kq.thoi_gian_giay === 'number' ? kq.thoi_gian_giay : Math.round((Date.now() - batDau) / 1000),
+      roi_tab: roiTab,
+      cau: cau
+    };
+    daNop = true; clearTimeout(henLuu);
+    window.__ketQuaMrThinh = goi;
+    gui(goi);
+    return goi;
+  };
+  // Làm lại: bài gọi hàm này khi học sinh bấm Làm lại.
+  window.batDauLaiMrThinh = function () { batDau = Date.now(); daNop = false; roiTab = 0; };
+})();
+</script>
+<!-- ===== HẾT CHUẨN BÀI MR THINH v2 ===== -->
+</body></html>
