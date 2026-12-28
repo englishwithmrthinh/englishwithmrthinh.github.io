@@ -1,0 +1,357 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bổ trợ T3: Friendship Lesson 3 (Reading và tổng hợp)</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800&family=Unbounded:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--m:#4A2A7A;--muc:#241B3A;--nen:#FBF6EE;--mo:#645a78;--vien:#d9cfc0;color-scheme:light}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--nen);color:var(--muc);font:400 17px/1.6 Nunito,system-ui,sans-serif}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer}
+:focus-visible{outline:3px solid #FF6A2B;outline-offset:2px}
+main{max-width:760px;margin:0 auto;padding:28px 16px 40px}
+h1{font:700 clamp(24px,5.6vw,34px)/1.25 Unbounded,sans-serif;margin:0 0 10px;color:var(--m);text-wrap:balance;overflow-wrap:anywhere}
+h1 small,.doc small{display:block;font:700 15px/1.5 Nunito,sans-serif;color:var(--mo);margin-bottom:2px}
+.dan{margin:0 0 22px;max-width:60ch}
+header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:9px max(16px,calc(50vw - 364px));background:#fff;border-bottom:2px solid var(--muc)}
+.ten{flex:1;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dh{font-weight:800;font-variant-numeric:tabular-nums;min-width:46px;text-align:right}
+.buoc{display:flex;gap:4px;list-style:none;margin:0;padding:0}
+.buoc li{min-width:28px;height:28px;padding:0 5px;border-radius:14px;border:1.5px solid var(--vien);font:800 12px/25px Nunito,sans-serif;text-align:center;color:var(--mo)}
+.buoc .nay{background:var(--m);border-color:var(--m);color:#fff}.buoc .qua{background:#e4f3ec;border-color:#17694a;color:#0f5038}
+.cau{display:flex;gap:12px;background:#fff;border:2px solid var(--vien);border-radius:16px;padding:16px;margin:0 0 14px;scroll-margin-top:70px}
+.cau.dd{border-color:#5fb893}.cau.ss{border-color:#e08a83}
+.so{flex:none;width:30px;height:30px;border-radius:50%;background:var(--m);color:#fff;font-weight:800;text-align:center;line-height:30px;font-size:15px}
+.nd{flex:1}.de{margin:2px 0 12px;font-weight:700}.ins{margin:-6px 0 10px;font-size:15px;color:var(--mo)}
+.o{display:inline-block;width:64px;border-bottom:2.5px solid var(--m);vertical-align:-3px}.o.dai{width:130px}
+.chon{display:grid;gap:8px}.tf{grid-template-columns:repeat(3,1fr)}
+.chon button{display:flex;gap:10px;align-items:baseline;text-align:left;min-height:46px;padding:9px 13px;border:2px solid var(--vien);border-radius:12px;background:#fff}
+.tf button{justify-content:center;align-items:center;text-align:center;font-weight:700;font-size:15px;line-height:1.2;padding:9px 4px}
+.chon b{color:var(--m)}.chon button:hover:enabled{border-color:var(--m)}
+.chon [aria-pressed=true]{background:var(--m);border-color:var(--m);color:#fff}.chon [aria-pressed=true] b{color:#fff}
+.chon button:disabled{cursor:default}.chon .r,.chon .r[aria-pressed=true]{background:#e4f3ec;border-color:#17694a;color:#0f5038}.chon .x[aria-pressed=true]{background:#fbe6e3;border-color:#b3372c;color:#8c2219}.chon .r b,.chon .x b{color:inherit!important}
+input[type=text],textarea{width:100%;padding:10px 13px;border:2px solid var(--vien);border-radius:12px;background:#fffdf9;font-size:17px;resize:vertical}
+input:focus,textarea:focus{border-color:var(--m);outline:none}
+.nghe{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+.play{flex:none;width:46px;height:46px;border-radius:50%;border:2px solid var(--muc);background:#FFC93C;display:grid;place-items:center;padding:0}
+.play svg{width:20px;fill:var(--muc)}.on .play{background:#FF6A2B}
+.tuyen{flex:1;height:26px;display:flex;align-items:center;cursor:pointer;background:linear-gradient(var(--vien),var(--vien)) center/100% 6px no-repeat}.tuyen b{height:6px;background:#FF6A2B;border-radius:3px}
+.td{border:0;background:none;font-size:14px;font-weight:700;text-decoration:underline;padding:10px 0;min-height:44px}
+.hangchep{display:flex;gap:8px}.thu{margin:10px 0 0;font-weight:800}.thu .d{color:#17694a}.thu .s{color:#b3372c;text-decoration:underline wavy 1.5px;text-underline-offset:4px}.con{margin:6px 0 0;font-size:15px;color:var(--mo)}
+mark{background:#FFE48F;color:inherit;border-radius:4px;padding:1px 4px;box-decoration-break:clone;-webkit-box-decoration-break:clone}mark.sai{background:#f8d3ce}
+.hang{display:grid;grid-template-columns:1fr 210px;gap:12px}.goi{font-size:14.5px;line-height:1.45;color:var(--mo)}.goi small{font-weight:800;font-size:14px;color:var(--m)}.goi span{display:block}
+.kq{margin-top:12px;padding:10px 14px;border-radius:12px;font-size:16px}.kq p{margin:3px 0 0}.kq.d{background:#e4f3ec}.kq.s{background:#fbe6e3}.kq.d strong{color:#0f5038}.kq.s strong{color:#8c2219}
+.doc{background:#fff;border:2px solid var(--muc);border-radius:16px;padding:20px clamp(16px,4vw,28px) 10px;margin:34px 0 14px;font-size:18px;line-height:1.7}.dan+.doc,.bang+.doc{margin-top:0}
+.doc h2{font:700 21px/1.35 Unbounded,sans-serif;margin:0 0 10px}.doc p{margin:0 0 14px}.chuc{color:var(--m);margin-right:8px}
+.bang{display:flex;align-items:center;gap:18px;background:var(--m);color:#fff;border-radius:16px;padding:14px 20px;margin-bottom:20px}.bang b{font:700 32px Unbounded,sans-serif}.bang i,.to i{font-style:normal;font-size:.55em}.bang p{margin:0}
+.chan{position:sticky;bottom:0;display:flex;align-items:center;gap:10px;padding:12px 0;background:var(--nen);border-top:2px solid var(--vien);margin-top:20px}.chan span{flex:1;font-weight:700}
+.nut{min-height:48px;padding:10px 22px;border:2px solid var(--muc);border-radius:14px;background:var(--m);color:#fff;font-weight:800;box-shadow:3px 3px 0 var(--muc);white-space:nowrap}
+.nut:active{transform:translate(3px,3px);box-shadow:none}.nut:disabled{background:#cfc8d8;color:#574d69;border-color:#a79db6;box-shadow:none;cursor:not-allowed}.phu{background:#fff;color:var(--muc)}.nho{padding:8px 14px;box-shadow:none}.rong{width:100%;margin-top:22px}
+.mo{padding-top:clamp(28px,8vh,80px);max-width:560px}.mo h1,.cuoi h1{font-size:clamp(30px,8.6vw,48px)}.mo h1 small{margin-top:8px;font-size:18px}.nhan{margin:0;font-weight:800;color:var(--mo)}
+.ds{list-style:none;padding:0;margin:24px 0}.ds li{display:flex;gap:14px;align-items:baseline;padding:9px 0;border-bottom:1.5px solid var(--vien)}.ds b{font:700 19px Unbounded;color:var(--m);width:38px}
+form label{display:block;font-weight:800;margin-bottom:6px}form .nut{width:100%;margin-top:14px}
+.to{display:flex;flex-wrap:wrap;gap:12px;margin:20px 0}.to div{flex:1 1 200px;background:var(--m);color:#fff;border-radius:18px;padding:18px 22px}.to div+div{background:#FFC93C;color:var(--muc)}.to b{display:block;font:700 40px/1.2 Unbounded,sans-serif}.to span{font-weight:700}
+.tung{list-style:none;padding:0;margin:0 0 28px}.tung li{display:grid;grid-template-columns:150px 1fr 52px;gap:12px;align-items:center;padding:7px 0}.tung em{height:10px;background:#e9e0d2;border-radius:5px;overflow:hidden}.tung em i{display:block;height:100%;background:var(--m)}.tung b{text-align:right}
+.cuoi h2{font:700 20px Unbounded;margin:0 0 10px}.cuoi .doc h2{font-size:21px}summary{display:flex;justify-content:space-between;min-height:50px;align-items:center;font-weight:800;border-bottom:1.5px solid var(--vien);cursor:pointer}summary::after{content:"Mở";order:3;margin-left:14px;font-size:14px;text-decoration:underline}summary b{margin-left:auto}[open]>summary::after{content:"Đóng"}details>div{padding-top:14px}
+@media(max-width:560px){.hang{grid-template-columns:1fr}.goi span{display:inline-block;margin-right:14px}.cau{padding:14px 12px;gap:9px}.ten{font-size:15px}.buoc li{min-width:23px;padding:0 3px;font-size:11px;height:24px;line-height:21px}header{gap:8px;padding:9px 12px}.tung li{grid-template-columns:120px 1fr 48px}}
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+.nut,.bang b,.td{flex:none}
+.goi small{margin-right:8px}
+body{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}input,textarea{-webkit-user-select:text;user-select:text}
+.hang .nho{margin-top:8px}
+#cb{position:fixed;left:50%;top:64px;z-index:20;width:min(92vw,460px);transform:translate(-50%,-160px);visibility:hidden;background:#8c2219;color:#fff;font-weight:800;padding:14px 18px;border-radius:14px;border:2px solid var(--muc);transition:transform .2s,visibility .2s}#cb.hien{transform:translate(-50%,0);visibility:visible}
+.cbao{background:#fbe6e3;border:2px solid #b3372c;color:#8c2219;border-radius:14px;padding:12px 16px;font-weight:800}
+</style></head><body><div id="app"></div>
+<script>
+const AUD=["tep/1-kyltqw.mp3", "tep/2-ub0d2t.mp3", "tep/3-x4vg4r.mp3", "tep/4-j687lo.mp3", "tep/5-638ff3.mp3", "tep/6-7m8rwp.mp3", "tep/7-x9wdqo.mp3", "tep/8-8ok9aq.mp3", "tep/9-3roj64.mp3", "tep/10-lers80.mp3"];
+</script>
+<script>
+const NGHE=[{"t": "My cousin Leo promised to help me move my desk on Saturday. I waited for two hours, but he didn't come, and he didn't call. He let me down again, so I asked my neighbour instead.", "g": "let me down again", "gv": "lại làm mình thất vọng", "q": "How does the speaker feel about Leo?", "o": ["disappointed", "grateful", "proud"], "a": 0, "w": "Leo hứa giúp nhưng không đến, cũng không gọi: người nói thấy thất vọng.", "k": "Nghe hiểu cảm xúc"}, {"t": "I didn't recognise Anna at the bus stop yesterday. She used to have long black hair, but now it's short and red. She laughed and said, it's me!", "g": "have long black hair", "gv": "có mái tóc đen dài", "q": "Why didn't the speaker know Anna at first?", "o": ["She was wearing glasses.", "She had changed her hair.", "She had grown taller."], "a": 1, "w": "Tóc Anna trước dài và đen, giờ ngắn và đỏ. Bài không nói về kính hay chiều cao.", "k": "Nghe hiểu lý do"}, {"t": "I was nervous on my first day at the chess club, and I sat on my own for a while. Then a girl called Hana asked me to play, and we've been friends since that day.", "g": "friends since that day", "gv": "bạn bè từ ngày hôm đó", "q": "How did the friendship start?", "o": ["They sat together on the bus.", "Hana asked the speaker to play chess.", "A teacher introduced them."], "a": 1, "w": "Hana rủ người nói chơi cờ, rồi hai bạn thân từ hôm đó.", "k": "Nghe hiểu chi tiết"}, {"t": "My brother and I argue about small things, like the TV or the last piece of pizza. But we always make up quickly, usually before dinner.", "g": "always make up quickly", "gv": "luôn làm lành nhanh chóng", "q": "What is true about the two brothers?", "o": ["They stay angry for days.", "They never argue.", "They soon become friends again."], "a": 2, "w": "make up quickly = nhanh chóng làm lành = soon become friends again.", "k": "Nghe hiểu ý tương đương"}, {"t": "My grandma has looked after me since I was six, because my parents work in another city. She isn't rich, but she gives me her time, and that's the best present.", "g": "looked after me", "gv": "đã chăm sóc mình", "q": "What does the speaker like most from Grandma?", "o": ["her money", "her time", "her birthday presents"], "a": 1, "w": "Người nói bảo thời gian bà dành cho mình là món quà tuyệt nhất. Từ present là bẫy của đáp án C.", "k": "Nghe hiểu chi tiết"}, {"t": "Be careful with this account. The photo looks like a film star, and there are only three posts. He asked for my address after five minutes. I think it's a fake profile.", "g": "a fake profile", "gv": "một trang cá nhân giả", "q": "What does the speaker want you to do?", "o": ["not trust this person", "send him a message", "look for the film star"], "a": 0, "w": "Be careful và fake profile cho biết không nên tin người này.", "k": "Nghe hiểu ý chính"}, {"t": "I've known Mark for eight years. We don't have much in common. He loves sport, and I love books. But when my dog was ill, he came to my house every day.", "g": "have much in common", "gv": "có nhiều điểm chung", "q": "Why is Mark a good friend?", "o": ["He likes the same things.", "He is good at sport.", "He was there at a difficult time."], "a": 2, "w": "Khi chó bị ốm, ngày nào Mark cũng đến. Hai bạn không có nhiều điểm chung nên A sai.", "k": "Nghe hiểu lý do"}, {"t": "Hi Sue, it's Ben. I'm sorry I told Kate your secret. I didn't do it on purpose. Can we meet at the café at half past four? I want to apologise in person.", "g": "do it on purpose", "gv": "cố ý làm việc đó", "q": "Why is Ben calling Sue?", "o": ["to invite her to a party", "to say sorry", "to tell her a secret"], "a": 1, "w": "I'm sorry và I want to apologise: Ben gọi để xin lỗi. Bí mật đã bị kể cho Kate rồi.", "k": "Nghe hiểu mục đích"}, {"t": "When I moved to a new school, I joined the photography club. Now I go every Wednesday. I've made five new friends there, and I feel much more confident.", "g": "much more confident", "gv": "tự tin hơn nhiều", "q": "How has the club helped the speaker?", "o": ["She has met new people.", "She has got better marks.", "She has won a prize."], "a": 0, "w": "I've made five new friends = has met new people.", "k": "Nghe hiểu ý tương đương"}, {"t": "My best friend moved to Australia in 2023. We haven't seen each other since then, but we keep in touch every weekend. We never talk about homework, only music.", "g": "seen each other", "gv": "gặp nhau", "q": "What do the two friends talk about?", "o": ["homework", "Australia", "music"], "a": 2, "w": "never talk about homework, only music: chỉ nói về âm nhạc.", "k": "Nghe hiểu chi tiết"}];
+const DOC=[
+{t:'The Girl on Bus 14',p:["Every morning Quan took bus 14 to school, put on his headphones and looked out of the window. He had moved to the city in August, and after two months he still ate lunch on his own. At home he told his parents that everything was fine, because he didn't want them to worry.","One rainy morning, the bus suddenly stopped and Quan's school bag fell open. His drawings went all over the wet floor. Some students laughed, but a girl with short hair got up and helped him pick up every page. “These are amazing,” she said. Her name was Vy, and she loved drawing comics too. They talked until the bus reached the school, and Quan forgot to put his headphones back on.","Since that day, the two friends have sat together on bus 14 every morning. They have made a comic book about a cat who drives a bus, and their art teacher has put it in the school library. Quan is still quiet, but he isn't lonely any more. “I used to think I had to be funny or popular to make friends,” he says. “In fact, I only needed one person who was kind to me.”"],
+q:[{k:'mc',s:'What is the main idea of the passage?',o:['How two students drew a comic book','How a small act of kindness started a friendship','Why students should take the bus to school',"Why Quan's family moved to the city"],a:1,w:'Ý chính phải bao trùm cả bài: Vy giúp nhặt tranh, rồi hai bạn thân nhau. A và D chỉ là chi tiết nhỏ.',kt:'Reading: Tìm ý chính'},
+{k:'mc',tf:1,s:'Quan told his parents that he had no friends at school.',o:['TRUE','FALSE','NOT GIVEN'],a:1,w:'Đoạn 1: he told his parents that everything was fine. Trái ngược với câu hỏi nên là FALSE.',kt:'Reading: True / False / Not Given'},
+{k:'gap',s:"Quan and Vy's comic book is now in the school ____.",a:['library'],ins:'Điền MỘT từ lấy từ bài đọc.',w:'Đoạn 3: their art teacher has put it in the school library.',kt:'Reading: Điền từ'}]},
+{t:'Is Your Online Friend Real?',l:1,p:["Making friends online is easy. You join a game or a fan group, you start chatting, and after a week it feels as if you have known each other for years. Many of these friendships are real, and some last a long time. However, a few people online are not who they say they are.","How can you tell? First, look at the profile. A fake account often has only a few photos, and all of them look perfect. Second, notice what the person asks. A real friend is happy to talk about music, school or films. Someone dangerous wants your address, your password or private photos, and usually wants them quickly. Finally, be careful if the person always has an excuse not to turn on the camera. One excuse is normal. Ten excuses are not.","If something feels wrong, stop replying and tell an adult you trust. You haven't done anything wrong, so there is no need to feel embarrassed. Don't send money, and never go to meet the person on your own. Save the messages too, because they may help your parents or teachers to understand what happened. A real friend will never be angry with you for being careful."],
+q:[{k:'mc',s:'Choose the best heading for paragraph B.',o:['Signs that something is wrong','Why online friendships never last','How to take perfect photos','What to do when you feel unsafe'],a:0,w:'Đoạn B nêu ba dấu hiệu: ảnh, câu hỏi, camera. Đáp án D là ý của đoạn C.',kt:'Reading: Nối tiêu đề'},
+{k:'multi',s:'Which TWO things does the writer tell you to do if something feels wrong?',ins:'Chọn HAI đáp án. Đúng cả hai mới được điểm.',o:['Tell an adult you trust.','Delete all the messages.','Meet the person alone.','Keep the messages.','Send a polite reply.'],a:[0,3],w:'Đoạn C: tell an adult you trust và Save the messages. Save = keep, trái nghĩa với delete.',kt:'Reading: Chọn hai đáp án'}]},
+{t:'Why Good Friends Fall Out',l:1,p:["Even the best friends fall out sometimes. In many cases, the reason is surprisingly small: a message without a reply, a joke that goes too far, or a secret that someone tells by accident. The real problem is often not the thing itself but the silence after it.","When we are angry, we usually wait for the other person to speak first. One day becomes three, and three days become two weeks. During that time we tell ourselves a story: “She doesn't care about me.” The other person is probably telling herself exactly the same story. The longer we wait, the harder it becomes.","So how do friends make up? Start with a short, honest message, such as “I miss talking to you. Can we meet?” When you meet, talk about how you feel instead of attacking your friend. “I felt hurt when you laughed” works much better than “You are always mean.” Then listen, even if you don't agree. If you made a mistake, apologise for it clearly, without adding “but”.","Not every friendship can be saved, and that is all right. But many people say that their friendship has become stronger since they solved a problem together. They have learned that they can disagree and still trust each other."],
+q:[{k:'mc',s:'According to paragraph A, what is often the real problem?',o:['a joke that goes too far','a secret that someone tells','the silence after the argument','a message without a reply'],a:2,w:'Đoạn A: not the thing itself but the silence after it. Ba đáp án còn lại chỉ là lý do nhỏ ban đầu.',kt:'Reading: Tìm chi tiết'},
+{k:'mc',s:'In paragraph C, “apologise for it clearly”, the word “it” refers to ____.',o:['the message','the mistake','the friendship','the meeting'],a:1,w:'Ngay trước đó: If you made a mistake. Vậy it là the mistake.',kt:'Reading: Từ thay thế'},
+{k:'mc',s:'Which sentence would the writer like best?',o:["“You are always late, and I'm angry.”","“I'm sorry, but you started it.”","“Say sorry first, then I'll talk to you.”","“I'm sorry I told your secret. That was wrong of me.”"],a:3,w:'Người viết khuyên xin lỗi rõ ràng và không thêm chữ but. Chỉ câu D làm đúng như vậy.',kt:'Reading: Suy luận'}]},
+{t:'The Friendship Bench',p:["There is a bright yellow bench in the playground of Green Hill School. Nobody sits there to rest. If a student sits on it, the message is simple: “I would like some company.” Any other student who sees this can walk over, say hello and invite that person to join in.","The idea came from Maya, a twelve-year-old student. On her first day, she walked around the playground for the whole break because she was too shy to speak to anyone. “I wasn't the only one,” she remembers. “I just didn't know it.” The following year she asked the head teacher for a bench, and her classmates painted it in one weekend.","The school has had the bench for three years now. At first, some students thought it was embarrassing, and for several weeks it stayed empty. Then two older students, both members of the football team, sat on it together and started chatting with everyone who passed. After that, things changed. Teachers say that fewer children spend their breaks alone, and students have become more patient with each other.","Maya has left Green Hill, but she still keeps in touch with a girl she met on the bench. “We have nothing in common,” she laughs, “except that we were both lonely on the same day.”"],
+q:[{k:'mc',tf:1,s:'Maya plays football at her new school.',o:['TRUE','FALSE','NOT GIVEN'],a:2,w:'Bài chỉ nói hai anh chị lớn ở đội bóng. Không có thông tin về việc Maya chơi bóng ở trường mới nên là NOT GIVEN.',kt:'Reading: True / False / Not Given'},
+{k:'gap',s:'Maya and her friend are very different, but on the day they met, they both felt ____.',a:['lonely'],ins:'Điền MỘT từ lấy từ bài đọc.',w:'Đoạn cuối: we were both lonely on the same day.',kt:'Reading: Điền từ'}]}
+];
+const TV=[
+['After the argument, Mia was the first to ____ to her sister.',['recognise','respect','apologise','organise'],2,'apologise to sb = xin lỗi ai. Ba từ còn lại không đi với to theo nghĩa này.','apologise to sb'],
+['When everyone else walked away, Huy stayed and defended me. He is a really ____ friend.',['loyal','jealous','fake','private'],0,'Ở lại bảo vệ bạn lúc khó khăn là trung thành (loyal).','Tính từ tả người'],
+['Linh felt ____ when her best friend started spending more time with someone else.',['generous','grateful','patient','jealous'],3,'Bạn thân dành thời gian cho người khác nên Linh ghen tị (jealous).','Tính từ tả người'],
+['His ____ is what I like most. He tells the truth even when it is difficult.',['honest','honesty','honestly','dishonest'],1,'Sau his cần danh từ: honesty (sự trung thực).','Word form: honesty'],
+['He said he had paid for the drinks, but he hadn\'t. That was ____ of him.',['dishonest','honest','honesty','dishonesty'],0,'Sau was cần tính từ, nghĩa phủ định vì nói sai sự thật: dishonest.','Word form: dishonest'],
+['Duc is so ____ that he has left his keys at school twice this week.',['careful','careless','carefully','care'],1,'Để quên chìa khóa hai lần là bất cẩn: careless.','Word form: careless'],
+['Trust is important in any ____ between two friends.',['relate','relative','relating','relationship'],3,'Sau any cần danh từ. relationship là mối quan hệ, còn relative là họ hàng.','Word form: relationship'],
+['My cousin is quiet, but she has a warm and friendly ____.',['person','personal','personality','personally'],2,'Sau tính từ cần danh từ chỉ tính cách: personality. Có has a … nên không dùng person.','Word form: personality'],
+["Don't worry about what Minh said. He is in a bad ____ because he failed his test.",['mood','trust','touch','respect'],0,'Cụm cố định: be in a bad mood (tâm trạng không vui).','in a bad mood'],
+["We ____ over a silly joke, and we didn't speak for a week.",['made up','got on','fell out','kept in touch'],2,'Không nói chuyện cả tuần nghĩa là đã cãi nhau rồi giận: fall out, quá khứ là fell out.','fall out'],
+['I moved to another city last year, but my old classmates and I still ____ by video call.',['let down','keep in touch','fall out','look after'],1,'Gọi video để giữ liên lạc: keep in touch.','keep in touch'],
+['My two sisters hardly ever argue. They ____ each other really well.',['make up','fall out with','let down','get on with'],3,'Hiếm khi cãi nhau nghĩa là rất hợp nhau: get on well with sb.','get on with sb'],
+["I know you are angry, but I didn't break your headphones ____. It was an accident.",['on purpose','on my own','in common','in touch'],0,'It was an accident ngược nghĩa với on purpose (cố ý).','on purpose'],
+['Tuan often argues ____ his parents ____ his phone.',['to … for','about … with','with … about','with … of'],2,'argue with + người, about + chuyện.','argue with sb about sth'],
+['Nobody helped Nga. She decorated the whole classroom ____.',['in touch','on her own','on purpose','in common'],1,'Không ai giúp nên làm một mình: on her own.','on your own']
+];
+/* [câu Việt, gợi ý, đáp án mẫu, mẫu chấm, giải thích, kiến thức] */
+const DICH=[
+['Mình [[đã quen]] bạn thân nhất của mình [[được sáu năm]].',['quen ai: know','được … năm: for hay since?'],'I have known my best friend for six years.','i have known my (best|closest) friend for six years','“được sáu năm” là khoảng thời gian: for. know, knew, known.','HTHT với for'],
+['Họ [[đã là]] bạn bè [[từ hồi tiểu học]].',['là: be','từ hồi …: for hay since?'],'They have been friends since primary school.','they have been friends since (they were (in|at) )?(primary|elementary) school','“từ hồi tiểu học” là cái mốc: since. be, was / were, been.','HTHT với since'],
+['Cô ấy [[chưa bao giờ]] làm mình thất vọng.',['chưa bao giờ: never','she: have hay has?'],'She has never let me down.','she has never (let me down|disappointed me)','She đi với has. let, let, let. Đại từ me đứng giữa: let me down.','HTHT với never'],
+['Bạn [[đã bao giờ]] cãi nhau rồi giận bạn thân [[chưa]]?',['đã bao giờ … chưa: ever','câu hỏi: đảo have lên đầu'],'Have you ever fallen out with your best friend?','have you ever (fallen out|argued|had an argument) with (your|a) (best|close|closest) friend','Have + you + ever + V3. fall, fell, fallen.','Câu hỏi với ever'],
+['Bạn [[đã sống]] ở đây [[bao lâu rồi]]?',['bao lâu rồi: How long …?','sống: live'],'How long have you lived here?','how long have you (lived|been living) here','How long + have + you + V3. live là động từ có quy tắc: lived.','Câu hỏi How long'],
+['Mình [[chưa gặp]] anh ấy [[kể từ tháng trước]].',['gặp: see','kể từ: for hay since?'],"I haven't seen him since last month.",'i have not (seen|met) him since last month','since last month kéo tới bây giờ nên dùng HTHT: haven\'t seen.','HTHT phủ định'],
+['Anh trai mình [[làm mất]] điện thoại [[hai ngày trước]].',['làm mất: lose','… trước: ago','Dấu hiệu này đi với thì nào?'],'My brother lost his phone two days ago.','(my (older |elder |big )?brother lost his ((mobile|cell) )?(phone|mobile|smartphone|cellphone) two days ago|two days ago my (older |elder |big )?brother lost his ((mobile|cell) )?(phone|mobile|smartphone|cellphone))','Có ago, việc đã xong hẳn: quá khứ đơn. lose, lost, lost.','Quá khứ đơn với ago'],
+['Mẹ mình [[đã chăm sóc]] bà [[được ba tháng]].',['được … tháng: for hay since?','my mother: have hay has?'],'My mother has looked after my grandmother for three months.','my (mother|mum|mom) has (looked after|taken care of|been looking after|been taking care of) (my )?(grandmother|grandma|granny) for three months','ba tháng là khoảng thời gian: for. My mother đi với has.','HTHT với for'],
+['Chúng mình [[đã giữ]] liên lạc [[từ năm 2020]].',['giữ: keep, kept, …?','từ năm …: for hay since?'],'We have kept in touch since 2020.','we have (kept in touch|kept in contact|stayed in touch|been in touch)( with each other)? since 2020','2020 là cái mốc: since. keep, kept, kept.','HTHT với since'],
+['Mình [[chưa bao giờ]] kết bạn với người lạ [[trên mạng]].',['chưa bao giờ: never','kết bạn: make friends','trên mạng: online'],'I have never made friends with strangers online.','i have never (made friends|been friends) with (a stranger|strangers|any strangers|any stranger) (online|on the internet)','have + never + V3. make, made, made.','HTHT với never']
+];
+const TEN='Bổ trợ T3: Friendship Lesson 3 (Reading và tổng hợp)';
+const PHAN=['Nghe chọn đáp án','Nghe chép chính tả','Đọc hiểu','Từ vựng','Dịch câu HTHT'];
+const MAU=['#4A2A7A','#4A2A7A','#C2410C','#17694A','#9D2F62'];
+const LAN=5,L='ABCDE';
+/* Mở mẫu chấm "(a|b) c( d)?" thành mọi câu đúng */
+function noi(m){let i=0;const alt=()=>{let ra=[],day=['']; for(;i<m.length&&m[i]!==')';i++){if(m[i]==='|'){ra=ra.concat(day);day=[''];continue;}let v;if(m[i]==='('){i++;v=alt();}else v=[m[i]];if(m[i+1]==='?'){i++;v=v.concat('');}day=day.flatMap(a=>v.map(b=>a+b));}return ra.concat(day);};return [...new Set(alt().map(x=>x.replace(/\s+/g,' ').trim()))];}
+/* phần kiểm tra từng câu, tối đa 5 lần */
+const KT=p=>p===1||p===4;
+/* Mọi câu, mã cố định c1 đến c55 */
+const Q=[[],[],[],[],[]];
+(function(){let n=0;const id=()=>'c'+(++n);
+NGHE.forEach((x,i)=>Q[0].push({id:id(),k:'mc',aud:i,s:x.q,o:x.o,a:x.a,w:x.w,kt:x.k}));
+NGHE.forEach((x,i)=>Q[1].push({id:id(),k:'chep',aud:i,x,kt:'Nghe chép cụm từ'}));
+DOC.forEach((d,j)=>d.q.forEach(q=>Q[2].push(Object.assign({id:id(),doc:j},q))));
+TV.forEach(v=>Q[3].push({id:id(),k:'mc',s:v[0],o:v[1],a:v[2],w:v[3],kt:v[4]}));
+DICH.forEach(d=>Q[4].push({id:id(),k:'dich',s:d[0],goi:d[1],mau:d[2],ds:noi(d[3]),w:d[4],kt:d[5]}));
+})();
+const N=Q.reduce((s,p)=>s+p.length,0);
+const app=document.getElementById('app'),au=new Audio();au.preload='none';
+let S,t0=null,tick,hoiNop=false,phat=-1,td=1;
+/* b: 0 đến 4 = phần, 5 = kết quả, -1 = nhập tên */
+const moi=()=>({v:1,ten:'',b:-1,tl:{},nop:[0,0,0,0,0],lan:{},cb:{},giay:0});
+S=moi();
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const luu=()=>window.luuTienDoMrThinh&&window.luuTienDoMrThinh();
+const giay=()=>S.giay+(t0?Math.round((Date.now()-t0)/1000):0);
+const gio=g=>Math.floor(g/60)+':'+String(g%60).padStart(2,'0');
+function chayGio(){if(t0||S.b<0||S.b>4)return;t0=Date.now();}
+function dungGio(){S.giay=giay();t0=null;}
+setInterval(()=>{const e=document.getElementById('gio');if(e)e.textContent=gio(giay());},1000);
+const SO={1:'one',2:'two',3:'three',4:'four',5:'five',6:'six',7:'seven',8:'eight',9:'nine'};
+function ch(s){return String(s||'').toLowerCase().replace(/[\u2018\u2019\u02bc`´]/g,"'")
+ .replace(/\bcan't\b/g,'can not').replace(/n't\b/g,' not').replace(/\b(have|has|did)nt\b/g,'$1 not').replace(/\b(i|you|we|they)ve\b/g,'$1 have').replace(/\b(she|he)s\b/g,'$1 has').replace(/'ve\b/g,' have').replace(/\b(she|he|it|mother|mum|mom|brother)'s\b/g,'$1 has')
+ .replace(/[^a-z0-9' ]/g,' ').replace(/'/g,'').replace(/\b[1-9]\b/g,n=>SO[n]).replace(/\s+/g,' ').trim();}
+function trong(q){const v=S.tl[q.id];if(q.k==='multi')return !v||v.length<2;return v===undefined||v===''||(typeof v==='string'&&!v.trim());}
+function dung(q){const v=S.tl[q.id];
+ if(q.k==='chep'||q.k==='dich')return !!(S.lan[q.id]&&S.lan[q.id].d);
+ if(trong(q))return false;
+ if(q.k==='mc')return v===q.a;
+ if(q.k==='multi')return v.length===2&&q.a.every(i=>v.includes(i));
+ if(q.k==='gap')return q.a.includes(ch(v));
+ return false;}
+const xongChep=q=>{const l=S.lan[q.id];return !!l&&(l.d||l.n>=LAN);};
+const diem=p=>Q[p].filter(dung).length;
+const tong=()=>Q.reduce((s,_,i)=>s+diem(i),0);
+const chu=s=>esc(s).replace(/____/g,'<i class="o"></i>');
+
+/* ---- âm thanh ---- */
+function nutNghe(i){return `<div class="nghe" data-au="${i}"><button type="button" class="play" data-play="${i}" aria-label="Nghe đoạn ${i+1}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8z"/></svg></button><div class="tuyen" data-tua="${i}"><b></b></div><button type="button" class="td" data-td>${td===1?'Chậm lại':'Tốc độ thường'}</button></div>`;}
+function hinh(){document.querySelectorAll('.nghe').forEach(e=>{const on=+e.dataset.au===phat&&!au.paused;e.classList.toggle('on',on);e.querySelector('path').setAttribute('d',on?'M6 4h4v16H6zM14 4h4v16h-4z':'M7 4v16l13-8z');
+ e.querySelector('.tuyen b').style.width=(+e.dataset.au===phat&&au.duration?au.currentTime/au.duration*100:0)+'%';});}
+['play','pause','timeupdate','ended'].forEach(e=>au.addEventListener(e,hinh));
+function nghe(i){if(phat===i&&!au.paused){au.pause();return;}if(phat!==i){phat=i;au.src=AUD[i];}else if(au.ended)au.currentTime=0;au.playbackRate=td;au.play().catch(()=>{});}
+function tatNghe(){au.pause();phat=-1;}
+
+/* ---- vẽ câu ---- */
+function giai(q){const d=dung(q);let da='';
+ if(!d){if(q.k==='mc')da=(q.tf?'':L[q.a]+'. ')+q.o[q.a];else if(q.k==='multi')da=q.a.map(i=>L[i]+'. '+q.o[i]).join(' và ');else if(q.k==='gap')da=q.a[0];}
+ const an=S.b===0; /* chưa chép chính tả thì chưa giải thích, tránh lộ lời bài nghe */
+ return `<div class="kq ${d?'d':'s'}"><strong>${d?'Đúng':trong(q)?'Bỏ trống':'Chưa đúng'}</strong>${da?`<p>Đáp án: <b>${esc(da)}</b></p>`:''}${an?'':`<p>${esc(q.w)}</p>`}</div>`;}
+function veCau(q,j,xem){const v=S.tl[q.id],kh=xem?' disabled':'';let h=`<div class="cau${xem?(dung(q)?' dd':' ss'):''}" id="${q.id}"><div class="so">${j+1}</div><div class="nd">`;
+ if(q.aud!==undefined)h+=nutNghe(q.aud);
+ if(q.k==='chep')return h+veChep(q)+'</div></div>';
+ if(q.k==='dich')return h+veDich(q,j,xem)+'</div></div>';
+ {h+=`<p class="de">${chu(q.s)}</p>`;if(q.ins)h+=`<p class="ins">${q.ins}</p>`;
+  if(q.k==='gap')h+=`<input type="text" data-go="${q.id}" aria-label="Đáp án câu ${j+1}" placeholder="Một từ" value="${esc(v||'')}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"${xem?' readonly':''}>`;
+  else h+=`<div class="chon${q.tf?' tf':''}">`+q.o.map((o,i)=>{const c=q.k==='multi'?(v||[]).includes(i):v===i,r=q.k==='multi'?q.a.includes(i):q.a===i;
+   return `<button type="button" data-q="${q.id}" data-i="${i}" aria-pressed="${c}" class="${xem?(r?'r':c?'x':''):''}"${kh}>${q.tf?'':`<b>${L[i]}</b>`}<span>${esc(o)}</span></button>`;}).join('')+'</div>';}
+ return h+(xem?giai(q):'')+'</div></div>';}
+function thu(l){return (l.n?`<p class="thu" role="status">${l.t.map(([w,o])=>`<span class="${o?'d':'s'}">${esc(w)}</span>`).join(' ')}</p>`:'')+`<p class="con">Còn ${LAN-l.n} lần kiểm tra${l.n?(l.t.every(x=>x[1])?'. Các từ đều đúng nhưng câu còn thiếu từ.':'. Từ xanh là đúng, từ đỏ cần sửa hoặc đổi chỗ.'):''}</p>`;}
+function veDich(q,j,xem){const v=S.tl[q.id]||'',l=S.lan[q.id]||{n:0,d:false,t:[]},xong=xem||xongChep(q);
+ let h=`<p class="de">${esc(q.s).replace(/\[\[(.+?)\]\]/g,'<mark>$1</mark>')}</p><div class="hang"><div><textarea rows="2" data-go="${q.id}" aria-label="Câu tiếng Anh ${j+1}" placeholder="Viết câu tiếng Anh" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"${xong?' readonly':''}>${esc(v)}</textarea>${xong?'':`<button type="button" class="nut nho" data-kt="${q.id}">Kiểm tra</button>`}</div><div class="goi"><small>Gợi ý</small>${q.goi.map(g=>`<span>${esc(g)}</span>`).join('')}</div></div>`;
+ return h+(xong?`<div class="kq ${l.d?'d':'s'}"><strong>${l.d?`Đúng ở lần ${l.n}`:l.n?'Hết 5 lần, câu này không tính điểm':'Bỏ trống'}</strong>${l.d&&ch(v)===ch(q.mau)?'':`<p>${l.d?'Câu mẫu':'Đáp án'}: <b>${esc(q.mau)}</b></p>`}<p>${esc(q.w)}</p></div>`:thu(l));}
+function veChep(q){const x=q.x,l=S.lan[q.id]||{n:0,d:false,t:[]},xong=xongChep(q),so=x.g.split(' ').length;
+ let [a,b]=x.t.split(x.g);if(!xong){const c=a.split(/(?<=[.!?]) /);a=c[c.length-1];b=b.split(/(?<=[.!?]) /)[0];}
+ let h=`<p class="de">${esc(a)}${xong?`<mark class="${l.d?'':'sai'}">${esc(x.g)}</mark>`:`<i class="o dai"></i>`}${esc(b)}</p>`;
+ if(!xong)h+=`<div class="hangchep"><input type="text" data-go="${q.id}" aria-label="Cụm từ nghe được" placeholder="Điền ${so} từ" value="${esc(S.tl[q.id]||'')}" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false"><button type="button" class="nut nho" data-kt="${q.id}">Kiểm tra</button></div>`;
+ if(!xong)h+=thu(l);
+ else h+=`<div class="kq ${l.d?'d':'s'}"><strong>${l.d?`Đúng ở lần ${l.n}`:'Hết 5 lần, câu này không tính điểm'}</strong><p>${esc(x.g)}: ${esc(x.gv)}</p>${xong?`<p>${esc(NGHE[q.aud].w)}</p>`:''}</div>`;
+ return h;}
+/* dãy con chung dài nhất: thừa hoặc thiếu một từ không làm đỏ cả câu */
+function khop(w,g){const m=w.map(()=>g.map(()=>0)),at=(i,j)=>i<0||j<0?0:m[i][j];
+ w.forEach((a,i)=>g.forEach((b,j)=>m[i][j]=a===b?at(i-1,j-1)+1:Math.max(at(i-1,j),at(i,j-1))));
+ const ok={};let i=w.length-1,j=g.length-1;while(i>=0&&j>=0){if(w[i]===g[j]){ok[i]=1;i--;j--;}else if(at(i-1,j)>=at(i,j-1))i--;else j--;}return ok;}
+function kiemChep(id){const P=Q[S.b],q=P.find(c=>c.id===id);if(!q||xongChep(q))return;const e=document.querySelector(`[data-go="${id}"]`),v=ch(e.value);if(!v){e.focus();return;}
+ S.tl[id]=e.value;const l=S.lan[id]||{n:0,d:false},ds=q.k==='chep'?[ch(q.x.g)]:q.ds;
+ /* tô màu theo câu đúng gần nhất với câu em viết */
+ const tho=e.value.trim().split(/\s+/),w=[],cu=[];tho.forEach((a,k)=>{const c=ch(a);if(c)c.split(' ').forEach(x=>{w.push(x);cu.push(k);});});
+ let tot=null;ds.forEach(x=>{const g=x.split(' '),o=khop(w,g),n=Object.keys(o).length;if(!tot||n>tot.n||(n===tot.n&&g.length<tot.g))tot={o,n,g:g.length};});
+ l.n++;l.d=ds.includes(v);l.t=tho.map((a,k)=>[a,cu.every((c,i)=>c!==k||tot.o[i])?1:0]);S.lan[id]=l;luu();
+ const c=document.getElementById(id);c.outerHTML=veCau(q,P.indexOf(q),false);hinh();chan();
+ if(!xongChep(q)){const n=document.querySelector(`[data-go="${id}"]`);n.focus();n.setSelectionRange(n.value.length,n.value.length);}}
+
+/* ---- khung ---- */
+function dau(){return `<header><div class="ten">${esc(S.ten)}</div><ol class="buoc">${PHAN.map((p,i)=>`<li class="${i===S.b?'nay':S.nop[i]?'qua':''}" aria-label="Phần ${i+1}: ${p}">${S.nop[i]?diem(i)+'/'+Q[i].length:i+1}</li>`).join('')}</ol><div class="dh" id="gio">${gio(giay())}</div></header>`;}
+const DAN=['Nghe đoạn ngắn rồi chọn đáp án đúng. Nộp xong phần này sẽ đóng lại, em không quay lại sửa được.','Nghe lại 10 đoạn vừa rồi và điền 3 đến 4 từ. Mỗi câu được kiểm tra 5 lần, hết 5 lần thì hiện đáp án và không tính điểm.','Đọc 4 đoạn văn rồi trả lời câu hỏi dưới mỗi đoạn.','Chọn đáp án đúng nhất. Đọc hết câu trước khi chọn.','Dịch sang tiếng Anh, phần tô vàng là dấu hiệu để chọn thì. Mỗi câu được kiểm tra 5 lần. Viết thường, thiếu dấu câu hay viết tắt (haven\'t, I\'ve, she\'s) đều được chấm đúng.'];
+function ve(giuCho){document.documentElement.style.setProperty('--m',MAU[S.b]||MAU[0]);hoiNop=false;
+ if(S.b<0)return veDau();if(S.b>4)return veCuoi();
+ const p=S.b,xem=!!S.nop[p]&&!KT(p);let h=dau()+`<main><h1><small>Phần ${p+1} trên 5</small>${PHAN[p]}</h1><p class="dan">${DAN[p]}</p>`;
+ if(xem)h+=`<div class="bang"><b>${diem(p)}<i>/${Q[p].length}</i></b><p>${p===0?'Điểm phần này đã lưu. Tiếp theo em nghe lại và chép từ, xong mới có giải thích.':'Đọc giải thích các câu sai và ghi lại vào vở nhé.'}</p></div>`;
+ h+=than(p,xem)+`<div class="chan" id="chan"></div></main>`;app.innerHTML=h;hinh();chan();if(!giuCho)scrollTo(0,0);}
+function than(p,xem){if(p!==2)return Q[p].map((q,j)=>veCau(q,j,xem)).join('');let h='',n=0;
+ DOC.forEach((d,j)=>{h+=`<section class="doc"><h2><small>Đoạn văn ${j+1}</small>${d.t}</h2>${d.p.map((x,i)=>`<p>${d.l?`<b class="chuc">${L[i]}</b>`:''}${esc(x)}</p>`).join('')}</section>`;
+  Q[2].filter(q=>q.doc===j).forEach(q=>h+=veCau(q,n++,xem));});return h;}
+function chan(){const e=document.getElementById('chan');if(!e)return;const p=S.b;
+ if(KT(p)){const x=Q[p].filter(xongChep).length;e.innerHTML=`<span>Xong ${x}/10 câu</span><button type="button" class="nut" data-tiep ${x<10?'disabled':''}>${p===4?'Xem tổng điểm':'Sang phần 3'}</button>`;return;}
+ if(S.nop[p]){e.innerHTML=`<span></span><button type="button" class="nut" data-tiep>${p===4?'Xem tổng điểm':'Sang phần '+(p+2)}</button>`;return;}
+ const c=Q[p].filter(trong).length;
+ e.innerHTML=hoiNop?`<span role="alert">Còn ${c} câu chưa làm. Nộp luôn?</span><button type="button" class="nut phu" data-khong>Làm tiếp</button><button type="button" class="nut" data-nop>Nộp</button>`:`<span>Đã làm ${Q[p].length-c}/${Q[p].length}</span><button type="button" class="nut" data-nop>Nộp phần ${p+1}</button>`;}
+function veDau(){app.innerHTML=`<main class="mo"><p class="nhan">Bổ trợ thứ Ba</p><h1>Friendship<small>Lesson 3: Reading và tổng hợp</small></h1><ol class="ds">${PHAN.map((p,i)=>`<li style="--m:${MAU[i]}"><b>${Q[i].length}</b><span>${p}</span></li>`).join('')}</ol><form id="vao"><label for="hoten">Họ và tên của em</label><input id="hoten" type="text" autocomplete="name" value="${esc(S.ten)}" placeholder="Ví dụ: Nguyễn Minh An"><button class="nut" type="submit">Bắt đầu</button></form></main>`;}
+function veCuoi(){const t=tong(),g=giay();app.innerHTML=`<main class="cuoi"><p class="nhan">Kết quả của</p><h1>${esc(S.ten)}</h1><div class="to"><div><b>${t}<i>/${N}</i></b><span>Tổng điểm</span></div><div><b>${gio(g)}</b><span>Thời gian làm</span></div></div>${soCb()?`<p class="cbao">Cảnh báo: em đã sao chép hoặc dán ${soCb()} lần trong bài này.</p>`:''}<ul class="tung">${PHAN.map((p,i)=>`<li style="--m:${MAU[i]}"><span>${p}</span><em><i style="width:${diem(i)/Q[i].length*100}%"></i></em><b>${diem(i)}/${Q[i].length}</b></li>`).join('')}</ul><h2>Xem lại bài</h2>${PHAN.map((p,i)=>`<details data-xem="${i}"><summary>${p}<b>${diem(i)}/${Q[i].length}</b></summary><div></div></details>`).join('')}<button type="button" class="nut phu rong" data-lai>Làm lại từ đầu</button></main>`;scrollTo(0,0);}
+function gui(){if(typeof window.guiKetQua!=='function')return;const cau=[];
+ Q.forEach((P,p)=>P.forEach(q=>{const v=S.tl[q.id],kt=trong(q);let de=q.s,dang='trac_nghiem',lc=[],da,em='';
+  if(q.k==='mc'||q.k==='multi'){lc=q.o.map((o,i)=>L[i]+'. '+o);da=[].concat(q.a).map(i=>L[i]).join(', ');em=v===undefined?'':[].concat(v).slice().sort().map(i=>L[i]).join(', ');if(q.tf)dang='dung_sai';}
+  else if(q.k==='gap'){dang='dien_tu';da=q.a[0];em=kt?'':v.trim();}
+  else if(q.k==='chep'){dang='dien_tu';de='Nghe chép: '+q.x.t.replace(q.x.g,'____');da=q.x.g;em=(v||'').trim();const l=S.lan[q.id];if(l)em+=l.d?` (đúng ở lần ${l.n})`:` (hết ${LAN} lần)`;}
+  else{dang='viet_lai';de='Dịch: '+q.s.replace(/\[\[|\]\]/g,'');da=q.mau;em=(v||'').trim();const l=S.lan[q.id];if(l)em+=l.d?` (đúng ở lần ${l.n})`:` (hết ${LAN} lần)`;}
+  if(p===0)de='Nghe đoạn '+(q.aud+1)+': '+de;
+  if(q.doc!==undefined)de='['+DOC[q.doc].t+'] '+de;
+  const c=S.cb[q.id];if(c)em='[CẢNH BÁO: '+[c[0]&&`sao chép ${c[0]} lần`,c[1]&&`dán ${c[1]} lần`].filter(Boolean).join(', ')+'] '+em;
+  cau.push({ma:q.id,de,dang,lua_chon:lc,dap_an_dung:da,em_tra_loi:em,dung:dung(q),kien_thuc:q.kt});}));
+ window.guiKetQua({ten_bai:TEN,diem:tong(),diem_toi_da:N,thoi_gian_giay:giay(),cau});}
+
+/* ---- sự kiện ---- */
+app.addEventListener('submit',e=>{e.preventDefault();const o=document.getElementById('hoten'),t=o.value.trim().replace(/\s+/g,' ');if(!t){o.focus();return;}S.ten=t;S.b=0;chayGio();ve();luu();});
+app.addEventListener('input',e=>{const id=e.target.dataset.go;if(!id)return;chayGio();S.tl[id]=e.target.value;if(!KT(S.b)){hoiNop=false;chan();}luu();});
+app.addEventListener('keydown',e=>{if(e.key==='Enter'&&KT(S.b)&&e.target.dataset.go){e.preventDefault();kiemChep(e.target.dataset.go);}});
+app.addEventListener('click',e=>{const b=e.target.closest('button,[data-tua]');if(!b)return;const d=b.dataset;chayGio();
+ if(d.play!==undefined)return nghe(+d.play);
+ if(d.tua!==undefined){if(+d.tua===phat&&au.duration){const r=b.getBoundingClientRect();au.currentTime=(e.clientX-r.left)/r.width*au.duration;}return;}
+ if('td' in d){td=td===1?.8:1;au.playbackRate=td;document.querySelectorAll('[data-td]').forEach(x=>x.textContent=td===1?'Chậm lại':'Tốc độ thường');return;}
+ if(d.q){const q=Q[S.b].find(c=>c.id===d.q),i=+d.i;if(q.k==='multi'){let v=(S.tl[q.id]||[]).slice();v=v.includes(i)?v.filter(x=>x!==i):v.concat(i).slice(-2);S.tl[q.id]=v;}else S.tl[q.id]=i;
+  document.querySelectorAll(`[data-q="${q.id}"]`).forEach(x=>x.setAttribute('aria-pressed',[].concat(S.tl[q.id]).includes(+x.dataset.i)));hoiNop=false;chan();return luu();}
+ if(d.kt)return kiemChep(d.kt);
+ if('khong' in d){hoiNop=false;chan();const q=Q[S.b].find(trong);if(q)document.getElementById(q.id).scrollIntoView({behavior:'smooth',block:'center'});return;}
+ if('nop' in d){if(!hoiNop&&Q[S.b].some(trong)){hoiNop=true;return chan();}tatNghe();S.nop[S.b]=1;ve();return luu();}
+ if('tiep' in d){tatNghe();if(KT(S.b)){if(!Q[S.b].every(xongChep))return;S.nop[S.b]=1;}if(S.b===4){dungGio();S.b=5;ve();gui();return;}S.b++;ve();return luu();}
+ if('lai' in d){tatNghe();const t=S.ten;S=moi();S.ten=t;t0=null;if(window.batDauLaiMrThinh)window.batDauLaiMrThinh();ve();}
+});
+app.addEventListener('toggle',e=>{const i=e.target.dataset&&e.target.dataset.xem;if(i===undefined||!e.target.open)return;const o=e.target.querySelector('div');if(!o.innerHTML){o.innerHTML=than(+i,true);hinh();}},true);
+
+/* ---- chặn sao chép, dán: chặn, nhắc em, đếm theo câu để báo thầy ---- */
+const soCb=()=>Object.values(S.cb).reduce((s,c)=>s+c[0]+c[1],0);
+let henCb,lucCb=0;
+function canhBao(e,loai){e.preventDefault();if(S.b<0||S.b>4)return;
+ if(Date.now()-lucCb<400)return;lucCb=Date.now();
+ const o=e.target&&e.target.closest?e.target.closest('.cau'):null,id=o?o.id:Q[S.b][0].id,c=S.cb[id]||[0,0];c[loai]++;S.cb[id]=c;luu();
+ let t=document.getElementById('cb');if(!t){t=document.createElement('div');t.id='cb';t.setAttribute('role','alert');document.body.appendChild(t);}
+ t.textContent=`Không được ${loai?'dán':'sao chép'}. Web đã ghi lại lần thứ ${soCb()} để báo thầy.`;t.className='hien';clearTimeout(henCb);henCb=setTimeout(()=>t.className='',4000);}
+document.addEventListener('copy',e=>canhBao(e,0));document.addEventListener('cut',e=>canhBao(e,0));
+document.addEventListener('paste',e=>canhBao(e,1));document.addEventListener('drop',e=>canhBao(e,1));
+document.addEventListener('beforeinput',e=>{if(e.inputType==='insertFromPaste'||e.inputType==='insertFromDrop')canhBao(e,1);});
+document.addEventListener('contextmenu',e=>e.preventDefault());document.addEventListener('dragstart',e=>e.preventDefault());
+
+window.MRTHINH_BAI={loai:'luyen_tap',
+ layTienDo:function(){if(S.b<0||S.b>4)return null;return Object.assign({},S,{giay:giay()});},
+ napTienDo:function(d){if(!d||typeof d!=='object'||!d.ten)return;const m=moi();m.ten=String(d.ten);const b=Number(d.b);m.b=b>=0&&b<=4?Math.floor(b):0;
+  if(d.tl&&typeof d.tl==='object')Q.forEach(P=>P.forEach(q=>{const v=d.tl[q.id];if(v===undefined||v===null)return;
+   if(q.k==='mc'){if(Number.isInteger(v)&&q.o[v]!==undefined)m.tl[q.id]=v;}else if(q.k==='multi'){if(Array.isArray(v))m.tl[q.id]=v.filter(i=>q.o[i]!==undefined).slice(0,2);}else m.tl[q.id]=String(v);}));
+  if(Array.isArray(d.nop))m.nop=m.nop.map((_,i)=>d.nop[i]?1:0);
+  if(d.lan&&typeof d.lan==='object')Q[1].concat(Q[4]).forEach(q=>{const l=d.lan[q.id];if(l&&l.n>0)m.lan[q.id]={n:Math.min(LAN,l.n|0),d:!!l.d,t:Array.isArray(l.t)?l.t:[]};});
+  if(d.cb&&typeof d.cb==='object')Q.forEach(P=>P.forEach(q=>{const c=d.cb[q.id];if(Array.isArray(c))m.cb[q.id]=[c[0]|0,c[1]|0];}));
+  m.giay=Math.max(0,Number(d.giay)||0);tatNghe();S=m;t0=null;chayGio();ve();},
+ khiTamDung:function(){au.pause();dungGio();}};
+ve();
+</script>
+<!-- ===== CHUẨN BÀI MR THINH v2: dán nguyên đoạn này ngay trước </body>, không sửa ===== -->
+<script>
+(function () {
+  var batDau = Date.now(), daNop = false, roiTab = 0, henLuu = null;
+  var trongWeb = window.parent && window.parent !== window;
+  var bai = {}, kieu = 'luyen_tap', coTienDo = false;
+  function docCauHinh() {
+    bai = window.MRTHINH_BAI || {};
+    kieu = bai.loai === 'kiem_tra' ? 'kiem_tra' : 'luyen_tap';
+    coTienDo = typeof bai.layTienDo === 'function' && typeof bai.napTienDo === 'function';
+  }
+  function gui(goi) { if (trongWeb) { try { window.parent.postMessage(goi, '*'); } catch (e) {} } }
+  // Báo cho web: bài theo chuẩn, loại bài, có ghi nhớ chỗ đang làm hay không (đợi bài chạy xong phần khai báo).
+  function baoSanSang() { docCauHinh(); gui({ loai: 'mrthinh-san-sang', phien_ban: 2, kieu: kieu, co_tien_do: coTienDo }); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', baoSanSang); else setTimeout(baoSanSang, 0);
+  function luuNgay(lyDo) {
+    if (!coTienDo || daNop) return;
+    try {
+      var d = bai.layTienDo(); if (d == null) return;
+      gui({ loai: 'mrthinh-tien-do', ly_do: lyDo, kieu: kieu, bat_dau: batDau, da_lam_giay: Math.round((Date.now() - batDau) / 1000), roi_tab: roiTab, du_lieu: JSON.stringify(d) });
+    } catch (e) {}
+  }
+  // Bài gọi hàm này sau mỗi lần học sinh trả lời (web tự lưu chỗ đang làm).
+  window.luuTienDoMrThinh = function () { clearTimeout(henLuu); henLuu = setTimeout(function () { luuNgay('tu_dong'); }, 600); };
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState !== 'hidden') return;
+    if (kieu === 'kiem_tra' && !daNop) roiTab++;
+    luuNgay('roi_trang');
+  });
+  window.addEventListener('pagehide', function () { luuNgay('roi_trang'); });
+  window.addEventListener('message', function (e) {
+    if (!trongWeb || e.source !== window.parent) return;
+    var m = e.data || {};
+    if (m.loai === 'mrthinh-nap-tien-do' && coTienDo) {
+      try {
+        var d = JSON.parse(m.du_lieu);
+        batDau = kieu === 'kiem_tra' && m.bat_dau ? Number(m.bat_dau) : Date.now() - (Number(m.da_lam_giay) || 0) * 1000;
+        roiTab = Number(m.roi_tab) || 0;
+        bai.napTienDo(d);
+        gui({ loai: 'mrthinh-da-nap' });
+      } catch (err) { gui({ loai: 'mrthinh-tien-do-loi', loi: String(err && err.message || err) }); }
+    }
+    if (m.loai === 'mrthinh-tam-dung' && kieu === 'luyen_tap') {
+      try { if (typeof bai.khiTamDung === 'function') bai.khiTamDung(); } catch (err) {}
+      luuNgay('tam_dung');
+      gui({ loai: 'mrthinh-da-tam-dung' });
+    }
+  });
+  // Bài gọi hàm này MỖI LẦN học sinh nộp bài (làm lại thì gọi lại).
+  window.guiKetQua = function (kq) {
+    kq = kq || {};
+    var cau = Array.isArray(kq.cau) ? kq.cau : [];
+    var dung = 0;
+    for (var i = 0; i < cau.length; i++) { if (cau[i] && cau[i].dung === true) dung++; }
+    var goi = {
+      loai: 'mrthinh-ket-qua',
+      phien_ban: 2,
+      kieu: kieu,
+      ten_bai: kq.ten_bai || document.title || '',
+      diem: typeof kq.diem === 'number' ? kq.diem : dung,
+      diem_toi_da: typeof kq.diem_toi_da === 'number' ? kq.diem_toi_da : cau.length,
+      thoi_gian_giay: typeof kq.thoi_gian_giay === 'number' ? kq.thoi_gian_giay : Math.round((Date.now() - batDau) / 1000),
+      roi_tab: roiTab,
+      cau: cau
+    };
+    daNop = true; clearTimeout(henLuu);
+    window.__ketQuaMrThinh = goi;
+    gui(goi);
+    return goi;
+  };
+  // Làm lại: bài gọi hàm này khi học sinh bấm Làm lại.
+  window.batDauLaiMrThinh = function () { batDau = Date.now(); daNop = false; roiTab = 0; };
+})();
+</script>
+<!-- ===== HẾT CHUẨN BÀI MR THINH v2 ===== -->
+</body></html>
