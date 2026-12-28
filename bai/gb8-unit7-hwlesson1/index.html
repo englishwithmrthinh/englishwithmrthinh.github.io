@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Unit 7 Lesson 1: Review Homework</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400..700;1,400..700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--giay:#faf5e6;--the:#fffdf6;--muc:#25302b;--mo:#5f665f;--ke:#dcd2b8;--xanh:#2d3f66;--ok:#1f7a45;--okn:#dff1e4;--sai:#b3372f;--sain:#f8dedb;--chon:#fbdf8e;--chonv:#b57d08}
+*{box-sizing:border-box;min-width:0;margin:0}
+body{background:var(--giay);color:var(--muc);font:16px/1.45 Lora,Georgia,serif}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}button:disabled,select:disabled,input:disabled{cursor:default;opacity:1;color:inherit}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid #2d5bd1;outline-offset:1px}
+#app{max-width:1280px;margin:auto;padding:10px 12px 20px}
+.tren{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:6px 12px;background:var(--xanh);color:#fff;border-radius:0 0 10px 10px;padding:8px 12px;margin:-10px 0 10px}
+.tren b{font-size:18px;white-space:nowrap}
+#buoc{display:flex;gap:5px;flex:1}
+#buoc button{border:1.5px solid rgba(255,255,255,.5);background:none;color:#fff;border-radius:99px;padding:3px 11px;font-size:15px;min-height:32px;white-space:nowrap}
+#buoc .nay{background:#fff;color:var(--xanh);font-weight:700}#buoc .xong{background:rgba(255,255,255,.24)}
+#ten2{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:180px}
+.nut{background:var(--xanh);color:#fff;border:0;border-radius:9px;font-weight:700;font-size:18px;min-height:48px;padding:8px 22px}
+.tren .nut{background:#fff;color:var(--xanh);min-height:38px;font-size:16px;padding:4px 16px;white-space:nowrap}
+.cuoi{margin-top:12px}.cuoi .nut{width:100%}
+h1{font-size:clamp(28px,3.6vw,42px);line-height:1.1}
+h2{font-size:21px;line-height:1.25}
+.dan{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px 12px;margin-bottom:8px}.dan p{color:var(--mo)}
+.luoi{display:grid;grid-template-columns:1fr 1fr;gap:10px;align-items:start}
+.cau{background:var(--the);border:1.5px solid var(--ke);border-radius:10px;overflow:hidden}
+.cau>header{background:var(--xanh);color:#fff;padding:6px 12px;font-weight:600;font-size:17px;line-height:1.35;display:flex;gap:8px}
+.cau>header span{flex:1}.cau>header i{font-style:normal;white-space:nowrap}
+.than{padding:9px 11px;display:grid;gap:8px}
+.cau.d{border-color:var(--ok)}.cau.d>header{background:var(--ok)}.cau.s{border-color:var(--sai)}.cau.s>header{background:var(--sai)}
+.gt{background:var(--sain);border-radius:7px;padding:6px 10px;font-size:15.5px}.cau.d .gt{background:var(--okn)}
+.chon{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.chon button,.loi button,.the{background:#fff;border:1.5px solid #b9ae90;border-radius:8px;min-height:44px;padding:5px 12px;text-align:left;font-weight:500}
+.chon .em,.loi .em,.the.em{background:var(--chon);border-color:var(--chonv)}
+.chon .dung,.loi .dung{background:var(--okn);border-color:var(--ok);font-weight:700}.chon .hong,.loi .hong{background:var(--sain);border-color:var(--sai)}
+.the{touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;font-weight:600;padding:5px 12px}.the.mo{opacity:.25}
+#bay{position:fixed;z-index:99;pointer-events:none;box-shadow:0 7px 18px rgba(0,0,0,.3)}
+.kho{display:flex;flex-wrap:wrap;gap:6px;min-height:44px}
+.xep{display:flex;flex-wrap:wrap;gap:6px;align-items:center;min-height:58px;border:2px dashed #b9ae90;border-radius:9px;padding:6px 8px}.xep em{color:var(--mo)}
+.tha{border-color:var(--chonv)!important;background:#fff3cf}
+/* nối */
+.noi{display:grid;grid-template-columns:210px 1fr;gap:12px;align-items:start}
+.bank{position:sticky;top:66px;background:var(--the);border:1.5px solid var(--ke);border-radius:10px;padding:10px;z-index:6}.bank p{color:var(--mo);font-size:15px;margin-bottom:6px;line-height:1.3}
+.bank{max-height:calc(100vh - 76px);overflow-y:auto}.bank .kho{flex-direction:column;gap:5px}.bank .the{width:100%;min-height:41px;padding:3px 12px}
+.noi.it{grid-template-columns:minmax(0,1fr)}.it .bank{position:static}.it .bank .kho{flex-direction:row}.it .bank .the{width:auto}
+.anh{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.o{background:var(--the);border:2px solid var(--ke);border-radius:10px;overflow:hidden;cursor:pointer}
+.o img{width:100%;aspect-ratio:4/3;object-fit:cover;display:block;pointer-events:none}
+.cho{padding:5px;min-height:56px;display:grid;align-items:center;text-align:center;color:var(--mo);font-size:15px}.cho .the{width:100%;text-align:center;padding:4px;color:var(--muc);line-height:1.2}
+.o.d{border-color:var(--ok)}.o.s{border-color:var(--sai)}.o .gt{border-radius:0;font-size:14.5px;padding:6px 8px;color:var(--muc);background:var(--sain)}.o.d .gt{background:var(--okn)}
+/* truyện */
+.truyen{display:grid;grid-template-columns:1fr 2.4fr;gap:12px}.truyen .tranh{display:grid;gap:8px;align-content:start}.truyen img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:9px;display:block}
+.chuyen{background:var(--the);border:1.5px solid var(--ke);border-radius:10px;padding:12px 18px;font-size:clamp(20px,1.85vw,24px);line-height:2}
+select{background:#fff;border:1.5px solid #b9ae90;border-radius:8px;min-height:40px;padding:3px 6px;font-weight:700;max-width:100%}
+select.em{background:var(--chon);border-color:var(--chonv)}select.dung{background:var(--okn);border-color:var(--ok)}select.hong{background:var(--sain);border-color:var(--sai)}
+.go{width:100%;border:1.5px solid #b9ae90;border-radius:8px;background:#fff;min-height:44px;padding:5px 12px;font-size:18px;font-weight:600}
+.cau.d .go{background:var(--okn);border-color:var(--ok)}.cau.s .go{background:var(--sain);border-color:var(--sai)}
+.loi{font-size:19px;line-height:2.55}.loi button{padding:3px 10px;font-weight:600}
+/* cửa vào, kết quả */
+.cua{max-width:860px;margin:6vh auto 0;display:grid;grid-template-columns:1.1fr 1fr;background:var(--the);border:2px solid var(--xanh);border-radius:14px;overflow:hidden}
+.cua img{width:100%;height:100%;min-height:340px;object-fit:cover;display:block}.cua form{padding:22px;display:flex;flex-direction:column;justify-content:center;gap:12px}
+.kq{display:grid;grid-template-columns:1fr 1.25fr;gap:14px;background:var(--the);border:1.5px solid var(--ke);border-radius:10px;padding:16px}
+.diem{font-size:clamp(70px,9vw,118px);font-weight:700;line-height:1.2;color:var(--xanh)}
+.phan{display:grid;gap:6px;margin-top:8px}.phan div{display:grid;grid-template-columns:100px 1fr 52px;gap:8px;align-items:center}.phan i{height:15px;background:#eadfc2;border-radius:9px;overflow:hidden}.phan i b{display:block;height:100%;background:var(--xanh)}
+.bang{display:grid;grid-template-columns:repeat(10,1fr);gap:4px;margin-bottom:10px}.bang button{height:42px;border:1.5px solid var(--ok);background:var(--okn);border-radius:6px;font-weight:700;padding:0}.bang .hong{background:var(--sain);border-color:var(--sai)}.bang .nay{outline:3px solid var(--xanh)}
+@media(max-width:820px){
+ #app{padding:10px 8px 16px}.tren{flex-wrap:wrap;padding:7px 9px;gap:6px}.tren b{display:none}#ten2{font-size:15px;max-width:none;flex:1}
+ #buoc{order:3;flex:0 0 100%;gap:4px}#buoc button{flex:1;padding:2px 0}#buoc span{display:none}
+ .luoi,.truyen,.kq{grid-template-columns:minmax(0,1fr)}
+ .noi{grid-template-columns:minmax(0,1fr);gap:8px}.bank{top:88px;padding:7px}.bank p{display:none}.bank .kho{flex-direction:row;gap:5px;min-height:0}.bank .the{width:auto;min-height:40px;padding:3px 9px;font-size:15px}
+ .anh{grid-template-columns:repeat(2,1fr);gap:8px}
+ .truyen .tranh{grid-template-columns:repeat(3,1fr);gap:6px}.truyen img{aspect-ratio:4/3}.chuyen{padding:9px 12px;font-size:18px}
+ .cua{grid-template-columns:minmax(0,1fr);margin-top:0}.cua img{min-height:0;height:220px}
+}
+@media(max-width:400px){.chon button{padding:5px 8px;font-size:15.5px}}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* ===== NỘI DUNG BÀI: sửa câu hỏi, đáp án, giải thích ở đây ===== */
+const TEN_BAI='Unit 7 Lesson 1: Review Homework';
+const MA_GV='GV'; /* gõ chữ này ở ô tên để vào chế độ giáo viên, muốn đổi thì sửa ở đây */
+const ANH={"litter": "tep/1-ohnjdx.jpg", "sewage": "tep/2-qk6vyl.jpg", "eco": "tep/3-7h22f6.jpg", "single": "tep/4-lxpsxx.jpg", "marine": "tep/5-rz7m9r.jpg", "foot": "tep/6-qv935u.jpg", "toby": "tep/7-ja73it.jpg", "dirty": "tep/8-9vdheu.jpg", "clean": "tep/9-of8ekm.jpg", "loss": "tep/10-rbmj1r.jpg", "bag": "tep/11-helj12.jpg"};
+const PHAN=['Nối tranh','Từ vựng','Câu chuyện','Xếp câu','Dạng từ','Tìm lỗi'];
+/* phần 1: [ảnh, đáp án, mô tả ảnh, giải thích]. thừa 2 từ */
+const P1=[
+ ['litter','litter','Bạn nam vứt rác trong công viên','litter: vứt rác bừa bãi. Thùng rác ngay bên cạnh mà bạn ấy không dùng.'],
+ ['eco','ecosystem','Hồ nước có cây, ếch, cá, vịt, hươu và mũi tên nối vòng','ecosystem: hệ sinh thái. Mũi tên cho thấy các sinh vật và môi trường gắn với nhau.'],
+ ['foot','carbon footprint','Bàn chân khổng lồ bằng khói từ xe, máy bay, nhà máy','carbon footprint: dấu chân carbon, tổng lượng khí nhà kính do hoạt động của mình tạo ra.'],
+ ['loss','habitat loss','Rừng bị chặt, chim khóc vì mất tổ','habitat loss: mất môi trường sống. Cây bị chặt nên chim mất nhà.'],
+ ['bag','reusable bag','Chiếc túi vải có hình lá','reusable: dùng lại được. re- là “lại”, use là “dùng”, -able là “có thể”.'],
+ ['sewage','sewage','Nước bẩn chảy từ ống cống dưới khu nhà ra sông','sewage: nước thải từ nhà ở. Phía trên ống là các ngôi nhà.'],
+ ['single','single-use products','Ống hút, cốc, thìa dĩa nhựa, hộp xốp, túi ni lông','single-use products: đồ dùng một lần rồi vứt đi.'],
+ ['marine','marine life','Cá voi, cá heo, bạch tuộc và san hô','marine life: sinh vật biển.'],
+ ['clean','clean up','Học sinh nhặt rác trên bãi biển','clean up: dọn sạch.'],
+ ['dirty','polluted sea','Rùa bơi trong nước biển đục, đầy chai lọ','polluted: bị ô nhiễm. Nước đục và có rất nhiều rác.']
+];
+const THUA=['endangered species','efficient energy'];
+/* phần 2: [đề, lựa chọn, đáp án (0=A), kiến thức, giải thích] */
+const P2=[
+ ['Our new fridge is very ____. It uses very little electricity.',['toxic','endangered','efficient','polluted'],2,'efficient','efficient: tiết kiệm, hiệu quả. Dấu hiệu là “uses very little electricity”.'],
+ ['Which action can reduce your carbon footprint?',['flying on holiday every month','riding a bike to school','leaving the lights on all day','driving to a shop near your house'],1,'carbon footprint','Xe đạp không thải khí. Ba việc còn lại đều làm carbon footprint tăng.'],
+ ['A polar bear cannot live in the Sahara. The desert is not its natural ____.',['habitat','substance','product','footprint'],0,'habitat','natural habitat: môi trường sống tự nhiên.'],
+ ['Plastic bags are HARMFUL to turtles. The OPPOSITE of “harmful” is:',['dangerous','toxic','safe','dirty'],2,'harmful, safe','harmful là có hại, trái nghĩa là safe (an toàn). dangerous và toxic gần nghĩa với harmful.'],
+ ['Which one is NOT a single-use product?',['a plastic straw','a paper cup','a plastic bag','a metal spoon'],3,'single-use product','Thìa kim loại rửa sạch rồi dùng lại được nhiều lần.'],
+ ['There are only 50 of these tigers left. They are an ____ species.',['efficient','endangered','eco-friendly','organic'],1,'endangered','endangered species: loài có nguy cơ tuyệt chủng. Chỉ còn 50 con.'],
+ ['Don’t drink that water! It has ____ chemicals in it.',['toxic','clean','safe','sustainable'],0,'toxic','toxic: độc hại. Vì độc nên không được uống.'],
+ ['Trees, birds, insects and soil work together in a forest. A forest is a kind of ____.',['substance','footprint','sewage','ecosystem'],3,'ecosystem','Sinh vật và môi trường cùng hoạt động với nhau tạo thành ecosystem.'],
+ ['Oil is a black ____. It can kill sea birds.',['habitat','substance','litter','species'],1,'substance','substance: chất. Dầu, hoá chất đều là substance.'],
+ ['These bags are made from old clothes, not plastic. They are ____.',['polluted','harmful','eco-friendly','endangered'],2,'eco-friendly','eco-friendly: thân thiện với môi trường.']
+];
+/* phần 3: đoạn văn, số trong {} là chỗ trống */
+const TRUYEN='Toby is a little sea turtle. The blue sea is his natural {0}. In the past, the water was clean, and Toby had many friends. Then a factory started to {1} its waste into the sea. One day, Toby saw a plastic bag and thought it was a jellyfish! He did not know that plastic is {2} to turtles. Toby was safe, but many fish could not {3} in the dirty water. Last month, a group of students came and {4} the beach. Now Toby is happy again.';
+const P3=[
+ ['The blue sea is his natural ____.',['habitat','substance','product','footprint'],0,'habitat','natural habitat: môi trường sống tự nhiên của Toby là biển.'],
+ ['Then a factory started to ____ its waste into the sea.',['protect','survive','dump','reduce'],2,'dump','dump waste into: đổ chất thải xuống đâu đó.'],
+ ['He did not know that plastic is ____ to turtles.',['efficient','harmful','local','natural'],1,'harmful to','harmful to: có hại cho.'],
+ ['Many fish could not ____ in the dirty water.',['pollute','litter','clean','survive'],3,'survive','survive: sống sót. Sau could not là động từ nguyên mẫu.'],
+ ['A group of students came and ____ the beach.',['cut down','cleaned up','threw away','polluted'],1,'clean up','cleaned up: đã dọn sạch. Nhờ vậy Toby vui trở lại.']
+];
+/* phần 4: [câu tiếng Việt, các mảnh theo thứ tự đúng, giải thích, các cách xếp khác cũng đúng] */
+const P4=[
+ ['Túi ni lông rất có hại cho rùa biển.',['plastic bags','are','very','harmful','to','sea turtles'],'“có hại cho” là harmful to, không dùng for.'],
+ ['Chúng ta nên tránh dùng đồ dùng một lần.',['we','should','avoid','using','single-use products'],'Sau avoid là động từ đuôi -ing: avoid using.'],
+ ['Nhà máy này đổ chất thải xuống sông.',['this factory','dumps','waste','into','the river'],'dump + rác + into + nơi chốn. this factory là số ít nên dumps có s.'],
+ ['Cá không thể sống sót trong nước bẩn.',['fish','cannot','survive','in','dirty water'],'Sau cannot là động từ nguyên mẫu: survive.',['in dirty water fish cannot survive']],
+ ['Đi xe đạp có thể giảm dấu chân carbon của bạn.',['riding','a bike','can','reduce','your','carbon footprint'],'Động từ đứng đầu làm chủ ngữ thì thêm -ing: Riding a bike.'],
+ ['Nhiều loài vật mất môi trường sống vì con người chặt cây.',['many animals','lose','their habitats','because','people','cut down','trees'],'because (vì) đứng trước nguyên nhân. cut down trees: chặt cây.',['because people cut down trees many animals lose their habitats']],
+ ['Đừng vứt rác bừa bãi trên bãi biển.',['don’t','litter','on','the','beach'],'Câu khuyên ngăn: Don’t + động từ nguyên mẫu. on the beach: trên bãi biển.'],
+ ['Các bạn học sinh dọn sạch bãi biển vào mỗi Chủ nhật.',['the students','clean up','the beach','every','Sunday'],'every Sunday không cần thêm on ở trước.',['every sunday the students clean up the beach']],
+ ['Nước thải từ các ngôi nhà làm ô nhiễm hồ này.',['sewage','from','houses','pollutes','this lake'],'Chủ ngữ chính là sewage (không đếm được) nên động từ là pollutes.'],
+ ['Chúng ta phải bảo vệ các loài có nguy cơ tuyệt chủng.',['we','must','protect','endangered','species'],'Tính từ đứng trước danh từ: endangered species.']
+];
+/* phần 5: [đề, từ gốc, đáp án, giải thích] */
+const P5=[
+ ['Cars and motorbikes ____ the air in big cities every day.','POLLUTION','pollute','Câu thiếu động từ. Chủ ngữ số nhiều nên không thêm s: pollute.'],
+ ['Many wild animals are in ____ because people cut down forests.','ENDANGERED','danger','in danger: đang gặp nguy hiểm. Sau in cần danh từ.'],
+ ['We must ____ sea turtles and their eggs.','PROTECTION','protect','Sau must là động từ nguyên mẫu: protect.'],
+ ['Planting trees is good for the ____.','ENVIRONMENTAL','environment','Sau the cần danh từ: environment.'],
+ ['Oil in the sea does a lot of ____ to fish and corals.','HARMFUL','harm','do harm to: gây hại cho. Sau a lot of cần danh từ.']
+];
+/* phần 6: [câu, phần trong [] là lựa chọn; vị trí sai (0=A); sửa thành; giải thích] */
+const P6=[
+ ['Plastic bags are [harmful] [for] [many] sea [animals].',1,'to','harmful đi với to: harmful to many sea animals.'],
+ ['We should [avoid] [to use] [plastic] [straws].',1,'using','avoid + V-ing: avoid using.'],
+ ['Many [turtles] [are] in [dangerous] because of [plastic bags].',2,'danger','Sau in cần danh từ: in danger. dangerous là tính từ.'],
+ ['There is too [many] [rubbish] [on] [the beach].',0,'much','rubbish không đếm được nên dùng much.'],
+ ['An ecosystem [include] [plants], [animals] and their [environment].',0,'includes','An ecosystem là số ít nên động từ thêm s: includes.'],
+ ['Fish [cannot] [survive] [in] water that [are] dirty.',3,'is','water không đếm được nên dùng is.'],
+ ['[LED bulbs] [are] [more] efficient [as] old bulbs.',3,'than','So sánh hơn: more efficient than.'],
+ ['[Nobody] [swims] in this lake because it is [serious] [polluted].',2,'seriously','Trước tính từ polluted cần trạng từ: seriously.'],
+ ['Riding a bike [helps] to [reduce] [you] carbon [footprint].',2,'your','Trước danh từ cần tính từ sở hữu: your carbon footprint.'],
+ ['Water pollution is [an] [environment] [problem] in [many] cities.',1,'environmental','Trước danh từ problem cần tính từ: environmental.']
+];
+
+/* ===== CHẠY BÀI ===== */
+const $=i=>document.getElementById(i),A=$('app');
+const chuan=t=>String(t??'').toLowerCase().replace(/’/g,"'").replace(/[.,!?;:]/g,' ').replace(/\s+/g,' ').trim();
+const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const cap=t=>t.charAt(0).toUpperCase()+t.slice(1);
+const DAN=['Bấm từ rồi bấm tranh, hoặc kéo từ thả vào tranh. Thừa 2 từ.','Chọn đáp án đúng.','Đọc truyện và chọn từ cho mỗi chỗ trống.','Bấm từng từ, hoặc kéo thả, để xếp thành câu tiếng Anh.','Viết dạng đúng của từ trong ngoặc.','Bấm vào chỗ sai. Mỗi câu chỉ có một lỗi.'];
+const CAU=[];
+P1.forEach(x=>CAU.push({k:'noi',p:0,anh:x[0],de:'Tranh: '+x[2],d:x[1],kt:x[1],gt:x[3]}));
+P2.forEach(x=>CAU.push({k:'tn',p:1,de:x[0],l:x[1],d:x[2],kt:x[3],gt:x[4]}));
+P3.forEach(x=>CAU.push({k:'dd',p:2,de:x[0],l:x[1],d:x[2],kt:x[3],gt:x[4]}));
+P4.forEach(x=>CAU.push({k:'xep',p:3,de:x[0],m:x[1],d:cap(x[1].join(' '))+'.',ok:[x[1].join(' '),...(x[3]||[])].map(chuan),kt:'Trật tự câu',gt:x[2]}));
+P5.forEach(x=>CAU.push({k:'go',p:4,de:x[0],goc:x[1],d:x[2],kt:'Dạng từ: '+x[1].toLowerCase()+' → '+x[2],gt:x[3]}));
+P6.forEach(x=>{const l=[...x[0].matchAll(/\[(.+?)\]/g)].map(y=>y[1]);CAU.push({k:'loi',p:5,de:x[0],l,d:x[1],sua:x[2],kt:'Tìm lỗi: '+l[x[1]]+' → '+x[2],gt:x[3]})});
+CAU.forEach((c,i)=>{c.ma='c'+(i+1);c.n=i});
+const TIM=m=>CAU.find(c=>c.ma===m),PH=p=>CAU.filter(c=>c.p===p);
+/* xáo cố định, không bao giờ trùng thứ tự đúng */
+function xao(n,g){const a=[...Array(n).keys()];for(let i=n-1;i>0;i--){g=(g*9301+49297)%233280;const j=g%(i+1);[a[i],a[j]]=[a[j],a[i]]}return a.every((x,i)=>x===i)?a.reverse():a}
+const TU=(a=>xao(a.length,31).map(i=>a[i]))([...P1.map(x=>x[1]),...THUA]);
+CAU.forEach(c=>{if(c.k==='xep')c.x=xao(c.m.length,c.n*7+5)});
+
+/* S.b: 0-5 các phần, 6 làm lại câu sai, 7 kết quả. S.xem: đang xem giải thích. S.tl: câu trả lời lần đầu (tính điểm) */
+const moi=()=>({ten:'',gv:false,b:0,xem:false,tl:{},lai:{ds:[],tl:{},vong:0}});
+let S=moi(),cam=null,xemCau=null,chac=0;
+const T=()=>S.b===6?S.lai.tl:S.tl;
+const co=(c,t=T())=>{const a=t[c.ma];return Array.isArray(a)?a.length>0:typeof a==='number'||!!chuan(a)};
+const du=c=>c.k==='xep'?(T()[c.ma]||[]).length===c.m.length:co(c);
+const cauXep=(c,t)=>(t[c.ma]||[]).map(i=>c.m[i]).join(' ');
+const dung=(c,t=T())=>{const a=t[c.ma];return c.k==='noi'||c.l?a===c.d:c.k==='xep'?c.ok.includes(chuan(cauXep(c,t))):chuan(a)===chuan(c.d)};
+const em=(c,t=T())=>{const a=t[c.ma];return !co(c,t)?'':c.l?c.l[a]:c.k==='xep'?cauXep(c,t):String(a).trim()};
+const dap=c=>esc(c.l?c.l[c.d]:c.d)+(c.sua?' → '+esc(c.sua):'');
+const luu=()=>{if(window.luuTienDoMrThinh)luuTienDoMrThinh()};
+const DS=()=>S.b===6?S.lai.ds.map(TIM):PH(S.b);
+
+const gt=c=>{const o=dung(c);return `<div class="gt">${o?'':(em(c)?'':'Em bỏ trống. ')+'Đáp án: <b>'+dap(c)+'</b><br>'}${c.gt}</div>`};
+function veCau(c){
+ const x=S.xem,o=x&&dung(c),a=T()[c.ma],lop=x?(o?'d':'s'):'';
+ const nut=(t,i)=>`<button data-c="${c.ma}" data-i="${i}" ${x?'disabled':''} class="${x?(i===c.d?'dung':i===a?'hong':''):(i===a?'em':'')}">${esc(t)}</button>`;
+ if(c.k==='noi')return `<div class="o ${lop}" id="q-${c.ma}" data-o="${c.ma}"><img src="${ANH[c.anh]}" alt="${esc(c.de.slice(7))}">${x&&!a?'':`<div class="cho">${a?`<button class="the" data-w="${a}" ${x?'disabled':''}>${a}</button>`:(c.n+1)+'. Thả từ vào đây'}</div>`}${x?gt(c):''}</div>`;
+ let de=esc(c.de),th='';
+ if(c.k==='tn'||(c.k==='dd'&&S.b!==2))th=`<div class="chon">${c.l.map(nut).join('')}</div>`;
+ if(c.k==='go'){de+=` (${c.goc})`;th=`<input class="go" data-go="${c.ma}" value="${esc(a||'')}" ${x?'disabled':''} placeholder="Viết ở đây" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Câu ${c.n+1}">`}
+ if(c.k==='loi'){let i=0;de='Tìm lỗi sai';th=`<div class="loi">${c.de.replace(/\[(.+?)\]/g,(_,t)=>nut(t,i++))}</div>`}
+ if(c.k==='xep'){const v=a||[];th=`<div class="xep" data-xep="${c.ma}">${v.length?v.map((i,k)=>`<button class="the" data-q="${c.ma}" data-t="${i}" data-v="${k}" ${x?'disabled':''}>${k?c.m[i]:cap(c.m[i])}</button>`).join(''):'<em>'+(x?'(bỏ trống)':'Câu của em')+'</em>'}</div>`+(x?'':`<div class="kho" data-kho="${c.ma}">${c.x.filter(i=>!v.includes(i)).map(i=>`<button class="the" data-q="${c.ma}" data-t="${i}">${c.m[i]}</button>`).join('')}</div>`)}
+ return `<article class="cau ${lop}" id="q-${c.ma}"><header>${c.n+1}. <span>${de}</span>${x?`<i>${o?'✓ Đúng':'✗ Sai'}</i>`:''}</header><div class="than">${th}${x?gt(c):''}</div></article>`;
+}
+function veNoi(ds){
+ const dat=ds.map(c=>T()[c.ma]);
+ return `<div class="noi ${S.b===6?'it':''}" id="noi" ${S.xem?'style="display:block"':''}>${S.xem?'':`<div class="bank"><p>Bấm từ rồi bấm tranh, hoặc kéo thả</p><div class="kho" data-kho="noi">${TU.filter(w=>!dat.includes(w)).map(w=>`<button class="the ${cam===w?'em':''}" data-w="${w}">${w}</button>`).join('')}</div></div>`}<div class="anh">${ds.map(veCau).join('')}</div></div>`;
+}
+function veTruyen(ds){
+ return `<div class="truyen"><div class="tranh"><img src="${ANH.toby}" alt="Toby vui vẻ trong biển sạch"><img src="${ANH.dirty}" alt="Toby nhìn túi ni lông giống con sứa"><img src="${ANH.clean}" alt="Học sinh dọn bãi biển"></div><div><p class="chuyen">${TRUYEN.replace(/\{(\d)\}/g,(_,i)=>{const c=ds[i],a=T()[c.ma];return `<select data-dd="${c.ma}" ${S.xem?'disabled':''} class="${S.xem?(dung(c)?'dung':'hong'):co(c)?'em':''}" aria-label="Chỗ trống ${c.n+1}"><option value="">(${c.n+1}) chọn từ</option>${c.l.map((x,j)=>`<option value="${j}" ${a===j?'selected':''}>${x}</option>`).join('')}</select>`})}</p>${S.xem?`<div class="luoi" style="margin-top:10px">${ds.map(veCau).join('')}</div>`:''}</div></div>`;
+}
+const tenNut=()=>{
+ if(S.gv)return S.b<5?'Sang phần '+(S.b+2):'Xem màn kết quả';
+ if(!S.xem)return S.b===6?'Kiểm tra':'Nộp phần '+(S.b+1);
+ const s=S.b===6?DS().filter(c=>!dung(c)).length:0;
+ if(S.b<5)return 'Sang phần '+(S.b+2);
+ if(S.b===5)return CAU.some(c=>!dung(c,S.tl))?'Làm lại các câu sai':'Hoàn thành';
+ return s?'Làm lại '+s+' câu còn sai':'Hoàn thành';
+};
+function dau(){
+ const pn=[...PHAN,'Làm lại'];
+ return `<div class="tren"><b>Unit 7 Review</b><nav id="buoc" aria-label="Các phần">${pn.map((t,i)=>`<button data-b="${i}" class="${i===S.b?'nay':i<S.b?'xong':''}" ${S.gv&&i<6?'':'disabled'} aria-label="${t}">${i<S.b&&!S.gv?'✓ ':''}${i<6?i+1:'↻'}<span> ${t}</span></button>`).join('')}</nav><span id="ten2">${esc(S.ten)}</span>${S.b<7?`<button class="nut" data-di>${tenNut()}</button>`:''}</div>`;
+}
+function ve(cuon){
+ chac=0;
+ if(!S.ten){A.innerHTML=`<div class="cua"><img src="${ANH.toby}" alt="Toby the turtle"><form><h1>Unit 7 Review Homework</h1><p>6 phần, 50 câu. Nộp mỗi phần sẽ thấy giải thích ngay. Cuối bài em làm lại các câu sai, đúng hết mới pass và xem được điểm.</p><input class="go" id="ten" placeholder="Họ và tên của em" maxlength="50" autocomplete="off" autocorrect="off" spellcheck="false" aria-label="Họ và tên của em"><button class="nut">Bắt đầu</button></form></div>`;return}
+ let h=dau();
+ if(S.b===7)h+=veKQ();
+ else{
+  const ds=DS(),n=ds.filter(c=>c.k==='noi'),k=ds.filter(c=>c.k!=='noi');
+  const tt=S.b===6?(S.xem?'Kết quả làm lại':'Làm lại '+ds.length+' câu sai'):'Phần '+(S.b+1)+': '+PHAN[S.b];
+  const dn=S.gv?'Chế độ GV: đang hiện đáp án.':S.xem?'Xanh là đúng, đỏ là sai. Đọc giải thích rồi đi tiếp, lát nữa em phải làm lại các câu đỏ.':S.b===6?'Đúng hết mới được pass.':DAN[S.b];
+  h+=`<div class="dan"><h2>${tt}</h2><p>${dn}</p></div>`;
+  if(S.b===2)h+=veTruyen(ds);
+  else h+=(n.length?veNoi(n):'')+(k.length?`<div class="luoi" ${n.length?'style="margin-top:10px"':''}>${k.map(veCau).join('')}</div>`:'');
+  h+=`<div class="cuoi"><button class="nut" data-di>${tenNut()}</button></div>`;
+ }
+ A.innerHTML=h;if(cuon)scrollTo(0,0);
+}
+function veKQ(){
+ const n=CAU.filter(c=>dung(c,S.tl)).length,c=CAU[xemCau??Math.max(0,CAU.findIndex(x=>!dung(x,S.tl)))],o=dung(c,S.tl);
+ let de=esc(c.de).replace(/\[(.+?)\]/g,'<u>$1</u>');if(c.goc)de+=` (${c.goc})`;
+ return `<div class="kq"><div><h1>${esc(S.ten)}: Pass!</h1><div class="diem">${n}/50</div><p>Điểm tính theo lần làm đầu tiên.${S.lai.vong?` Em đã làm lại ${S.lai.vong} lượt và sửa đúng hết câu sai.`:''} Chụp màn hình này gửi thầy nhé.</p><div class="phan">${PHAN.map((t,p)=>{const q=PH(p),d=q.filter(x=>dung(x,S.tl)).length;return `<div><span>${t}</span><i><b style="width:${d/q.length*100}%"></b></i><span>${d}/${q.length}</span></div>`}).join('')}</div></div><div><div class="bang">${CAU.map(x=>`<button data-x="${x.n}" class="${dung(x,S.tl)?'':'hong'} ${x===c?'nay':''}" aria-label="Câu ${x.n+1}">${x.n+1}</button>`).join('')}</div><div class="cau ${o?'d':'s'}" id="gtk"><header>${c.n+1}. <span>${de}</span></header><div class="than">${c.anh?`<img src="${ANH[c.anh]}" alt="" style="width:170px;border-radius:7px">`:''}<div class="gt">${o?'':'Lần đầu em trả lời: '+esc(em(c,S.tl)||'(bỏ trống)')+'<br>'}Đáp án: <b>${dap(c)}</b><br>${c.gt}</div></div></div><div class="cuoi"><button class="nut" id="lamlai">${S.gv?'Thoát chế độ GV':'Làm lại từ đầu'}</button></div></div></div>`;
+}
+
+/* đi tiếp: nộp phần, sang phần, làm lại, hoàn thành */
+function di(b){
+ if(S.gv){S.b=S.b<5?S.b+1:7;return ve(1)}
+ if(!S.xem){
+  const t=DS().filter(c=>!du(c)).length;
+  if(t&&!chac){chac=1;b.textContent='Còn '+t+' câu trống, bấm lần nữa để nộp';setTimeout(()=>{if(chac&&b.isConnected){chac=0;b.textContent=tenNut()}},4000);return}
+  S.xem=true;if(S.b===6)S.lai.vong++;ve(1);return luu();
+ }
+ if(S.b<5){S.b++;S.xem=false;ve(1);return luu()}
+ const ds=S.b===5?CAU.filter(c=>!dung(c,S.tl)):DS().filter(c=>!dung(c));
+ if(ds.length){S.b=6;S.xem=false;S.lai.ds=ds.map(c=>c.ma);S.lai.tl={};ve(1);return luu()}
+ S.b=7;S.xem=false;ve(1);guiDiem();
+}
+function guiDiem(){
+ const L=i=>'ABCD'[i],t=S.tl,DANG={noi:'noi',tn:'trac_nghiem',dd:'trac_nghiem',xep:'sap_xep',go:'dien_tu',loi:'trac_nghiem'};
+ guiKetQua({ten_bai:TEN_BAI,diem:CAU.filter(c=>dung(c,t)).length,diem_toi_da:CAU.length,cau:CAU.map(c=>({ma:c.ma,de:c.k==='loi'?'Tìm lỗi sai: '+c.de:c.k==='xep'?'Xếp thành câu: '+c.de:c.goc?c.de+' ('+c.goc+')':c.de,dang:DANG[c.k],lua_chon:c.l?c.l.map((x,i)=>L(i)+'. '+x):c.k==='noi'?TU:c.k==='xep'?c.x.map(i=>c.m[i]):[],dap_an_dung:c.l?L(c.d):c.d,em_tra_loi:!co(c,t)?'':c.l?L(t[c.ma]):em(c,t),dung:dung(c,t),kien_thuc:c.kt}))});
+}
+function vao(t){
+ if(chuan(t)===chuan(MA_GV)){S=moi();S.ten='Giáo viên';S.gv=S.xem=true;for(const c of CAU)S.tl[c.ma]=c.k==='xep'?c.m.map((_,i)=>i):c.d}
+ else S.ten=t;
+ ve(1);luu();
+}
+/* cập nhật một câu, không vẽ lại cả trang */
+function lam(c,a){const t=T();if(a===undefined)delete t[c.ma];else t[c.ma]=a;$('q-'+c.ma).outerHTML=veCau(c);luu()}
+const veLaiNoi=()=>{$('noi').outerHTML=veNoi(DS().filter(c=>c.k==='noi'))};
+function dat(w,ma){const t=T();for(const c of PH(0))if(t[c.ma]===w)delete t[c.ma];if(ma)t[ma]=w;cam=null;veLaiNoi();luu()}
+function xep(c,t,v){const a=(T()[c.ma]||[]).slice(),cu=a.indexOf(t);if(cu>=0){a.splice(cu,1);if(v!==null&&v>cu)v--}if(v!==null)a.splice(v,0,t);lam(c,a.length?a:undefined)}
+
+/* kéo thả bằng chuột và ngón tay */
+let K=null,boQua=0;
+const duoi=(x,y,s)=>{const e=document.elementFromPoint(x,y);return e&&e.closest(s)};
+document.addEventListener('pointerdown',e=>{const t=e.target.closest('.the');if(!t||t.disabled||e.button)return;K={t,x:e.clientX,y:e.clientY,r:t.getBoundingClientRect(),b:null,id:e.pointerId}});
+document.addEventListener('pointermove',e=>{
+ if(!K||e.pointerId!==K.id)return;
+ if(!K.b){if(Math.hypot(e.clientX-K.x,e.clientY-K.y)<7)return;K.b=K.t.cloneNode(true);K.b.id='bay';K.b.style.width=K.r.width+'px';document.body.append(K.b);K.t.classList.add('mo')}
+ e.preventDefault();K.b.style.left=K.r.left+e.clientX-K.x+'px';K.b.style.top=K.r.top+e.clientY-K.y+'px';
+ if(e.clientY>innerHeight-45)scrollBy(0,14);else if(e.clientY<60)scrollBy(0,-14);
+ document.querySelectorAll('.tha').forEach(x=>x.classList.remove('tha'));const d=duoi(e.clientX,e.clientY,K.t.dataset.w?'.o':'.xep');if(d)d.classList.add('tha');
+});
+function tha(e,huy){
+ if(!K||e.pointerId!==K.id)return;const k=K;K=null;if(!k.b)return;
+ k.b.remove();k.t.classList.remove('mo');document.querySelectorAll('.tha').forEach(x=>x.classList.remove('tha'));boQua=Date.now();if(huy)return;
+ const D=k.t.dataset,x=e.clientX,y=e.clientY;
+ if(D.w){const o=duoi(x,y,'.o');if(o)dat(D.w,o.dataset.o);else if(duoi(x,y,'.bank'))dat(D.w);return}
+ const c=TIM(D.q),z=duoi(x,y,'.xep');
+ if(z&&z.dataset.xep===D.q){let v=0;z.querySelectorAll('.the').forEach((h,i)=>{const r=h.getBoundingClientRect();if(y>r.bottom||(y>=r.top&&x>r.left+r.width/2))v=i+1});xep(c,+D.t,v)}
+ else if(D.v!==undefined&&!z)xep(c,+D.t,null);
+}
+document.addEventListener('pointerup',e=>tha(e));document.addEventListener('pointercancel',e=>tha(e,1));
+
+document.addEventListener('click',e=>{
+ if(Date.now()-boQua<250)return;
+ const b=e.target.closest('button'),o=e.target.closest('.o');
+ if(o&&cam&&!S.xem)return dat(cam,o.dataset.o);
+ if(!b||b.disabled)return;const D=b.dataset;
+ if(D.di!==undefined)return di(b);
+ if(D.w){if(o)return dat(D.w);cam=cam===D.w?null:D.w;return veLaiNoi()}
+ if(D.q)return xep(TIM(D.q),+D.t,D.v!==undefined?null:(T()[D.q]||[]).length);
+ if(D.c)return lam(TIM(D.c),+D.i);
+ if(D.b){S.b=+D.b;return ve(1)}
+ if(D.x){xemCau=+D.x;ve();$('gtk').scrollIntoView({block:'nearest'});return}
+ if(b.id==='lamlai'){if(window.batDauLaiMrThinh)batDauLaiMrThinh();const t=S.gv?'':S.ten;S=moi();S.ten=t;xemCau=null;ve(1)}
+});
+document.addEventListener('submit',e=>{e.preventDefault();const i=$('ten'),t=i.value.replace(/\s+/g,' ').trim();if(t.length<2){i.value='';i.placeholder='Em nhập tên trước nhé';i.focus();return}vao(t)});
+document.addEventListener('change',e=>{const m=e.target.dataset.dd;if(!m)return;if(e.target.value==='')delete T()[m];else T()[m]=+e.target.value;e.target.className=e.target.value===''?'':'em';luu()});
+document.addEventListener('input',e=>{const m=e.target.dataset.go;if(m){T()[m]=e.target.value;luu()}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.dataset&&e.target.dataset.go){const l=[...document.querySelectorAll('.go')],n=l[l.indexOf(e.target)+1];n?n.focus():e.target.blur()}});
+
+window.MRTHINH_BAI={
+ loai:'luyen_tap',
+ layTienDo(){return S.ten&&!S.gv?JSON.parse(JSON.stringify(S)):null},
+ napTienDo(d){
+  d=d&&typeof d==='object'?d:{};const n=moi();
+  const loc=t=>{const r={};t=t&&typeof t==='object'?t:{};for(const c of CAU){const a=t[c.ma];if(c.k==='noi'?TU.includes(a):c.l?Number.isInteger(a)&&a>=0&&a<c.l.length:c.k==='go'?typeof a==='string':Array.isArray(a)&&a.length<=c.m.length&&new Set(a).size===a.length&&a.every(i=>Number.isInteger(i)&&i>=0&&i<c.m.length))r[c.ma]=a}return r};
+  n.ten=typeof d.ten==='string'?d.ten.slice(0,50):'';n.b=Math.max(0,Math.min(7,parseInt(d.b)||0));n.xem=d.xem===true&&n.b<7;n.tl=loc(d.tl);
+  const l=d.lai&&typeof d.lai==='object'?d.lai:{};n.lai={ds:(Array.isArray(l.ds)?l.ds:[]).filter(TIM),tl:loc(l.tl),vong:parseInt(l.vong)||0};
+  if(n.b===6&&!n.lai.ds.length){n.lai.ds=CAU.filter(c=>!dung(c,n.tl)).map(c=>c.ma);n.lai.tl={};n.xem=false;if(!n.lai.ds.length){n.b=5;n.xem=true}}
+  S=n;cam=null;xemCau=null;ve(1);
+ },
+ khiTamDung(){}
+};
+ve();
+</script>
+<!-- ===== CHUẨN BÀI MR THINH v2: dán nguyên đoạn này ngay trước </body>, không sửa ===== -->
+<script>
+(function () {
+  var batDau = Date.now(), daNop = false, roiTab = 0, henLuu = null;
+  var trongWeb = window.parent && window.parent !== window;
+  var bai = {}, kieu = 'luyen_tap', coTienDo = false;
+  function docCauHinh() {
+    bai = window.MRTHINH_BAI || {};
+    kieu = bai.loai === 'kiem_tra' ? 'kiem_tra' : 'luyen_tap';
+    coTienDo = typeof bai.layTienDo === 'function' && typeof bai.napTienDo === 'function';
+  }
+  function gui(goi) { if (trongWeb) { try { window.parent.postMessage(goi, '*'); } catch (e) {} } }
+  // Báo cho web: bài theo chuẩn, loại bài, có ghi nhớ chỗ đang làm hay không (đợi bài chạy xong phần khai báo).
+  function baoSanSang() { docCauHinh(); gui({ loai: 'mrthinh-san-sang', phien_ban: 2, kieu: kieu, co_tien_do: coTienDo }); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', baoSanSang); else setTimeout(baoSanSang, 0);
+  function luuNgay(lyDo) {
+    if (!coTienDo || daNop) return;
+    try {
+      var d = bai.layTienDo(); if (d == null) return;
+      gui({ loai: 'mrthinh-tien-do', ly_do: lyDo, kieu: kieu, bat_dau: batDau, da_lam_giay: Math.round((Date.now() - batDau) / 1000), roi_tab: roiTab, du_lieu: JSON.stringify(d) });
+    } catch (e) {}
+  }
+  // Bài gọi hàm này sau mỗi lần học sinh trả lời (web tự lưu chỗ đang làm).
+  window.luuTienDoMrThinh = function () { clearTimeout(henLuu); henLuu = setTimeout(function () { luuNgay('tu_dong'); }, 600); };
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState !== 'hidden') return;
+    if (kieu === 'kiem_tra' && !daNop) roiTab++;
+    luuNgay('roi_trang');
+  });
+  window.addEventListener('pagehide', function () { luuNgay('roi_trang'); });
+  window.addEventListener('message', function (e) {
+    if (!trongWeb || e.source !== window.parent) return;
+    var m = e.data || {};
+    if (m.loai === 'mrthinh-nap-tien-do' && coTienDo) {
+      try {
+        var d = JSON.parse(m.du_lieu);
+        batDau = kieu === 'kiem_tra' && m.bat_dau ? Number(m.bat_dau) : Date.now() - (Number(m.da_lam_giay) || 0) * 1000;
+        roiTab = Number(m.roi_tab) || 0;
+        bai.napTienDo(d);
+        gui({ loai: 'mrthinh-da-nap' });
+      } catch (err) { gui({ loai: 'mrthinh-tien-do-loi', loi: String(err && err.message || err) }); }
+    }
+    if (m.loai === 'mrthinh-tam-dung' && kieu === 'luyen_tap') {
+      try { if (typeof bai.khiTamDung === 'function') bai.khiTamDung(); } catch (err) {}
+      luuNgay('tam_dung');
+      gui({ loai: 'mrthinh-da-tam-dung' });
+    }
+  });
+  // Bài gọi hàm này MỖI LẦN học sinh nộp bài (làm lại thì gọi lại).
+  window.guiKetQua = function (kq) {
+    kq = kq || {};
+    var cau = Array.isArray(kq.cau) ? kq.cau : [];
+    var dung = 0;
+    for (var i = 0; i < cau.length; i++) { if (cau[i] && cau[i].dung === true) dung++; }
+    var goi = {
+      loai: 'mrthinh-ket-qua',
+      phien_ban: 2,
+      kieu: kieu,
+      ten_bai: kq.ten_bai || document.title || '',
+      diem: typeof kq.diem === 'number' ? kq.diem : dung,
+      diem_toi_da: typeof kq.diem_toi_da === 'number' ? kq.diem_toi_da : cau.length,
+      thoi_gian_giay: typeof kq.thoi_gian_giay === 'number' ? kq.thoi_gian_giay : Math.round((Date.now() - batDau) / 1000),
+      roi_tab: roiTab,
+      cau: cau
+    };
+    daNop = true; clearTimeout(henLuu);
+    window.__ketQuaMrThinh = goi;
+    gui(goi);
+    return goi;
+  };
+  // Làm lại: bài gọi hàm này khi học sinh bấm Làm lại.
+  window.batDauLaiMrThinh = function () { batDau = Date.now(); daNop = false; roiTab = 0; };
+})();
+</script>
+<!-- ===== HẾT CHUẨN BÀI MR THINH v2 ===== -->
+</body>
+</html>
