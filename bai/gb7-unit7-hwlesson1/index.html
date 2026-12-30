@@ -380,6 +380,8 @@ const SECS=[
  {id:"orderEasy",type:"order",name:"Sắp xếp câu (dễ)",ins:"Bấm từng cụm để xếp thành câu tiếng Anh.",color:"#067a96"},
  {id:"orderHard",type:"order",name:"Sắp xếp câu (khó)",ins:"Câu dài hơn, từ được chia nhỏ hơn.",color:"#4f46e5"}
 ];
+/* các mục chấm ngay từng câu; mục khác chờ nộp cả hai phần */
+const NGAY=["ru","ap","colloc"];
 const QS=SECS.slice(1), M=SECS.length, el=()=>document.getElementById("R");
 const q$=s=>el().querySelector(s);
 const h=html=>{const d=document.createElement("div");d.innerHTML=html.trim();return d.firstElementChild;};
@@ -387,7 +389,7 @@ const shuffle=a=>{const b=a.slice();for(let i=b.length-1;i>0;i--){const j=Math.f
 /* đảo thứ tự cố định theo từng câu, để A, B, C, D học sinh thấy khớp với kết quả gửi thầy */
 function thuTu(id,i,n){let g=(i+1)*7919+id.length*104729+id.charCodeAt(0)*31;const a=[...Array(n).keys()];for(let k=n-1;k>0;k--){g=(g*9301+49297)%233280;const j=Math.floor(g/233280*(k+1));[a[k],a[j]]=[a[j],a[k]];}return a.every((x,k)=>x===k)?a.reverse():a;}
 /* tl: câu trả lời lần đầu (tính điểm). redo: các câu sai còn phải sửa, [mục, câu] */
-const moi=()=>({sec:0,i:0,max:0,known:[],seen:0,tl:{},xong:false,rv:1,lai:false,redo:[],pass:false});
+const moi=()=>({sec:0,i:0,max:0,known:[],seen:0,noi:{},tl:{},xong:false,rv:1,lai:false,redo:[],pass:false});
 let st=moi();
 const toks=(id,i)=>id==="orderHard"?D[id][i].en.split(" "):D[id][i].ch;
 const tl=(id,i)=>(st.tl[id]||{})[i];
@@ -441,19 +443,25 @@ function vocabView(v,S){
 function mcqView(v,S){
   const isR=S.id==="read";
   if(isR&&!st.seen){v.innerHTML=banner(S,st.sec+1,"Đọc bài")+`<div class="card">${passage()}<div class="nav end"><button class="btn" id="go">Mình đọc xong rồi →</button></div></div>`;q$("#go").onclick=()=>{st.seen=1;ve(1);luuBai();};return;}
-  const it=D[S.id][st.i],a=tl(S.id,st.i),p=it.opts.length>2?thuTu(S.id,st.i,it.opts.length):it.opts.map((_,k)=>k);
-  v.innerHTML=banner(S,st.sec+1,`${st.i+1}/${D[S.id].length}`)+`<div class="card">${isR?`<details class="rev"><summary>Xem lại bài đọc</summary>${passage()}</details>`:""}<p class="qt ${S.sent?"sent":""}">${it.n?it.n+". ":""}${it.q}</p><div class="opts">${p.map((k,j)=>`<button class="opt ${a===k?"em":""}" data-k="${k}"><span class="l">${"ABCD"[j]}.</span><span>${it.opts[k]}</span></button>`).join("")}</div>${nav(S,a!==undefined)}</div>`;
-  v.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{dat(S.id,st.i,+b.dataset.k);v.querySelectorAll(".opt").forEach(x=>x.classList.toggle("em",x===b));q$("#nx").disabled=false;});
+  const it=D[S.id][st.i],a=tl(S.id,st.i),p=it.opts.length>2?thuTu(S.id,st.i,it.opts.length):it.opts.map((_,k)=>k),cham=NGAY.includes(S.id)&&a!==undefined;
+  v.innerHTML=banner(S,st.sec+1,`${st.i+1}/${D[S.id].length}`)+`<div class="card">${isR?`<details class="rev"><summary>Xem lại bài đọc</summary>${passage()}</details>`:""}<p class="qt ${S.sent?"sent":""}">${it.n?it.n+". ":""}${it.q}</p><div class="opts">${p.map((k,j)=>`<button class="opt ${cham?(k===it.ans?"ok":a===k?"bad":""):a===k?"em":""}" ${cham?"disabled":""} data-k="${k}"><span class="l">${"ABCD"[j]}.</span><span>${it.opts[k]}</span></button>`).join("")}</div>${cham?`<div class="exp ${a===it.ans?"good":"wrong"}"><span class="tag">${a===it.ans?"✔ Chính xác!":"✘ Chưa đúng."}</span>${it.exp}</div>`:""}${nav(S,a!==undefined)}</div>`;
+  v.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{dat(S.id,st.i,+b.dataset.k);if(NGAY.includes(S.id)){ve();q$(".nav").scrollIntoView({block:"nearest"});return;}v.querySelectorAll(".opt").forEach(x=>x.classList.toggle("em",x===b));q$("#nx").disabled=false;});
   noiNav();
 }
-/* nối cụm: mỗi lượt 5 cặp, cặp đã nối mang cùng một số, bấm lại để gỡ */
+/* nối cụm: mỗi lượt 5 cặp, chấm ngay. Điểm tính theo lần nối đầu tiên của mỗi cụm */
 function collocView(v,S){
-  const base=st.i*5,part=D.colloc.slice(base,base+5),phai=thuTu("colloc",st.i,part.length);let sel=null;
+  const base=st.i*5,part=D.colloc.slice(base,base+5),phai=thuTu("colloc",st.i,part.length);let sel=null,nhac="",rung=-1;
+  const xong=k=>!!st.noi[base+k]||tl("colloc",base+k)===base+k;
   const veCap=()=>{
-    const cap=part.map((_,k)=>tl("colloc",base+k)),so=k=>cap.findIndex(x=>x===base+k);
-    v.innerHTML=banner(S,st.sec+1,`Lượt ${st.i+1}/${soTrang(S)}`)+`<div class="card"><div class="cgrid"><div class="col">${part.map((p,k)=>`<button class="cb ${cap[k]!==undefined?"cap":""} ${sel===k?"sel":""}" data-l="${k}">${cap[k]!==undefined?`<i>${k+1}</i>`:""}${p.l}</button>`).join("")}</div><div class="col">${phai.map(k=>`<button class="cb ${so(k)>=0?"cap":""}" data-r="${k}">${so(k)>=0?`<i>${so(k)+1}</i>`:""}${part[k].r}</button>`).join("")}</div></div><p class="hintv">Hai ô cùng số là một cặp. Bấm lại vào ô đã nối để gỡ ra.</p>${nav(S,cap.every(x=>x!==undefined))}</div>`;
-    v.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{const k=+b.dataset.l;if(cap[k]!==undefined){dat("colloc",base+k);sel=k;}else sel=sel===k?null:k;veCap();});
-    v.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{const k=+b.dataset.r,cu=so(k);if(cu>=0)dat("colloc",base+cu);if(sel!==null){dat("colloc",base+sel,base+k);sel=null;}veCap();});
+    v.innerHTML=banner(S,st.sec+1,`Lượt ${st.i+1}/${soTrang(S)}`)+`<div class="card"><div class="cgrid"><div class="col">${part.map((p,k)=>`<button class="cb ${xong(k)?"done":sel===k?"sel":""}" ${xong(k)?"disabled":""} data-l="${k}">${p.l}</button>`).join("")}</div><div class="col">${phai.map(k=>`<button class="cb ${xong(k)?"done":rung===k?"shake":""}" ${xong(k)?"disabled":""} data-r="${k}">${part[k].r}</button>`).join("")}</div></div><div class="hint">${nhac}</div><div class="cres">${part.map((p,k)=>xong(k)?`<div class="row">✔ <b>${p.p}</b> <span>= ${p.vn}</span></div>`:"").join("")}</div>${nav(S,part.every((_,k)=>xong(k)))}</div>`;
+    rung=-1;
+    v.querySelectorAll("[data-l]").forEach(b=>b.onclick=()=>{sel=+b.dataset.l;nhac="";veCap();});
+    v.querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{const k=+b.dataset.r;
+      if(sel===null){nhac="Chọn một từ ở cột trái trước nhé.";return veCap();}
+      if(tl("colloc",base+sel)===undefined)dat("colloc",base+sel,base+k);
+      if(k===sel){st.noi[base+k]=1;sel=null;nhac="";luuBai();}
+      else{rung=k;nhac=`Chưa đúng: “${part[sel].l}” không đi với “${part[k].r}”. Thử lại nhé!`;}
+      veCap();});
     noiNav();
   };veCap();
 }
@@ -517,6 +525,7 @@ return {
   nap(d){d=obj(d);const n=moi();n.sec=so(d.sec,M-1);n.max=Math.max(n.sec,so(d.max,M-1));n.i=so(d.i,99);if(SECS[n.sec].type!=="vocab"&&n.i>=soTrang(SECS[n.sec]))n.i=0;n.seen=d.seen?1:0;n.xong=d.xong===true;n.pass=d.pass===true;n.rv=Math.max(1,so(d.rv,M-1));
     n.known=(Array.isArray(d.known)?d.known:[]).filter((x,i,a)=>Number.isInteger(x)&&x>=0&&x<D.vocab.length&&a.indexOf(x)===i);
     for(const [id,i] of moiCau()){const a=obj(obj(d.tl)[id])[i],T=id.startsWith("order")?toks(id,i).length:0,ok=T?Array.isArray(a)&&a.length<=T&&new Set(a).size===a.length&&a.every(k=>Number.isInteger(k)&&k>=0&&k<T):Number.isInteger(a)&&a>=0&&a<(id==="colloc"?D.colloc.length:D[id][i].opts.length);if(ok)(n.tl[id]=n.tl[id]||{})[i]=a;}
+    for(let i=0;i<D.colloc.length;i++)if(obj(d.noi)[i])n.noi[i]=1;
     n.redo=(Array.isArray(d.redo)?d.redo:[]).filter(x=>Array.isArray(x)&&QS.some(S=>S.id===x[0])&&Number.isInteger(x[1])&&x[1]>=0&&x[1]<D[x[0]].length);n.lai=d.lai===true&&n.redo.length>0;st=n;}
 };
 })();
@@ -549,7 +558,7 @@ function veNha(cuon){
     if(mau$("xs"))mau$("xs").onclick=()=>{moSai=!moSai;veNha();if(moSai)mau$("cs").scrollIntoView();};
     mau$("ll").onclick=()=>{if(window.batDauLaiMrThinh)batDauLaiMrThinh();G={ten:G.gv?"":G.ten,gv:false,man:"nha",nop:false,gui:false};moSai=false;V.moi();R.moi();veNha(1);};
   }else{
-    e.innerHTML=`<img class="bia" src="${ANH.bia}" alt="Đường phố có xe buýt, ô tô, xe máy và người sang đường"><div class="hero"><h1>Unit 7: Traffic Homework</h1><p>${G.nop?"Đã có đáp án. Em xem đáp án rồi sửa câu sai ở cả hai phần, đúng hết thì điểm mới gửi cho thầy.":"Làm xong cả hai phần rồi nộp thì mới hiện đáp án."}</p></div>${G.nop?"":`<div class="namebox" id="nb"><label for="nm">Em tên là gì?</label><input id="nm" autocomplete="off" maxlength="50" placeholder="Họ và tên của em"></div>`}${hai}${G.nop?"":`<div class="nopbai"><button class="btn" id="nop" ${ca2?"":"disabled"}>Nộp bài và xem đáp án</button><p id="nhac">${ca2?"Nộp rồi thì không sửa được câu trả lời nữa.":"Nút này mở khi em làm xong cả hai phần."}</p></div>`}`;
+    e.innerHTML=`<img class="bia" src="${ANH.bia}" alt="Đường phố có xe buýt, ô tô, xe máy và người sang đường"><div class="hero"><h1>Unit 7: Traffic Homework</h1><p>${G.nop?"Đã có đáp án. Em xem đáp án rồi sửa câu sai ở cả hai phần, đúng hết thì điểm mới gửi cho thầy.":"Mục 2, 3, 4 của Practice Reading chấm ngay từng câu. Các phần còn lại nộp xong cả hai phần mới hiện đáp án."}</p></div>${G.nop?"":`<div class="namebox" id="nb"><label for="nm">Em tên là gì?</label><input id="nm" autocomplete="off" maxlength="50" placeholder="Họ và tên của em"></div>`}${hai}${G.nop?"":`<div class="nopbai"><button class="btn" id="nop" ${ca2?"":"disabled"}>Nộp bài và xem đáp án</button><p id="nhac">${ca2?"Nộp rồi thì không sửa được câu trả lời nữa.":"Nút này mở khi em làm xong cả hai phần."}</p></div>`}`;
     const nm=mau$("nm");if(nm){nm.value=G.ten;nm.oninput=()=>{G.ten=nm.value.replace(/\s+/g," ").trim();luuBai();};}
     const n=mau$("nop");chacNop=false;if(n)n.onclick=()=>{const a=V.trong(),b=R.trong(),t=a+b;if(t&&!chacNop){chacNop=true;mau$("nhac").textContent="Còn "+[a?a+" câu trống ở Practice Vocab":"",b?b+" câu trống ở Practice Reading":""].filter(Boolean).join(" và ")+". Bấm lần nữa để nộp luôn.";return;}G.nop=true;V.batDauXem();for(const A of [V,R])if(!A.sai())A.lay().pass=true;veNha(1);luuBai();};
   }
