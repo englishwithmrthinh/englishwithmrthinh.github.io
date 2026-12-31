@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<!-- ÔN TẬP BÀI CŨ: Screen Time & Boredom. Ngày làm: 31/12/2026. 35 câu, 6 phần A–F giống đề kiểm tra, câu hỏi mới.
+     Chữa ngay từng câu, câu sai đẩy xuống cuối đến khi đúng hết, điểm tính lần làm đầu. -->
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ôn tập bài cũ – Screen Time &amp; Boredom</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;600;700;800&family=Lora:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#fdf6e7;--paper:#fffdf6;--ink:#26302a;--mute:#6b736d;--green:#2f7d4f;--green-d:#1f5c38;--green-l:#e3f2e8;--sun:#ffcf5a;--red:#c8423a;--red-l:#fbe5e2;--line:#e6dcc6}
+*{box-sizing:border-box;margin:0}
+body{font-family:'Lora',Georgia,serif;background:var(--bg);color:var(--ink);font-size:16px;line-height:1.5}
+h1,h2,h3,.bl{font-family:'Baloo 2',system-ui,sans-serif;line-height:1.2}
+button,input{font-family:inherit;font-size:inherit;color:inherit}
+button{cursor:pointer}
+.wrap{max-width:820px;margin:0 auto;padding:0 14px 60px}
+.banner{background:var(--green);color:#fff;padding:18px 16px 16px;border-bottom:4px solid var(--green-d)}
+.banner .wrap{padding-bottom:0}
+.banner h1{font-size:1.65rem;font-weight:800}
+.banner p{opacity:.92;font-size:.95rem}
+.card{background:var(--paper);border:2px solid var(--line);border-radius:14px;padding:18px;margin-top:16px}
+.btn{font-family:'Baloo 2',sans-serif;font-weight:700;font-size:1.05rem;background:var(--green);color:#fff;border:0;border-radius:12px;padding:10px 22px;box-shadow:0 3px 0 var(--green-d)}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+.btn.sun{background:var(--sun);color:var(--ink);box-shadow:0 3px 0 #c99a2a}
+.btn.red{background:var(--red);box-shadow:0 3px 0 #8e2a24}
+.btn.ghost{background:transparent;color:var(--green-d);box-shadow:none;border:2px solid var(--green)}
+label.f{display:block;font-weight:600;margin:10px 0 4px}
+input.t{width:100%;padding:10px 12px;border:2px solid var(--line);border-radius:10px;background:#fff}
+input.t:focus{outline:none;border-color:var(--green)}
+.rules{margin:12px 0 4px 0;padding-left:20px}
+.rules li{margin:4px 0}
+.warn{color:#9a6a00;margin-top:12px;font-size:.92rem;text-align:center}
+.hidden{display:none!important}
+#scStart{max-width:440px;margin-left:auto;margin-right:auto}
+.steps{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:16px}
+.steps div{background:var(--green-l);border-radius:10px;padding:10px 12px;text-align:center}
+.steps b{display:block;font-family:'Baloo 2';color:var(--green-d);font-size:1.1rem}
+.steps span{font-size:.9rem}
+#startMsg:empty{display:none}
+.meta{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:.9rem;color:var(--mute);margin-top:6px}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:10px 14px;margin-top:16px}
+.opt{display:flex;gap:8px;align-items:flex-start;text-align:left;background:#fff;border:2px solid var(--line);border-radius:12px;padding:11px 12px;min-height:52px}
+.opt b{font-family:'Baloo 2';color:var(--green);min-width:20px}
+.opt:hover{border-color:var(--green)}
+.opt.sel{border-color:var(--green);background:var(--green-l)}
+.opts.one{grid-template-columns:1fr}
+/* part 2 */
+.timer{position:sticky;top:0;z-index:5;background:var(--green-d);color:#fff;font-family:'Baloo 2';font-weight:700;display:flex;justify-content:space-between;align-items:center;padding:8px 14px}
+.timer .clk{font-size:1.4rem}
+.timer.low{background:var(--red)}
+.q{padding:14px 0;border-top:1px dashed var(--line)}
+.q:first-of-type{border-top:0}
+.qn{font-family:'Baloo 2';font-weight:700;color:var(--green)}
+.q .stem{font-size:1.05rem}
+.q .opts{margin-top:10px}
+.q .opt{min-height:44px;padding:8px 12px}
+h2.part{font-size:1.2rem;color:var(--green-d);margin-bottom:4px}
+.part-note{color:var(--mute);font-size:.9rem;margin-bottom:6px}
+.gap{display:inline-block;min-width:70px;border-bottom:2px solid var(--ink);margin:0 4px}
+.boxes{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px;align-items:center}
+.boxes input{width:34px;height:40px;text-align:center;font-family:'Baloo 2';font-weight:700;font-size:1.2rem;border:2px solid var(--line);border-radius:8px;background:#fff;text-transform:lowercase;padding:0}
+.boxes input:focus{outline:none;border-color:var(--green)}
+.boxes .sp{width:16px}
+.vi{font-weight:700}
+/* results */
+.score{font-family:'Baloo 2';font-weight:800;font-size:2.4rem;color:var(--green-d);text-align:center}
+.parts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:10px}
+.parts div{background:var(--green-l);border-radius:10px;padding:8px 10px;font-size:.92rem}
+.parts b{font-family:'Baloo 2';font-size:1.1rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(64px,1fr));gap:6px;margin-top:12px}
+.cell{border-radius:8px;text-align:center;padding:6px 0;font-family:'Baloo 2';font-weight:700}
+.cell.ok{background:var(--green-l);color:var(--green-d)}
+.cell.no{background:var(--red-l);color:var(--red)}
+/* key */
+.key h3{color:var(--green-d);margin:14px 0 4px}
+.krow{padding:8px 0;border-top:1px dashed var(--line);font-size:.95rem}
+.krow .ans{color:var(--green-d);font-weight:700}
+.krow .ex{color:#444;margin-top:2px}
+.tag{font-size:.75rem;background:#efe6d1;border-radius:6px;padding:1px 6px;margin-left:4px;color:var(--mute)}
+@media(max-width:520px){
+  .banner h1{font-size:1.35rem}
+  .sp-word{font-size:1.9rem}
+  .opts{gap:8px}
+  .opt{padding:9px 9px;font-size:.95rem}
+  .boxes input{width:28px;height:36px;font-size:1.05rem}
+}
+
+/* phần chữa bài */
+.kt{padding:7px 18px;font-size:1rem;margin-top:12px}
+.opt.ok{border-color:var(--green);background:var(--green-l)}
+.opt.no{border-color:var(--red);background:var(--red-l);text-decoration:line-through}
+.opt:disabled,.boxes input:disabled{cursor:default;opacity:1;color:var(--ink)}
+.boxes.no input{border-color:var(--red);background:var(--red-l)}.boxes.ok input{border-color:var(--green);background:var(--green-l)}
+.fb{margin-top:12px;border-radius:12px;background:var(--green-l);padding:10px 14px}
+.fb.no{background:var(--red-l)}
+.fb .st{font-family:'Baloo 2',sans-serif;font-weight:700;color:var(--green-d)}.fb.no .st{color:var(--red)}
+.fb p{margin-top:5px}.fb p b{color:var(--green-d)}.fb.no p.sai b{color:var(--red)}
+.fb .nl{background:#fff6da;border-radius:8px;padding:6px 10px;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="banner"><div class="wrap"><h1>Ôn tập bài cũ</h1><p>Screen Time &amp; Boredom</p></div></div>
+<div class="wrap">
+<section id="scStart" class="card">
+  <label class="f" for="inName" style="margin-top:0">Họ và tên</label>
+  <input class="t" id="inName" autocomplete="off">
+  <div class="steps"><div><b>35 câu</b><span>6 phần</span></div><div><b>Làm đến khi đúng hết</b><span>câu sai làm lại ở cuối</span></div></div>
+  <p class="warn">Điểm chỉ tính lần làm đầu.</p>
+  <button class="btn" id="btnStart" disabled style="width:100%;margin-top:14px">Bắt đầu</button>
+</section>
+<section id="scLam" class="hidden">
+  <div class="timer"><span id="tDem"></span><span class="clk" id="tGio">0:00</span></div>
+  <div class="card" id="than"></div>
+  <div class="card hidden" id="lai"><h2 class="part bl">Làm lại câu sai</h2><div class="part-note">Làm đến khi đúng hết. Phần này không tính điểm.</div><div id="laiQ"></div></div>
+  <button class="btn hidden" id="btnKQ" style="width:100%;margin-top:16px">Xem kết quả</button>
+</section>
+<section id="scKQ" class="card hidden"></section>
+<section id="scKey" class="card key hidden"></section>
+</div>
+<script>
+/* o[0] là đáp án đúng, w = lỗi sai theo từng đáp án nhiễu, y = vì sao, d = dịch đề, k/n = nhắc lại */
+var NHOM=[{"ten":"A. Đọc định nghĩa, chọn từ","hd":"Chọn từ khớp với định nghĩa tiếng Anh.","one":false},{"ten":"B. Cụm từ trong ngữ cảnh","hd":"Chọn cụm từ phù hợp nhất.","one":false},{"ten":"C. Dạng từ","hd":"Chọn dạng đúng của từ.","one":false},{"ten":"D. Chọn câu đúng","hd":"Mỗi câu chỉ có một phương án viết đúng hoàn toàn.","one":true},{"ten":"E. Chọn câu gần nghĩa nhất","hd":"Chọn câu có nghĩa gần nhất với câu cho sẵn.","one":true},{"ten":"F. Viết từ","hd":"Đọc câu và định nghĩa tiếng Anh, gõ từng chữ cái vào ô.","one":false}];
+var CAU=[
+{"g":0,"t":"mc","q":"the state of not caring about anything or wanting to do anything","o":["apathy","frustration","disgust","punishment"],"w":["frustration = sự bực bội vì bị kẹt, vẫn còn muốn làm.","disgust = sự ghê tởm.","punishment = hình phạt, không phải cảm giác."],"y":"not caring + not wanting to do anything = thờ ơ, không còn hứng thú.","d":"trạng thái không quan tâm đến điều gì và không muốn làm gì","k":"apathy (n)","n":"Tính từ: apathetic = thờ ơ.","kt":"Vocabulary: feelings"},
+{"g":0,"t":"mc","q":"getting annoyed quickly, often about small things","o":["irritable","restless","passive","dull"],"w":["restless = bứt rứt, không ngồi yên. Người restless chưa chắc đã cáu.","passive = thụ động.","dull = tẻ nhạt, tả sự việc."],"y":"getting annoyed quickly = dễ nổi cáu.","d":"nhanh bực mình, thường vì chuyện nhỏ","k":"irritable (adj)","n":"irritable = dễ cáu; irritating = gây khó chịu.","kt":"Vocabulary: feelings"},
+{"g":0,"t":"mc","q":"the point that must be reached before something starts","o":["threshold","prospect","shortcut","punishment"],"w":["prospect = triển vọng.","shortcut = lối tắt.","punishment = hình phạt."],"y":"Điểm phải chạm tới thì việc đó mới bắt đầu, tức là ngưỡng.","d":"điểm phải đạt đến trước khi một việc bắt đầu","k":"a high / low threshold","n":"a high boredom threshold = lâu mới thấy chán.","kt":"Vocabulary: nouns"},
+{"g":0,"t":"mc","q":"planned, not done by accident","o":["intentional","unpredictable","practical","damaging"],"w":["unpredictable = khó đoán trước.","practical = thiết thực, dùng được ngay.","damaging = gây hại."],"y":"planned + not by accident = có chủ đích.","d":"đã tính trước, không phải vô tình","k":"be intentional about sth","n":"Trái nghĩa: accidental = tình cờ.","kt":"Vocabulary: adjectives"},
+{"g":0,"t":"mc","q":"to make pain, stress or another problem easier to live with","o":["alleviate","ignore","admit","stimulate"],"w":["ignore = phớt lờ. Phớt lờ thì vấn đề không nhẹ đi.","admit = thừa nhận.","stimulate = kích thích."],"y":"Làm cho điều khó chịu nhẹ đi, dễ chịu hơn.","d":"làm cho cơn đau, căng thẳng hay vấn đề khác dễ chịu hơn","k":"alleviate stress / pain / boredom","n":"Chỉ đi với điều khó chịu. Không nói alleviate happiness.","kt":"Vocabulary: verbs"},
+{"g":0,"t":"mc","q":"having no strong feeling about something and no interest in it","o":["indifferent","eager","fascinating","irritable"],"w":["eager = háo hức, gần như ngược nghĩa.","fascinating = cực kỳ cuốn hút.","irritable = dễ cáu, tức là có cảm xúc mạnh."],"y":"no strong feeling + no interest = dửng dưng.","d":"không có cảm xúc mạnh và không hứng thú với điều gì","k":"be indifferent to sth","n":"Bẫy: indifferent không có nghĩa là khác (different).","kt":"Vocabulary: adjectives"},
+{"g":1,"t":"mc","q":"She put the sweets on top of the fridge, ___ of her little brother.","o":["out of reach","halfway through","in advance","on purpose"],"w":["halfway through = giữa chừng, dùng cho một quá trình.","in advance = từ trước, nói về thời gian. Câu này nói về vị trí.","on purpose = cố ý, không ghép được với of phía sau."],"y":"Kẹo ở trên nóc tủ lạnh nên em trai không với tới được.","d":"Cô ấy để kẹo trên nóc tủ lạnh, ngoài tầm với của em trai.","k":"out of reach (of sb)","n":"Trái nghĩa: within reach = trong tầm với.","kt":"Collocation"},
+{"g":1,"t":"mc","q":"Don't blame the phone. Your bad mark ___ it. You just didn't study.","o":["had nothing to do with","took advantage of","was prone to","came up with"],"w":["take advantage of = lợi dụng. Điểm số không thể lợi dụng điện thoại.","be prone to = dễ bị, chủ ngữ thường là người.","come up with = nghĩ ra ý tưởng, chủ ngữ là người."],"y":"Lý do thật là em không học, nên điện thoại không liên quan.","d":"Đừng đổ tại điện thoại. Điểm kém của em không liên quan gì đến nó. Chỉ là em không học thôi.","k":"have nothing to do with sth","n":"Trái nghĩa: have something to do with = có liên quan đến.","kt":"Collocation"},
+{"g":1,"t":"mc","q":"Some games ___ children by making them pay for every new level.","o":["take advantage of","walk away from","slip past","come up with"],"w":["walk away from = bỏ đi, dứt ra khỏi.","slip past = lọt qua mà ai đó không nhận ra.","come up with = nghĩ ra (ý tưởng), không đi với người."],"y":"Bắt trẻ trả tiền cho từng màn là lợi dụng các em.","d":"Một số trò chơi lợi dụng trẻ em bằng cách bắt các em trả tiền cho mỗi màn mới.","k":"take advantage of sb / sth","n":"Với người thường là lợi dụng. Với cơ hội là tận dụng: take advantage of free time.","kt":"Collocation"},
+{"g":1,"t":"mc","q":"If you sleep only five hours a night, you are more ___ making silly mistakes.","o":["prone to","eager to","in control of","good at"],"w":["eager to = rất muốn làm. Không ai muốn mắc lỗi, và eager to đi với V nguyên thể.","in control of = kiểm soát được, ngược ý câu.","good at = giỏi. So sánh hơn là better at, không phải more good at."],"y":"Ngủ ít thì dễ mắc lỗi. Điều sau prone to thường là điều xấu.","d":"Nếu mỗi đêm chỉ ngủ năm tiếng, em sẽ dễ mắc lỗi ngớ ngẩn hơn.","k":"be prone to + N / V-ing","n":"to ở đây là giới từ nên sau nó là V-ing: prone to making.","kt":"Collocation"},
+{"g":1,"t":"mc","q":"On long bus rides, I put my phone away and just ___. That is when my best ideas come.","o":["let my mind wander","keep my mind on it","pay full attention","set the bar higher"],"w":["keep my mind on it = tập trung vào nó, ngược với ý thả lỏng.","pay full attention = tập trung hoàn toàn, cũng ngược ý.","set the bar higher = đặt tiêu chuẩn cao hơn, không hợp ngữ cảnh."],"y":"Cất điện thoại, ngồi thả lỏng rồi ý tưởng tự đến, tức là để đầu óc lan man.","d":"Trên những chuyến xe buýt dài, tôi cất điện thoại và cứ để đầu óc lan man. Đó là lúc những ý hay nhất của tôi xuất hiện.","k":"let your mind wander","n":"let + O + V nguyên thể: let my mind wander, không có to.","kt":"Collocation"},
+{"g":1,"t":"mc","q":"Packing your school bag the night before ___. You start the next morning calm and ready.","o":["sets you up for success","takes advantage of you","slips past you","walks away from you"],"w":["take advantage of you = lợi dụng em, nghĩa xấu.","slip past you = lọt qua mà em không để ý.","walk away from you = bỏ em mà đi."],"y":"Chuẩn bị trước giúp em bắt đầu ngày mới thuận lợi.","d":"Soạn cặp từ tối hôm trước tạo điều kiện cho em làm tốt. Sáng hôm sau em bắt đầu bình tĩnh và sẵn sàng.","k":"set sb up for success","n":"Người đứng giữa: set YOU up for success.","kt":"Collocation"},
+{"g":1,"t":"mc","q":"Last year we were happy with 6 out of 10. This year, let's ___ and aim for 8.","o":["set the bar higher","let our minds wander","do worse on tests","hand it over"],"w":["let our minds wander = để đầu óc lan man, không giúp đạt 8.","do worse on tests = làm bài kém hơn, ngược ý.","hand it over = đưa nó cho người khác."],"y":"Từ 6 lên 8 là đặt mục tiêu cao hơn.","d":"Năm ngoái chúng ta vui với điểm 6. Năm nay hãy đặt tiêu chuẩn cao hơn và nhắm đến điểm 8.","k":"set the bar higher","n":"set the bar high = đặt tiêu chuẩn cao. higher = cao hơn trước.","kt":"Collocation"},
+{"g":1,"t":"mc","q":"The teacher spoke quickly, and one important date ___ me.","o":["slipped past","walked away from","handed over","focused on"],"w":["walk away from = bỏ đi, chủ ngữ là người.","hand over = đưa cho. Ngày tháng không tự đưa được.","focus on = tập trung vào, chủ ngữ phải là người."],"y":"Cô nói nhanh nên một ngày quan trọng lọt qua mà mình không kịp nhận ra.","d":"Cô giáo nói nhanh và một ngày quan trọng đã lọt qua mà tôi không để ý.","k":"slip past sb","n":"Chủ ngữ là thứ bị bỏ lỡ: The date slipped past me.","kt":"Phrasal verb"},
+{"g":2,"t":"mc","q":"Short videos are highly ___ because a new one always starts by itself.","o":["addictive","addicted","addiction","addict"],"w":["addicted = bị nghiện, tả người: I am addicted to videos. Ở đây chủ ngữ là videos.","addiction là danh từ. Sau are highly cần tính từ.","addict là người nghiện (danh từ)."],"y":"Video là thứ gây nghiện nên dùng addictive.","d":"Video ngắn rất dễ gây nghiện vì lúc nào cũng có video mới tự chạy.","k":"addictive (vật) / addicted to (người)","n":"The game is addictive. He is addicted to the game.","kt":"Word form"},
+{"g":2,"t":"mc","q":"Many teenagers are too ___ on their phones to find a street without a map app.","o":["dependent","dependence","depend","independent"],"w":["dependence là danh từ. Sau are too cần tính từ.","depend là động từ, không đứng sau are.","independent = độc lập, trái nghĩa và đi với of."],"y":"are too + tính từ. Tính từ đi với on là dependent.","d":"Nhiều bạn trẻ phụ thuộc vào điện thoại đến mức không tìm được đường nếu thiếu ứng dụng bản đồ.","k":"be dependent on sth","n":"depend on (v) = be dependent on (adj). Trái nghĩa: independent of.","kt":"Word form"},
+{"g":2,"t":"mc","q":"After moving to a new city, she felt lonely and ___.","o":["isolated","isolation","isolate","isolating"],"w":["isolation là danh từ. Sau and cần tính từ giống lonely.","isolate là động từ.","isolating = gây cô lập, tả sự việc. Người cảm thấy thì dùng isolated."],"y":"felt + tính từ. lonely là tính từ nên từ sau and cũng là tính từ.","d":"Sau khi chuyển đến thành phố mới, cô ấy thấy cô đơn và bị cô lập.","k":"feel isolated","n":"isolate (v), isolation (n), isolated (adj). social isolation = sự cô lập xã hội.","kt":"Word form"},
+{"g":2,"t":"mc","q":"Doctors warn against ___ use of phones before bedtime.","o":["excessive","excessively","exceed","exceeded"],"w":["excessively là trạng từ, không đứng trước danh từ use.","exceed là động từ = vượt quá.","exceeded là dạng quá khứ của exceed."],"y":"use ở đây là danh từ nên trước nó cần tính từ.","d":"Bác sĩ cảnh báo không nên dùng điện thoại quá mức trước giờ ngủ.","k":"excessive + N","n":"excessive use, excessive screen time. Danh từ gốc: excess.","kt":"Word form"},
+{"g":2,"t":"mc","q":"A quiet room is highly ___ when you are preparing for an exam.","o":["desirable","desire","desirably","desiring"],"w":["desire là danh từ hoặc động từ. Sau is highly cần tính từ.","desirably là trạng từ.","desiring là đang khao khát, căn phòng không khao khát gì."],"y":"is highly + tính từ. Phòng yên tĩnh là điều nên có.","d":"Một căn phòng yên tĩnh là điều rất nên có khi em ôn thi.","k":"desirable (adj)","n":"Trái nghĩa: undesirable. Động từ: desire to do sth.","kt":"Word form"},
+{"g":2,"t":"mc","q":"The lesson was so ___ that nobody looked at their phone.","o":["stimulating","stimulated","stimulate","stimulation"],"w":["stimulated = được kích thích, tả người học. Bài học thì dùng stimulating.","stimulate là động từ, không đứng sau was so.","stimulation là danh từ. so ... that cần tính từ."],"y":"Bài học gây hứng thú cho người khác nên dùng đuôi -ing.","d":"Bài học thú vị đến mức không ai nhìn vào điện thoại.","k":"-ing (gây ra) / -ed (cảm thấy)","n":"a stimulating lesson. The students felt stimulated.","kt":"Word form"},
+{"g":3,"t":"mc","q":"Câu nào viết đúng?","o":["Loud music can harm your ears.","Loud music can harm to your ears.","Loud music can harmful your ears.","Loud music is harmful your ears."],"w":["Thừa to. harm (v) đi thẳng với tân ngữ.","Sau can cần động từ. harmful là tính từ.","Thiếu to: be harmful TO sth."],"y":"harm (v) + tân ngữ, không có to.","d":"Nhạc to có thể gây hại cho tai của em.","k":"harm + O","n":"harm sth = be harmful TO sth = have a detrimental effect ON sth.","kt":"Verb pattern"},
+{"g":3,"t":"mc","q":"Câu nào viết đúng?","o":["Online maps enable drivers to find the fastest road.","Online maps enable drivers find the fastest road.","Online maps enable drivers finding the fastest road.","Online maps allow drivers finding the fastest road."],"w":["Thiếu to: enable sb TO find.","Sau enable sb không dùng V-ing mà dùng to V.","allow sb cũng đi với to V: allow drivers to find."],"y":"enable / allow + người + to V.","d":"Bản đồ trên mạng giúp tài xế tìm được đường nhanh nhất.","k":"enable sb to do sth","n":"Chỉ help mới bỏ được to: help sb (to) do.","kt":"Verb pattern"},
+{"g":3,"t":"mc","q":"Câu nào viết đúng?","o":["Nothing can stop her from reaching her goal.","Nothing can stop her to reach her goal.","Nothing can stop her from reach her goal.","Nothing can stop her for reaching her goal."],"w":["stop sb không đi với to V.","Sau giới từ from phải là V-ing: reaching.","Sai giới từ: stop sb FROM, không phải for."],"y":"stop + người + from + V-ing.","d":"Không gì có thể ngăn cô ấy đạt được mục tiêu.","k":"stop sb from + V-ing","n":"Cùng mẫu: prevent sb from doing.","kt":"Verb pattern"},
+{"g":3,"t":"mc","q":"Câu nào viết đúng?","o":["Sleep is absolutely crucial for your health.","Sleep is very crucial for your health.","It is crucial get enough sleep.","It is crucial to getting enough sleep."],"w":["crucial đã là cực kỳ quan trọng nên không thêm very.","Thiếu to: It is crucial TO get.","It is crucial to + V nguyên thể, không phải V-ing."],"y":"Muốn nhấn mạnh crucial thì dùng absolutely.","d":"Giấc ngủ tối quan trọng với sức khỏe của em.","k":"absolutely crucial; It is crucial to do","n":"essential và vital cũng không đi với very.","kt":"Extreme adjectives"},
+{"g":3,"t":"mc","q":"Câu nào viết đúng?","o":["Too much homework can lead to feeling tired all day.","Too much homework can lead to feel tired all day.","Too much homework can result to feeling tired all day.","Too much homework can lead in feeling tired all day."],"w":["to trong lead to là giới từ nên sau nó là V-ing: feeling.","Sai giới từ: result IN, không phải result to.","Sai giới từ: lead TO, không phải lead in."],"y":"lead TO / result IN + danh từ hoặc V-ing.","d":"Quá nhiều bài tập về nhà có thể khiến em mệt cả ngày.","k":"lead to / result in + V-ing","n":"lead to doing = result in doing.","kt":"Verb pattern"},
+{"g":3,"t":"mc","q":"Câu nào viết đúng?","o":["A good coach motivates players to train harder.","A good coach motivates players train harder.","A good coach motivates players training harder.","A good coach motivates players for train harder."],"w":["Thiếu to: motivate sb TO train.","Sau motivate sb không dùng V-ing.","Không dùng for. Đúng là motivate sb TO do."],"y":"motivate + người + to V.","d":"Huấn luyện viên giỏi thúc đẩy cầu thủ tập chăm hơn.","k":"motivate sb to do sth","n":"Cùng mẫu: enable, allow, encourage sb to do.","kt":"Verb pattern"},
+{"g":4,"t":"mc","q":"The number of students who want to learn coding is going up, and they can't wait to start.","o":["A growing number of students are eager to learn coding.","A large number of students are indifferent to coding.","Fewer students are eager to learn coding than before.","A growing number of students are prone to making coding mistakes."],"w":["indifferent = dửng dưng, ngược với can't wait. a large number cũng chưa có ý tăng lên.","Fewer = ít hơn, ngược với going up.","be prone to = dễ mắc phải. Câu gốc không nói về lỗi."],"y":"going up = a growing number of; can't wait = be eager to.","d":"Số học sinh muốn học lập trình đang tăng và các bạn rất nóng lòng bắt đầu.","k":"a growing number of; be eager to do","n":"eager = rất muốn, háo hức. ready = sẵn sàng. Hai từ khác nhau.","kt":"Paraphrase"},
+{"g":4,"t":"mc","q":"The advert says that this app improves memory, but nobody has tested it.","o":["The advert claims that the app improves memory.","The advert admits that the app improves memory.","The advert has proved that the app improves memory.","The advert claims that the app damages memory."],"w":["admit = thừa nhận điều có thật, thường là điều không hay.","prove = chứng minh. Câu gốc nói chưa ai kiểm tra.","damage = làm hại, ngược với improve."],"y":"Nói vậy nhưng chưa có bằng chứng = claim.","d":"Quảng cáo nói ứng dụng này giúp nhớ tốt hơn, nhưng chưa ai kiểm tra điều đó.","k":"claim that ...","n":"claim = nói vậy nhưng chưa chắc đúng.","kt":"Reporting verbs"},
+{"g":4,"t":"mc","q":"The library has a rule: you can borrow only three books at a time.","o":["The library restricts borrowing to three books at a time.","The library has stopped people from borrowing books.","The library lets people borrow as many books as they like.","The library makes people borrow at least three books."],"w":["Ngăn hẳn việc mượn là sai, vì vẫn được mượn ba cuốn.","as many as they like = bao nhiêu cũng được, ngược với only three.","at least three = ít nhất ba. Câu gốc là nhiều nhất ba."],"y":"Có quy định và có mức tối đa = restrict sth to.","d":"Thư viện có quy định: mỗi lần chỉ được mượn ba cuốn sách.","k":"restrict sth to sth","n":"restrict = giới hạn bằng quy định. Danh từ: restriction.","kt":"Vocabulary: verbs"},
+{"g":4,"t":"mc","q":"Nobody liked cleaning the classroom, but everyone started working hard straight away.","o":["Cleaning was dull, but everyone got stuck in.","Cleaning was dull, and everyone was stuck in the classroom.","Cleaning was dull, so everyone walked away from it.","Cleaning was dull, so everyone let their minds wander."],"w":["Đây là bẫy! be stuck in the classroom = bị kẹt trong lớp. get stuck in = bắt tay vào làm.","walk away from = bỏ đi, ngược với started working hard.","let their minds wander = để đầu óc lan man, không phải làm chăm."],"y":"started working hard straight away = get stuck in.","d":"Không ai thích dọn lớp, nhưng mọi người đều bắt tay vào làm chăm chỉ ngay.","k":"get stuck in","n":"get stuck in = xắn tay vào làm. be stuck = bị kẹt.","kt":"Phrasal verb"},
+{"g":5,"t":"wr","q":"The weather in March is ___, so take an umbrella.","vi":"changing so often that you cannot know what comes next","ans":"unpredictable","y":"un (không) + predict (đoán) + able (có thể).","d":"Thời tiết tháng Ba rất khó đoán, nên hãy mang ô theo.","k":"unpredictable (adj) = khó đoán trước","n":"Trái nghĩa: predictable. unpredictable rewards = phần thưởng khó đoán.","kt":"Spelling"},
+{"g":5,"t":"wr","q":"It takes a lot of ___ to say no to dessert.","vi":"the strength to control what you do","ans":"willpower","y":"will + power, viết liền, hai chữ l.","d":"Phải có nhiều ý chí mới từ chối được món tráng miệng.","k":"willpower (n, không đếm được) = ý chí","n":"It takes willpower to do sth = cần ý chí để làm gì.","kt":"Spelling"},
+{"g":5,"t":"wr","q":"It is easier to study in quiet ___.","vi":"the place and things around you","ans":"surroundings","y":"surround + ing + s. Hai chữ r và luôn có s ở cuối.","d":"Học trong môi trường xung quanh yên tĩnh thì dễ hơn.","k":"surroundings (n, luôn số nhiều) = môi trường xung quanh","n":"quiet / beautiful surroundings.","kt":"Spelling"},
+{"g":5,"t":"wr","q":"Turn off the TV. It is a big ___.","vi":"something that stops you from focusing","ans":"distraction","y":"distract (v) + ion. Sau a big cần danh từ.","d":"Tắt ti vi đi. Nó gây xao nhãng lắm.","k":"a distraction (n) = thứ gây xao nhãng","n":"distract (v), distracting (adj), distraction (n).","kt":"Spelling"},
+{"g":5,"t":"wr","q":"Good ___ helps a team solve problems quickly.","vi":"the exchange of information or feelings","ans":"communication","y":"communicate (v) → communication (n). Hai chữ m.","d":"Giao tiếp tốt giúp cả nhóm giải quyết vấn đề nhanh.","k":"communication (n) = sự giao tiếp","n":"communicate with sb = giao tiếp với ai.","kt":"Spelling"}
+];
+var TEN_BAI="Ôn tập bài cũ – Screen Time & Boredom",L="ABCD",S=null,chay=null;
+CAU.forEach(function(c,i){c.ma="c"+(i+1);});
+function $(i){return document.getElementById(i);}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c];});}
+function hat(str){var h=1779033703^str.length;for(var i=0;i<str.length;i++){h=Math.imul(h^str.charCodeAt(i),3432918353);h=h<<13|h>>>19;}return function(){h=Math.imul(h^h>>>16,2246822507);h=Math.imul(h^h>>>13,3266489909);h^=h>>>16;return (h>>>0)/4294967296;};}
+function thuTu(e){var r=hat(S.hat+"#"+e),p=[0,1,2,3];for(var j=3;j>0;j--){var k=Math.floor(r()*(j+1)),t=p[j];p[j]=p[k];p[k]=t;}return p;}
+function laGV(t){return /^gv/i.test(t.trim());}
+function luu(){if(window.luuTienDoMrThinh)luuTienDoMrThinh();}
+function dapAn(c){return c.t==="wr"?c.ans:c.o[0];}
+function deCau(c){return esc(c.q).replace("___",'<span class="gap"></span>');}
+/* S.luot = các lượt làm: 35 lượt đầu là 35 câu, câu sai thêm lượt mới vào cuối. {i: câu, v: trả lời, ok, n: nháp} */
+function moi(ten){return {ten:ten,hat:ten+Date.now(),luot:CAU.map(function(c,i){return {i:i};}),giay:0,xong:false};}
+function soDung(){return S.luot.filter(function(e){return e.ok;}).length;}
+function chayGio(){if(S&&!S.xong&&!chay)chay=Date.now();}
+function giay(){return S.giay+(chay?Math.round((Date.now()-chay)/1000):0);}
+function dungGio(){if(S)S.giay=giay();chay=null;}
+function mmss(g){return Math.floor(g/60)+":"+String(g%60).padStart(2,"0");}
+document.addEventListener("pointerdown",chayGio);document.addEventListener("keydown",chayGio);
+setInterval(function(){if(S&&!S.xong)$("tGio").textContent=mmss(giay());},500);
+function man(id){["scStart","scLam","scKQ"].forEach(function(x){$(x).classList.toggle("hidden",x!==id);});}
+
+$("inName").addEventListener("input",function(){$("btnStart").disabled=this.value.trim().length<2;hienKey(laGV(this.value));});
+$("inName").addEventListener("keydown",function(e){if(e.key==="Enter"&&!$("btnStart").disabled)$("btnStart").click();});
+$("btnStart").addEventListener("click",function(){S=moi($("inName").value.trim());hienKey(false);chayGio();ve();luu();window.scrollTo(0,0);});
+
+function htmlCau(x){
+  var e=S.luot[x],c=CAU[e.i],h='<div class="q" data-x="'+x+'"><div class="stem"><span class="qn">Câu '+(e.i+1)+'.</span> '+deCau(c);
+  if(c.t==="wr"){
+    h+='<br><span class="vi">'+esc(c.vi)+'</span> <span class="part-note">('+c.ans.length+' chữ cái)</span></div><div class="boxes">'+c.ans.split("").map(function(_,k){return '<input maxlength="1" autocomplete="off" autocapitalize="off" autocorrect="off" spellcheck="false" aria-label="Chữ cái '+(k+1)+'">';}).join("")+'</div>';
+  }else h+='</div><div class="opts'+(NHOM[c.g].one?" one":"")+'">'+thuTu(x).map(function(o,k){return '<button type="button" class="opt" data-o="'+o+'"><b>'+L[k]+'.</b><span>'+esc(c.o[o])+'</span></button>';}).join("")+'</div>';
+  return h+'<button type="button" class="btn kt hidden">Kiểm tra</button><div class="cho"></div></div>';
+}
+function ve(){
+  man("scLam");var h="";
+  NHOM.forEach(function(g,k){h+='<h2 class="part bl" style="margin-top:'+(k?18:0)+'px">'+esc(g.ten)+'</h2><div class="part-note">'+esc(g.hd)+'</div>';CAU.forEach(function(c,i){if(c.g===k)h+=htmlCau(i);});});
+  $("than").innerHTML=h;$("laiQ").innerHTML="";
+  for(var x=35;x<S.luot.length;x++)$("laiQ").insertAdjacentHTML("beforeend",htmlCau(x));
+  S.luot.forEach(function(e,x){gan(x);});dem();
+}
+function dem(){
+  var d=soDung();$("tDem").textContent="Đã đúng "+d+"/"+CAU.length;$("tGio").textContent=mmss(giay());
+  $("lai").classList.toggle("hidden",S.luot.length<=CAU.length);$("btnKQ").classList.toggle("hidden",d<CAU.length);
+}
+function gan(x){ // gắn sự kiện và khôi phục trạng thái cho một lượt
+  var e=S.luot[x],c=CAU[e.i],q=document.querySelector('.q[data-x="'+x+'"]'),kt=q.querySelector(".kt");
+  if(c.t==="wr"){
+    var ins=[].slice.call(q.querySelectorAll("input")),gt=function(){return ins.map(function(z){return z.value||" ";}).join("");};
+    var n=String(e.v!=null?e.v:e.n||"");ins.forEach(function(z,k){z.value=(n[k]||"").trim();});
+    var cap=function(){e.n=gt();kt.classList.toggle("hidden",e.v!=null||/ /.test(e.n));luu();};
+    ins.forEach(function(z,k){
+      z.addEventListener("input",function(){z.value=z.value.replace(/[^a-zA-Z]/g,"").slice(-1).toLowerCase();if(z.value&&ins[k+1])ins[k+1].focus();cap();});
+      z.addEventListener("keydown",function(ev){
+        if(ev.key==="Backspace"&&!z.value&&ins[k-1]){ins[k-1].focus();ins[k-1].value="";cap();ev.preventDefault();}
+        if(ev.key==="ArrowLeft"&&ins[k-1])ins[k-1].focus();if(ev.key==="ArrowRight"&&ins[k+1])ins[k+1].focus();
+        if(ev.key==="Enter"&&!/ /.test(gt()))nop(x);});
+    });
+    if(e.v==null)kt.classList.toggle("hidden",/ /.test(gt()));
+  }else{
+    q.querySelectorAll(".opt").forEach(function(b){
+      if(e.v==null&&e.n===+b.dataset.o){b.classList.add("sel");kt.classList.remove("hidden");}
+      b.addEventListener("click",function(){if(e.v!=null)return;q.querySelectorAll(".opt").forEach(function(z){z.classList.remove("sel");});b.classList.add("sel");e.n=+b.dataset.o;kt.classList.remove("hidden");luu();});
+    });
+  }
+  kt.addEventListener("click",function(){nop(x);});
+  if(e.v!=null)chua(x);
+}
+function nop(x){
+  var e=S.luot[x],c=CAU[e.i];if(e.v!=null||e.n==null)return;
+  e.v=e.n;delete e.n;e.ok=c.t==="wr"?e.v===c.ans:e.v===0;
+  if(!e.ok){S.luot.push({i:e.i});var m=S.luot.length-1;$("laiQ").insertAdjacentHTML("beforeend",htmlCau(m));gan(m);}
+  chua(x);
+  if(soDung()===CAU.length){dungGio();S.xong=true;gui();}else luu();
+  dem();
+}
+function loiSai(c,v){
+  if(c.t!=="wr")return c.w[v-1];
+  var r=[];for(var i=0;i<c.ans.length;i++)if(v[i]!==c.ans[i])r.push(i+1);
+  return "Em viết “"+v+"”. Sai ở chữ thứ "+r.join(", ")+".";
+}
+function chuaHTML(c,v){
+  return '<p><b>Dịch đề:</b> '+esc(c.d)+'</p>'+(v?'<p class="sai"><b>Lỗi sai:</b> '+esc(loiSai(c,v))+'</p>':'')+'<p><b>Vì sao:</b> '+esc(c.y)+'</p><div class="nl"><b>Nhắc lại: '+esc(c.k)+'</b><br>'+esc(c.n)+'</div>';
+}
+function chua(x){
+  var e=S.luot[x],c=CAU[e.i],q=document.querySelector('.q[data-x="'+x+'"]');
+  q.querySelector(".kt").classList.add("hidden");
+  q.querySelectorAll(".opt").forEach(function(b){var o=+b.dataset.o;b.disabled=true;b.classList.remove("sel");if(o===0)b.classList.add("ok");else if(o===e.v)b.classList.add("no");});
+  if(c.t==="wr"){q.querySelector(".boxes").classList.add(e.ok?"ok":"no");q.querySelectorAll("input").forEach(function(z){z.disabled=true;});}
+  q.querySelector(".cho").innerHTML='<div class="fb'+(e.ok?"":" no")+'" role="status"><div class="st">'+(e.ok?"✓ Đúng":"✗ Sai. Đáp án: "+esc(dapAn(c)))+'</div>'+chuaHTML(c,e.ok?null:e.v)+(e.ok?"":'<p class="part-note" style="margin-bottom:0">Câu này đã được đẩy xuống cuối bài để làm lại.</p>')+'</div>';
+}
+function diem(){return S.luot.slice(0,CAU.length).filter(function(e){return e.ok;}).length;}
+function gui(){
+  guiKetQua({ten_bai:TEN_BAI,diem:diem(),diem_toi_da:CAU.length,thoi_gian_giay:S.giay,cau:CAU.map(function(c,i){
+    var e=S.luot[i],tn=c.t==="mc",od=tn?thuTu(i):[];
+    return {ma:c.ma,de:c.t==="wr"?c.q+" ("+c.vi+")":c.q,dang:tn?"trac_nghiem":"dien_tu",lua_chon:od.map(function(o,k){return L[k]+". "+c.o[o];}),
+      dap_an_dung:tn?L[od.indexOf(0)]:c.ans,em_tra_loi:e.v==null?"":tn?L[od.indexOf(e.v)]:e.v,dung:e.ok===true,kien_thuc:c.kt+": "+c.k};
+  })});
+}
+$("btnKQ").addEventListener("click",function(){veKQ();window.scrollTo(0,0);});
+function veKQ(){
+  man("scKQ");var d=diem(),n=CAU.length,t=new Date();
+  $("scKQ").innerHTML='<h2 class="bl" style="font-size:1.3rem;text-align:center">Kết quả ôn tập</h2><p class="part-note" style="text-align:center">'+esc(S.ten)+' · '+String(t.getDate()).padStart(2,"0")+'/'+String(t.getMonth()+1).padStart(2,"0")+' · '+mmss(S.giay)+' phút · làm lại '+(S.luot.length-n)+' lượt</p><div class="score">'+d+'/'+n+' · '+(Math.round(d/n*100)/10).toString().replace(".",",")+' điểm</div><div class="parts">'+
+    NHOM.map(function(g,k){var a=0,m=0;CAU.forEach(function(c,i){if(c.g===k){m++;if(S.luot[i].ok)a++;}});return '<div>'+esc(g.ten)+'<br><b>'+a+'/'+m+'</b></div>';}).join("")+'</div><div class="grid">'+
+    CAU.map(function(c,i){var o=S.luot[i].ok;return '<div class="cell '+(o?"ok":"no")+'">'+(i+1)+' '+(o?"✓":"✗")+'</div>';}).join("")+
+    '</div><p class="part-note" style="margin-top:12px">Điểm tính theo lần làm đầu. Chụp màn hình này gửi thầy.</p><div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:12px"><button class="btn ghost" id="bXem">Xem lại phần chữa</button><button class="btn" id="bLai">Làm lại từ đầu</button></div>';
+  $("bXem").addEventListener("click",function(){man("scLam");window.scrollTo(0,0);});
+  $("bLai").addEventListener("click",function(){batDauLaiMrThinh();S=moi(S.ten);chay=null;chayGio();ve();luu();window.scrollTo(0,0);});
+}
+function hienKey(co){
+  $("scKey").classList.toggle("hidden",!co);if(!co){$("scKey").innerHTML="";return;}
+  var h='<h2 class="bl" style="font-size:1.3rem">Đáp án và giải thích (chỉ giáo viên thấy)</h2>';
+  NHOM.forEach(function(g,k){h+='<h3 class="bl">'+esc(g.ten)+'</h3>';CAU.forEach(function(c,i){if(c.g===k)h+='<div class="krow"><span class="qn">Câu '+(i+1)+'.</span> '+esc(c.q)+' → <span class="ans">'+esc(dapAn(c))+'</span><div class="ex">'+esc(c.d)+'<br>'+esc(c.y)+' <b>'+esc(c.k)+'.</b> '+esc(c.n)+(c.w?c.w.map(function(w,j){return '<br>✗ '+esc(c.o[j+1])+': '+esc(w);}).join(""):"")+'</div></div>';});});
+  $("scKey").innerHTML=h;
+}
+/* ===== GHI NHỚ CHỖ ĐANG LÀM ===== */
+window.MRTHINH_BAI={
+  loai:"luyen_tap",
+  layTienDo:function(){if(!S||S.xong)return null;return {v:1,ten:S.ten,hat:S.hat,giay:giay(),luot:S.luot.map(function(e){return {i:e.i,v:e.v,n:e.n};}),y:Math.round(window.scrollY)};},
+  napTienDo:function(d){
+    if(!d||!Array.isArray(d.luot))return;
+    var m=moi(String(d.ten||""));if(d.hat)m.hat=String(d.hat);m.giay=Number(d.giay)||0;
+    var hople=function(c,v){return c.t==="wr"?typeof v==="string"&&v.length===c.ans.length:Number.isInteger(v)&&v>=0&&v<4;};
+    // dựng lại từng lượt; câu sai chưa có lượt làm lại thì thêm vào cuối
+    var nap=function(e,r){var c=CAU[e.i];if(r&&hople(c,r.v)){e.v=r.v;e.ok=c.t==="wr"?r.v===c.ans:r.v===0;}else if(r&&hople(c,r.n))e.n=r.n;};
+    m.luot.forEach(function(e,k){var r=d.luot[k];if(r&&r.i===e.i)nap(e,r);});
+    d.luot.slice(CAU.length).forEach(function(r){if(!r||!CAU[r.i])return;var cu=m.luot.filter(function(e){return e.i===r.i;}).pop();if(cu.v==null||cu.ok)return;var e={i:r.i};nap(e,r);m.luot.push(e);});
+    CAU.forEach(function(c,i){var cu=m.luot.filter(function(e){return e.i===i;}).pop();if(cu.v!=null&&!cu.ok)m.luot.push({i:i});});
+    S=m;chay=null;$("inName").value=S.ten;hienKey(false);ve();
+    if(d.y)setTimeout(function(){window.scrollTo(0,Number(d.y)||0);},50);
+  },
+  khiTamDung:function(){dungGio();}
+};
+</script>
+<!-- ===== CHUẨN BÀI MR THINH v2: dán nguyên đoạn này ngay trước </body>, không sửa ===== -->
+<script>
+(function () {
+  var batDau = Date.now(), daNop = false, roiTab = 0, henLuu = null;
+  var trongWeb = window.parent && window.parent !== window;
+  var bai = {}, kieu = 'luyen_tap', coTienDo = false;
+  function docCauHinh() {
+    bai = window.MRTHINH_BAI || {};
+    kieu = bai.loai === 'kiem_tra' ? 'kiem_tra' : 'luyen_tap';
+    coTienDo = typeof bai.layTienDo === 'function' && typeof bai.napTienDo === 'function';
+  }
+  function gui(goi) { if (trongWeb) { try { window.parent.postMessage(goi, '*'); } catch (e) {} } }
+  // Báo cho web: bài theo chuẩn, loại bài, có ghi nhớ chỗ đang làm hay không (đợi bài chạy xong phần khai báo).
+  function baoSanSang() { docCauHinh(); gui({ loai: 'mrthinh-san-sang', phien_ban: 2, kieu: kieu, co_tien_do: coTienDo }); }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', baoSanSang); else setTimeout(baoSanSang, 0);
+  function luuNgay(lyDo) {
+    if (!coTienDo || daNop) return;
+    try {
+      var d = bai.layTienDo(); if (d == null) return;
+      gui({ loai: 'mrthinh-tien-do', ly_do: lyDo, kieu: kieu, bat_dau: batDau, da_lam_giay: Math.round((Date.now() - batDau) / 1000), roi_tab: roiTab, du_lieu: JSON.stringify(d) });
+    } catch (e) {}
+  }
+  // Bài gọi hàm này sau mỗi lần học sinh trả lời (web tự lưu chỗ đang làm).
+  window.luuTienDoMrThinh = function () { clearTimeout(henLuu); henLuu = setTimeout(function () { luuNgay('tu_dong'); }, 600); };
+  document.addEventListener('visibilitychange', function () {
+    if (document.visibilityState !== 'hidden') return;
+    if (kieu === 'kiem_tra' && !daNop) roiTab++;
+    luuNgay('roi_trang');
+  });
+  window.addEventListener('pagehide', function () { luuNgay('roi_trang'); });
+  window.addEventListener('message', function (e) {
+    if (!trongWeb || e.source !== window.parent) return;
+    var m = e.data || {};
+    if (m.loai === 'mrthinh-nap-tien-do' && coTienDo) {
+      try {
+        var d = JSON.parse(m.du_lieu);
+        batDau = kieu === 'kiem_tra' && m.bat_dau ? Number(m.bat_dau) : Date.now() - (Number(m.da_lam_giay) || 0) * 1000;
+        roiTab = Number(m.roi_tab) || 0;
+        bai.napTienDo(d);
+        gui({ loai: 'mrthinh-da-nap' });
+      } catch (err) { gui({ loai: 'mrthinh-tien-do-loi', loi: String(err && err.message || err) }); }
+    }
+    if (m.loai === 'mrthinh-tam-dung' && kieu === 'luyen_tap') {
+      try { if (typeof bai.khiTamDung === 'function') bai.khiTamDung(); } catch (err) {}
+      luuNgay('tam_dung');
+      gui({ loai: 'mrthinh-da-tam-dung' });
+    }
+  });
+  // Bài gọi hàm này MỖI LẦN học sinh nộp bài (làm lại thì gọi lại).
+  window.guiKetQua = function (kq) {
+    kq = kq || {};
+    var cau = Array.isArray(kq.cau) ? kq.cau : [];
+    var dung = 0;
+    for (var i = 0; i < cau.length; i++) { if (cau[i] && cau[i].dung === true) dung++; }
+    var goi = {
+      loai: 'mrthinh-ket-qua',
+      phien_ban: 2,
+      kieu: kieu,
+      ten_bai: kq.ten_bai || document.title || '',
+      diem: typeof kq.diem === 'number' ? kq.diem : dung,
+      diem_toi_da: typeof kq.diem_toi_da === 'number' ? kq.diem_toi_da : cau.length,
+      thoi_gian_giay: typeof kq.thoi_gian_giay === 'number' ? kq.thoi_gian_giay : Math.round((Date.now() - batDau) / 1000),
+      roi_tab: roiTab,
+      cau: cau
+    };
+    daNop = true; clearTimeout(henLuu);
+    window.__ketQuaMrThinh = goi;
+    gui(goi);
+    return goi;
+  };
+  // Làm lại: bài gọi hàm này khi học sinh bấm Làm lại.
+  window.batDauLaiMrThinh = function () { batDau = Date.now(); daNop = false; roiTab = 0; };
+})();
+</script>
+<!-- ===== HẾT CHUẨN BÀI MR THINH v2 ===== -->
+</body>
+</html>
