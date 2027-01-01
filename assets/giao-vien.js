@@ -708,9 +708,9 @@
         var p = phTheoMa[hs.ma_ph];
         var lopKhac = hs.lop.filter(function (m) { return m !== ma; }).map(function (m) { var x = d.lop.filter(function (y) { return y.ma_lop === m; })[0]; return x ? x.ten : m; });
         h += '<tr><td>' + esc(hs.ten_goi) + '<br><span class="nhan-nho" style="font-weight:700">' + esc(hs.ho_ten) + (lopKhac.length ? ' · học cả ' + esc(lopKhac.join(', ')) : '') + '</span></td>' +
-          '<td style="font-weight:800;font-size:16px">' + esc(hs.ngay_sinh) + (hs.mat_khau !== hs.ngay_sinh ? '<br><span class="nhan-nho">mật khẩu ' + esc(hs.mat_khau) + '</span>' : '') + '</td>' +
+          '<td style="font-weight:800;font-size:16px">' + esc(hs.ngay_sinh) + (hs.nam_sinh ? '<br><span class="nhan-nho">năm ' + esc(hs.nam_sinh) + '</span>' : '<br><span class="nhan-nho">chưa có năm sinh</span>') + (hs.mat_khau !== hs.ngay_sinh ? '<br><span class="nhan-nho">mật khẩu ' + esc(hs.mat_khau) + '</span>' : '') + '</td>' +
           '<td>' + (p ? esc(p.ho_ten) + '<br><span class="nhan-nho" style="font-weight:700">' + esc(p.sdt) + '</span>' : '<span class="nhan-nho">Chưa có</span>') + '</td>' +
-          '<td>' + (p ? esc(p.sdt) + '<br>mật khẩu <b>' + esc(p.mat_khau) + '</b>' : '') + '</td>' +
+          '<td>' + (hs.ph_ten_con ? esc(hs.ph_ten_con) + '<br>mật khẩu <b>' + esc(hs.ngay_sinh + (hs.nam_sinh || '')) + '</b>' : p ? esc(p.sdt) + '<br>mật khẩu <b>' + esc(p.mat_khau) + '</b>' : '') + '</td>' +
           '<td class="nhan-nho">' + (hs.lan_vao_cuoi ? esc(MT.ngayNgan(hs.lan_vao_cuoi.slice(0, 10)) + ' ' + hs.lan_vao_cuoi.slice(11, 16)) : 'Chưa vào') + '</td>' +
           '<td style="white-space:nowrap"><button class="nut nho" data-sua="' + esc(hs.ma_hs) + '">Sửa</button> <button class="nut nho do" data-xoa="' + esc(hs.ma_hs) + '">Xoá</button></td></tr>';
       });
@@ -777,7 +777,7 @@
     var hop = hopMo(hs ? 'Sửa học sinh' : 'Thêm học sinh',
       o('hTen', 'Họ và tên', hs ? hs.ho_ten : '', 'placeholder="Ví dụ: Nguyễn Văn An"') +
       o('hGoi', 'Tên gọi (hiện trên web)', hs ? hs.ten_goi : '', 'placeholder="Để trống thì lấy 2 chữ cuối của tên"') +
-      o('hNgay', 'Ngày sinh: 4 số ngày và tháng (cũng là tên đăng nhập và mật khẩu)', hs ? hs.ngay_sinh : '', 'inputmode="numeric" maxlength="5" placeholder="Ví dụ: 24/02 gõ 2402"') +
+      o('hNgay', 'Ngày tháng năm sinh (học sinh đăng nhập bằng 4 số đầu, phụ huynh bằng cả 8 số)', hs ? hs.ngay_sinh + (hs.nam_sinh || '') : '', 'maxlength="10" placeholder="Ví dụ: 24022012"') +
       '<div class="nhan-o">Học lớp<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px">' + lops.map(function (x) {
         var co = hs ? hs.lop.indexOf(x.ma_lop) >= 0 : x.ma_lop === ma;
         return '<label class="chip"><input type="checkbox" value="' + esc(x.ma_lop) + '"' + (co ? ' checked' : '') + ' style="margin-right:5px">' + esc(x.ten) + '</label>';
@@ -805,8 +805,8 @@
       luu.disabled = true; var xong = 0, loi = [];
       for (var i = 0; i < dong.length; i++) {
         var c = dong[i].split(/\t|\||,/).map(function (x) { return x.trim(); });
-        var ngay = (c[1] || '').match(/(\d{1,2})\D+(\d{1,2})/);
-        var ns = ngay ? ('0' + ngay[1]).slice(-2) + ('0' + ngay[2]).slice(-2) : (c[1] || '').replace(/\D/g, '').slice(0, 4);
+        var ngay = (c[1] || '').match(/(\d{1,2})\D+(\d{1,2})(?:\D+(\d{4}))?/);
+        var ns = ngay ? ('0' + ngay[1]).slice(-2) + ('0' + ngay[2]).slice(-2) + (ngay[3] || '') : (c[1] || '').replace(/\D/g, '');
         luu.textContent = 'Đang thêm ' + (i + 1) + '/' + dong.length;
         try { await MT.goi('gvLuuHs', { ho_ten: c[0], ngay_sinh: ns, lop: [ma], ph_ten: c[2] || '', ph_sdt: c[3] || '' }, VAI); xong++; }
         catch (e) { loi.push((c[0] || 'Dòng ' + (i + 1)) + ': ' + e.message); }

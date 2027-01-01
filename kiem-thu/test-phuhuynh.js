@@ -1,0 +1,33 @@
+// Phụ huynh đăng nhập bằng tên con + ngày sinh (tên và ngày sinh trong tệp này là bịa)
+const { taoMoiTruong } = require('./supa-mock');
+const env = taoMoiTruong(); let ok = 0, fail = 0;
+const kt = (t, d, x) => { if (d) ok++; else { fail++; console.log('SAI', t, JSON.stringify(x || '').slice(0, 300)); } };
+env.chay('taoDuLieuMau()');
+env.chay("sua_('CaiDat', doc_('CaiDat').filter(function(x){return x.khoa==='mat_khau_giao_vien'})[0]._dong, {gia_tri:'gv'})");
+const t = env.goi('dangNhap', { vai: 'gv', mat_khau: 'gv' }).du_lieu.token;
+const ph = (ten, mk) => env.goi('dangNhap', { vai: 'ph', ten, mat_khau: mk });
+const them = (o) => env.goi('gvLuuHs', Object.assign({ token: t, lop: ['mau-builder'] }, o)).du_lieu.ma_hs;
+const a = them({ ho_ten: 'Nguyễn Đức Ân', ngay_sinh: '05/03/2012' });
+const b = them({ ho_ten: 'Trần Mỹ Hạnh', ngay_sinh: '0604', ph_sdt: '0912345678' });
+kt('chua mo thi khong vao', !ph('ducan', '05032012').ok);
+env.chay("luuCaiDat_('ph_dang_nhap_ten', 'mau-ielts," + a + "')");
+let r = ph('ducan', '05032012'); kt('ten lien, 8 so', r.ok && r.du_lieu.kem.phTrangChu.con[0].ma_hs === a, r);
+kt('mot tai khoan', env.db.PhuHuynh.filter(p => !p.sdt).length === 1);
+kt('hoa, dau, cach', ph(' Đức Ân ', '05/03/2012').ok && ph('NGUYENDUCAN', '05032012').ok);
+kt('khong tao them tai khoan', env.db.PhuHuynh.filter(p => !p.sdt).length === 1);
+kt('4 so khong vao khi da co nam', !ph('ducan', '0503').ok);
+kt('sai nam', !ph('ducan', '05032011').ok);
+kt('em khac chua mo', !ph('myhanh', '0604').ok);
+kt('trong', !ph('', '').ok && !ph('12', '').ok && !ph('ducan', '').ok);
+kt('token ph khong goi duoc gv', !env.goi('gvLopHs', { token: r.du_lieu.token }).ok);
+const mk = env.db.PhuHuynh.find(p => p.sdt === '0912345678').mat_khau;
+kt('sdt cu van vao', ph('0912345678', mk).ok);
+// thầy sửa em: giữ tài khoản, năm sinh; thêm SĐT thì gắn vào đúng tài khoản cũ
+const sua = (o) => env.goi('gvLuuHs', Object.assign({ token: t, ma_hs: a, ho_ten: 'Nguyễn Đức Ân', ngay_sinh: '0503', lop: ['mau-builder'] }, o));
+sua({}); kt('sua khong mat nam, tai khoan', ph('ducan', '05032012').ok && env.goi('phTrangChu', { token: r.du_lieu.token }).du_lieu.con.length === 1);
+sua({ ph_sdt: '0987654321', ph_ten: 'Mẹ Ân' }); const c = env.goi('phTrangChu', { token: r.du_lieu.token }).du_lieu;
+kt('them sdt giu dang nhap cu', c.con.length === 1 && c.ten === 'Mẹ Ân', c);
+kt('hs van 4 so', env.goi('dangNhap', { vai: 'hs', lop: 'mau-builder', ten: '0503', mat_khau: '0503' }).ok);
+env.chay("luuCaiDat_('ph_dang_nhap_ten', 'mau-builder')"); kt('mo ca lop, chua co nam thi 4 so', ph('myhanh', '0604').ok && !ph('myhanh', '06042012').ok);
+kt('nam sai', !env.goi('gvLuuHs', { token: t, ho_ten: 'X', ngay_sinh: '07071900', lop: ['mau-builder'] }).ok);
+console.log(`test-phuhuynh: ${ok} đúng, ${fail} sai`);

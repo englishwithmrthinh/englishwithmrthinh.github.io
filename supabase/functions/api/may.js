@@ -14,7 +14,7 @@ export function taoMay(nen) {
 var BANG = {
   CaiDat: ['khoa', 'gia_tri', 'ghi_chu'],
   Lop: ['ma_lop', 'ten_lop', 'lich', 'thu', 'gio', 'ngay_bat_dau', 'mau', 'ghi_chu', 'dang_hoc', 'sheet_nhat_ky', 'lan_dong_bo'],
-  HocSinh: ['ma_hs', 'ho_ten', 'ten_goi', 'ten_dang_nhap', 'mat_khau', 'lop', 'ma_ph', 'lan_vao_cuoi', 'ghi_chu'],
+  HocSinh: ['ma_hs', 'ho_ten', 'ten_goi', 'ten_dang_nhap', 'mat_khau', 'lop', 'ma_ph', 'lan_vao_cuoi', 'ghi_chu', 'nam_sinh'],
   PhuHuynh: ['ma_ph', 'ho_ten', 'sdt', 'mat_khau', 'lan_vao_cuoi', 'ghi_chu'],
   BaiGiao: ['ma_giao', 'ma_bai', 'ten_bai', 'link', 'nhan', 'ma_lop', 'hoc_sinh', 'ngay_buoi', 'han_nop', 'cach_cham', 'loi_dan', 'ngay_tao', 'trang_thai', 'noi_dung', 'thuoc_trang', 'nop_anh'],
   BoBai: ['ma_giao', 'ma_hs', 'ngay'],
@@ -187,9 +187,12 @@ var API = {
       return { token: tkHs, ten: hs.ten_goi || hs.ho_ten, kem: kem_(tkHs, ['hsTrangChu', 'hsKetQua']) };
     }
     if (vai === 'ph') {
-      var sdt = String(yc.ten || '').replace(/\D/g, '');
-      var ph = doc_('PhuHuynh').filter(function (x) { var s2 = String(x.sdt).replace(/\D/g, ''); return s2 === sdt || '0' + s2 === sdt; })[0];
-      if (!ph || !khopMa_(ph.mat_khau, mk)) loi_('Sai số điện thoại hoặc mật khẩu');
+      var sdt = String(yc.ten || '').replace(/\D/g, ''), ph;
+      if (/[a-zà-ỹđ]/i.test(String(yc.ten || ''))) ph = phTheoTenCon_(yc.ten, mk);
+      else {
+        ph = sdt.length < 9 ? null : doc_('PhuHuynh').filter(function (x) { var s2 = String(x.sdt).replace(/\D/g, ''); return s2 === sdt || '0' + s2 === sdt; })[0];
+        if (!ph || !khopMa_(ph.mat_khau, mk)) loi_('Sai số điện thoại hoặc mật khẩu');
+      }
       sua_('PhuHuynh', ph._dong, { lan_vao_cuoi: bayGio_() });
       var tkPh = taoToken_('ph', ph.ma_ph);
       return { token: tkPh, ten: ph.ho_ten, kem: kem_(tkPh, ['phTrangChu']) };
@@ -488,7 +491,7 @@ var API = {
     docToken_(yc.token, 'gv');
     return {
       lop: doc_('Lop').map(function (l) { var o = lopRa_(l); o.dang_hoc = dangHoc_(l); o.ngay_bat_dau = ngay_(l.ngay_bat_dau); o.ghi_chu = l.ghi_chu; o.sheet_nhat_ky = l.sheet_nhat_ky ? 'https://docs.google.com/spreadsheets/d/' + l.sheet_nhat_ky + '/edit' : ''; return o; }),
-      hoc_sinh: doc_('HocSinh').map(function (h) { return { ma_hs: h.ma_hs, ho_ten: h.ho_ten, ten_goi: h.ten_goi, ngay_sinh: h.ten_dang_nhap, mat_khau: h.mat_khau, lop: ds_(h.lop), ma_ph: h.ma_ph, lan_vao_cuoi: h.lan_vao_cuoi, ghi_chu: h.ghi_chu }; }),
+      hoc_sinh: doc_('HocSinh').map(function (h) { return { ma_hs: h.ma_hs, ho_ten: h.ho_ten, ten_goi: h.ten_goi, ngay_sinh: h.ten_dang_nhap, nam_sinh: h.nam_sinh || '', ph_ten_con: moTenCon_(h) ? vietLien_(h.ten_goi || h.ho_ten) : '', mat_khau: h.mat_khau, lop: ds_(h.lop), ma_ph: h.ma_ph, lan_vao_cuoi: h.lan_vao_cuoi, ghi_chu: h.ghi_chu }; }),
       phu_huynh: doc_('PhuHuynh').map(function (p) { return { ma_ph: p.ma_ph, ho_ten: p.ho_ten, sdt: p.sdt, mat_khau: p.mat_khau, lan_vao_cuoi: p.lan_vao_cuoi }; })
     };
   },
@@ -528,7 +531,9 @@ var API = {
     var hoTen = String(yc.ho_ten || '').trim(), ngay = String(yc.ngay_sinh || '').replace(/\D/g, '');
     var lops = (Array.isArray(yc.lop) ? yc.lop : ds_(yc.lop)).filter(String);
     if (!hoTen) loi_('Chưa có họ tên');
-    if (!/^\d{4}$/.test(ngay)) loi_('Ngày sinh gõ 4 số ngày và tháng, ví dụ 24/02 là 2402');
+    var nam = '';
+    if (/^\d{8}$/.test(ngay)) { nam = ngay.slice(4); ngay = ngay.slice(0, 4); if (Number(nam) < 1990 || Number(nam) > Number(homNay_().slice(0, 4))) loi_('Năm sinh ' + nam + ' không đúng'); }
+    if (!/^\d{4}$/.test(ngay)) loi_('Ngày sinh gõ ngày, tháng (và năm), ví dụ 24/02/2012 là 24022012');
     var dd = Number(ngay.slice(0, 2)), mm = Number(ngay.slice(2));
     if (dd < 1 || dd > 31 || mm < 1 || mm > 12) loi_('Ngày sinh ' + ngay + ' không đúng (ngày trước, tháng sau)');
     if (!lops.length) loi_('Chưa chọn lớp');
@@ -536,20 +541,24 @@ var API = {
     var trung = doc_('HocSinh').filter(function (h) { return h.ma_hs !== yc.ma_hs && h.ten_dang_nhap === ngay && ds_(h.lop).some(function (m) { return lops.indexOf(m) >= 0; }); })[0];
     if (trung) loi_('Trong lớp đã có ' + (trung.ten_goi || trung.ho_ten) + ' cùng ngày sinh ' + ngay + '. Hai em cùng lớp không được trùng ngày sinh.');
     // Phụ huynh: theo số điện thoại; có rồi thì dùng chung (anh chị em), chưa có thì tạo, mật khẩu 6 số
-    var maPh = '', sdt = String(yc.ph_sdt || '').replace(/\D/g, '');
+    var cu = yc.ma_hs ? doc_('HocSinh').filter(function (x) { return x.ma_hs === yc.ma_hs; })[0] : null;
+    if (!nam && cu && cu.ten_dang_nhap === ngay) nam = cu.nam_sinh || '';
+    var phTrong = cu && cu.ma_ph ? doc_('PhuHuynh').filter(function (p) { return p.ma_ph === cu.ma_ph && !String(p.sdt).trim(); })[0] : null; // tài khoản chưa có SĐT
+    var maPh = phTrong ? phTrong.ma_ph : '', sdt = String(yc.ph_sdt || '').replace(/\D/g, '');
     if (sdt) {
       if (sdt.length < 9) loi_('Số điện thoại phụ huynh chưa đủ số');
       var ph = doc_('PhuHuynh').filter(function (p) { var a = String(p.sdt).replace(/\D/g, ''); return a === sdt || '0' + a === sdt || a === '0' + sdt; })[0];
       if (ph) { maPh = ph.ma_ph; if (String(yc.ph_ten || '').trim() && String(yc.ph_ten).trim() !== ph.ho_ten) sua_('PhuHuynh', ph._dong, { ho_ten: String(yc.ph_ten).trim() }); }
       else {
-        maPh = maMoi_('ph-');
         var mk = String(100000 + parseInt(nen.uuid().replace(/-/g, '').slice(0, 8), 16) % 900000);
-        them_('PhuHuynh', { ma_ph: maPh, ho_ten: String(yc.ph_ten || '').trim() || ('Phụ huynh ' + (String(yc.ten_goi || '').trim() || hoTen)), sdt: sdt.charAt(0) === '0' ? sdt : '0' + sdt, mat_khau: mk });
+        var oPh = { ho_ten: String(yc.ph_ten || '').trim() || ('Phụ huynh ' + (String(yc.ten_goi || '').trim() || hoTen)), sdt: sdt.charAt(0) === '0' ? sdt : '0' + sdt, mat_khau: mk };
+        if (phTrong) sua_('PhuHuynh', phTrong._dong, oPh);
+        else { maPh = oPh.ma_ph = maMoi_('ph-'); them_('PhuHuynh', oPh); }
       }
     }
-    var o = { ho_ten: hoTen, ten_goi: String(yc.ten_goi || '').trim() || hoTen.split(/\s+/).slice(-2).join(' '), ten_dang_nhap: ngay, mat_khau: ngay, lop: lops.join(','), ma_ph: maPh, ghi_chu: String(yc.ghi_chu || '').trim() };
+    var o = { ho_ten: hoTen, ten_goi: String(yc.ten_goi || '').trim() || hoTen.split(/\s+/).slice(-2).join(' '), ten_dang_nhap: ngay, mat_khau: ngay, nam_sinh: nam, lop: lops.join(','), ma_ph: maPh, ghi_chu: String(yc.ghi_chu || '').trim() };
     if (yc.ma_hs) {
-      var h = doc_('HocSinh').filter(function (x) { return x.ma_hs === yc.ma_hs; })[0];
+      var h = cu;
       if (!h) loi_('Không thấy học sinh');
       sua_('HocSinh', h._dong, o);
       return { ma_hs: h.ma_hs };
@@ -1056,6 +1065,28 @@ function lopTheoMa_(ma) { return doc_('Lop').filter(function (l) { return l.ma_l
 function laLopSheet_(ma) { var l = lopTheoMa_(ma); return !!(l && l.sheet_nhat_ky); }
 function maSheet_(s) { var m = String(s || '').match(/\/d\/([a-zA-Z0-9_-]{20,})/); return m ? m[1] : String(s || '').trim(); }
 function boDau_(s) { return String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/Đ/g, 'D').toLowerCase().replace(/\s+/g, ' ').trim(); }
+function vietLien_(s) { return boDau_(s).replace(/[^a-z0-9]/g, ''); }
+// Phụ huynh đăng nhập bằng tên con viết liền không dấu + ngày sinh của con.
+// Chỉ mở cho lớp / học sinh ghi trong CaiDat ph_dang_nhap_ten (mã lớp hoặc mã học sinh, cách nhau dấu phẩy).
+function moTenCon_(h) { var mo = ds_(caiDat_('ph_dang_nhap_ten')); return mo.indexOf(h.ma_hs) >= 0 || ds_(h.lop).some(function (m) { return mo.indexOf(m) >= 0; }); }
+function phTheoTenCon_(ten, mk) {
+  var t = vietLien_(ten), so = String(mk || '').replace(/\D/g, '');
+  var hop = doc_('HocSinh').filter(function (h) {
+    if (!t || !h.mat_khau || !moTenCon_(h) || (vietLien_(h.ten_goi) !== t && vietLien_(h.ho_ten) !== t)) return false;
+    return so === String(h.mat_khau) + String(h.nam_sinh || ''); // có năm sinh thì phải gõ đủ 8 số
+  });
+  if (!hop.length) loi_('Chưa đúng tên hoặc ngày sinh. Tên con viết liền không dấu, ví dụ vanan. Ngày sinh gõ đủ ngày tháng năm, ví dụ 05032012.');
+  if (hop.length > 1) loi_('Có hai học sinh trùng tên và ngày sinh, phụ huynh nhắn thầy Thịnh nhé');
+  var hs = hop[0], tim = function (ma) { return doc_('PhuHuynh').filter(function (p) { return p.ma_ph === ma; })[0]; };
+  var ph = hs.ma_ph && tim(hs.ma_ph);
+  if (!ph) { // em chưa có phụ huynh: tạo tài khoản chưa có số điện thoại
+    var ma = maMoi_('ph-');
+    them_('PhuHuynh', { ma_ph: ma, ho_ten: 'Phụ huynh ' + (hs.ten_goi || hs.ho_ten), sdt: '', mat_khau: '' });
+    sua_('HocSinh', hs._dong, { ma_ph: ma });
+    ph = tim(ma);
+  }
+  return ph;
+}
 function hocSinhLop_(maLop) { return doc_('HocSinh').filter(function (h) { return ds_(h.lop).indexOf(maLop) >= 0; }); }
 function apDung_(g, maHs) { var d = ds_(g.hoc_sinh); return !d.length || d.indexOf(maHs) >= 0; }
 function daBo_(maGiao, maHs) { return doc_('BoBai').some(function (b) { return b.ma_giao === maGiao && b.ma_hs === maHs; }); }

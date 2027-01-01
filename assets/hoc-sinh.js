@@ -87,6 +87,7 @@
     $('#dnTen').value = lopNho() || '';
     nd.querySelectorAll('.chon-vai button').forEach(function (b) {
       b.onclick = function () {
+        if (b.dataset.vai === 'ph') { location.href = '/phu-huynh/'; return; } // phụ huynh có màn đăng nhập riêng
         vai = b.dataset.vai;
         nd.querySelectorAll('.chon-vai button').forEach(function (x) { x.setAttribute('aria-pressed', x === b ? 'true' : 'false'); });
         var ph = vai === 'ph', o = $('#dnTen'), m = $('#dnMk');

@@ -66,23 +66,89 @@
     });
   }
 
+  // ---------- vào lần đầu: chọn máy, cài lên màn hình chính, đăng nhập ----------
+  var LA_APP = window.matchMedia('(display-mode: standalone)').matches || navigator.standalone === true;
+  var UA = navigator.userAgent, LA_IOS = /iPhone|iPad|iPod/.test(UA) || (/Macintosh/.test(UA) && navigator.maxTouchPoints > 1), LA_ANDROID = /Android/.test(UA), TRONG_ZALO = /Zalo/i.test(UA);
+  var moiCai = null;
+  window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); moiCai = e; var n = $('#caiNgay'); if (n) n.classList.remove('an'); });
+  var LOGO = '<p class="logo">Mr Thinh<span>.</span></p>';
+  var BT = {
+    chiaSe: '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#0A7AFF" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V3M8 7l4-4 4 4M7 11H5v10h14V11h-2"/></svg>',
+    them: '<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M12 8v8M8 12h8"/></svg>',
+    ngang: '<b aria-hidden="true" style="font-size:20px;letter-spacing:1px">•••</b>', doc: '<b aria-hidden="true" style="font-size:22px;width:22px;text-align:center">⋮</b>'
+  };
+  function nut(hinh, chu) { return '<div class="ve-nut">' + hinh + '<span>' + chu + '</span></div>'; }
+  function buoc(n, t, p, h) { return '<section class="buoc"><b>' + n + '</b><div><h2>' + t + '</h2>' + (p ? '<p>' + p + '</p>' : '') + (h || '') + '</div></section>'; }
+
+  function veVao(trang) {
+    $('#thanhDuoi').classList.add('an');
+    if (LA_APP || trang === 'dang-nhap' || !(LA_IOS || LA_ANDROID)) return veDangNhap();
+    window.scrollTo(0, 0);
+    nd.innerHTML = '<div class="vao">' + LOGO + '<h1>Anh/chị đang dùng điện thoại nào?</h1><p class="dan">Cài một lần, từ sau bấm vào biểu tượng trên màn hình là xem được kết quả của con.</p>' +
+      '<div class="chon-may"><a href="#/cai/iphone"' + (LA_IOS ? ' data-goi' : '') + '><span>iPhone<small>Điện thoại của Apple</small></span></a>' +
+      '<a href="#/cai/android"' + (LA_ANDROID ? ' data-goi' : '') + '><span>Android<small>Samsung, Oppo, Xiaomi, Vivo và các máy khác</small></span></a></div>' +
+      '<p class="giua"><a href="#/dang-nhap">Không cài, xem luôn trên trình duyệt</a></p></div>';
+  }
+  function veCai(may) {
+    $('#thanhDuoi').classList.add('an'); window.scrollTo(0, 0);
+    var ios = may !== 'android', tb = ios ? 'Safari' : 'Chrome', h = '<div class="vao">' + LOGO + '<h1>Cài trên ' + (ios ? 'iPhone' : 'Android') + '</h1><p class="dan">Làm lần lượt từng bước, khoảng 1 phút.</p>';
+    if (TRONG_ZALO) h += '<div class="luu-y">Anh/chị đang mở trong Zalo nên chưa cài được. Làm bước 1 trước nhé.</div>';
+    h += buoc(1, 'Mở trang này bằng ' + tb, 'Nếu bấm link từ Zalo: bấm dấu ba chấm ở góc trên, chọn mở bằng trình duyệt. Hoặc chép link rồi dán vào ' + tb + '.', '<p><button class="nut nho vang" id="chepLink">Chép link</button></p>');
+    if (ios) h += buoc(2, 'Bấm nút Chia sẻ', 'Hình ô vuông có mũi tên lên. Không thấy thì bấm dấu ••• cạnh thanh địa chỉ trước, rồi chọn Chia sẻ.', nut(BT.chiaSe, 'Chia sẻ')) +
+      buoc(3, 'Kéo xuống, chọn “Thêm vào MH chính”', 'Máy để tiếng Anh thì là “Add to Home Screen”.', nut(BT.them, 'Thêm vào MH chính')) +
+      buoc(4, 'Bấm “Thêm” ở góc trên bên phải', 'Nếu có dòng “Mở dưới dạng ứng dụng web” thì để bật.');
+    else h += '<p id="caiNgay" class="' + (moiCai ? '' : 'an') + '"><button class="nut chinh" style="width:100%">Cài ngay</button></p>' +
+      buoc(2, 'Bấm dấu ba chấm ở góc trên bên phải', '', nut(BT.doc, 'Menu của Chrome')) +
+      buoc(3, 'Chọn “Thêm vào màn hình chính”', 'Có máy ghi là “Cài đặt ứng dụng”.', nut(BT.them, 'Thêm vào màn hình chính')) +
+      buoc(4, 'Bấm “Cài đặt” hoặc “Thêm”', '');
+    h += buoc(5, 'Mở biểu tượng “Mr Thinh PH” và đăng nhập', 'Biểu tượng nằm trên màn hình điện thoại. Chỉ cần đăng nhập một lần.', '<img src="/phu-huynh/app/icon-192.png" alt="Biểu tượng Mr Thinh PH" width="64" height="64" style="display:block;margin-top:10px;border-radius:15px">') +
+      '<p class="giua"><a href="#/cai/' + (ios ? 'android' : 'iphone') + '">Tôi dùng ' + (ios ? 'Android' : 'iPhone') + '</a></p><p class="giua"><a href="#/dang-nhap">Không cài, xem luôn trên trình duyệt</a></p></div>';
+    nd.innerHTML = h;
+    $('#chepLink').onclick = function () { MT.chep(location.origin + '/phu-huynh/'); };
+    var c = $('#caiNgay'); if (c) c.onclick = function () { if (moiCai) { moiCai.prompt(); moiCai = null; c.classList.add('an'); } };
+  }
+  function veDangNhap() {
+    $('#thanhDuoi').classList.add('an'); window.scrollTo(0, 0);
+    nd.innerHTML = '<div class="vao">' + LOGO + '<div class="ph-the" style="box-shadow:5px 5px 0 var(--vien);padding:20px 18px"><h1>Phụ huynh đăng nhập</h1>' +
+      '<form id="fDn" style="display:flex;flex-direction:column;gap:14px;margin-top:16px">' +
+      '<label class="nhan-o">Tên của con, viết liền, không dấu<input class="o-nhap" style="font-size:17px" id="dnTen" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" placeholder="Ví dụ: vanan" required></label>' +
+      '<label class="nhan-o">Ngày tháng năm sinh của con<input class="o-nhap" style="font-size:17px" id="dnMk" type="text" inputmode="numeric" maxlength="10" autocomplete="off" placeholder="Ví dụ: 05032012" required></label>' +
+      '<div id="dnLoi" class="loi-hop an" role="alert"></div><button class="nut chinh" id="dnNut">Đăng nhập</button>' +
+      '<p class="nhan-nho" style="text-align:center">Không vào được thì nhắn thầy Thịnh nhé.</p></form></div><p class="giua"><a href="/">Tôi là học sinh</a></p></div>';
+    $('#fDn').onsubmit = async function (ev) {
+      ev.preventDefault();
+      var n = $('#dnNut'), l = $('#dnLoi'); n.disabled = true; n.textContent = 'Đang vào...'; l.classList.add('an');
+      try {
+        var r = await MT.goi('dangNhap', { vai: 'ph', ten: $('#dnTen').value, mat_khau: $('#dnMk').value });
+        MT.luu(VAI, r.token, r.ten); MT.moiKho(VAI, r.kem);
+        if (location.hash === '#/' || !location.hash) dieuHuong(); else location.hash = '#/';
+      } catch (e) { l.textContent = e.message; l.classList.remove('an'); n.disabled = false; n.textContent = 'Đăng nhập'; }
+    };
+  }
+
   // ---------- điều hướng ----------
   async function dieuHuong(yen) {
     yen = yen === true;
     var phan = location.hash.replace(/^#\/?/, '').split('/');
-    if (!MT.phien(VAI)) { location.href = '/#/dang-nhap'; return; }
+    if (phan[0] === 'cai') return veCai(phan[1]);
+    if (!MT.phien(VAI)) return veVao(phan[0]);
     if (phan[0] === 'sap-co') { location.replace('#/' + (phan[1] || '')); return; } // link cũ
     $('#thanhDuoi').classList.remove('an'); if (!yen) { window.scrollTo(0, 0); nd.innerHTML = '<p class="dang-tai">Đang tải...</p>'; }
     try {
       duLieu = await MT.goi('phTrangChu', {}, VAI);
+      var thangXem = MT.homNay().slice(0, 7);
+      if (!phan[0] && trongThang(duLieu)) { // đầu tháng chưa học buổi nào: hiện tháng gần nhất có dữ liệu
+        var truoc = thangTruoc(thangXem), dt = await MT.goi('phTrangChu', { thang: truoc }, VAI);
+        if (!trongThang(dt)) { duLieu = dt; thangXem = truoc; }
+      }
       var tab = { lich: 'lich', 'bao-cao': 'bao-cao', 'hoc-phi': 'hoc-phi' }[phan[0]] || 'tong-quan';
       if (tab === 'hoc-phi') veHocPhi();
-      else if (tab === 'lich') await veLich(/^\d{4}-\d{2}$/.test(phan[1] || '') ? phan[1] : MT.homNay().slice(0, 7));
+      else if (tab === 'lich') await veLich(/^\d{4}-\d{2}$/.test(phan[1] || '') ? phan[1] : '');
       else if (tab === 'bao-cao') await veBaoCao(/^\d{4}-\d{2}$/.test(phan[1] || '') ? phan[1] : '');
-      else veTongQuan();
+      else veTongQuan(thangXem);
       veThanhDuoi(tab);
     } catch (e) {
-      if (e.hetPhien) { location.href = '/#/dang-nhap'; return; }
+      if (e.hetPhien) return veVao('dang-nhap');
       nd.innerHTML = '<div class="loi-hop">' + esc(e.message) + '</div><p><button class="nut" onclick="location.reload()">Thử lại</button></p>';
     }
   }
@@ -96,12 +162,13 @@
     return '<div class="ph-dau"><div style="display:flex;align-items:center;gap:10px"><a class="nut-ve" href="#/" aria-label="Quay về Tổng quan"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></a>' +
       '<div>' + (phu ? '<p class="nhan-nho">' + esc(phu) + '</p>' : '') + '<h1>' + esc(tieuDe) + '</h1></div></div></div>';
   }
-  function ganThoat() { var b = $('#thoat'); if (b) b.onclick = function () { MT.thoat(VAI); location.href = '/#/dang-nhap'; }; }
+  function ganThoat() { var b = $('#thoat'); if (b) b.onclick = function () { MT.thoat(VAI); duLieu = null; location.hash = '#/dang-nhap'; }; }
   function tenCon() { return (duLieu.con || []).map(function (c) { return c.ten; }).join(', '); }
 
   // ---------- Tổng quan ----------
-  function veTongQuan() {
-    var thang = Number(MT.homNay().slice(5, 7)), h = dauTrang('Tổng quan');
+  function trongThang(d) { return (d.con || []).every(function (c) { return c.ket_qua.every(function (k) { return !k.bai.length && !(k.chuyen_can || {}).tong && (k.kt || {}).tb == null && k.btvn_nk == null; }); }); }
+  function veTongQuan(thangXem) {
+    var thang = Number(thangXem.slice(5, 7)), h = dauTrang('Tổng quan');
     if (!duLieu.con.length) h += '<div class="ph-the">Chưa có học sinh nào gắn với số điện thoại này. Phụ huynh nhắn thầy Thịnh nhé.</div>';
     duLieu.con.forEach(function (c) {
       c.ket_qua.forEach(function (k) {
@@ -146,7 +213,13 @@
   function diemKt(s) { s = String(s || '').trim(); if (!s) return ''; if (s.indexOf('=') >= 0) s = s.split('=').pop(); return s.replace(/đ\s*$/i, '').trim(); }
 
   async function veLich(thang) {
-    var d = await MT.goi('phLichHoc', { thang: thang }, VAI), hom = MT.homNay();
+    var hom = MT.homNay(), tuChon = !thang; thang = thang || hom.slice(0, 7);
+    var d = await MT.goi('phLichHoc', { thang: thang }, VAI);
+    var coBuoi = function (x) { return (x.con || []).some(function (c) { return (c.lop || []).some(function (l) { return l.buoi.length; }); }); };
+    if (tuChon && !coBuoi(d)) { // tháng này chưa có buổi nào: mở tháng trước nếu có
+      var dt = await MT.goi('phLichHoc', { thang: thangTruoc(thang) }, VAI);
+      if (coBuoi(dt)) { d = dt; thang = thangTruoc(thang); }
+    }
     var h = dauCon('Lịch học', tenCon());
     var nut = '<div class="lich-dau"><a class="nut-thang" href="#/lich/' + thangTruoc(thang) + '" aria-label="Tháng trước">‹</a><b>' + thangChu(thang) + '/' + thang.slice(0, 4) + '</b>' +
       (thang < hom.slice(0, 7) ? '<a class="nut-thang" href="#/lich/' + thangSau(thang) + '" aria-label="Tháng sau">›</a>' : '<span class="nut-thang tat" aria-hidden="true">›</span>') + '</div>';
