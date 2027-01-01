@@ -150,7 +150,7 @@ r = env.goi('dangNhap', { vai: 'hs', ten: '0101', mat_khau: '0101' });
 kt('login kem hsTrangChu', r.du_lieu.kem && r.du_lieu.kem.hsTrangChu && r.du_lieu.kem.hsTrangChu.lop.length > 0 && Array.isArray(r.du_lieu.kem.hsKetQua), Object.keys(r.du_lieu.kem || {}));
 r = env.goi('dangNhap', { vai: 'gv', mat_khau: 'gv123' });
 kt('login kem gv', r.du_lieu.kem.gvTongQuan && r.du_lieu.kem.gvDuLieu);
-kt('login kem ph', env.goi('dangNhap', { vai: 'ph', ten: '0900000001', mat_khau: '1234' }).du_lieu.kem.phTrangChu);
+kt('login kem ph', env.goi('dangNhap', { vai: 'ph', ten: '0900000001', mat_khau: '1234' }).du_lieu.kem.phBuoi);
 kt('hs khong dat mk', !env.goi('gvDatMatKhau', { token: tAn, ds: [{ ten_dang_nhap: '0101', mat_khau: '0407' }] }).ok);
 r = env.goi('gvDatMatKhau', { token: tGv, ds: [{ ten_dang_nhap: '0101', mat_khau: '0407' }] });
 kt('dat mk', r.ok && r.du_lieu.da_doi[0] === '0101', r);

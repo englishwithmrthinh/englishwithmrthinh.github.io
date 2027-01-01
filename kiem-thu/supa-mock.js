@@ -9,7 +9,7 @@ function taoMoiTruong(opts = {}) {
   const tao = new Function('nen', src + '\nreturn { xuLy: xuLy, chay: function (c) { napBang_(nen.nap(Object.keys(BANG))); var k = eval(c); var g = _ghi; _ghi = []; nen.ghi(g.map(function (x) { if (x.loai !== "them") return x; var h = Object.assign({}, x.hang); delete h._dong; return { loai: "them", ten: x.ten, hang: h }; })); return k; }, BANG: BANG };');
   const db = {}, soId = {};
   const props = Object.assign({ KHOA_BI_MAT: 'khoa-thu-' + Math.random() }, opts.props || {});
-  const github = {}, githubTho = {}, fetches = [], anh = {};
+  const github = {}, githubTho = {}, fetches = [], anh = {}, day = [];
   const nen = {
     nap: (ds) => Object.fromEntries(ds.map(t => [t, (db[t] || []).map(r => Object.assign({}, r))])),
     ghi: (thayDoi) => {
@@ -29,6 +29,7 @@ function taoMoiTruong(opts = {}) {
     b64giai: (s) => Buffer.from(s, 'base64url').toString('utf8'),
     b64utf8: (s) => Buffer.from(s, 'utf8').toString('base64'),
     uuid: () => crypto.randomUUID(),
+    khoaDay: () => 'khoa-cong', diaChiDay: (u) => /^https:\/\/fcm\.googleapis\.com\//.test(u), day: (dk, nd) => { day.push({ dk, nd }); return opts.maDay || 201; },
     fetch: (url, o = {}) => {
       fetches.push({ url, o });
       const path = url.split('/contents/')[1];
@@ -42,7 +43,7 @@ function taoMoiTruong(opts = {}) {
   // env.sheets.X._data: [tiêu đề, ...dòng] như Sheet, để bài kiểm tra cũ đếm dòng
   const sheets = new Proxy({}, { get: (_, t) => ({ get _data() { return [BANG[t]].concat((db[t] || []).map(r => BANG[t].map(c => r[c]))); } }) });
   return {
-    db, props, github, githubTho, fetches, sheets, anh,
+    db, props, github, githubTho, fetches, sheets, anh, day,
     goi: (hanh_dong, du) => tao(nen).xuLy(Object.assign({ hanh_dong }, du || {})),
     chay: (code) => tao(nen).chay(code)
   };

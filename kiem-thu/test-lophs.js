@@ -17,7 +17,7 @@ kt('2 em gb8 cung ph', hs.length === 2 && hs[0].ma_ph && hs[0].ma_ph === hs[1].m
 kt('ph mk 6 so', /^\d{6}$/.test(d.phu_huynh.find(p => p.ma_ph === hs[0].ma_ph).mat_khau), d.phu_huynh);
 kt('ten goi tu dong', hs[0].ten_goi === 'Văn Đèo', hs[0]);
 kt('dang nhap gb8/2402', env.goi('dangNhap', { vai: 'hs', lop: 'GB8', ten: '2402', mat_khau: '2402' }).ok);
-kt('ph dang nhap', env.goi('dangNhap', { vai: 'ph', ten: '0912345678', mat_khau: d.phu_huynh.find(p => p.ma_ph === hs[0].ma_ph).mat_khau }).du_lieu.kem.phTrangChu.con.length === 2);
+kt('ph dang nhap', env.goi('dangNhap', { vai: 'ph', ten: '0912345678', mat_khau: d.phu_huynh.find(p => p.ma_ph === hs[0].ma_ph).mat_khau }).du_lieu.kem.phBuoi.con.length === 2);
 r = env.goi('gvLuuHs', { token: t, ma_hs: ma, ho_ten: 'Nguyễn Văn Đèo', ten_goi: 'Đèo', ngay_sinh: '2502', lop: ['gb8', 'mau-builder'], ph_sdt: '0912345678' }); kt('sua hs', r.ok, r);
 kt('dn ngay moi', env.goi('dangNhap', { vai: 'hs', lop: 'mau-builder', ten: '2502', mat_khau: '2502' }).ok);
 kt('khong xoa lop con hs', !env.goi('gvXoaLop', { token: t, ma_lop: 'gb8' }).ok);

@@ -4,6 +4,7 @@
 import { createHmac, randomUUID } from 'node:crypto';
 import { Buffer } from 'node:buffer';
 import { taoMay } from './may.js';
+import { taoKhoaDay, guiDay, diaChiDung } from './day.js';
 
 const URL_DB = Deno.env.get('SUPABASE_URL') + '/rest/v1/';
 const KHO_ANH = Deno.env.get('SUPABASE_URL') + '/storage/v1/';
@@ -32,6 +33,15 @@ async function napBiMat() {
   biMat = Object.fromEntries((await r.json()).map((x: { khoa: string; gia_tri: string }) => [x.khoa, x.gia_tri]));
   biMatLuc = Date.now();
   return biMat!;
+}
+
+// Khoá thông báo đẩy: lần đầu dùng thì tự tạo, cất trong bảng BiMat (không lộ ra ngoài máy chủ)
+async function khoaDay(bm: Record<string, string>) {
+  if (bm.KHOA_DAY) return bm.KHOA_DAY;
+  await hoi('BiMat?on_conflict=khoa', { method: 'POST', body: JSON.stringify([{ khoa: 'KHOA_DAY', gia_tri: await taoKhoaDay() }]), headers: { Prefer: 'resolution=ignore-duplicates,return=minimal' } });
+  const r = await hoi('BiMat?select=gia_tri&khoa=eq.KHOA_DAY');
+  bm.KHOA_DAY = (await r.json())[0].gia_tri;
+  return bm.KHOA_DAY;
 }
 
 function taoNen(bm: Record<string, string>) {
@@ -64,6 +74,9 @@ function taoNen(bm: Record<string, string>) {
     b64giai: (s: string) => Buffer.from(s, 'base64url').toString('utf8'),
     b64utf8: (s: string) => Buffer.from(s, 'utf8').toString('base64'),
     uuid: () => randomUUID(),
+    khoaDay: async () => JSON.parse(await khoaDay(bm)).cong,
+    diaChiDay: (u: string) => diaChiDung(u),
+    day: async (dk: { endpoint: string; p256dh: string; auth: string }, noiDung: object) => guiDay(dk, noiDung, await khoaDay(bm), 'https://englishwithmrthinh.github.io'),
     fetch: (u: string, o?: RequestInit) => fetch(u, o),
   };
 }

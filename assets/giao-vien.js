@@ -880,7 +880,7 @@
     var h = '<div class="the" style="display:flex;flex-direction:column;gap:8px;margin-bottom:12px">' +
       '<div style="display:flex;gap:8px;flex-wrap:wrap;align-items:end;justify-content:space-between"><div style="display:flex;gap:8px;align-items:end"><h2 style="margin:0;font-size:18px;color:var(--tim)">Buổi ' + esc(b.so_buoi) + '</h2>' +
       '<input class="o-nhap" type="date" id="nkNgay" value="' + esc(b.ngay) + '" style="min-height:36px;width:auto"></div>' +
-      '<div style="display:flex;gap:6px;flex-wrap:wrap"><button class="nut nho" id="nkCoMat">Cả lớp có mặt</button><button class="nut nho" id="nkChep">Chép nhận xét</button><button class="nut nho do" id="nkXoa">Xoá buổi</button></div></div>' +
+      '<div style="display:flex;gap:6px;flex-wrap:wrap"><button class="nut nho" id="nkCoMat">Cả lớp có mặt</button><button class="nut nho" id="nkChep">Chép nhận xét</button><button class="nut nho vang" id="nkBaoPh">Báo phụ huynh</button><button class="nut nho do" id="nkXoa">Xoá buổi</button></div></div>' +
       '<label class="nhan-o">Nội dung học và BTVN <span class="nhan-nho" style="font-weight:700">(ghi "BTVN 1:", "BTVN 2:"... thì bảng hiện đủ số cột BTVN)</span><textarea class="o-nhap" id="nkNoiDung" rows="4" style="min-height:90px;padding:10px;font-family:inherit;line-height:1.45">' + esc(b.noi_dung) + '</textarea></label>' +
       (d.bai_web.length ? '<p class="nhan-nho" style="margin:0">Bài giao trên web buổi này: ' + d.bai_web.map(function (x) { return esc(x.ten_bai); }).join(', ') + '. Cột "Web" tự đếm em đã làm.</p>' : '') + '</div>';
     h += '<div class="the" style="overflow-x:auto;padding:10px"><table class="bang nk-bang"><thead><tr><th>Học sinh</th><th>Điểm danh</th><th>Muộn</th>';
@@ -900,6 +900,16 @@
     });
     h += '</tbody></table><datalist id="nkYThuc"><option>Tốt</option><option>Khá</option><option>Chưa tập trung</option><option>Nói chuyện riêng</option></datalist></div>';
     c.innerHTML = h;
+    var nBao = $('#nkBaoPh'), lanBao = 0; // gửi thông báo tới điện thoại phụ huynh đã bật
+    nBao.onclick = async function () {
+      if (!lanBao++) { nBao.textContent = 'Bấm lần nữa để gửi'; return; }
+      nBao.disabled = true; nBao.textContent = 'Đang gửi...';
+      try {
+        var r = await MT.goi('gvBaoPh', { ma_buoi: maBuoi }, VAI);
+        MT.thongBao((r.da_gui.length ? 'Đã báo phụ huynh của ' + r.da_gui.join(', ') + '. ' : '') + (r.loi.length ? 'Gửi lỗi: ' + r.loi.join(', ') + '. ' : '') + (r.chua_bat.length ? 'Chưa bật thông báo: ' + r.chua_bat.join(', ') : ''), r.da_gui.length ? 'tot' : 'xau');
+      } catch (e) { MT.thongBao(e.message, 'xau'); }
+      nBao.disabled = false; nBao.textContent = 'Báo phụ huynh'; lanBao = 0;
+    };
     if (b.tu_sheet) {
       c.classList.add('nk-chi-xem');
       c.querySelectorAll('[data-c], #nkNoiDung, #nkNgay').forEach(function (x) { x.disabled = true; });
