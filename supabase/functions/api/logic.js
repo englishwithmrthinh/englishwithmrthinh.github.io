@@ -1231,10 +1231,16 @@ function gioCuaNgay_(lop, ngay) {
   return rieng ? (rieng[thu] || '') : chung;
 }
 function truPhut_(luc, phut) { return new Date(new Date(luc + 'Z').getTime() - phut * 6e4).toISOString().slice(0, 19); }
-// Lúc chốt bài về nhà để báo phụ huynh: trước giờ học 1 tiếng trong ngày hạn; ngày hạn không có giờ học thì hết ngày
+// Lúc phụ huynh xem được điểm bài về nhà: trước giờ học 1 tiếng, ở buổi học đầu tiên từ ngày hạn trở đi.
+// Lớp chưa có giờ học thì hết ngày hạn.
 function lucChot_(lop, han) {
   if (!han) return '';
-  var g = gioCuaNgay_(lop, han); return g ? truPhut_(han + 'T' + g + ':00', 60) : han + 'T23:59:59';
+  var thu = ds_(lop && lop.thu).map(function (t) { return /^cn$/i.test(t) ? 0 : Number(t) - 1; });
+  for (var i = 0; i < 7; i++) {
+    var d = new Date(new Date(han + 'T12:00:00Z').getTime() + i * 864e5), n = d.toISOString().slice(0, 10), g = gioCuaNgay_(lop, n);
+    if (g && (thu.length ? thu.indexOf(d.getUTCDay()) >= 0 : true)) return truPhut_(n + 'T' + g + ':00', 60);
+  }
+  return han + 'T23:59:59';
 }
 
 function hanMacDinh_(lop, ngayBuoi) {
