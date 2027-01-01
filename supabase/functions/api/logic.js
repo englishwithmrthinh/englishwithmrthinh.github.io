@@ -1370,7 +1370,8 @@ function buoiChoPh_(hs, maLop) {
   return ds.map(function (b, i) {
     var ten = {}; String(b.noi_dung || '').split('\n').forEach(function (d) { var m = d.trim().match(/^BTVN\s*(\d)\s*:\s*(.*)$/i); if (m) ten[m[1]] = m[2].trim(); });
     var bh = String(b.noi_dung || '').match(/^\s*Bài học\s*:[ \t]*(.*)$/im), tich = b.btvn.filter(function (x) { return x.tt; });
-    return { ngay: b.ngay, so_buoi: b.so_buoi, bai_hoc: bh ? bh[1].trim() : '', diem_danh: b.diem_danh, muon_phut: b.muon_phut, diem: soDiem_(b.kt_dau_gio, 10), y_thuc: b.y_thuc,
+    var cho = ds_(lop.thu).length ? lucChot_(lop, hanMacDinh_(lop, b.ngay)) : ''; // bài chưa lên web: lúc phụ huynh xem được điểm, theo buổi học kế tiếp
+    return { ngay: b.ngay, so_buoi: b.so_buoi, chot_sau: cho && bayGio_() < cho ? cho : '', bai_hoc: bh ? bh[1].trim() : '', diem_danh: b.diem_danh, muon_phut: b.muon_phut, diem: soDiem_(b.kt_dau_gio, 10), y_thuc: b.y_thuc,
       // Dòng "Tài liệu: ..." trong ô Nhận xét là mục chuẩn bị tài liệu, tách riêng
       tai_lieu: (String(b.nhan_xet || '').match(/^\s*Tài liệu\s*:[ \t]*(.*)$/im) || ['', ''])[1].trim(), nhan_xet: String(b.nhan_xet || '').replace(/^\s*Tài liệu\s*:.*$/gim, '').trim(),
       // Thầy tích BTVN trong bảng thì theo bảng, không tích thì web tự xem bài giao từ buổi này tới trước buổi sau

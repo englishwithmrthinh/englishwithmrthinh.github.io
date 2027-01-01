@@ -59,6 +59,7 @@ kt('ngay hoc chua ghi nhat ky van hien, bai khong nham buoi', x.length === 2 && 
 kt('han khong phai ngay hoc: chot het ngay', x[0].bai[0].tt === 'du' && x[0].bai[0].diem === 95, x[0].bai);
 env.day.length = 0; env.goi('nhacBai', { khoa: 'cron' }); kt('18:59 chua', env.day.length === 0);
 opts.gio = '2027-01-06T19:02:00'; env.goi('nhacBai', { khoa: 'cron' }); kt('T4 19:00 bao du', env.day.length === 1 && /nộp đủ/.test(env.day[0].nd.noi_dung), env.day);
+opts.gio = '2026-12-31T22:00:00'; const giu = db.BaiGiao; db.BaiGiao = []; kt('bai chua len web: bao gio xem duoc', xem()[0].chot_sau === '2027-01-03T07:30:00', xem()[0]); opts.gio = '2027-01-03T07:30:00'; kt('qua gio thi thoi', xem()[0].chot_sau === ''); db.BaiGiao = giu; opts.gio = '2027-01-06T19:02:00';
 kt('khong lo trung binh lop', !/tb_lop|btvn_nk_lop/.test(JSON.stringify(env.goi('phBuoi', { token: tk }))));
 kt('gio 1730', env.chay("gioCuaNgay_({gio:'1730-19h00'},'2027-01-03')") === '17:30' && env.chay("gioCuaNgay_({gio:'18h30 - 20h'},'2027-01-03')") === '18:30' && env.chay("gioCuaNgay_({gio:'T4 20:00, CN 8:30'},'2027-01-04')") === '');
 db.NhatKy.find(n => n.ma_buoi === 'b3').btvn1 = '✗ Chưa làm'; db.NhatKy.find(n => n.ma_buoi === 'b3').btvn2 = '◐ Thiếu';
