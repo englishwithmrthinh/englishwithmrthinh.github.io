@@ -760,7 +760,7 @@
       '<div class="nhan-o">Thứ học<div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:4px">' + THU_HOC.map(function (t) {
         return '<label class="chip"><input type="checkbox" value="' + t[0] + '"' + (l && l.thu.indexOf(t[0]) >= 0 ? ' checked' : '') + ' style="margin-right:5px">' + t[1] + '</label>';
       }).join('') + '</div></div>' +
-      o('lGio', 'Giờ học', l ? l.gio : '', 'placeholder="Ví dụ: 18:00"') +
+      o('lGio', 'Giờ học (mỗi thứ một giờ thì ghi T4 20:00, CN 8:30)', l ? l.gio : '', 'placeholder="Ví dụ: 18:00"') +
       o('lLich', 'Ghi lịch cho học sinh xem (tuỳ chọn)', l ? l.lich : '', 'placeholder="Ví dụ: Thứ Ba và Thứ Sáu, 18:00"') +
       o('lSheet', 'Link Google Sheet nhật ký (nếu lớp ghi nhật ký trong Sheet)', l ? l.sheet_nhat_ky : '', 'placeholder="https://docs.google.com/spreadsheets/d/..."') +
       '<p class="nhan-nho" style="margin:-4px 0 0">Có link thì Nhật ký buổi học của lớp lấy từ Sheet (tab có cột Học sinh, Điểm danh), web chỉ hiện lại.</p>');

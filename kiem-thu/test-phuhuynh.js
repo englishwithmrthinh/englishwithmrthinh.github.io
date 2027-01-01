@@ -1,6 +1,6 @@
 // Phụ huynh đăng nhập bằng tên con + ngày sinh (tên và ngày sinh trong tệp này là bịa)
 const { taoMoiTruong } = require('./supa-mock');
-const env = taoMoiTruong(); let ok = 0, fail = 0;
+const opts = { props: { KHOA_CRON: 'cron' } }, env = taoMoiTruong(opts); let ok = 0, fail = 0;
 const kt = (t, d, x) => { if (d) ok++; else { fail++; console.log('SAI', t, JSON.stringify(x || '').slice(0, 300)); } };
 env.chay('taoDuLieuMau()');
 env.chay("sua_('CaiDat', doc_('CaiDat').filter(function(x){return x.khoa==='mat_khau_giao_vien'})[0]._dong, {gia_tri:'gv'})");
@@ -28,37 +28,52 @@ sua({}); kt('sua khong mat nam, tai khoan', ph('ducan', '05032012').ok && env.go
 sua({ ph_sdt: '0987654321', ph_ten: 'Mẹ Ân' }); const c = env.goi('phTrangChu', { token: r.du_lieu.token }).du_lieu;
 kt('them sdt giu dang nhap cu', c.con.length === 1 && c.ten === 'Mẹ Ân', c);
 kt('hs van 4 so', env.goi('dangNhap', { vai: 'hs', lop: 'mau-builder', ten: '0503', mat_khau: '0503' }).ok);
-env.chay("luuCaiDat_('ph_dang_nhap_ten', 'mau-builder')"); kt('mo ca lop, chua co nam thi 4 so', ph('myhanh', '0604').ok && !ph('myhanh', '06042012').ok);
+env.chay("luuCaiDat_('ph_dang_nhap_ten', 'mau-builder')"); kt('mo ca lop, chua co nam: so ngay thang', ph('myhanh', '0604').ok && ph('myhanh', '06042012').ok && !ph('myhanh', '07042012').ok && !ph('myhanh', '060420').ok);
 kt('nam sai', !env.goi('gvLuuHs', { token: t, ho_ten: 'X', ngay_sinh: '07071900', lop: ['mau-builder'] }).ok);
-// Buổi học: bài về nhà tự lấy từ web, tích tay trong bảng thì theo bảng, bỏ buổi trước ngày bắt đầu
+// Buổi học: bài về nhà thuộc buổi GIAO, chốt trước giờ học 1 tiếng ngày hạn. T4 20:00, CN 8:30
 env.chay("luuCaiDat_('ph_tu_ngay','2026-12-31')");
 let id = 5000; const db = env.db; db.BaiGiao = []; db.KetQua = []; db.Buoi = []; db.NhatKy = [];
+Object.assign(db.Lop.find(l => l.ma_lop === 'mau-builder'), { thu: '4,CN', gio: 'T4 20:00, CN 8:30' });
 const giao = (m, ngay, han, x) => db.BaiGiao.push(Object.assign({ id: ++id, ma_giao: m, ma_bai: m, ten_bai: 'Bài ' + m, link: '', ma_lop: 'mau-builder', hoc_sinh: '', ngay_buoi: ngay, han_nop: han, cach_cham: 'web', trang_thai: 'dang_giao' }, x));
 const nop = (m, luc, pt) => db.KetQua.push({ id: ++id, ma_giao: m, ma_hs: a, thoi_diem: luc, phan_tram: pt, luot: '1' });
 const buoi = (ngay, so, n) => { db.Buoi.push({ id: ++id, ma_buoi: 'b' + so, ma_lop: 'mau-builder', so_buoi: so, ngay, noi_dung: 'Bài học:\nBTVN 1: Viết câu\nBTVN 2:' }); db.NhatKy.push(Object.assign({ id: ++id, ma_buoi: 'b' + so, ma_hs: a, btvn1: '', btvn2: '' }, n)); };
-giao('cu', '2026-12-20', '2026-12-24'); giao('g1', '2026-12-27', '2026-12-30'); giao('g2', '2026-12-27', '2026-12-30'); giao('g3', '2026-12-27', '2026-12-30'); giao('rieng', '2026-12-27', '2026-12-30', { hoc_sinh: a }); giao('tr', '2026-12-27', '2026-12-30', { cach_cham: 'trang' }); giao('moi', '2026-12-31', '2099-01-01');
-nop('g1', '2026-12-30T20:00:00', '90'); nop('g2', '2027-01-01T09:00:00', '70');
+giao('cu', '2026-12-27', '2026-12-30'); nop('cu', '2026-12-29T20:00:00', '80');
+giao('g1', '2026-12-31', '2027-01-03'); giao('g2', '2027-01-01', '2027-01-03'); giao('g3', '2026-12-31', '2027-01-03'); giao('rieng', '2026-12-31', '2027-01-03', { hoc_sinh: a }); giao('tr', '2026-12-31', '2027-01-03', { cach_cham: 'trang' });
+nop('g1', '2027-01-02T20:00:00', '90');
 buoi('2026-12-06', '1', { kt_dau_gio: '5' }); buoi('2026-12-31', '3', { kt_dau_gio: '8,5', diem_danh: 'Có mặt' });
-const tk = r.du_lieu.token; let x = env.goi('phBuoi', { token: tk }).du_lieu.con[0].lop[0].buoi;
-kt('chi tu 31/12', x.length === 1 && x[0].diem === 8.5 && x[0].bai_hoc === '', x);
-kt('bai tu web', JSON.stringify(x[0].bai.map(y => [y.ten, y.tt])) === JSON.stringify([['Bài g1', 'du'], ['Bài g2', 'bu'], ['Bài g3', 'chua']]), x[0].bai);
-kt('bai moi', x[0].bai_moi.length === 1 && x[0].bai_moi[0].ten === 'Bài moi', x[0].bai_moi);
+const tk = r.du_lieu.token, xem = () => env.goi('phBuoi', { token: tk }).du_lieu.con[0].lop[0].buoi; let x;
+opts.gio = '2027-01-03T07:29:00'; x = xem();
+kt('chi tu 31/12, bai buoi truoc khong lan sang', x.length === 1 && x[0].diem === 8.5 && x[0].bai.length === 3, x);
+kt('chua toi gio chot thi khong lo diem', x[0].bai.every(y => y.tt === 'cho' && y.diem === null && y.chot === '2027-01-03T07:30:00'), x[0].bai);
+const dk = (n) => ({ endpoint: 'https://fcm.googleapis.com/x' + n, keys: { p256dh: 'B'.repeat(87), auth: 'a'.repeat(22) } });
+env.goi('phBatBao', { token: tk, dk: dk(1) }); env.day.length = 0;
+kt('sai khoa', !env.goi('nhacBai', { khoa: 'x' }).ok);
+env.goi('nhacBai', { khoa: 'cron' }); kt('chua toi gio khong bao', env.day.length === 0 && !(db.NhacBai || []).length);
+opts.gio = '2027-01-03T07:30:00'; r = env.goi('nhacBai', { khoa: 'cron' });
+kt('bao truoc 1 tieng: thieu', env.day.length === 1 && /thiếu 2\/3 bài/.test(env.day[0].nd.noi_dung), [r, env.day]);
+opts.gio = '2027-01-03T07:35:00'; env.goi('nhacBai', { khoa: 'cron' }); kt('khong bao 2 lan', env.day.length === 1);
+nop('g2', '2027-01-03T08:00:00', '70'); nop('g3', '2027-01-03T21:00:00', '100'); opts.gio = '2027-01-03T22:00:00'; x = xem();
+kt('sau chot', JSON.stringify(x[0].bai.map(y => [y.tt, y.diem])) === JSON.stringify([['du', 90], ['du', 70], ['bu', 100]]), x[0].bai);
+giao('h1', '2027-01-03', '2027-01-05'); nop('h1', '2027-01-04T10:00:00', '95'); opts.gio = '2027-01-06T18:59:00'; x = xem();
+kt('ngay hoc chua ghi nhat ky van hien, bai khong nham buoi', x.length === 2 && x[0].ngay === '2027-01-03' && x[0].bai.length === 1 && x[1].bai.length === 3, x);
+kt('han khong phai ngay hoc: chot het ngay', x[0].bai[0].tt === 'du' && x[0].bai[0].diem === 95, x[0].bai);
+env.day.length = 0; env.goi('nhacBai', { khoa: 'cron' }); kt('18:59 chua', env.day.length === 0);
+opts.gio = '2027-01-06T19:02:00'; env.goi('nhacBai', { khoa: 'cron' }); kt('T4 19:00 bao du', env.day.length === 1 && /nộp đủ/.test(env.day[0].nd.noi_dung), env.day);
 kt('khong lo trung binh lop', !/tb_lop|btvn_nk_lop/.test(JSON.stringify(env.goi('phBuoi', { token: tk }))));
+kt('gio 1730', env.chay("gioCuaNgay_({gio:'1730-19h00'},'2027-01-03')") === '17:30' && env.chay("gioCuaNgay_({gio:'18h30 - 20h'},'2027-01-03')") === '18:30' && env.chay("gioCuaNgay_({gio:'T4 20:00, CN 8:30'},'2027-01-04')") === '');
 db.NhatKy.find(n => n.ma_buoi === 'b3').btvn1 = '✗ Chưa làm'; db.NhatKy.find(n => n.ma_buoi === 'b3').btvn2 = '◐ Thiếu';
-x = env.goi('phBuoi', { token: tk }).du_lieu.con[0].lop[0].buoi; kt('tich tay', JSON.stringify(x[0].bai.map(y => [y.ten, y.tt])) === JSON.stringify([['Viết câu', 'chua'], ['Bài về nhà 2', 'do_dang']]), x[0].bai);
+x = xem()[1]; kt('tich tay', JSON.stringify(x.bai.map(y => [y.ten, y.tt])) === JSON.stringify([['Viết câu', 'chua'], ['Bài về nhà 2', 'do_dang']]), x.bai);
 // Tài liệu, học phí
-db.NhatKy.find(n => n.ma_buoi === 'b3').nhan_xet = 'Tài liệu: Chưa in phiếu\nCon ngoan.'; x = env.goi('phBuoi', { token: tk }).du_lieu.con[0].lop[0].buoi[0]; kt('tach tai lieu', x.tai_lieu === 'Chưa in phiếu' && x.nhan_xet === 'Con ngoan.', x);
+db.NhatKy.find(n => n.ma_buoi === 'b3').nhan_xet = 'Tài liệu: Chưa in phiếu\nCon ngoan.'; x = xem()[1]; kt('tach tai lieu', x.tai_lieu === 'Chưa in phiếu' && x.nhan_xet === 'Con ngoan.', x);
 db.HocPhi = []; kt('luu hoc phi', env.goi('gvLuuHocPhi', { token: t, thang: '2027-01', ds: [{ ma_hs: a, so_buoi: '8', so_tien: '1.600.000', han: '2027-01-10' }, { ma_hs: b, so_tien: '' }] }).ok && db.HocPhi.length === 1 && db.HocPhi[0].so_tien === '1600000' && db.HocPhi[0].trang_thai === 'Chưa đóng', db.HocPhi);
 kt('ph bao nop', env.goi('phBaoDaNop', { token: tk, ma_hs: a, thang: '2027-01' }).ok && db.HocPhi[0].trang_thai === 'Chờ xác nhận');
 kt('ph khac con', !env.goi('phBaoDaNop', { token: tk, ma_hs: b, thang: '2027-01' }).ok && !env.goi('gvLuuHocPhi', { token: tk, thang: '2027-01', ds: [] }).ok);
 env.goi('gvLuuHocPhi', { token: t, thang: '2027-01', ds: [{ ma_hs: a, so_tien: '1600000', trang_thai: 'Đã đóng' }] }); kt('da dong thi khong doi', db.HocPhi.length === 1 && !env.goi('phBaoDaNop', { token: tk, ma_hs: a, thang: '2027-01', huy: true }).ok);
 kt('gvHocPhi', env.goi('gvHocPhi', { token: t, thang: '2027-01' }).du_lieu.lop.some(l => l.hs.some(h => h.ma_hs === a && h.trang_thai === 'Đã đóng')));
 // Thông báo đẩy
-const dk = (n) => ({ endpoint: 'https://fcm.googleapis.com/x' + n, keys: { p256dh: 'B'.repeat(87), auth: 'a'.repeat(22) } });
 kt('dia chi la bi chan', !env.goi('phBatBao', { token: tk, dk: { endpoint: 'https://10.0.0.1/', keys: dk(1).keys } }).ok);
-kt('bat bao', env.goi('phBatBao', { token: tk, dk: dk(1) }).du_lieu.gui === 201 && /Chưa in phiếu/.test(env.day[0].nd.noi_dung) && /thiếu 2 bài/.test(env.day[0].nd.noi_dung) && /8,5\/10/.test(env.day[0].nd.noi_dung), env.day);
 env.goi('phBatBao', { token: tk, dk: dk(1) }); kt('khong trung may', db.DangKyBao.length === 1);
-r = env.goi('gvBaoPh', { token: t, ma_buoi: 'b3' }); kt('thay bao', r.ok && r.du_lieu.da_gui.length === 1 && r.du_lieu.chua_bat.length === env.goi('gvBuoi', { token: t, ma_buoi: 'b3' }).du_lieu.hang.length - 1, r);
+env.day.length = 0; r = env.goi('gvBaoPh', { token: t, ma_buoi: 'b3' }); kt('thay bao', r.ok && r.du_lieu.da_gui.length === 1 && /Con được 8,5 điểm/.test(env.day[0].nd.noi_dung) && /Con chưa in phiếu/.test(env.day[0].nd.noi_dung), [r, env.day]);
 kt('ph khong goi gvBaoPh', !env.goi('gvBaoPh', { token: tk, ma_buoi: 'b3' }).ok);
 env.goi('phTatBao', { token: tk, endpoint: dk(1).endpoint }); kt('tat bao', db.DangKyBao.length === 0);
 console.log(`test-phuhuynh: ${ok} đúng, ${fail} sai`);

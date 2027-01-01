@@ -6,11 +6,12 @@ const LOGIC = require('path').join(__dirname, '../supabase/functions/api/logic.j
 
 function taoMoiTruong(opts = {}) {
   let src = fs.readFileSync(LOGIC, 'utf8').replace(/\basync function\b/g, 'function').replace(/\bawait /g, '');
-  const tao = new Function('nen', src + '\nreturn { xuLy: xuLy, chay: function (c) { napBang_(nen.nap(Object.keys(BANG))); var k = eval(c); var g = _ghi; _ghi = []; nen.ghi(g.map(function (x) { if (x.loai !== "them") return x; var h = Object.assign({}, x.hang); delete h._dong; return { loai: "them", ten: x.ten, hang: h }; })); return k; }, BANG: BANG };');
+  const tao = new Function('nen', src + '\nif (nen.gioThu) { bayGio_ = function () { return nen.gioThu; }; homNay_ = function () { return nen.gioThu.slice(0, 10); }; }' + '\nreturn { xuLy: xuLy, chay: function (c) { napBang_(nen.nap(Object.keys(BANG))); var k = eval(c); var g = _ghi; _ghi = []; nen.ghi(g.map(function (x) { if (x.loai !== "them") return x; var h = Object.assign({}, x.hang); delete h._dong; return { loai: "them", ten: x.ten, hang: h }; })); return k; }, BANG: BANG };');
   const db = {}, soId = {};
   const props = Object.assign({ KHOA_BI_MAT: 'khoa-thu-' + Math.random() }, opts.props || {});
   const github = {}, githubTho = {}, fetches = [], anh = {}, day = [];
   const nen = {
+    get gioThu() { return opts.gio; }, // đặt giờ giả để thử: opts.gio = '2027-01-03T07:30:00'
     nap: (ds) => Object.fromEntries(ds.map(t => [t, (db[t] || []).map(r => Object.assign({}, r))])),
     ghi: (thayDoi) => {
       thayDoi.forEach(g => {
