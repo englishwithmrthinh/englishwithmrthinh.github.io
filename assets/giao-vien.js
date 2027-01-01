@@ -30,6 +30,7 @@
       if (phan[0] === 'kiem-tra') { datTab('kiem-tra'); return await veKiemTra(decodeURIComponent(phan[1] || ''), decodeURIComponent(phan[2] || '')); }
       if (phan[0] === 'bao-cao') { datTab('bao-cao'); return await veBaoCao(decodeURIComponent(phan[1] || ''), decodeURIComponent(phan[2] || '')); }
       if (phan[0] === 'cau-sai') { datTab('cau-sai'); return await veCauSai(decodeURIComponent(phan[1] || '')); }
+      if (phan[0] === 'hoc-phi') { datTab('hoc-phi'); return await veHocPhi(phan[1] || ''); }
       if (phan[0] === 'cai-dat') { datTab('cai-dat'); return await veCaiDat(); }
       if (phan[0] === 'lop-hs') { datTab('lop-hs'); return await veLopHs(decodeURIComponent(phan[1] || '')); }
       if (phan[0] === 'sap-co') { datTab(phan[1]); return veSapCo(); }
@@ -997,6 +998,38 @@
   function so10(v) { return v == null ? '–' : String(v).replace('.', ','); }
 
   // ---------- Điểm kiểm tra ----------
+  // ---------- Học phí: phụ huynh thấy ngay khi lưu ----------
+  async function veHocPhi(thang) {
+    var d = await MT.goi('gvHocPhi', { thang: thang }, VAI), t = d.thang, y = Number(t.slice(0, 4)), m = Number(t.slice(5));
+    var tr = m === 1 ? (y - 1) + '-12' : y + '-' + ('0' + (m - 1)).slice(-2), sa = m === 12 ? (y + 1) + '-01' : y + '-' + ('0' + (m + 1)).slice(-2);
+    var cho = []; d.lop.forEach(function (l) { l.hs.forEach(function (h) { if (h.trang_thai === 'Chờ xác nhận') cho.push(h.ten); }); });
+    var h = '<div class="dau-gv"><h1>Học phí</h1><div style="display:flex;gap:8px;align-items:center"><a class="nut nho" href="#/hoc-phi/' + tr + '" aria-label="Tháng trước">‹</a><b>Tháng ' + m + '/' + y + '</b><a class="nut nho" href="#/hoc-phi/' + sa + '" aria-label="Tháng sau">›</a></div></div>' +
+      (cho.length ? '<div class="the" style="background:var(--vang-nen);margin-bottom:12px"><b>Phụ huynh báo đã chuyển tiền: ' + esc(cho.join(', ')) + '</b><p style="margin:4px 0 0">Thầy kiểm tra tài khoản rồi đổi sang Đã đóng.</p></div>' : '');
+    d.lop.filter(function (l) { return l.hs.length; }).forEach(function (l) {
+      h += '<section class="the" data-lop style="margin-bottom:12px;overflow-x:auto"><div style="display:flex;flex-wrap:wrap;gap:8px;align-items:end;justify-content:space-between"><h2 style="font-size:17px;color:var(--tim)">' + esc(l.ten) + '</h2><div style="display:flex;flex-wrap:wrap;gap:6px;align-items:end">' +
+        '<label class="nhan-o">Số buổi<input class="o-nhap" data-chung="buoi" inputmode="numeric" style="width:80px"></label><label class="nhan-o">Tiền một buổi<input class="o-nhap" data-chung="gia" inputmode="numeric" placeholder="200000" style="width:130px"></label><label class="nhan-o">Hạn đóng<input class="o-nhap" type="date" data-chung="han" style="width:150px"></label><button class="nut" data-dien>Điền cho cả lớp</button></div></div>' +
+        '<table class="bang"><thead><tr><th>Học sinh</th><th>Số buổi</th><th>Số tiền</th><th>Hạn đóng</th><th>Trạng thái</th></tr></thead><tbody>' + l.hs.map(function (x) {
+          return '<tr data-hs="' + esc(x.ma_hs) + '"><td>' + esc(x.ten) + '</td><td><input class="o-nhap" data-c="so_buoi" inputmode="numeric" style="width:70px" value="' + esc(x.so_buoi) + '"></td><td><input class="o-nhap" data-c="so_tien" inputmode="numeric" style="width:130px" value="' + (x.so_tien ? Number(x.so_tien).toLocaleString('vi-VN') : '') + '"></td><td><input class="o-nhap" type="date" data-c="han" style="width:150px" value="' + esc(x.han) + '"></td><td><select class="o-nhap" data-c="trang_thai" style="width:auto">' +
+            ['Chưa đóng', 'Chờ xác nhận', 'Đã đóng'].map(function (s) { return '<option' + (x.trang_thai === s ? ' selected' : '') + '>' + s + '</option>'; }).join('') + '</select></td></tr>';
+        }).join('') + '</tbody></table><div style="display:flex;justify-content:flex-end"><button class="nut chinh" data-luu>Lưu lớp này</button></div></section>';
+    });
+    nd.innerHTML = h + '<p class="nhan-nho">Em nào để trống số tiền thì phụ huynh chưa thấy học phí tháng này.</p>';
+    nd.querySelectorAll('[data-lop]').forEach(function (s) {
+      var g = function (k) { return $('[data-chung="' + k + '"]', s).value; };
+      $('[data-dien]', s).onclick = function () {
+        var b = Number(g('buoi').replace(/\D/g, '')), gia = Number(g('gia').replace(/\D/g, ''));
+        if (!b || !gia) return MT.thongBao('Điền số buổi và tiền một buổi trước', 'xau');
+        s.querySelectorAll('tr[data-hs]').forEach(function (r) { $('[data-c="so_buoi"]', r).value = b; $('[data-c="so_tien"]', r).value = (b * gia).toLocaleString('vi-VN'); if (g('han')) $('[data-c="han"]', r).value = g('han'); });
+      };
+      $('[data-luu]', s).onclick = async function () {
+        var nut = this; nut.disabled = true;
+        try { await MT.goi('gvLuuHocPhi', { thang: t, ds: [].map.call(s.querySelectorAll('tr[data-hs]'), function (r) { var o = { ma_hs: r.dataset.hs }; r.querySelectorAll('[data-c]').forEach(function (x) { o[x.dataset.c] = x.value; }); return o; }) }, VAI); MT.thongBao('Đã lưu, phụ huynh thấy ngay', 'tot'); }
+        catch (e) { MT.thongBao(e.message, 'xau'); }
+        nut.disabled = false;
+      };
+    });
+  }
+
   async function veKiemTra(ma, maKt) {
     await taiDuLieu();
     if (!ma || !duLieu.lop.some(function (l) { return l.ma_lop === ma; })) ma = duLieu.lop.length ? duLieu.lop[0].ma_lop : '';

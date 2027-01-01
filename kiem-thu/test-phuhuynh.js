@@ -46,10 +46,17 @@ kt('bai moi', x[0].bai_moi.length === 1 && x[0].bai_moi[0].ten === 'Bài moi', x
 kt('khong lo trung binh lop', !/tb_lop|btvn_nk_lop/.test(JSON.stringify(env.goi('phBuoi', { token: tk }))));
 db.NhatKy.find(n => n.ma_buoi === 'b3').btvn1 = '✗ Chưa làm'; db.NhatKy.find(n => n.ma_buoi === 'b3').btvn2 = '◐ Thiếu';
 x = env.goi('phBuoi', { token: tk }).du_lieu.con[0].lop[0].buoi; kt('tich tay', JSON.stringify(x[0].bai.map(y => [y.ten, y.tt])) === JSON.stringify([['Viết câu', 'chua'], ['Bài về nhà 2', 'do_dang']]), x[0].bai);
+// Tài liệu, học phí
+db.NhatKy.find(n => n.ma_buoi === 'b3').nhan_xet = 'Tài liệu: Chưa in phiếu\nCon ngoan.'; x = env.goi('phBuoi', { token: tk }).du_lieu.con[0].lop[0].buoi[0]; kt('tach tai lieu', x.tai_lieu === 'Chưa in phiếu' && x.nhan_xet === 'Con ngoan.', x);
+db.HocPhi = []; kt('luu hoc phi', env.goi('gvLuuHocPhi', { token: t, thang: '2027-01', ds: [{ ma_hs: a, so_buoi: '8', so_tien: '1.600.000', han: '2027-01-10' }, { ma_hs: b, so_tien: '' }] }).ok && db.HocPhi.length === 1 && db.HocPhi[0].so_tien === '1600000' && db.HocPhi[0].trang_thai === 'Chưa đóng', db.HocPhi);
+kt('ph bao nop', env.goi('phBaoDaNop', { token: tk, ma_hs: a, thang: '2027-01' }).ok && db.HocPhi[0].trang_thai === 'Chờ xác nhận');
+kt('ph khac con', !env.goi('phBaoDaNop', { token: tk, ma_hs: b, thang: '2027-01' }).ok && !env.goi('gvLuuHocPhi', { token: tk, thang: '2027-01', ds: [] }).ok);
+env.goi('gvLuuHocPhi', { token: t, thang: '2027-01', ds: [{ ma_hs: a, so_tien: '1600000', trang_thai: 'Đã đóng' }] }); kt('da dong thi khong doi', db.HocPhi.length === 1 && !env.goi('phBaoDaNop', { token: tk, ma_hs: a, thang: '2027-01', huy: true }).ok);
+kt('gvHocPhi', env.goi('gvHocPhi', { token: t, thang: '2027-01' }).du_lieu.lop.some(l => l.hs.some(h => h.ma_hs === a && h.trang_thai === 'Đã đóng')));
 // Thông báo đẩy
 const dk = (n) => ({ endpoint: 'https://fcm.googleapis.com/x' + n, keys: { p256dh: 'B'.repeat(87), auth: 'a'.repeat(22) } });
 kt('dia chi la bi chan', !env.goi('phBatBao', { token: tk, dk: { endpoint: 'https://10.0.0.1/', keys: dk(1).keys } }).ok);
-kt('bat bao', env.goi('phBatBao', { token: tk, dk: dk(1) }).du_lieu.gui === 201 && /thiếu 2 bài/.test(env.day[0].nd.noi_dung) && /8,5\/10/.test(env.day[0].nd.noi_dung), env.day);
+kt('bat bao', env.goi('phBatBao', { token: tk, dk: dk(1) }).du_lieu.gui === 201 && /Chưa in phiếu/.test(env.day[0].nd.noi_dung) && /thiếu 2 bài/.test(env.day[0].nd.noi_dung) && /8,5\/10/.test(env.day[0].nd.noi_dung), env.day);
 env.goi('phBatBao', { token: tk, dk: dk(1) }); kt('khong trung may', db.DangKyBao.length === 1);
 r = env.goi('gvBaoPh', { token: t, ma_buoi: 'b3' }); kt('thay bao', r.ok && r.du_lieu.da_gui.length === 1 && r.du_lieu.chua_bat.length === env.goi('gvBuoi', { token: t, ma_buoi: 'b3' }).du_lieu.hang.length - 1, r);
 kt('ph khong goi gvBaoPh', !env.goi('gvBaoPh', { token: tk, ma_buoi: 'b3' }).ok);
