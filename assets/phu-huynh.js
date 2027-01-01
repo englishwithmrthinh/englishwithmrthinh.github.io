@@ -36,7 +36,7 @@
   }
   function oBai(b) {
     var n = b.bai.length, t = thieu(b), cho = b.bai.filter(function (x) { return x.tt === 'cho'; }), chot = cho.map(function (x) { return x.chot; }).filter(Boolean).sort()[0];
-    var h = '<section class="o"><h2>Bài về nhà thầy giao buổi này</h2>';
+    var h = '<section class="o"><h2 class="ten-o">Bài về nhà thầy giao buổi này</h2>';
     if (!n) return h + '<p class="phu">' + (b.chot_sau ? 'Phụ huynh xem được điểm của con từ <b>' + esc(lucChu(b.chot_sau)) + '</b>.' : 'Buổi này không có bài về nhà trên web.') + '</p></section>';
     if (cho.length === n) h += '<p class="phu">' + (chot ? 'Phụ huynh xem được điểm của con từ <b>' + esc(lucChu(chot)) + '</b>.' : 'Con chưa tới hạn nộp bài.') + '</p>';
     else if (t) h += '<p class="to c-do">Con thiếu ' + t + (n > 1 ? '/' + n : '') + ' bài</p>';
@@ -45,16 +45,21 @@
     return h + '<ul class="bai">' + b.bai.slice().sort(function (x, y) { return (TT[x.tt][2] === 'do' ? 0 : 1) - (TT[y.tt][2] === 'do' ? 0 : 1); }).map(dongBai).join('') + '</ul></section>';
   }
   function oNhanXet(b) { return b.nhan_xet ? '<section class="o nx"><h2>Nhận xét của thầy</h2><p class="loi">' + dongChu(b.nhan_xet) + '</p></section>' : ''; }
-  // Ô chính của một buổi: điểm bài cũ, đi học, chuẩn bị tài liệu, ý thức trong lớp
-  function oYThuc(b, truoc) {
-    var l = loaiDd(b.diem_danh), xau = /chưa|thiếu|quên|mất tập trung|nhắc nhở|nói chuyện/i, thuong = function (s) { return s.charAt(0).toLowerCase() + s.slice(1); };
-    var ds = [];
-    if (l !== 'chua') ds.push(['Đi học', l === 'co' ? 'Con đến đúng giờ' : l === 'muon' ? 'Con đến muộn' + (b.muon_phut ? ' ' + b.muon_phut + ' phút' : '') : 'Con ' + thuong(b.diem_danh), l === 'co' ? 'tot' : l === 'muon' ? 'vua' : 'xau']);
-    if (b.tai_lieu) ds.push(['Chuẩn bị tài liệu', 'Con ' + thuong(b.tai_lieu), xau.test(b.tai_lieu) ? 'xau' : 'tot']);
-    if (b.y_thuc) ds.push(['Ý thức trong lớp', b.y_thuc, xau.test(b.y_thuc) ? 'xau' : 'tot']);
-    return '<section class="chinh"><h2>Ý thức học của con</h2><p class="chu-nho">Điểm kiểm tra bài cũ</p>' + (b.diem != null ? soTo(b.diem) + thang10(b.diem) + lenXuong(b.diem, truoc ? truoc.diem : null) :
-      '<p class="khong-diem">' + (l === 'nghi' ? 'Con nghỉ nên không có điểm' : l === 'muon' ? 'Con đến muộn nên không có điểm' : 'Thầy chưa nhập điểm') + '</p>') +
-      (ds.length ? '<ul class="yt">' + ds.map(function (x) { return '<li class="' + x[2] + '"><i aria-hidden="true">' + (x[2] === 'tot' ? '✓' : x[2] === 'vua' ? '!' : '✕') + '</i><span>' + x[0] + '</span><b>' + esc(x[1]) + '</b></li>'; }).join('') + '</ul>' : '') + '</section>';
+  // Ô đầu của một buổi: các mục trong buổi, mỗi mục một dòng chữ. Không dùng số to và thang điểm, kẻo nhầm với điểm trung bình ở Tổng quan.
+  function oYThuc(b) {
+    var l = loaiDd(b.diem_danh), xau = /chưa|thiếu|quên|mất tập trung|nhắc nhở|nói chuyện/i, thuong = function (s) { return s.charAt(0).toLowerCase() + s.slice(1); }, ds = [];
+    if (l !== 'chua') ds.push(['Đi học', l === 'co' ? 'Con đến đúng giờ' : l === 'muon' ? 'Con đến muộn' + (b.muon_phut ? ' ' + b.muon_phut + ' phút' : '') : 'Con ' + thuong(b.diem_danh), l === 'co' ? 'xanh' : l === 'muon' ? 'vang' : 'do']);
+    if (b.diem != null) ds.push(['Kiểm tra bài cũ', 'Con được ' + so10(b.diem) + ' điểm', b.diem >= 6.5 ? 'xanh' : b.diem >= 5 ? 'vang' : 'do']);
+    else if (l !== 'nghi') ds.push(['Kiểm tra bài cũ', l === 'muon' ? 'Con không có điểm' : 'Thầy chưa nhập điểm', l === 'muon' ? 'vang' : 'xam']);
+    if (b.tai_lieu) ds.push(['Chuẩn bị tài liệu', 'Con ' + thuong(b.tai_lieu), xau.test(b.tai_lieu) ? 'do' : 'xanh']);
+    if (b.y_thuc) ds.push(['Ý thức trong lớp', b.y_thuc, xau.test(b.y_thuc) ? 'do' : 'xanh']);
+    return '<section class="o"><h2 class="ten-o">Ý thức học của con</h2><ul class="bai">' + ds.map(function (x) { return '<li class="tt-' + x[2] + '"><i aria-hidden="true">' + ({ xanh: '✓', vang: '!', 'do': '✕', xam: '…' })[x[2]] + '</i><span>' + x[0] + '</span><b>' + esc(x[1]) + '</b></li>'; }).join('') + '</ul></section>';
+  }
+  // Có từ 2 buổi có điểm trở lên: đặt điểm buổi trước cạnh điểm buổi này
+  function oSoSanh(b, truoc) {
+    if (b.diem == null || !truoc) return '';
+    var c = Math.round((b.diem - truoc.diem) * 10) / 10, cot = function (x, moi) { return '<div' + (moi ? ' class="moi"' : '') + '><span>' + (moi ? 'Buổi này' : 'Buổi trước') + '<small>' + MT.ngayNgan(x.ngay) + '</small></span><i><u style="width:' + Math.max(3, x.diem * 10) + '%"></u></i><b>' + so10(x.diem) + '</b></div>'; };
+    return '<section class="o"><h2 class="ten-o">Điểm bài cũ so với buổi trước</h2><p class="loi c-' + (c > 0 ? 'xanh' : c < 0 ? 'do' : 'xam') + '">' + (c > 0 ? '▲ Con tăng ' + so10(c) + ' điểm' : c < 0 ? '▼ Con giảm ' + so10(-c) + ' điểm' : 'Con giữ nguyên điểm') + '</p><div class="ss">' + cot(truoc) + cot(b, 1) + '</div></section>';
   }
 
   // ---------- báo cáo đã xem (nhãn "Mới"), học phí chưa đóng ----------
@@ -205,7 +210,7 @@
     if (i < 0) { nd.innerHTML = '<section class="o"><p>Web không tìm thấy buổi học này.</p><p><a class="nut" href="#/">Phụ huynh về Tổng quan</a></p></section>'; return; }
     var b = p.l.buoi[i], truoc = p.l.buoi.slice(i + 1).filter(function (x) { return x.diem != null; })[0];
     nd.innerHTML = '<header class="ve"><a href="#/thang/' + ngay.slice(0, 7) + '" aria-label="Phụ huynh về Tổng quan"><svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></a><div><h1>Buổi ' + esc(MT.ngayCoThu(ngay)) + '</h1><p>' + esc(p.c.ten) + ', lớp ' + esc(p.l.ten) + '</p></div></header>' +
-      oYThuc(b, truoc) + oBai(b) + oNhanXet(b);
+      oYThuc(b) + oSoSanh(b, truoc) + oBai(b) + oNhanXet(b);
   }
 
   // ---------- Báo cáo tháng ----------
